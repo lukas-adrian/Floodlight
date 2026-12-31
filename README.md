@@ -18,7 +18,8 @@ Ein Fußballmanager im Stil der Klassiker aus den 90ern und 2000ern, nur moderne
 - Transfers, Leihen, Verträge, Sponsoren, Kredite, Rechtsform und Vorstand
 - Stadion und Vereinsgelände ausbauen, Eintrittspreise, Fanartikel
 - Ereignisse mit eigener Entscheidung, Humor und Privatleben (abschaltbar)
-- Zwei Editoren: einer für Datenbanken, einer für das Aussehen
+- Aussehen änderbar: mehrere Stile zur Auswahl, im Stil-Editor eigene anlegen mit eigenen Bildern, Farben und Rahmen, auf Wunsch für jede Ligastufe anders
+- Datenbank-Editor für Ligen, Vereine, Spieler, Pokale, Wappen und Töne
 
 Die mitgelieferte Welt „floodlight_invented“ hat erfundene Vereine und Spieler. Wer Anstoss 3 oder We Are Football besitzt, kann im Datenbank-Editor die Daten aus seinem eigenen Spiel übernehmen.
 
