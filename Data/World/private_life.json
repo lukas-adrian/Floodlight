@@ -1,0 +1,276 @@
+// Private life of the manager. It has no influence on football and can be switched off in the settings. Made to be changed by hand.
+// homes:      rent = per month, price = to buy it (a sale brings back 90 %), upkeep = per month, comfort 0 to 30 = calm at home, children = there is room for so many
+// activities: harmony = what it does for the relationship, meet = chance to meet somebody if you are single. Only one per week.
+//             isPub = also alone, whoever goes there too often is called a boozer
+// ownHobbies: price = per month, news = short messages, partnerNews = only with a partner, quarrel and breakup = the hobby is the reason
+// investments: price = at the start, growth and risk per year (0.07 = 7 %)
+// donations:  joy = popularity with the public
+// texts:      {partner}, {child}, {age}, {job}, {hobby}, {years} = own age on the own birthday. Texts with "age" belong to birthdays, "girl" / "boy" = only for them
+{
+  "homes": [
+    { "id": "cheap_flat", "rent": 450, "comfort": 0, "children": 1, "en": "Cheap flat", "de": "Billige Mietwohnung", "infoEn": "Two rooms above a snack bar.", "infoDe": "Zwei Zimmer über einer Imbissbude." },
+    { "id": "nice_flat", "rent": 1300, "comfort": 7, "children": 2, "en": "Nice flat with a balcony", "de": "Schöne Wohnung mit Balkon", "infoEn": "Quiet street, friendly neighbours.", "infoDe": "Ruhige Straße, nette Nachbarn." },
+    { "id": "terraced_house", "price": 380000, "upkeep": 400, "comfort": 12, "children": 3, "en": "Terraced house", "de": "Reihenhaus", "infoEn": "Small garden, big hedge.", "infoDe": "Kleiner Garten, große Hecke." },
+    { "id": "house", "price": 750000, "upkeep": 700, "comfort": 17, "children": 4, "en": "House with a garden", "de": "Haus mit Garten", "infoEn": "Room enough for a goal on the lawn.", "infoDe": "Platz genug für ein Tor auf dem Rasen." },
+    { "id": "penthouse", "price": 1900000, "upkeep": 1800, "comfort": 20, "children": 2, "en": "Penthouse", "de": "Penthouse", "infoEn": "On clear days you can see the stadium.", "infoDe": "Bei klarem Wetter sieht man das Stadion." },
+    { "id": "country_house", "price": 3500000, "upkeep": 3500, "comfort": 24, "children": 5, "en": "Country house", "de": "Landhaus", "infoEn": "Meadows, an orchard and no reporters.", "infoDe": "Wiesen, Obstbäume und keine Reporter." },
+    { "id": "villa", "price": 8000000, "upkeep": 8000, "comfort": 28, "children": 6, "en": "Villa with a pool", "de": "Villa mit Pool", "infoEn": "With a long drive and a view of the lake.", "infoDe": "Mit langer Auffahrt und Blick auf den See." },
+    { "id": "castle", "price": 25000000, "upkeep": 30000, "comfort": 30, "children": 8, "en": "Castle", "de": "Schloss", "infoEn": "42 rooms, one of them is heated.", "infoDe": "42 Zimmer, eins davon ist geheizt." }
+  ],
+
+  "activities": [
+    { "id": "evening", "price": 120, "harmony": 5, "meet": 0.15, "en": "Go out in the evening", "de": "Abends ausgehen" },
+    { "id": "gift", "price": 900, "harmony": 8, "en": "Give a present", "de": "Etwas schenken" },
+    { "id": "weekend", "price": 1800, "harmony": 12, "meet": 0.25, "en": "Weekend at the sea", "de": "Wochenende am Meer" },
+    { "id": "holiday", "price": 9000, "harmony": 20, "meet": 0.35, "en": "Holiday in the sun", "de": "Urlaub in der Sonne" },
+    { "id": "pub", "price": 80, "harmony": -4, "isPub": true, "en": "Evening in the pub with friends", "de": "Kneipenabend mit Freunden" }
+  ],
+
+  "ownHobbies": [
+    { "id": "golf", "price": 250, "en": "Golf", "de": "Golf", "news": [
+      { "en": "On the golf course you needed only four strokes over par today.", "de": "Auf dem Golfplatz hast du heute nur vier Schläge über Par gebraucht." },
+      { "en": "Your golf ball lies in the pond again. The ducks know you by now.", "de": "Dein Golfball liegt wieder im Teich. Die Enten kennen dich inzwischen." },
+      { "en": "Hole in one! Unfortunately nobody was watching.", "de": "Ein Ass! Leider hat niemand zugesehen." },
+      { "en": "At the charity tournament you came fourth. The money goes to the hospital.", "de": "Beim Benefizturnier wurdest du Vierter. Das Geld geht ans Krankenhaus." },
+      { "en": "You have bought a new driver. The ball now flies further into the wood.", "de": "Du hast einen neuen Schläger gekauft. Der Ball fliegt jetzt weiter in den Wald." },
+      { "en": "A quiet round in the morning mist, only you and the birds.", "de": "Eine ruhige Runde im Morgennebel, nur du und die Vögel." } ],
+      "partnerNews": [ { "en": "{partner} came along to the golf course and won.", "de": "{partner} war mit auf dem Golfplatz und hat gewonnen." } ],
+      "quarrel": [ { "en": "{partner} asks why there are eleven golf bags in the hall. A good question.", "de": "{partner} fragt, warum im Flur elf Golftaschen stehen. Eine gute Frage." } ],
+      "breakup": [ { "en": "{partner} has left you. On the note it says: you were happier at hole nine than at our wedding anniversary.", "de": "{partner} hat dich verlassen. Auf dem Zettel steht: An Loch neun warst du glücklicher als an unserem Jahrestag." } ] },
+    { "id": "fishing", "price": 40, "en": "Fishing", "de": "Angeln", "news": [
+      { "en": "Five hours at the lake, one pike and total silence.", "de": "Fünf Stunden am See, ein Hecht und völlige Ruhe." },
+      { "en": "You have caught a carp of eight kilos and let it go again.", "de": "Du hast einen Karpfen von acht Kilo gefangen und wieder freigelassen." },
+      { "en": "You came home without a fish, but with a boot. Size 43.", "de": "Du kommst ohne Fisch nach Hause, aber mit einem Stiefel. Größe 43." },
+      { "en": "The fishing club has made you an honorary member.", "de": "Der Angelverein hat dich zum Ehrenmitglied ernannt." },
+      { "en": "At sunrise at the lake you forgot football for two hours.", "de": "Bei Sonnenaufgang am See hast du zwei Stunden lang den Fußball vergessen." },
+      { "en": "The fish was this big. At the pub it is growing every week.", "de": "Der Fisch war so groß. Am Stammtisch wächst er jede Woche." } ],
+      "partnerNews": [ { "en": "{partner} came along to the lake with a book and a blanket. It was a nice day.", "de": "{partner} kam mit Buch und Decke an den See. Es war ein schöner Tag." } ],
+      "quarrel": [ { "en": "The worms were in the fridge again. {partner} has eaten out since then.", "de": "Die Würmer lagen wieder im Kühlschrank. {partner} isst seitdem auswärts." } ],
+      "breakup": [ { "en": "{partner} has moved out. The pike above the bed was one too many.", "de": "{partner} ist ausgezogen. Der Hecht über dem Bett war einer zu viel." } ] },
+    { "id": "cooking", "price": 90, "en": "Cooking", "de": "Kochen", "news": [
+      { "en": "Your roast was perfect on Sunday. There are no leftovers.", "de": "Dein Sonntagsbraten war perfekt. Es ist nichts übrig geblieben." },
+      { "en": "You have tried a new recipe. The fire alarm works.", "de": "Du hast ein neues Rezept ausprobiert. Der Rauchmelder funktioniert." },
+      { "en": "You were a guest in a cooking programme. The jury praised the sauce.", "de": "Du warst Gast in einer Kochsendung. Die Jury lobte die Soße." },
+      { "en": "You have cooked for forty people at the shelter.", "de": "Du hast in der Notunterkunft für vierzig Leute gekocht." },
+      { "en": "The soufflé collapsed when the phone rang. It was an agent.", "de": "Das Soufflé fiel zusammen, als das Telefon klingelte. Es war ein Spielerberater." },
+      { "en": "Your chilli was so hot that the neighbours opened their windows too.", "de": "Dein Chili war so scharf, dass auch die Nachbarn die Fenster geöffnet haben." } ],
+      "partnerNews": [ { "en": "You cooked five courses for {partner}. The kitchen looks as if after a cup final.", "de": "Du hast für {partner} fünf Gänge gekocht. Die Küche sieht aus wie nach einem Pokalfinale." } ],
+      "quarrel": [ { "en": "{partner} would like to eat simple bread again some day. You have taken it personally.", "de": "{partner} würde gern mal wieder ein einfaches Brot essen. Du hast es persönlich genommen." } ],
+      "breakup": [ { "en": "{partner} has left, with somebody who orders pizza.", "de": "{partner} hat dich verlassen, für jemanden, der Pizza bestellt." } ] },
+    { "id": "running", "price": 30, "en": "Running", "de": "Laufen", "news": [
+      { "en": "You have finished a half marathon in under two hours.", "de": "Du bist einen Halbmarathon unter zwei Stunden gelaufen." },
+      { "en": "Early in the morning you ran ten kilometres through the wood.", "de": "Früh am Morgen bist du zehn Kilometer durch den Wald gelaufen." },
+      { "en": "You have run your first marathon. The stairs are difficult today.", "de": "Du bist deinen ersten Marathon gelaufen. Treppen sind heute schwierig." },
+      { "en": "You ran the charity run together with 800 fans.", "de": "Du bist den Spendenlauf zusammen mit 800 Fans gelaufen." },
+      { "en": "A small dog overtook you. Twice.", "de": "Ein kleiner Hund hat dich überholt. Zweimal." },
+      { "en": "New best time over ten kilometres. The team doctor is impressed.", "de": "Neue Bestzeit über zehn Kilometer. Der Mannschaftsarzt ist beeindruckt." } ],
+      "partnerNews": [ { "en": "{partner} waited at the finish with a banana and a hug.", "de": "{partner} stand mit einer Banane und einer Umarmung im Ziel." } ],
+      "quarrel": [ { "en": "{partner} woke up at five because of your alarm again. The mood is accordingly.", "de": "{partner} wurde um fünf wieder von deinem Wecker wach. Entsprechend ist die Stimmung." } ],
+      "breakup": [ { "en": "{partner} has left you. You ran after, but the taxi had the better stamina.", "de": "{partner} hat dich verlassen. Du bist hinterhergelaufen, aber das Taxi hatte mehr Ausdauer." } ] },
+    { "id": "chess", "price": 20, "en": "Chess", "de": "Schach", "news": [
+      { "en": "At the chess club you have beaten the chairman for the first time.", "de": "Im Schachverein hast du zum ersten Mal den Vorsitzenden geschlagen." },
+      { "en": "Your game of chess was adjourned after four hours.", "de": "Deine Schachpartie wurde nach vier Stunden vertagt." },
+      { "en": "You have won the town championship in chess.", "de": "Du hast die Stadtmeisterschaft im Schach gewonnen." },
+      { "en": "A nine-year-old girl checkmated you in twelve moves. She was very polite.", "de": "Ein neunjähriges Mädchen hat dich in zwölf Zügen matt gesetzt. Sie war sehr höflich." },
+      { "en": "At night you found the winning move. The game was on Tuesday.", "de": "Nachts ist dir der Gewinnzug eingefallen. Die Partie war am Dienstag." },
+      { "en": "You played chess with pensioners in the park and learned a lot.", "de": "Du hast im Park mit Rentnern Schach gespielt und viel gelernt." } ],
+      "partnerNews": [ { "en": "{partner} has beaten you at chess for the first time and mentions it often.", "de": "{partner} hat dich zum ersten Mal im Schach geschlagen und erwähnt es oft." } ],
+      "quarrel": [ { "en": "{partner} asked you something. You answered: knight to f3.", "de": "{partner} hat dich etwas gefragt. Du hast geantwortet: Springer auf f3." } ],
+      "breakup": [ { "en": "{partner} has left you. You did not see this move coming.", "de": "{partner} hat dich verlassen. Diesen Zug hast du nicht kommen sehen." } ] },
+    { "id": "guitar", "price": 60, "en": "Guitar", "de": "Gitarre", "news": [
+      { "en": "You can play your first song on the guitar without a mistake.", "de": "Du kannst dein erstes Lied auf der Gitarre fehlerfrei spielen." },
+      { "en": "The neighbours ask politely whether you know a second song.", "de": "Die Nachbarn fragen höflich, ob du auch ein zweites Lied kannst." },
+      { "en": "You gave a small concert in the pub. Sixty people came and nobody left.", "de": "Du hast in der Kneipe ein kleines Konzert gegeben. Sechzig Leute kamen, und keiner ging." },
+      { "en": "At the summer festival you played with the band of the fire brigade. The people sang along.", "de": "Beim Sommerfest hast du mit der Band der Feuerwehr gespielt. Die Leute haben mitgesungen." },
+      { "en": "A string broke in the middle of the solo. The audience thought it was part of it.", "de": "Mitten im Solo ist eine Saite gerissen. Das Publikum hielt es für Absicht." },
+      { "en": "You played in the hospital for the children. One of them wanted an encore.", "de": "Du hast im Krankenhaus für die Kinder gespielt. Eins wollte eine Zugabe." },
+      { "en": "You have written a song about the relegation battle. It has only minor chords.", "de": "Du hast ein Lied über den Abstiegskampf geschrieben. Es besteht nur aus Mollakkorden." },
+      { "en": "Your concert was sold out. The room has twelve chairs.", "de": "Dein Konzert war ausverkauft. Der Raum hat zwölf Stühle." } ],
+      "partnerNews": [ { "en": "You have written a song for {partner}. There were tears, the good ones.", "de": "Du hast für {partner} ein Lied geschrieben. Es gab Tränen, die guten." } ],
+      "quarrel": [ { "en": "{partner} has asked for a week without a guitar. You have understood: a new guitar.", "de": "{partner} hat sich eine Woche ohne Gitarre gewünscht. Du hast verstanden: eine neue Gitarre." } ],
+      "breakup": [ { "en": "{partner} has left you, with your drummer.", "de": "{partner} hat dich verlassen, mit deinem Schlagzeuger." }, { "en": "{partner} is gone. At least you have a subject for the next song now.", "de": "{partner} ist weg. Immerhin hast du jetzt ein Thema für das nächste Lied." } ] },
+    { "id": "old_cars", "price": 600, "en": "Old cars", "de": "Oldtimer", "news": [
+      { "en": "After weeks of screwing the engine runs again.", "de": "Nach Wochen des Schraubens läuft der Motor wieder." },
+      { "en": "At the vintage car meeting your car came third.", "de": "Beim Oldtimertreffen wurde dein Wagen Dritter." },
+      { "en": "After two years your car has passed the inspection.", "de": "Nach zwei Jahren hat dein Wagen den TÜV bestanden." },
+      { "en": "At the rally you broke down after three kilometres. The mechanic was a fan.", "de": "Bei der Rallye bist du nach drei Kilometern liegen geblieben. Der Mechaniker war ein Fan." },
+      { "en": "You have found the missing hubcap at a flea market.", "de": "Du hast auf dem Flohmarkt die fehlende Radkappe gefunden." },
+      { "en": "A film team has rented your old car for a day.", "de": "Ein Filmteam hat deinen Oldtimer für einen Tag gemietet." },
+      { "en": "One screw was left over after the repair. The car drives anyway.", "de": "Nach der Reparatur war eine Schraube übrig. Der Wagen fährt trotzdem." } ],
+      "partnerNews": [ { "en": "A trip through the hills with {partner}, roof open, telephone off.", "de": "Ein Ausflug mit {partner} durch die Hügel, Dach offen, Telefon aus." } ],
+      "quarrel": [ { "en": "There is a gearbox in the bathtub. {partner} wanted to take a bath.", "de": "In der Badewanne liegt ein Getriebe. {partner} wollte baden." } ],
+      "breakup": [ { "en": "{partner} has left you. You had given the old car a name, but forgotten the birthday.", "de": "{partner} hat dich verlassen. Dem Oldtimer hattest du einen Namen gegeben, den Geburtstag aber vergessen." }, { "en": "{partner} asked: the car or me? You asked for time to think. {partner} is gone.", "de": "{partner} hat gefragt: der Wagen oder ich? Du hast um Bedenkzeit gebeten. {partner} ist weg." } ] },
+    { "id": "garden", "price": 35, "en": "Garden", "de": "Garten", "news": [
+      { "en": "You pruned the raspberry canes before the rain moved in.", "de": "Du hast die Himbeerruten noch vor dem Regen zurückgeschnitten." },
+      { "en": "A late frost tested the young lettuce under the fleece.", "de": "Ein später Frost hat den jungen Salat unter dem Vlies auf die Probe gestellt." },
+      { "en": "The compost heap finally reached the right warmth.", "de": "Der Komposthaufen hat endlich die richtige Wärme erreicht." },
+      { "en": "You spent an hour pulling dandelions from the gravel path.", "de": "Du hast eine Stunde damit verbracht, Löwenzahn aus dem Kiesweg zu ziehen." },
+      { "en": "The rosemary bush survived the winter better than expected.", "de": "Der Rosmarin hat den Winter besser überstanden als erwartet." },
+      { "en": "Heavy downpours washed mulch onto the lower strawberry bed.", "de": "Starke Schauer haben Mulch auf das untere Erdbeerbeet gespült." },
+      { "en": "You staked the climbing beans before they tangled.", "de": "Du hast die Stangenbohnen angebunden, bevor sie sich verhedderten." },
+      { "en": "Snails ignored the marigolds and went straight for the basil.", "de": "Schnecken ließen die Ringelblumen stehen und gingen direkt an das Basilikum." },
+      { "en": "The rainwater butt filled to the brim overnight.", "de": "Die Regentonne ist über Nacht bis zum Rand vollgelaufen." },
+      { "en": "You sharpened the hoe and cleared the border edges.", "de": "Du hast die Hacke geschärft und die Beetkanten abgestochen." },
+      { "en": "A pair of thrushes searched the turned soil for worms.", "de": "Ein Drosselpärchen hat die umgegrabene Erde nach Würmern abgesucht." },
+      { "en": "The pumpkin vines crossed the fence into the neighbors' yard.", "de": "Die Kürbisranken sind über den Zaun ins Nachbargrundstück gewachsen." },
+      { "en": "You harvested the first crisp radishes for dinner.", "de": "Du hast die ersten knackigen Radieschen fürs Abendessen geerntet." },
+      { "en": "Dry wind forced an early watering round in the greenhouse.", "de": "Trockener Wind erzwang ein frühes Gießen im Gewächshaus." },
+      { "en": "Your tomatoes have never been bigger.", "de": "Deine Tomaten waren noch nie so groß." },
+      { "en": "The lawn at home is in better condition than the one in the stadium.", "de": "Der Rasen zu Hause ist in besserem Zustand als der im Stadion." },
+      { "en": "Your pumpkin has won second prize at the village festival.", "de": "Dein Kürbis hat auf dem Dorffest den zweiten Preis gewonnen." },
+      { "en": "A hedgehog has moved into your pile of leaves.", "de": "In deinen Laubhaufen ist ein Igel eingezogen." },
+      { "en": "Snails have eaten the salad. You are thinking about a back four.", "de": "Die Schnecken haben den Salat gefressen. Du denkst über eine Viererkette nach." },
+      { "en": "You have planted an apple tree. In five years there will be cake.", "de": "Du hast einen Apfelbaum gepflanzt. In fünf Jahren gibt es Kuchen." } ],
+      "partnerNews": [ { "en": "{partner} and you have built a raised bed together. It is almost level.", "de": "{partner} und du habt zusammen ein Hochbeet gebaut. Es ist fast gerade." } ],
+      "quarrel": [ { "en": "You talk more with the tomatoes than with {partner}. The tomatoes do not complain.", "de": "Du redest mehr mit den Tomaten als mit {partner}. Die Tomaten beschweren sich nicht." } ],
+      "breakup": [ { "en": "{partner} has left you. The garden gnomes were allowed to stay.", "de": "{partner} hat dich verlassen. Die Gartenzwerge durften bleiben." } ] },
+    { "id": "photography", "price": 70, "en": "Photography", "de": "Fotografieren", "news": [
+      { "en": "Your picture of the old floodlight hangs in the town hall now.", "de": "Dein Bild vom alten Flutlichtmast hängt jetzt im Rathaus." },
+      { "en": "You waited three hours for a kingfisher. In the picture you can see a branch.", "de": "Du hast drei Stunden auf einen Eisvogel gewartet. Auf dem Bild sieht man einen Ast." },
+      { "en": "Your exhibition was opened with sparkling wine. Four pictures were sold.", "de": "Deine Ausstellung wurde mit Sekt eröffnet. Vier Bilder sind verkauft." },
+      { "en": "The lens cap was on. For the whole weekend.", "de": "Der Objektivdeckel war drauf. Das ganze Wochenende." } ],
+      "partnerNews": [ { "en": "You have made an album for {partner}, with pictures of the last years.", "de": "Du hast {partner} ein Album mit Bildern der letzten Jahre gemacht." } ],
+      "quarrel": [ { "en": "The food was cold before the picture was good. {partner} was hungry.", "de": "Das Essen war kalt, bevor das Bild gut war. {partner} hatte Hunger." } ],
+      "breakup": [ { "en": "{partner} has left you and cut one half out of all pictures.", "de": "{partner} hat dich verlassen und aus allen Bildern eine Hälfte herausgeschnitten." } ] },
+    { "id": "model_railway", "price": 110, "en": "Model railway", "de": "Modelleisenbahn", "news": [
+      { "en": "The new station is finished. All trains are on time, which is not realistic.", "de": "Der neue Bahnhof ist fertig. Alle Züge sind pünktlich, was nicht realistisch ist." },
+      { "en": "The cat has derailed the express train.", "de": "Die Katze hat den Schnellzug entgleisen lassen." },
+      { "en": "Children from the neighbourhood were allowed to drive your trains all afternoon.", "de": "Kinder aus der Nachbarschaft durften den ganzen Nachmittag deine Züge fahren." },
+      { "en": "You have rebuilt the stadium in 1:87. It is sold out.", "de": "Du hast das Stadion im Maßstab 1:87 nachgebaut. Es ist ausverkauft." } ],
+      "partnerNews": [ { "en": "{partner} has given you a tiny figure. It looks like you.", "de": "{partner} hat dir eine winzige Figur geschenkt. Sie sieht aus wie du." } ],
+      "quarrel": [ { "en": "The railway has reached the bedroom. {partner} demands a barrier.", "de": "Die Bahnstrecke hat das Schlafzimmer erreicht. {partner} fordert eine Schranke." } ],
+      "breakup": [ { "en": "{partner} has left you. On the platform of track two there is a tiny suitcase.", "de": "{partner} hat dich verlassen. Auf Bahnsteig zwei steht ein winziger Koffer." } ] }
+  ],
+
+  "investments": [
+    { "id": "bond_fund", "price": 100, "growth": 0.025, "risk": 0.03, "en": "Bond fund Calm", "de": "Rentenfonds Ruhe", "infoEn": "Hardly any risk, little profit.", "infoDe": "Kaum Risiko, wenig Gewinn." },
+    { "id": "world_fund", "price": 100, "growth": 0.06, "risk": 0.14, "en": "World fund Compass", "de": "Weltfonds Kompass", "infoEn": "Spread over many companies.", "infoDe": "Auf viele Firmen verteilt." },
+    { "id": "bakery", "price": 42, "growth": 0.05, "risk": 0.2, "en": "Golden Crust bakeries", "de": "Goldkruste Backwaren", "infoEn": "Share. People always eat rolls.", "infoDe": "Aktie. Brötchen werden immer gegessen." },
+    { "id": "energy", "price": 65, "growth": 0.06, "risk": 0.25, "en": "North Wind Energy", "de": "Nordwind Energie", "infoEn": "Share. Depends on the weather.", "infoDe": "Aktie. Hängt vom Wetter ab." },
+    { "id": "shipping", "price": 88, "growth": 0.07, "risk": 0.32, "en": "Albatross Shipping", "de": "Reederei Albatros", "infoEn": "Share. Big ships, big waves.", "infoDe": "Aktie. Große Schiffe, große Wellen." },
+    { "id": "robots", "price": 120, "growth": 0.09, "risk": 0.5, "en": "Blinkomat Robotics", "de": "Blinkomat Robotik", "infoEn": "Share. Can double or halve.", "infoDe": "Aktie. Kann sich verdoppeln oder halbieren." }
+  ],
+
+  "donations": [
+    { "id": "animals", "price": 1000, "joy": 1, "en": "animal shelter", "de": "Tierheim" },
+    { "id": "youth", "price": 10000, "joy": 2, "en": "youth centre of the town", "de": "Jugendzentrum der Stadt" },
+    { "id": "hospital", "price": 50000, "joy": 4, "en": "children's hospital", "de": "Kinderkrankenhaus" },
+    { "id": "foundation", "price": 250000, "joy": 7, "en": "foundation for families in need", "de": "Stiftung für Familien in Not" }
+  ],
+
+  "women": [ "Anna", "Julia", "Laura", "Sarah", "Lena", "Katharina", "Nina", "Sophie", "Claudia", "Sabine", "Maria", "Elena", "Emma", "Isabel", "Carla", "Eva", "Paula", "Vera", "Miriam", "Johanna", "Alice", "Nora", "Helena", "Teresa" ],
+  "men": [ "Thomas", "Daniel", "Michael", "Stefan", "Martin", "Alexander", "Christian", "Andreas", "Markus", "Oliver", "Marco", "Peter", "Robert", "Victor", "Adrian", "Samuel", "Gabriel", "Henri", "Anton", "Erik", "Matteo", "Rafael", "Leonard", "Jakob" ],
+  "girls": [ "Mia", "Emilia", "Clara", "Lina", "Ella", "Marie", "Leni", "Ida", "Frieda", "Greta", "Lea", "Luisa", "Amelie", "Mila", "Romy", "Zoe" ],
+  "boys": [ "Noah", "Theo", "Emil", "Oskar", "Luca", "Anton", "Jakob", "Mats", "Karl", "Milan", "Levi", "Hugo", "Leo", "Konstantin", "Ole", "Fritz" ],
+
+  "jobs": [
+    { "en": "teacher", "de": "Schuldienst" }, { "en": "hospital", "de": "Krankenhaus" }, { "en": "architecture", "de": "Architektur" }, { "en": "own café", "de": "eigenes Café" },
+    { "en": "newspaper", "de": "Zeitung" }, { "en": "law office", "de": "Anwaltskanzlei" }, { "en": "bookshop", "de": "Buchhandlung" }, { "en": "fire brigade", "de": "Feuerwehr" },
+    { "en": "theatre", "de": "Theater" }, { "en": "tax office", "de": "Finanzamt" }, { "en": "veterinary practice", "de": "Tierarztpraxis" }, { "en": "computers", "de": "Informatik" }
+  ],
+  "hobbies": [
+    { "en": "hiking", "de": "Wandern" }, { "en": "cooking", "de": "Kochen" }, { "en": "dancing", "de": "Tanzen" }, { "en": "painting", "de": "Malen" }, { "en": "climbing", "de": "Klettern" },
+    { "en": "old films", "de": "alte Filme" }, { "en": "gardening", "de": "Garten" }, { "en": "playing the piano", "de": "Klavier" }, { "en": "football, of course", "de": "Fußball natürlich" }, { "en": "sailing", "de": "Segeln" }
+  ],
+
+  "texts": {
+    "pub": [
+      { "en": "It was a long evening. The landlord knows your name now.", "de": "Es wurde ein langer Abend. Der Wirt kennt jetzt deinen Namen." },
+      { "en": "At three in the morning you explained the offside rule with beer mats.", "de": "Um drei Uhr nachts hast du mit Bierdeckeln die Abseitsregel erklärt." },
+      { "en": "A nice round with old friends. The headache will pass.", "de": "Eine schöne Runde mit alten Freunden. Die Kopfschmerzen vergehen wieder." },
+      { "en": "You lost three rounds of darts and won two friends.", "de": "Du hast drei Runden Darts verloren und zwei Freunde gewonnen." },
+      { "en": "At the regulars' table everybody knew how your team has to play. You took notes.", "de": "Am Stammtisch wussten alle, wie deine Mannschaft spielen muss. Du hast mitgeschrieben." }
+    ],
+    "meet": [
+      { "en": "You met {partner} at a birthday party and talked until late at night.", "de": "Auf einer Geburtstagsfeier hast du {partner} kennengelernt. Ihr habt bis spät in die Nacht geredet." },
+      { "en": "A nice talk in the queue at the bakery: {partner} gave you a phone number.", "de": "Ein nettes Gespräch in der Schlange beim Bäcker: {partner} hat dir eine Telefonnummer gegeben." },
+      { "en": "Friends introduced you to {partner}. Not a word about football the whole evening.", "de": "Freunde haben dir {partner} vorgestellt. Den ganzen Abend kein Wort über Fußball." },
+      { "en": "{partner} has bumped into your car in the car park. The damage is small, the smile was not.", "de": "{partner} ist dir auf dem Parkplatz ins Auto gefahren. Der Schaden ist klein, das Lächeln war es nicht." },
+      { "en": "You were waiting for the same train as {partner}. It was an hour late, luckily.", "de": "Du hast auf denselben Zug gewartet wie {partner}. Er hatte eine Stunde Verspätung, zum Glück." },
+      { "en": "{partner} did not know who you are. That was the nicest thing about the evening.", "de": "{partner} wusste nicht, wer du bist. Das war das Schönste an dem Abend." }
+    ],
+    "couple": [
+      { "en": "You and {partner} are a couple now.", "de": "Du und {partner} seid jetzt ein Paar." }
+    ],
+    "nice": [
+      { "en": "{partner} waited for you with a warm meal after a long day.", "de": "{partner} hat nach einem langen Tag mit einem warmen Essen auf dich gewartet." },
+      { "en": "A quiet Sunday with {partner}, the phone stayed off.", "de": "Ein ruhiger Sonntag mit {partner}, das Telefon blieb aus." },
+      { "en": "{partner} sat in the stand for the first time in weeks.", "de": "{partner} saß zum ersten Mal seit Wochen wieder auf der Tribüne." },
+      { "en": "{partner} has put up a tactics board in the kitchen. For the shopping list.", "de": "{partner} hat in der Küche eine Taktiktafel aufgehängt. Für die Einkaufsliste." },
+      { "en": "You and {partner} went for a long walk and got lost. It did not matter.", "de": "Du und {partner} wart lange spazieren und habt euch verlaufen. Es war egal." },
+      { "en": "{partner} surprised you with tickets for the theatre. You only fell asleep for a moment.", "de": "{partner} hat dich mit Theaterkarten überrascht. Du bist nur kurz eingenickt." },
+      { "en": "Breakfast in bed with {partner}. There are still crumbs.", "de": "Frühstück im Bett mit {partner}. Die Krümel sind noch da." },
+      { "en": "{partner} now knows the offside rule better than your assistant referee.", "de": "{partner} kennt die Abseitsregel inzwischen besser als mancher Linienrichter." },
+      { "en": "{partner} has sent you a message before the match: Whatever happens, there is lasagne.", "de": "{partner} hat dir vor dem Spiel geschrieben: Egal wie es ausgeht, es gibt Lasagne." }
+    ],
+    "quarrel": [
+      { "en": "Quarrel at home: {partner} says you are never there.", "de": "Streit zu Hause: {partner} findet, dass du nie da bist." },
+      { "en": "You have forgotten the anniversary. {partner} has not.", "de": "Du hast den Jahrestag vergessen. {partner} nicht." },
+      { "en": "{partner} wanted to talk about the holiday, you talked about the back four.", "de": "{partner} wollte über den Urlaub reden, du über die Viererkette." },
+      { "en": "You looked at the phone during dinner. {partner} finished eating in the kitchen.", "de": "Du hast beim Essen aufs Telefon geschaut. {partner} hat in der Küche weitergegessen." },
+      { "en": "{partner} asked how the day was. You drew the answer on a tactics board.", "de": "{partner} hat gefragt, wie dein Tag war. Du hast die Antwort auf eine Taktiktafel gemalt." },
+      { "en": "The holiday was cancelled because of a friendly. {partner} has unpacked again, loudly.", "de": "Der Urlaub fiel wegen eines Freundschaftsspiels aus. {partner} hat laut wieder ausgepackt." },
+      { "en": "You called {partner} by the name of your striker.", "de": "Du hast {partner} mit dem Namen deines Stürmers angesprochen." },
+      { "en": "Quarrel about the dishes. In injury time you agreed on a draw.", "de": "Streit um den Abwasch. In der Nachspielzeit habt ihr euch auf ein Unentschieden geeinigt." }
+    ],
+    "crisis": [
+      { "en": "There is a serious crisis between you and {partner}. Some time together would do you good.", "de": "Zwischen dir und {partner} kriselt es ernsthaft. Etwas gemeinsame Zeit täte euch gut." },
+      { "en": "{partner} sleeps on the sofa and says that is not a tactical measure.", "de": "{partner} schläft auf dem Sofa und sagt, das sei keine taktische Maßnahme. Ihr solltet euch Zeit füreinander nehmen." }
+    ],
+    "breakup": [
+      { "en": "{partner} has ended the relationship.", "de": "{partner} hat die Beziehung beendet." },
+      { "en": "You and {partner} go separate ways from now on.", "de": "Du und {partner} geht ab jetzt getrennte Wege." },
+      { "en": "{partner} is tired of weekends without you and has gone.", "de": "{partner} hat genug von Wochenenden ohne dich und ist gegangen." },
+      { "en": "You came home and half of the shelf was empty. {partner} has moved out.", "de": "Du kommst nach Hause, und das halbe Regal ist leer. {partner} ist ausgezogen." }
+    ],
+    "divorce": [
+      { "en": "{partner} has filed for divorce. Half of your money is gone, you keep the home.", "de": "{partner} hat die Scheidung eingereicht. Die Hälfte deines Geldes ist weg, das Zuhause behältst du." }
+    ],
+    "yes": [
+      { "en": "{partner} said yes! The wedding was a big celebration.", "de": "{partner} hat Ja gesagt! Die Hochzeit war ein rauschendes Fest." },
+      { "en": "{partner} said yes! At the wedding the rings came out of a football boot.", "de": "{partner} hat Ja gesagt! Bei der Hochzeit lagen die Ringe in einem Fußballschuh." }
+    ],
+    "no": [
+      { "en": "{partner} needs more time. Ask again later.", "de": "{partner} braucht noch Zeit. Frag später noch einmal." }
+    ],
+    "expecting": [
+      { "en": "You and {partner} are going to have a baby!", "de": "Du und {partner} bekommt Nachwuchs!" }
+    ],
+    "birth": [
+      { "en": "{child} is here! Everybody is well.", "de": "{child} ist da! Alle sind wohlauf." }
+    ],
+    "birthday": [
+      { "age": 1, "en": "{child} is one year old and takes the first steps.", "de": "{child} wird ein Jahr alt und macht die ersten Schritte." },
+      { "age": 3, "en": "{child} is three and asks why. All day long.", "de": "{child} wird drei und fragt warum. Den ganzen Tag." },
+      { "age": 6, "en": "{child} is six and goes to school now.", "de": "{child} wird sechs und kommt in die Schule." },
+      { "age": 10, "en": "{child} is ten and wants a mobile phone.", "de": "{child} wird zehn und wünscht sich ein Handy." },
+      { "age": 13, "en": "{child} is thirteen. The door of the room stays closed from now on.", "de": "{child} wird dreizehn. Die Zimmertür bleibt ab jetzt zu." },
+      { "age": 18, "en": "{child} is eighteen, grown up already.", "de": "{child} wird achtzehn und ist schon erwachsen." },
+      { "age": 20, "en": "{child} moves out and has a flat of their own.", "de": "{child} zieht aus und hat jetzt eine eigene Wohnung." }
+    ],
+    "ownBirthday": [
+      { "en": "Today you are {years}. The team sang for you in the dressing room. The defence was in tune, the attack was not.", "de": "Heute wirst du {years}. Die Mannschaft hat in der Kabine für dich gesungen. Die Abwehr traf den Ton, der Sturm nicht." },
+      { "en": "You are {years} today. The secretary has baked a cake in the shape of a pitch. The penalty area is already gone.", "de": "Du wirst heute {years}. In der Geschäftsstelle steht ein Kuchen in Form eines Spielfelds. Der Strafraum ist schon weg." },
+      { "en": "{years} years! The board sends flowers, the fans have put a card on your windscreen.", "de": "{years} Jahre! Der Vorstand schickt Blumen, die Fans haben dir eine Karte hinter den Scheibenwischer gesteckt." },
+      { "en": "Your birthday, {years} years. The players gave you a whistle with your name on it. They will regret it.", "de": "Dein {years}. Geburtstag. Die Spieler schenken dir eine Trillerpfeife mit deinem Namen. Sie werden es bereuen." },
+      { "en": "Today you are {years}. An old companion called in the morning. You talked about the old days for an hour.", "de": "Heute wirst du {years}. Am Morgen hat ein alter Weggefährte angerufen. Ihr habt eine Stunde über früher geredet." },
+      { "en": "You are {years} today. In the evening a few friends came round, and nobody asked about the lineup.", "de": "Du wirst heute {years}. Abends kamen ein paar Freunde vorbei, und keiner hat nach der Aufstellung gefragt." }
+    ],
+    "ownBirthdayPartner": [
+      { "en": "Today you are {years}. {partner} woke you up with breakfast and a candle for every club.", "de": "Heute wirst du {years}. {partner} hat dich mit Frühstück geweckt, dazu eine Kerze für jeden Verein." },
+      { "en": "You are {years} today. {partner} secretly invited all your old friends. You did not notice anything.", "de": "Du wirst heute {years}. {partner} hat heimlich alle alten Freunde eingeladen. Du hast nichts geahnt." },
+      { "en": "Your birthday, {years} years. {partner} gave you a day without a telephone. It is in the safe.", "de": "Dein {years}. Geburtstag. {partner} schenkt dir einen Tag ohne Telefon. Es liegt im Tresor." }
+    ],
+    "ownRoundBirthday": [
+      { "en": "{years} years! The club gave a reception for you. The speech of the chairman was longer than extra time.", "de": "{years} Jahre! Der Verein hat einen Empfang für dich gegeben. Die Rede des Vorsitzenden dauerte länger als eine Verlängerung." },
+      { "en": "A round number: {years}. The fans have hung a banner at the training ground: Happy birthday, boss!", "de": "Eine runde Zahl: {years}. Am Trainingsplatz hängt ein Banner der Fans: Alles Gute, Trainer!" },
+      { "en": "Today you are {years}. The local newspaper devotes a whole page to you. The picture is from your hairdressing sins.", "de": "Heute wirst du {years}. Die Lokalzeitung widmet dir eine ganze Seite. Das Foto zeigt eine alte Frisursünde." }
+    ],
+    "football": [
+      { "en": "{child} is fifteen and plays football well. If you like, you can take him into your academy under Private life.", "de": "{child} wird fünfzehn und spielt gut Fußball. Wenn du willst, kannst du ihn unter Privatleben in deine Jugend holen." }
+    ],
+    "girlsTeam": [
+      { "en": "{child} is fifteen and has scored three goals for her girls' team.", "de": "{child} wird fünfzehn und hat für ihre Mädchenmannschaft drei Tore geschossen." }
+    ]
+  }
+}

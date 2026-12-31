@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.CalendarPopupButton"
+             x:DataType="vm:CalendarPopupViewModel"
+             x:Name="PopupRoot">
+
+    <!-- The colours are only for the button -->
+    <UserControl.Template>
+        <ControlTemplate>
+            <ContentPresenter Content="{TemplateBinding Content}" />
+        </ControlTemplate>
+    </UserControl.Template>
+
+    <!-- Looks like its surroundings: colours and font come from the outside -->
+    <Button Background="{Binding #PopupRoot.Background}" Foreground="{Binding #PopupRoot.Foreground}" FontSize="{Binding #PopupRoot.FontSize}"
+            FontWeight="{Binding #PopupRoot.FontWeight}" Padding="{Binding #PopupRoot.Padding}" BorderThickness="0" Cursor="Hand">
+        <TextBlock Text="{Binding Text, StringFormat='{}{0} ▾'}" Foreground="{Binding #PopupRoot.Foreground}" />
+        <Button.Flyout>
+            <Flyout Placement="Bottom" Opened="Flyout_Opened">
+                <l:CalendarPopupView />
+            </Flyout>
+        </Button.Flyout>
+    </Button>
+</UserControl>

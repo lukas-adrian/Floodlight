@@ -1,0 +1,38 @@
+// The bank of the club: loans, deposits and securities. Made to be changed by hand.
+// loanLimit:    all loans together, as part of the usual wages of a squad of this strength
+// loanYears:    possible terms. loanSurcharge: percent on top of the base rate, riskSurcharge: more when the limit is used up
+// repaymentFee: percent of the rest when a loan is paid back early
+// depositMonths, depositBonus: possible terms and percent on top of the base rate minus one
+// investLimit:  the board does not allow more than this, as part of the usual wages
+// overdraft:    percent per year on a balance below zero
+// securities:   yearly = usual gain in percent, swing = how much it goes up and down in a year, fee = percent when selling
+{
+  "loanLimit": 0.75,
+  "maxLoans": 3,
+  "loanYears": [ 1, 2, 3, 5 ],
+  "loanSurcharge": 2.0,
+  "riskSurcharge": 3.0,
+  "repaymentFee": 1.0,
+  "maxDeposits": 4,
+  "depositMonths": [ 6, 12, 24 ],
+  "depositBonus": [ 0.0, 0.4, 0.8 ],
+  "investLimit": 1.0,
+  "overdraft": 10.0,
+  "securities": [
+    { "id": "calm_fund", "yearly": 3.5, "swing": 5, "fee": 0.5,
+      "names": { "en": "Quiet Bowl Fund", "de": "Fonds „Ruhige Kugel“" },
+      "about": { "en": "A bit of everything. Boring, and that is the idea.", "de": "Von allem etwas. Langweilig, und das ist Absicht." } },
+    { "id": "brewery", "yearly": 5, "swing": 14, "fee": 1,
+      "names": { "en": "Foam Crown Brewery", "de": "Brauerei Schaumkrone AG" },
+      "about": { "en": "People drink after wins, and after defeats even more.", "de": "Nach Siegen wird getrunken, nach Niederlagen erst recht." } },
+    { "id": "sausage", "yearly": 6, "swing": 20, "fee": 1,
+      "names": { "en": "Sausage & Sons", "de": "Wurst & Söhne AG" },
+      "about": { "en": "Nobody knows what is inside. Neither does the auditor.", "de": "Keiner weiß, was drin ist. Der Wirtschaftsprüfer auch nicht." } },
+    { "id": "boots", "yearly": 7, "swing": 28, "fee": 1,
+      "names": { "en": "Stud Sports Shoes", "de": "Noppe Sportschuhe AG" },
+      "about": { "en": "Every summer a new colour, every winter a warehouse full of them.", "de": "Jeden Sommer eine neue Farbe, jeden Winter ein volles Lager." } },
+    { "id": "moon", "yearly": 5, "swing": 60, "fee": 2,
+      "names": { "en": "Moon Trips 24", "de": "Mondreisen24 AG" },
+      "about": { "en": "A lot of imagination, no rocket yet.", "de": "Viel Fantasie, noch keine Rakete." } }
+  ]
+}

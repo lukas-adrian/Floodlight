@@ -1,0 +1,18 @@
+Töne für alle Vereine. Einfach in den passenden Ordner legen: MP3, WAV oder M4A (kein OGG).
+Mehrere Dateien in einem Ordner: das Spiel wählt zufällig. Leerer Ordner: es bleibt still.
+
+Music     Menümusik und kurze Geräusche dazwischen
+MusicChristmas   ab und zu im Dezember (6. bis 26.) zwischen den normalen Liedern
+Whistle   Anpfiff, dazu Ersatz für die beiden nächsten
+WhistleHalfTime  Pfiff zur Halbzeit und vor der Verlängerung
+WhistleEnd       Abpfiff
+Stadium   Stadionrauschen, läuft das ganze Spiel
+Entrance  Einlauf der Mannschaften
+Chant     Fangesang
+Goal      Torjubel
+Chance    Raunen bei einer vergebenen Chance
+Anger     Ärger und Pfiffe
+Victory   Sieg
+Defeat    Niederlage
+
+Eigene Töne für einen Verein kommen über den Datenbank-Editor dazu.

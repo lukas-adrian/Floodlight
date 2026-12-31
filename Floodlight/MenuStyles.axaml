@@ -1,0 +1,64 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<Design.PreviewWith>
+		<Border Padding="20" Background="#1a252f">
+			<StackPanel Spacing="10">
+				<Button Classes="MenuBtn" Content="Normal Button" />
+				<Button Classes="MenuBtn active" Content="Active Button" />
+				<Button Classes="MenuBtn" IsEnabled="False" Content="Disabled Button" />
+			</StackPanel>
+		</Border>
+	</Design.PreviewWith>
+
+	<Style Selector="Button.MenuBtn">
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="Padding" Value="4"/> 
+		<Setter Property="HorizontalAlignment" Value="Stretch"/>
+		<Setter Property="VerticalAlignment" Value="Stretch"/>
+		<Setter Property="HorizontalContentAlignment" Value="Center"/>
+		<Setter Property="VerticalContentAlignment" Value="Center"/>
+	</Style>
+
+	<Style Selector="Button.MenuBtn:pointerover">
+		<Setter Property="Background" Value="#34495e"/>
+	</Style>
+	
+	<Style Selector="Button.MenuBtn Image">
+		<Setter Property="Stretch" Value="Uniform"/>
+		<Setter Property="Height" Value="42"/> 
+		<Setter Property="RenderTransformOrigin" Value="50%,50%"/>
+		<Setter Property="Transitions">
+			<Transitions>
+				<TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2"/>
+			</Transitions>
+		</Setter>
+	</Style>
+
+	<Style Selector="Button.MenuBtn.active">
+		<Setter Property="Background" Value="#2c3e50"/>
+		<Setter Property="BorderBrush" Value="#27ae60"/>
+		<Setter Property="BorderThickness" Value="0,0,0,3"/>
+	</Style>
+	
+	<Style Selector="Button.MenuBtn.active Image">
+		<Setter Property="RenderTransform" Value="scale(1.1)"/>
+	</Style>
+	<Style Selector="Button.MenuBtn:pointerover Image">
+		<Setter Property="RenderTransform" Value="scale(1.2)"/>
+	</Style>
+
+    <!-- <Style Selector="Button.MenuBtn:pointerover /template/ ContentPresenter"> -->
+    <!--     <Setter Property="Background" Value="#2c3e50"/> -->
+    <!--     <Setter Property="TextBlock.Foreground" Value="#3498db"/> -->
+    <!-- </Style> -->
+
+    <Style Selector="Button.MenuBtn.active /template/ ContentPresenter">
+        <Setter Property="Background" Value="#3498db"/>
+        <Setter Property="TextBlock.Foreground" Value="White"/>
+    </Style>
+
+    <Style Selector="Button.MenuBtn:disabled">
+        <Setter Property="Opacity" Value="0.3"/>
+    </Style>
+</Styles>

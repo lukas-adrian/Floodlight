@@ -1,0 +1,25 @@
+/.vs
+# Everything of the player: saves, settings, databases, crests, formations, styles
+/Data/User/
+# The same in older versions
+/Data/Saves/
+/Data/Settings/
+/Data/DataBase/Worlds/
+*.DotSettings.user
+# Own crests and sounds, they have licenses of their own
+/Data/Clubs/
+# Formations saved by the player
+/Data/Formations/Own/
+/Data/Sounds/**/*.mp3
+/Data/Sounds/**/*.wav
+/Data/Sounds/**/*.m4a
+/faces/
+# Made by portable.ps1
+/Portable/
+# Notes for the development, only on the own computer
+/CLAUDE.md
+/spielregeln.md
+/offene-punkte.md
+/bilder-liste.md
+/texte-vorlage.md
+/*.xlsx

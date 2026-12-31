@@ -1,0 +1,207 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.MatchTeamView"
+             x:DataType="vm:MatchTeamViewModel"
+             x:Name="TeamRoot">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="Button.Tab">
+            <Setter Property="Background" Value="#6B7280" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="4,8" />
+            <Setter Property="Margin" Value="0,0,2,0" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.Tab.active">
+            <Setter Property="Background" Value="{DynamicResource StyleAccent}" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Dark box like the team overview, readable on every background -->
+    <Border Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Padding="15" TextElement.Foreground="{DynamicResource StyleText}">
+    <StackPanel Spacing="14">
+        <StackPanel Spacing="4">
+            <TextBlock Text="{Binding Title}" FontWeight="Heavy" FontSize="15" />
+            <TextBlock Text="{Binding ScoreText}" FontWeight="Bold" FontSize="16" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Button Content="{l:Tr 'RESUME'}" Command="{Binding ResumeCommand}"
+                Background="#e67e22" Foreground="White" CornerRadius="4" Padding="15,8"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontWeight="Bold" />
+
+        <!-- Fixed height, so the controls below do not jump -->
+        <TextBlock Text="{Binding Message}" Foreground="{DynamicResource StyleWarn}" FontSize="13" FontWeight="Bold"
+                   TextWrapping="Wrap" Height="36" />
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="{l:TrFormat 'SUBSTITUTIONS LEFT: {0}', Value={Binding SubstitutionsLeft}}"
+                       FontWeight="Bold" FontSize="13" />
+            <TextBlock Text="{l:Tr 'Drag a player from the bench onto a player on the pitch. Moves count when you resume.'}"
+                       FontSize="12" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Grid ColumnDefinitions="*,*,*,*">
+            <Button Grid.Column="0" Content="{l:Tr 'Strength'}" Classes="Tab" Classes.active="{Binding IsTeam}"
+                    Command="{Binding ShowTabCommand}" CommandParameter="{x:Static vm:MatchTeamTab.Team}" />
+            <Button Grid.Column="1" Content="{l:Tr 'Statistics'}" Classes="Tab" Classes.active="{Binding IsStatistics}"
+                    Command="{Binding ShowTabCommand}" CommandParameter="{x:Static vm:MatchTeamTab.Statistics}" />
+            <Button Grid.Column="2" Content="{l:Tr 'Talks'}" Classes="Tab" Classes.active="{Binding IsTalks}"
+                    Command="{Binding ShowTabCommand}" CommandParameter="{x:Static vm:MatchTeamTab.Talks}" />
+            <Button Grid.Column="3" Content="{l:Tr 'Tactics'}" Classes="Tab" Classes.active="{Binding IsTactics}"
+                    Command="{Binding ShowTabCommand}" CommandParameter="{x:Static vm:MatchTeamTab.Tactics}" />
+        </Grid>
+
+        <StackPanel IsVisible="{Binding IsTeam}">
+            <Grid ColumnDefinitions="*,60,50,70">
+                <TextBlock Text="{l:Tr 'Strength with your changes'}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" />
+                <TextBlock Grid.Column="1" Text="{l:Tr 'We'}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Right" />
+                <TextBlock Grid.Column="3" Text="{l:Tr 'Opponent'}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Right" />
+            </Grid>
+            <ItemsControl ItemsSource="{Binding TeamLines}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:TeamLineRow">
+                        <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,5">
+                            <Grid ColumnDefinitions="*,60,50,70">
+                                <TextBlock Text="{Binding Name}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Own}" FontWeight="Bold" HorizontalAlignment="Right" Foreground="{Binding OwnColor, Converter={StaticResource StringToColorConverter}}" />
+                                <TextBlock Grid.Column="2" Text="{Binding Change}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding ChangeColor, Converter={StaticResource StringToColorConverter}}" />
+                                <TextBlock Grid.Column="3" Text="{Binding Other}" FontWeight="Bold" HorizontalAlignment="Right" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel IsVisible="{Binding HasTips}" Margin="0,12,0,0">
+                <TextBlock Text="{l:Tr 'The assistant coach would change'}" FontWeight="Bold" FontSize="13" />
+                <ItemsControl ItemsSource="{Binding Tips}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SubstitutionTip">
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                                <TextBlock Grid.Column="1" Text="{Binding Gain}" FontWeight="Bold" Foreground="{DynamicResource StyleGood}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </StackPanel>
+
+        <ItemsControl ItemsSource="{Binding Statistics}" IsVisible="{Binding IsStatistics}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:MatchStatRow">
+                    <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,6">
+                        <Grid ColumnDefinitions="50,*,50">
+                            <TextBlock Text="{Binding Home}" FontWeight="Bold" />
+                            <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Text="{Binding Away}" FontWeight="Bold" HorizontalAlignment="Right" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <StackPanel Spacing="14" IsVisible="{Binding IsTalks}">
+            <StackPanel Spacing="4">
+                <TextBlock Text="{l:Tr 'TEAM TALK (once per half)'}" FontWeight="Bold" FontSize="13" />
+                <ItemsControl ItemsSource="{Binding TeamTalks}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="2" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:TeamTalkOption">
+                            <Button Content="{Binding Name}" CommandParameter="{Binding Type}" ToolTip.Tip="{Binding Hint}"
+                                    Command="{Binding #TeamRoot.((vm:MatchTeamViewModel)DataContext).GiveTeamTalkCommand}"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                    Background="#6B7280" Foreground="White"
+                                    Margin="0,0,6,6" FontSize="12" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{l:Tr 'The score and the chances so far decide how the team takes it. Point at a button to see when it fits.'}" FontSize="12" TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Spacing="6">
+                <TextBlock Text="{Binding TalksText}" FontWeight="Bold" FontSize="13" />
+                <ComboBox ItemsSource="{Binding TalkPlayers}" SelectedItem="{Binding SelectedTalkPlayer}"
+                          DisplayMemberBinding="{ReflectionBinding Text}" HorizontalAlignment="Stretch"
+                          PlaceholderText="{l:Tr 'Choose a player'}" />
+                <ItemsControl ItemsSource="{Binding PlayerTalks}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="3" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding Converter={x:Static l:EnumNameConverter.Instance}}" CommandParameter="{Binding}"
+                                    Command="{Binding #TeamRoot.((vm:MatchTeamViewModel)DataContext).TalkToPlayerCommand}"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="4,6"
+                                    Background="#6B7280" Foreground="White" Margin="0,0,4,0" FontSize="12" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{l:Tr 'Praise helps after a good performance, criticism after a bad one. It can also go wrong.'}"
+                           FontSize="12" TextWrapping="Wrap" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Spacing="8" IsVisible="{Binding IsTactics}">
+            <StackPanel Spacing="4">
+                <TextBlock Text="{l:Tr 'PLAY STYLE'}" FontWeight="Bold" FontSize="13" />
+                <ComboBox ItemsSource="{Binding PlayStyles}" SelectedItem="{Binding SelectedPlayStyle}"
+                          DisplayMemberBinding="{ReflectionBinding Text}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+            <StackPanel Spacing="4">
+                <TextBlock Text="{l:Tr 'SPECIAL TACTIC'}" FontWeight="Bold" FontSize="13" />
+                <ComboBox ItemsSource="{Binding SpecialTactics}" SelectedItem="{Binding SelectedSpecialTactic}"
+                          DisplayMemberBinding="{ReflectionBinding Text}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+            <StackPanel Spacing="4">
+                <TextBlock Text="{l:Tr 'COMMITMENT'}" FontWeight="Bold" FontSize="13" />
+                <ComboBox ItemsSource="{Binding Commitments}" SelectedItem="{Binding SelectedCommitment}"
+                          DisplayMemberBinding="{ReflectionBinding Text}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+            <StackPanel Spacing="4" ToolTip.Tip="{l:Tr 'Harder tackles win more balls, but bring cards and hurt the opponents.'}">
+                <TextBlock Text="{l:Tr 'HARDNESS'}" FontWeight="Bold" FontSize="13" />
+                <ComboBox ItemsSource="{Binding Hardnesses}" SelectedItem="{Binding SelectedHardness}"
+                          DisplayMemberBinding="{ReflectionBinding Text}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+            <StackPanel Spacing="4" ToolTip.Tip="{l:Tr 'Never when behind. Fewer attacks for both teams, always brings extra cards.'}">
+                <TextBlock Text="{l:Tr 'TIME WASTING'}" FontWeight="Bold" FontSize="13" />
+                <ComboBox ItemsSource="{Binding TimeWastings}" SelectedItem="{Binding SelectedTimeWasting}"
+                          DisplayMemberBinding="{ReflectionBinding Text}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+            <UniformGrid Columns="2">
+                <CheckBox Content="{Binding PressingText}" IsChecked="{Binding IsPressing}" Foreground="{DynamicResource StyleText}" FontSize="12" ToolTip.Tip="{l:Tr 'Wins the ball earlier, costs stamina and brings more cards. The strength rises with stamina and tackling of the players.'}" />
+                <CheckBox Content="{Binding OffsideTrapText}" IsChecked="{Binding IsOffsideTrap}" Foreground="{DynamicResource StyleText}" FontSize="12" ToolTip.Tip="{l:Tr 'Stops many attacks. Who beats the trap is alone in front of the goal. The strength rises when centre-backs train the trap, with fast defenders, high discipline and a goalkeeper who rushes out.'}" />
+                <CheckBox Content="{l:Tr 'Sweeper keeper'}" IsChecked="{Binding IsSweeperKeeper}" Foreground="{DynamicResource StyleText}" FontSize="12" ToolTip.Tip="{l:Tr 'Good against long balls, bad against crosses.'}" />
+                <CheckBox Content="{l:Tr 'Dirty tricks'}" IsChecked="{Binding IsDirtyTricks}" Foreground="{DynamicResource StyleText}" FontSize="12" ToolTip.Tip="{l:Tr 'A little stronger in the tackle, but more cards.'}" />
+                <CheckBox Content="{l:Tr 'Attack on the left'}" IsChecked="{Binding IsLeftSide}" Foreground="{DynamicResource StyleText}" FontSize="12" ToolTip.Tip="{l:Tr 'Your players run at the defender of this side. Look for the weak spot of the opponent.'}" />
+                <CheckBox Content="{l:Tr 'Attack on the right'}" IsChecked="{Binding IsRightSide}" Foreground="{DynamicResource StyleText}" FontSize="12" ToolTip.Tip="{l:Tr 'Your players run at the defender of this side. Look for the weak spot of the opponent.'}" />
+                <CheckBox Content="{l:Tr 'Attack through the middle'}" IsChecked="{Binding IsMiddle}" Foreground="{DynamicResource StyleText}" FontSize="12" ToolTip.Tip="{l:Tr 'Your players run at the defender of this side. Look for the weak spot of the opponent.'}" />
+                <CheckBox Content="{l:Tr 'Attack over the wings'}" IsChecked="{Binding IsWingPlay}" Foreground="{DynamicResource StyleText}" FontSize="12" ToolTip.Tip="{l:Tr 'Your players run at the defender of this side. Look for the weak spot of the opponent.'}" />
+            </UniformGrid>
+            <StackPanel>
+                <TextBlock Text="{l:TrFormat 'Passing length: {0}', Value={Binding PassingLength}}" FontSize="13" ToolTip.Tip="{l:Tr 'Short: safe passes. Long: the defence has no time, but the ball is lost more often. Fast players like long balls.'}" />
+                <Slider Minimum="0" Maximum="6" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding PassingLength}" Height="28" />
+                <TextBlock Text="{l:TrFormat 'Passing risk: {0}', Value={Binding PassingRisk}}" FontSize="13" ToolTip.Tip="{l:Tr 'Risky passes arrive less often, but give better chances.'}" />
+                <Slider Minimum="0" Maximum="6" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding PassingRisk}" Height="28" />
+                <TextBlock Text="{l:TrFormat 'Discipline: {0}', Value={Binding PositionalDiscipline}}" FontSize="13" ToolTip.Tip="{l:Tr 'High: good defence. Low: more freedom for the attack.'}" />
+                <Slider Minimum="0" Maximum="6" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding PositionalDiscipline}" Height="28" />
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+    </Border>
+</UserControl>

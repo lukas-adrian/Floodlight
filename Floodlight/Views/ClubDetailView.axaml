@@ -1,0 +1,151 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:views="using:Floodlight.Views"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.ClubDetailView"
+             x:DataType="vm:ClubDetailViewModel"
+             x:Name="Root">
+
+    <UserControl.Resources>
+        <!-- Fields and check boxes on a white box, the colours of the dark theme can hardly be seen there -->
+        <converters:PositionConverter x:Key="PositionConverter" />
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Star">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleWarn}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Padding" Value="4,0" />
+        </Style>
+        <Style Selector="Button.Action.on">
+            <Setter Property="Background" Value="#1E8449" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Overlay, the dark area behind it blocks the screen below -->
+    <Border Background="#B0000000">
+        <Border Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Padding="22" Width="1180" Height="770" HorizontalAlignment="Center" VerticalAlignment="Center"
+                TextElement.Foreground="{DynamicResource StyleText}">
+            <Grid RowDefinitions="Auto, Auto, *, Auto">
+                <Grid ColumnDefinitions="Auto, *, Auto, Auto" Margin="0,0,0,10">
+                    <c:ClubCrest Team="{Binding Club}" Width="64" Height="64" Margin="0,0,16,0" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" FontSize="24" FontWeight="Bold" />
+                        <TextBlock Text="{Binding Subtitle}" FontSize="14" Foreground="{DynamicResource StyleSoftText}" />
+                    </StackPanel>
+                    <Image Grid.Column="2" Source="{Binding StadiumPicture}" Height="72" Margin="16,0" />
+                    <Border Grid.Column="3" Background="{DynamicResource StyleAccent}" CornerRadius="10" Padding="16,6" VerticalAlignment="Center">
+                        <StackPanel>
+                            <TextBlock Text="{Binding StrengthText}" FontSize="24" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
+                            <TextBlock Text="{l:Tr 'Strength'}" FontSize="11" Foreground="White" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+                    <StackPanel.Styles>
+                        <Style Selector="Button.Tab">
+                            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+                        </Style>
+                        <Style Selector="Button.Tab.active">
+                            <Setter Property="Background" Value="{DynamicResource StyleAccent}" />
+                        </Style>
+                    </StackPanel.Styles>
+                    <Button Content="{l:Tr 'Club'}" Command="{Binding ShowClubCommand}" Classes="Tab" Classes.active="{Binding !IsSquad}" />
+                    <Button Content="{l:Tr 'Squad'}" Command="{Binding ShowSquadCommand}" Classes="Tab" Classes.active="{Binding IsSquad}" />
+                </StackPanel>
+
+                <Grid Grid.Row="2" ColumnDefinitions="*, 20, *" RowDefinitions="Auto, *" IsVisible="{Binding !IsSquad}">
+                    <StackPanel>
+                        <Border Classes="BoxTitle" CornerRadius="8"><TextBlock Text="{l:Tr 'Club'}" Classes="Title" /></Border>
+                        <ItemsControl ItemsSource="{Binding Facts}" Margin="12,6">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:DetailRow">
+                                        <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <Border Classes="BoxTitle" CornerRadius="8"><TextBlock Text="{l:Tr 'Squad'}" Classes="Title" /></Border>
+                        <ItemsControl ItemsSource="{Binding SquadFacts}" Margin="12,6">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:DetailRow">
+                                        <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Margin="0,8,0,0">
+                        <Border Classes="BoxTitle" CornerRadius="8"><TextBlock Text="{l:Tr 'Last matches in the league'}" Classes="Title" /></Border>
+                        <TextBlock Text="{l:Tr 'No match played yet'}" Classes="Text" Margin="12,8" IsVisible="{Binding HasNoMatches}" />
+                        <views:MatchListView DataContext="{Binding Matches}" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,8,0,0">
+                        <Border Classes="BoxTitle" CornerRadius="8"><DockPanel><views:PagerView DockPanel.Dock="Right" DataContext="{Binding History}" /><TextBlock Text="{l:Tr 'Last seasons'}" Classes="Title" /></DockPanel></Border>
+                        <TextBlock Text="{l:Tr 'No season finished yet'}" Classes="Text" Margin="12,8" IsVisible="{Binding HasNoHistory}" />
+                        <ItemsControl ItemsSource="{Binding History.Page}" Margin="12,6">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:DetailRow">
+                                        <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Grid.Row="2" IsVisible="{Binding IsSquad}">
+                    <views:PagerView Margin="12,4,12,0" DataContext="{Binding Players}" />
+                    <Grid ColumnDefinitions="34,1.5*,0.5*,0.4*,0.5*,0.9*,0.9*,0.8*,1.6*,120" Margin="12,6">
+                        <TextBlock Grid.Column="1" Text="{l:Tr 'Name'}" Classes="Head" />
+                        <TextBlock Grid.Column="2" Text="{l:Tr 'Pos'}" Classes="Head" />
+                        <TextBlock Grid.Column="3" Text="{l:Tr 'Age'}" Classes="Head" />
+                        <TextBlock Grid.Column="4" Text="{l:Tr 'St'}" Classes="Head" />
+                        <TextBlock Grid.Column="5" Text="{l:Tr 'Price'}" Classes="Head" />
+                        <TextBlock Grid.Column="6" Text="{l:Tr 'Wage'}" Classes="Head" />
+                        <TextBlock Grid.Column="7" Text="{l:Tr 'Contract'}" Classes="Head" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Players.Page}" views:PlayerMenu.List="{Binding Players.Players}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TransferRow">
+                                <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="12,2" MinHeight="28" Background="Transparent" views:PlayerMenu.Player="{Binding Player}">
+                                <Grid ColumnDefinitions="34,1.5*,0.5*,0.4*,0.5*,0.9*,0.9*,0.8*,1.6*,120">
+                                    <Button Grid.Column="0" Content="{Binding StarText}" Classes="Star" IsVisible="{Binding CanDeal}" ToolTip.Tip="{l:Tr 'Put on the watchlist or take away'}"
+                                            Command="{Binding #Root.((vm:ClubDetailViewModel)DataContext).ToggleWatchedCommand}" CommandParameter="{Binding .}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Name}" Classes="Cell" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Position, Converter={StaticResource PositionConverter}, ConverterParameter=Short}" Classes="Cell" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Age}" Classes="Cell" />
+                                    <TextBlock Grid.Column="4" Text="{Binding StrengthText}" Classes="Cell" />
+                                    <TextBlock Grid.Column="5" Text="{Binding PriceText}" Classes="Cell" />
+                                    <TextBlock Grid.Column="6" Text="{Binding WageText}" Classes="Cell" />
+                                    <TextBlock Grid.Column="7" Text="{Binding ContractText}" Classes="Cell" />
+                                    <TextBlock Grid.Column="8" Text="{Binding Status}" Classes="Cell" Foreground="{DynamicResource StyleWarn}" />
+                                    <Button Grid.Column="9" Content="{l:Tr 'Appointment'}" Classes="Action" HorizontalAlignment="Right" IsVisible="{Binding CanDeal}"
+                                            Command="{Binding #Root.((vm:ClubDetailViewModel)DataContext).PlanCommand}" CommandParameter="{Binding .}" />
+                                </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <Button Grid.Row="3" Content="{l:Tr 'Close'}" Command="{Binding CloseCommand}" Background="#6B7280" Foreground="White" Padding="24,8" HorizontalAlignment="Right" />
+            </Grid>
+        </Border>
+    </Border>
+</UserControl>

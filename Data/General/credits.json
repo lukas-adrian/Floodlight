@@ -1,0 +1,186 @@
+{
+  "groups": [
+    {
+      "title": "Software",
+      "entries": [
+        {
+          "name": "Avalonia, Inter font package",
+          "author": "Avalonia Team",
+          "license": "MIT",
+          "link": "https://avaloniaui.net"
+        },
+        {
+          "name": "CommunityToolkit.Mvvm",
+          "author": ".NET Foundation and Contributors",
+          "license": "MIT",
+          "link": "https://github.com/CommunityToolkit/dotnet"
+        },
+        {
+          "name": "Entity Framework Core",
+          "author": "Microsoft",
+          "license": "MIT",
+          "link": "https://github.com/dotnet/efcore"
+        },
+        {
+          "name": "SkiaSharp, HarfBuzzSharp",
+          "author": "Microsoft",
+          "license": "MIT",
+          "link": "https://github.com/mono/SkiaSharp"
+        },
+        {
+          "name": "SQLitePCLRaw",
+          "author": "Eric Sink",
+          "license": "Apache-2.0",
+          "link": "https://github.com/ericsink/SQLitePCL.raw"
+        },
+        {
+          "name": "CsvHelper",
+          "author": "Josh Close",
+          "license": "MS-PL / Apache-2.0",
+          "link": "https://github.com/JoshClose/CsvHelper"
+        }
+      ]
+    },
+    {
+      "title": "Sounds and music",
+      "entries": [
+        {
+          "name": "LIVE Football Match - Stadium Crowd Cheering",
+          "author": "arunangshubanerjee",
+          "license": "Pixabay"
+        },
+        {
+          "name": "Fangesang",
+          "author": "photografix",
+          "license": "Pixabay"
+        },
+        {
+          "name": "Crowd Cheering",
+          "author": "u_xg7ssi08yr",
+          "license": "Pixabay"
+        },
+        {
+          "name": "Crowd Cheering in Stadium",
+          "author": "vishiv",
+          "license": "Pixabay"
+        },
+        {
+          "name": "Referee Whistle Blow, Cow Moos, Ambient 01",
+          "author": "freesound_community",
+          "license": "Pixabay"
+        },
+        {
+          "name": "Football Referee's",
+          "author": "magiaz",
+          "license": "Pixabay"
+        },
+        {
+          "name": "Cheerful Simple Music",
+          "author": "arthurhale",
+          "license": "Pixabay"
+        },
+        {
+          "name": "Instrumental Melody",
+          "author": "mostakim_sonchoy",
+          "license": "Pixabay"
+        },
+        {
+          "name": "Fire Crackling Sound",
+          "author": "soundreality",
+          "license": "Pixabay"
+        },
+        {
+          "name": "Soft Piano",
+          "author": "asproductionmusic",
+          "license": "Pixabay"
+        },
+        {
+          "name": "Gentle Peaceful Gentle Music",
+          "author": "bombinsound",
+          "license": "Pixabay"
+        },
+        {
+          "name": "Short Rock",
+          "author": "litesaturation",
+          "license": "Pixabay"
+        },
+        {
+          "name": "Christmas Eve Background Music",
+          "author": "freemusiclab",
+          "license": "Pixabay"
+        },
+        {
+          "name": "We Wish You a Merry Christmas",
+          "author": "mfcc",
+          "license": "Pixabay"
+        },
+        {
+          "name": "Background Music, Music Background, Autumn Piano Music",
+          "author": "atlasaudio",
+          "license": "Pixabay",
+          "link": "https://pixabay.com"
+        },
+        {
+          "name": "The Field of Dreams",
+          "author": "Paulius Jurgelevičius (pauliuw)",
+          "license": "CC0",
+          "link": "https://opengameart.org"
+        },
+        {
+          "name": "Menu Music",
+          "author": "mrpoly",
+          "license": "CC0",
+          "link": "https://opengameart.org/content/menu-music"
+        },
+        {
+          "name": "Forgoten tomb ambience",
+          "author": "kindland",
+          "license": "CC0",
+          "link": "https://opengameart.org/content/forgoten-tomb-ambience"
+        },
+        {
+          "name": "Chill lofi inspired",
+          "author": "omfgdude",
+          "license": "CC0",
+          "link": "https://opengameart.org/content/chill-lofi-inspired"
+        },
+        {
+          "name": "Crow caw",
+          "author": "zeroisnotnull",
+          "license": "CC0",
+          "link": "https://opengameart.org/content/crow-caw"
+        },
+        {
+          "name": "Vampire's Piano",
+          "author": "TAD",
+          "license": "CC0",
+          "link": "https://opengameart.org/content/vampires-piano"
+        },
+        {
+          "name": "Spring at last (LOFI TAPE)",
+          "author": "HoliznaCC0",
+          "license": "CC0",
+          "link": "https://freemusicarchive.org/music/holiznacc0/spring-at-last-lofi-tape"
+        },
+        {
+          "name": "Winter Lofi",
+          "author": "HoliznaCC0",
+          "license": "CC0",
+          "link": "https://freemusicarchive.org/music/holiznacc0/winter-lofi"
+        },
+        {
+          "name": "Funk (Collection)",
+          "author": "HoliznaCC0",
+          "license": "CC0",
+          "link": "https://opengameart.org/content/funk-collection"
+        },
+        {
+          "name": "Funky Menu Loop",
+          "author": "iamoneabe",
+          "license": "CC0",
+          "link": "https://opengameart.org/content/funky-menu-loop"
+        }
+      ]
+    }
+  ]
+}

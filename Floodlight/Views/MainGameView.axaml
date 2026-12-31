@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             xmlns:views="clr-namespace:Floodlight.Views"
+             mc:Ignorable="d" 
+             d:DesignWidth="1600" d:DesignHeight="900"
+             x:Class="Floodlight.Views.MainGameView"
+             x:DataType="vm:MainGameViewModel"
+             x:Name="MainGameRoot">
+    <Grid RowDefinitions="*, Auto" Classes="MainLayout">
+        <!-- Background Image -->
+        <Image Grid.RowSpan="2" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{Binding BackgroundImage}"/>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Row="0"  HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+            <views:FormationView DataContext="{Binding Formation}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsFormationActive, ElementName=MainGameRoot}"/>
+            <views:TacticView DataContext="{Binding Tactics}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsTacticsActive, ElementName=MainGameRoot}"/>
+            <views:TrainingView DataContext="{Binding Training}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsTrainingActive, ElementName=MainGameRoot}"/>
+            <views:GameSettingsView DataContext="{Binding Settings}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsSettingsActive, ElementName=MainGameRoot}"/>
+            <views:SaveLoadView DataContext="{Binding SaveLoad}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsSaveLoadActive, ElementName=MainGameRoot}"/>
+            <views:CalendarView DataContext="{Binding Calendar}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsCalendarActive, ElementName=MainGameRoot}"/>
+            <views:StatisticsView DataContext="{Binding Statistics}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsStatisticsActive, ElementName=MainGameRoot}"/>
+            <views:FinanceView DataContext="{Binding Finance}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsFinanceActive, ElementName=MainGameRoot}"/>
+            <views:StadiumView DataContext="{Binding Stadium}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsStadiumActive, ElementName=MainGameRoot}"/>
+            <views:TransferView DataContext="{Binding Transfers}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsTransfersActive, ElementName=MainGameRoot}"/>
+            <views:SquadView DataContext="{Binding SquadPage}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsSquadActive, ElementName=MainGameRoot}"/>
+            <views:NegotiationView DataContext="{Binding Negotiation}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsNegotiationActive, ElementName=MainGameRoot}"/>
+            <views:CupDrawView DataContext="{Binding CupDraw}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsCupDrawActive, ElementName=MainGameRoot}"/>
+            <views:CupMatchView DataContext="{Binding CupMatch}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsCupMatchActive, ElementName=MainGameRoot}"/>
+            <views:GroundsView DataContext="{Binding Grounds}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsGroundsActive, ElementName=MainGameRoot}"/>
+            <views:CareerView DataContext="{Binding CareerPage}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsCareerActive, ElementName=MainGameRoot}"/>
+            <views:YouthView DataContext="{Binding Youth}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsYouthActive, ElementName=MainGameRoot}"/>
+            <views:SimulateWeekView DataContext="{Binding SimulateWeek}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsSimulateWeekActive, ElementName=MainGameRoot}"/>
+            <views:SeasonReviewView DataContext="{Binding SeasonReview}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsSeasonReviewActive, ElementName=MainGameRoot}"/>
+            <views:PreMatchView DataContext="{Binding PreMatch}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsPreMatchActive, ElementName=MainGameRoot}"/>
+            <views:PostMatchView DataContext="{Binding PostMatch}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsPostMatchActive, ElementName=MainGameRoot}"/>
+            <views:MatchSimulationView DataContext="{Binding PreMatch.MatchSimulation}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsMatchSimulationActive, ElementName=MainGameRoot}"/>
+        </Grid>
+        
+        <!-- Permanent Bottom Menu -->
+        <ContentControl Grid.Row="1" Height="72" Content="{Binding BottomMenu}" IsVisible="{Binding IsBottomMenuVisible}"/>
+
+        <!-- Overlays, above everything else -->
+        <views:ClubDetailView Grid.RowSpan="2" DataContext="{Binding ClubDetail}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsClubDetailVisible, ElementName=MainGameRoot}"/>
+        <views:PlayerDetailView Grid.RowSpan="2" DataContext="{Binding PlayerDetail}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsPlayerDetailVisible, ElementName=MainGameRoot}"/>
+        <views:DecisionView Grid.RowSpan="2" DataContext="{Binding Decision}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsDecisionVisible, ElementName=MainGameRoot}"/>
+        <views:HumorNewsView Grid.RowSpan="2" DataContext="{Binding HumorNews}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsHumorNewsVisible, ElementName=MainGameRoot}"/>
+        <!-- Built when it is opened, its bindings need the tactics -->
+        <ContentControl Grid.RowSpan="2" Content="{Binding TacticWindow}" IsVisible="{Binding IsTacticWindowVisible}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+            <ContentControl.ContentTemplate>
+                <DataTemplate x:DataType="vm:TacticWindowViewModel">
+                    <views:TacticWindowView />
+                </DataTemplate>
+            </ContentControl.ContentTemplate>
+        </ContentControl>
+        <views:TeamRolesView Grid.RowSpan="2" DataContext="{Binding TeamRoles}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsTeamRolesVisible, ElementName=MainGameRoot}"/>
+        <views:ShirtNumbersView Grid.RowSpan="2" DataContext="{Binding ShirtNumbersWindow}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsShirtNumbersVisible, ElementName=MainGameRoot}"/>
+        <views:LineupGapView Grid.RowSpan="2" DataContext="{Binding LineupGap}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsLineupGapVisible, ElementName=MainGameRoot}"/>
+        <views:SubstitutionTalkView Grid.RowSpan="2" DataContext="{Binding SubstitutionTalk}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsSubstitutionTalkVisible, ElementName=MainGameRoot}"/>
+        <views:FarewellView Grid.RowSpan="2" DataContext="{Binding Farewell}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsFarewellVisible, ElementName=MainGameRoot}"/>
+        <views:ContractTalkView Grid.RowSpan="2" DataContext="{Binding ContractTalk}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsContractTalkVisible, ElementName=MainGameRoot}"/>
+        <views:AppointmentView Grid.RowSpan="2" DataContext="{Binding Appointment}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsAppointmentVisible, ElementName=MainGameRoot}"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,10 @@
+﻿{
+  "TotalChancesInMatch": 40,
+  "ShotOnTargetChance": 0.42,
+  "BaseFinishingChance": 0.52,
+  "BaseSaveChance": 0.97,
+  "RatioDampeningExponent": 0.92,
+  "LuckyGoalChance": 0.03,
+  "VarianceFactor": 0.13,
+  "HomeAdvantageMultiplier": 1.10
+}

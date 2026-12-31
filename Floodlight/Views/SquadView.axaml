@@ -1,0 +1,183 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:views="using:Floodlight.Views"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.SquadView"
+             x:DataType="vm:SquadViewModel"
+             x:Name="Root">
+
+    <UserControl.Resources>
+        <converters:PositionConverter x:Key="PositionConverter" />
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Action.on">
+            <Setter Property="Background" Value="#1E8449" />
+        </Style>
+        <!-- Transparent instead of empty, otherwise the free space does not react to the mouse -->
+        <Style Selector="Border.PlayerRow">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.PlayerRow:pointerover">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+        </Style>
+        <Style Selector="Border.PlayerRow.selected">
+            <Setter Property="Background" Value="{DynamicResource StyleSelection}" />
+        </Style>
+        <!-- Looks like a head, but can be clicked -->
+        <Style Selector="Button.Sort">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0,2,4,2" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="ClipToBounds" Value="True" />
+            <Setter Property="Margin" Value="0,0,4,0" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto, *" Margin="10" TextElement.Foreground="{DynamicResource StyleText}">
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="8,2,8,0">
+            <TextBlock Text="{l:Tr 'Squad'}" Classes="PageTitle" />
+            <Button Content="{l:Tr 'Players'}" Command="{Binding ShowSquadListCommand}" CommandParameter="Players" Classes="Tab" Classes.active="{Binding IsPlayersList}" />
+            <Button Content="{Binding InjuredTitle}" Command="{Binding ShowSquadListCommand}" CommandParameter="Injured" Classes="Tab" Classes.active="{Binding IsInjuredList}" />
+            <Button Content="{Binding LoansTitle}" Command="{Binding ShowSquadListCommand}" CommandParameter="Loans" Classes="Tab" Classes.active="{Binding IsLoansList}" />
+            <Button Content="{l:Tr 'Squad next season'}" Command="{Binding ShowSquadListCommand}" CommandParameter="NextSeason" Classes="Tab" Classes.active="{Binding IsNextSeasonList}" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Classes="Box">
+            <StackPanel>
+                <!-- Injured, loans, next season -->
+                <StackPanel IsVisible="{Binding !IsPlayersList}">
+                    <views:PagerView Margin="12,6,12,0" DataContext="{Binding SquadInfo}" />
+                    <TextBlock Text="{Binding SquadInfoText}" Classes="Text" Margin="12,8,12,0" IsVisible="{Binding SquadInfoText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <Grid ColumnDefinitions="1.4*,0.5*,0.5*,0.5*,2*,1.4*,1.4*,130" Margin="12,6" IsVisible="{Binding SquadInfo.Page.Count}">
+                        <TextBlock Grid.Column="0" Text="{l:Tr 'Name'}" Classes="Head" />
+                        <TextBlock Grid.Column="1" Text="{l:Tr 'Pos'}" Classes="Head" />
+                        <TextBlock Grid.Column="2" Text="{l:Tr 'Age'}" Classes="Head" />
+                        <TextBlock Grid.Column="3" Text="{l:Tr 'St'}" Classes="Head" />
+                        <TextBlock Grid.Column="4" Text="{Binding FirstHead}" Classes="Head" />
+                        <TextBlock Grid.Column="5" Text="{Binding SecondHead}" Classes="Head" />
+                        <TextBlock Grid.Column="6" Text="{Binding ThirdHead}" Classes="Head" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding SquadInfo.Page}" views:PlayerMenu.List="{Binding SquadInfo.Players}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SquadInfoRow">
+                                <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="12,2" MinHeight="28" Classes="PlayerRow" Classes.selected="{Binding IsSelected}" views:PlayerMenu.Player="{Binding Player}">
+                                    <Grid ColumnDefinitions="1.4*,0.5*,0.5*,0.5*,2*,1.4*,1.4*,130">
+                                        <TextBlock Grid.Column="0" Text="{Binding Name}" Classes="Cell" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Position, Converter={StaticResource PositionConverter}, ConverterParameter=Short}" Classes="Cell" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Age}" Classes="Cell" />
+                                        <TextBlock Grid.Column="3" Text="{Binding StrengthText}" Classes="Cell" />
+                                        <TextBlock Grid.Column="4" Text="{Binding First}" Classes="Cell" FontWeight="Bold" Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
+                                        <TextBlock Grid.Column="5" Text="{Binding Second}" Classes="Cell" />
+                                        <TextBlock Grid.Column="6" Text="{Binding Third}" Classes="Cell" Foreground="{Binding ThirdColor, Converter={StaticResource StringToColorConverter}}" />
+                                        <TextBlock Grid.Column="7" Text="{Binding VisitNote}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Right" />
+                                        <Button Grid.Column="7" Content="{l:Tr 'Visit'}" Classes="Action" HorizontalAlignment="Right" IsVisible="{Binding CanVisit}" Click="OnVisitClick" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <StackPanel IsVisible="{Binding IsPlayersList}">
+                    <Border Classes="BoxTitle" Padding="12,4">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="{l:Tr 'Columns'}" Classes="Action" Padding="12,4">
+                                <Button.Flyout>
+                                    <Flyout Placement="BottomEdgeAlignedRight">
+                                        <StackPanel Spacing="6" Width="420">
+                                            <ItemsControl ItemsSource="{Binding Columns}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <UniformGrid Columns="2" />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:SquadColumn">
+                                                        <CheckBox Content="{Binding Name}" IsChecked="{Binding IsVisible}" MinHeight="28" />
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <CheckBox Content="{l:Tr 'Buttons for sale and loan'}" IsChecked="{Binding ShowOffers}" MinHeight="28" />
+                                            <Button Content="{l:Tr 'Default'}" Classes="Action" Command="{Binding ResetColumnsCommand}" Padding="12,4" />
+                                        </StackPanel>
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
+                            <Button DockPanel.Dock="Right" Content="{l:Tr 'Shirt numbers'}" Classes="Action" Padding="12,4" Margin="0,0,8,0" Command="{Binding OpenNumbersCommand}" />
+                            <views:PagerView DockPanel.Dock="Right" DataContext="{Binding Players}" Margin="0,0,16,0" />
+                            <Panel>
+                                <TextBlock Text="{Binding Summary}" Classes="Cell" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+                                <TextBlock Text="{Binding Message}" Classes="Cell" FontWeight="Bold" Foreground="{DynamicResource StyleWarn}" />
+                            </Panel>
+                        </DockPanel>
+                    </Border>
+                    <Grid ColumnDefinitions="*, Auto, 90" Margin="12,4,12,2">
+                        <ItemsControl ItemsSource="{Binding VisibleColumns}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <c:ColumnPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SquadColumn">
+                                    <Button Classes="Sort" Command="{Binding #Root.((vm:SquadViewModel)DataContext).SortCommand}" CommandParameter="{Binding .}"
+                                            ToolTip.Tip="{Binding Name}">
+                                        <StackPanel Orientation="Horizontal" Spacing="3">
+                                            <TextBlock Text="{Binding Head}" Classes="Head" />
+                                            <TextBlock Text="{Binding Arrow}" FontSize="9" Foreground="{DynamicResource StyleAccent}" VerticalAlignment="Center"
+                                                       IsVisible="{Binding Arrow, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                        </StackPanel>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Border Grid.Column="1" Width="190" IsVisible="{Binding ShowOffers}">
+                            <TextBlock Text="{l:Tr 'Other clubs can'}" Classes="Head" VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Players.Page}" views:PlayerMenu.List="{Binding Players.Players}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SquadRow">
+                                <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="12,0" Height="24" Classes="PlayerRow" Classes.selected="{Binding IsSelected}" views:PlayerMenu.Player="{Binding Player}">
+                                    <Grid ColumnDefinitions="*, Auto, 90">
+                                        <ItemsControl ItemsSource="{Binding Cells}" VerticalAlignment="Center">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <c:ColumnPanel />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:SquadCell">
+                                                    <TextBlock Text="{Binding Text}" Classes="Cell" Margin="0,0,6,0" ToolTip.Tip="{Binding Text}" Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <Border Grid.Column="1" Width="190" IsVisible="{Binding #Root.((vm:SquadViewModel)DataContext).ShowOffers}">
+                                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                                <Button Content="{l:Tr 'For sale'}" Classes="Action" Padding="8,1" IsVisible="{Binding CanLeave}" Classes.on="{Binding IsForSale}"
+                                                        Command="{Binding #Root.((vm:SquadViewModel)DataContext).ToggleSaleCommand}" CommandParameter="{Binding .}" />
+                                                <Button Content="{l:Tr 'For loan'}" Classes="Action" Padding="8,1" IsVisible="{Binding CanLeave}" Classes.on="{Binding IsForLoan}"
+                                                        Command="{Binding #Root.((vm:SquadViewModel)DataContext).ToggleLoanCommand}" CommandParameter="{Binding .}" />
+                                                <Button Content="{l:Tr 'Keep'}" Classes="Action" Padding="8,1" IsVisible="{Binding HasOption}"
+                                                        Command="{Binding #Root.((vm:SquadViewModel)DataContext).UseOptionCommand}" CommandParameter="{Binding .}" />
+                                            </StackPanel>
+                                        </Border>
+                                        <Button Grid.Column="2" Content="{l:Tr 'Negotiate'}" Classes="Action" Padding="8,1" HorizontalAlignment="Right" IsVisible="{Binding CanExtend}"
+                                                Command="{Binding #Root.((vm:SquadViewModel)DataContext).ExtendCommand}" CommandParameter="{Binding .}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

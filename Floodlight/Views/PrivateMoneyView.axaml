@@ -1,0 +1,119 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.PrivateMoneyView"
+             x:DataType="vm:PrivateMoneyViewModel"
+             x:Name="PageRoot">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Action"><Setter Property="Padding" Value="12,6" /></Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto, *" Margin="12" TextElement.Foreground="{DynamicResource StyleText}">
+        <Border Classes="Box">
+            <Grid ColumnDefinitions="Auto, *, Auto, Auto" Margin="16,10">
+                <TextBlock Text="{l:Tr 'Invest and donate'}" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{Binding Message}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource StyleAccent}" Margin="24,0" TextWrapping="Wrap" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2" Text="{Binding MoneyText}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,20,0" />
+                <Button Grid.Column="3" Classes="Action" Content="{l:Tr '◀ Back'}" Command="{Binding CloseCommand}" />
+            </Grid>
+        </Border>
+        <Grid Grid.Row="1" ColumnDefinitions="*, 430">
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle">
+                        <Grid ColumnDefinitions="*, 90, 80, 220, 150, 290">
+                            <TextBlock Text="{l:Tr 'Funds and shares'}" Classes="Title" />
+                            <TextBlock Grid.Column="1" Text="{l:Tr 'Price'}" Classes="Title" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Column="2" Text="{l:Tr 'Year'}" Classes="Title" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Column="3" Text="{l:Tr 'Last 12 months'}" Classes="Title" Margin="20,0,0,0" />
+                            <TextBlock Grid.Column="4" Text="{l:Tr 'You own'}" Classes="Title" HorizontalAlignment="Right" />
+                        </Grid>
+                    </Border>
+                    <ItemsControl ItemsSource="{Binding Rows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:InvestmentRow">
+                                <Border Classes="Row">
+                                    <Grid ColumnDefinitions="*, 90, 80, 220, 150, 290" MinHeight="58">
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Bold" />
+                                            <TextBlock Text="{Binding Info}" Classes="Hint" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding Price}" Classes="Cell" HorizontalAlignment="Right" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Year}" Classes="Cell" FontWeight="Bold" HorizontalAlignment="Right" Foreground="{Binding YearColor, Converter={StaticResource StringToColorConverter}}" />
+                                        <Panel Grid.Column="3" Width="200" Height="42" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <Polyline Points="{Binding Curve}" Stroke="{DynamicResource StyleAccent}" StrokeThickness="2" />
+                                        </Panel>
+                                        <StackPanel Grid.Column="4" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Value}" Classes="Cell" FontWeight="Bold" HorizontalAlignment="Right" />
+                                            <TextBlock Text="{Binding Gain}" FontSize="12" HorizontalAlignment="Right" Foreground="{Binding GainColor, Converter={StaticResource StringToColorConverter}}" IsVisible="{Binding CanSell}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <Button Classes="Action" Content="{l:Tr 'Sell'}" Background="#6B7280" Command="{Binding #PageRoot.((vm:PrivateMoneyViewModel)DataContext).SellCommand}" CommandParameter="{Binding}" IsVisible="{Binding CanSell}" />
+                                            <Button Classes="Action" Content="{l:Tr 'All of it'}" Background="#6B7280" Command="{Binding #PageRoot.((vm:PrivateMoneyViewModel)DataContext).SellAllCommand}" CommandParameter="{Binding}" IsVisible="{Binding CanSell}" />
+                                            <Button Classes="Action" Content="{l:Tr 'Purchase'}" Command="{Binding #PageRoot.((vm:PrivateMoneyViewModel)DataContext).BuyCommand}" CommandParameter="{Binding}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Orientation="Horizontal" Spacing="12" Margin="12,10">
+                        <TextBlock Text="{l:Tr 'Amount for buying and selling:'}" Classes="Cell" FontWeight="Bold" />
+                        <NumericUpDown Value="{Binding Amount}" Minimum="0" Maximum="1000000000" Increment="10000" FormatString="N0" Width="220" />
+                        <TextBlock Text="€" Classes="Cell" />
+                    </StackPanel>
+                    <TextBlock Text="{l:Tr 'Prices move every week. Buying costs 1 % fee, selling is free. All companies are invented and none of them is a football club.'}" Classes="Hint" Margin="12,0,12,10" />
+                </StackPanel>
+            </Border>
+            <StackPanel Grid.Column="1">
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Overview'}" Classes="Title" /></Border>
+                        <ItemsControl ItemsSource="{Binding Facts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DetailRow">
+                                    <Border Classes="Row">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Donations'}" Classes="Title" /></Border>
+                        <ItemsControl ItemsSource="{Binding Donations}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DonationRow">
+                                    <Border Classes="Row">
+                                        <Grid ColumnDefinitions="*, 130" MinHeight="46">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="Bold" />
+                                                <TextBlock Text="{Binding Price}" Classes="Hint" />
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Classes="Action" Content="{l:Tr 'Donate'}" HorizontalAlignment="Right" IsVisible="{Binding IsPossible}" Command="{Binding #PageRoot.((vm:PrivateMoneyViewModel)DataContext).DonateCommand}" CommandParameter="{Binding}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Obstacle}" Classes="Hint" TextAlignment="Right" VerticalAlignment="Center" IsVisible="{Binding !IsPossible}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{Binding DonatedText}" Classes="Text" FontWeight="Bold" Margin="12,10,12,4" />
+                        <TextBlock Text="{l:Tr 'Once in four weeks. The public likes it a little.'}" Classes="Hint" Margin="12,0,12,10" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,25 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Floodlight"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.App">
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme />
+        <!-- Dynamic styles will be loaded programmatically in App.axaml.cs -->
+        <!-- <StyleInclude Source="/MenuStyles.axaml" /> -->
+        <!-- <StyleInclude Source="/PlayerListAreaStyles.axaml" /> -->
+    </Application.Styles>
+
+    <Application.Resources>
+        <!-- The knob needs 20 pixels. With the usual 15 above and below it is cut off in our rows -->
+        <GridLength x:Key="SliderPreContentMargin">4</GridLength>
+        <GridLength x:Key="SliderPostContentMargin">4</GridLength>
+        <converters:ObjectEqualityConverter x:Key="ObjectEqualityConverter"/>
+        <converters:ZoneAbbreviationConverter x:Key="ZoneAbbreviationConverter"/>
+        <converters:TypeToObjectConverter x:Key="TypeToObjectConverter"/>
+    </Application.Resources>
+</Application>

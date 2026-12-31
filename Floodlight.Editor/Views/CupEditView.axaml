@@ -1,0 +1,150 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.Editor.ViewModels"
+             x:Class="Floodlight.Editor.Views.CupEditView"
+             x:DataType="vm:CupEditViewModel">
+    <UserControl.Styles>
+        <Style Selector="ListBoxItem">
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+        <Style Selector="NumericUpDown.Small">
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="26" />
+            <Setter Property="Padding" Value="8,1" />
+            <Setter Property="ShowButtonSpinner" Value="False" />
+            <Setter Property="FormatString" Value="0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+        </Style>
+    </UserControl.Styles>
+    <Grid ColumnDefinitions="300, *, 500">
+        <Border Classes="Box" VerticalAlignment="Top">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Cups'}" Classes="Title" /></Border>
+                <ComboBox ItemsSource="{Binding Countries}" SelectedItem="{Binding SelectedCountry}" HorizontalAlignment="Stretch" MaxDropDownHeight="500" Margin="12,8" />
+                <ListBox ItemsSource="{Binding Cups}" SelectedItem="{Binding SelectedCup}" Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CupRow">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="{Binding Name}" Classes="Cell" />
+                                <TextBlock Grid.Column="1" Text="{Binding State}" Classes="Hint" VerticalAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <Button Classes="Action" Content="{l:Tr 'New cup'}" Command="{Binding AddCupCommand}" Padding="12,5" Margin="12,8" IsVisible="{Binding CanAddCup}" />
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Classes="Box" VerticalAlignment="Top" IsVisible="{Binding SelectedCup, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{Binding CupName}" Classes="Title" /></Border>
+                <StackPanel Margin="12,8">
+                    <TextBox Text="{Binding CupName}" MaxLength="40" />
+                    <TextBlock Text="{Binding InfoText}" Classes="Text" TextWrapping="Wrap" Margin="0,6,0,0" IsVisible="{Binding InfoText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,4,0,0">
+                        <CheckBox Content="{l:Tr 'This cup is played'}" IsChecked="{Binding IsPlayed}" />
+                        <CheckBox Content="{l:Tr 'Extra time'}" IsChecked="{Binding HasExtraTime}" />
+                        <CheckBox Content="{l:Tr 'Lower division plays at home'}" IsChecked="{Binding IsLowerTierHome}" IsVisible="{Binding IsNational}" />
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding IsEuropean}">
+                        <Grid ColumnDefinitions="*, 90, 90" Margin="0,6,0,2">
+                            <TextBlock Text="{l:Tr 'Places per country'}" Classes="Head" />
+                            <TextBlock Grid.Column="1" Text="{l:Tr 'Direct'}" Classes="Head" />
+                            <TextBlock Grid.Column="2" Text="{l:Tr 'Qualification'}" Classes="Head" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding Places}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:CupPlaceRow">
+                                    <Grid ColumnDefinitions="*, 90, 90" Margin="0,1">
+                                        <TextBlock Text="{Binding Name}" Classes="Cell" />
+                                        <NumericUpDown Grid.Column="1" Classes="Small" Value="{Binding Direct}" Minimum="0" Maximum="40" Increment="1" />
+                                        <NumericUpDown Grid.Column="2" Classes="Small" Value="{Binding Qualifying}" Minimum="0" Maximum="40" Increment="1" IsVisible="{Binding HasQualifying}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Rounds'}" Classes="Title" /></Border>
+                <ListBox ItemsSource="{Binding Rounds}" SelectedItem="{Binding SelectedRound}" Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CupRoundRow">
+                            <Grid ColumnDefinitions="*, 190, 200">
+                                <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                <TextBlock Grid.Column="1" Text="{Binding Dates}" Classes="Cell" />
+                                <TextBlock Grid.Column="2" Text="{Binding Size}" Classes="Cell" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="12,8">
+                    <Button Classes="Action" Content="{l:Tr 'New round before it'}" Command="{Binding AddRoundCommand}" Padding="12,5" IsVisible="{Binding IsNational}" />
+                    <Button Classes="Action" Background="#6B7280" Content="{l:Tr 'Remove round'}" Command="{Binding RemoveRoundCommand}" Padding="12,5" IsVisible="{Binding IsNational}" />
+                    <Button Classes="Action" Background="#6B7280" Content="{l:Tr 'Standard for this cup'}" Command="{Binding ResetCupCommand}" Padding="12,5" IsVisible="{Binding IsChanged}" />
+                    <Button Classes="Action" Background="#C0392B" Content="{Binding RemoveCupText}" Command="{Binding RemoveCupCommand}" Padding="12,5" IsVisible="{Binding IsOwn}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <StackPanel Grid.Column="2">
+            <Border Classes="Box" IsVisible="{Binding HasRound}">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{Binding SelectedRound.Name}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,4,12,12">
+                        <TextBlock Text="{l:Tr 'Name'}" Classes="Head" Margin="0,4,0,2" />
+                        <TextBox Text="{Binding RoundName}" MaxLength="40" />
+                        <TextBlock Text="{l:Tr 'Month, week of the month and day'}" Classes="Head" Margin="0,8,0,2" />
+                        <Grid ColumnDefinitions="*, 8, 80, 8, *">
+                            <ComboBox ItemsSource="{Binding Months}" SelectedIndex="{Binding Month1}" HorizontalAlignment="Stretch" MaxDropDownHeight="500" />
+                            <ComboBox Grid.Column="2" SelectedIndex="{Binding Week1}" HorizontalAlignment="Stretch"><ComboBoxItem Content="1." /><ComboBoxItem Content="2." /><ComboBoxItem Content="3." /><ComboBoxItem Content="4." /></ComboBox>
+                            <ComboBox Grid.Column="4" ItemsSource="{Binding Days}" SelectedIndex="{Binding Day1}" HorizontalAlignment="Stretch" />
+                        </Grid>
+                        <CheckBox Content="{l:Tr 'Home and away match'}" IsChecked="{Binding HasSecondMatch}" />
+                        <Grid ColumnDefinitions="*, 8, 80, 8, *" IsVisible="{Binding HasSecondMatch}">
+                            <ComboBox ItemsSource="{Binding Months}" SelectedIndex="{Binding Month2}" HorizontalAlignment="Stretch" MaxDropDownHeight="500" />
+                            <ComboBox Grid.Column="2" SelectedIndex="{Binding Week2}" HorizontalAlignment="Stretch"><ComboBoxItem Content="1." /><ComboBoxItem Content="2." /><ComboBoxItem Content="3." /><ComboBoxItem Content="4." /></ComboBox>
+                            <ComboBox Grid.Column="4" ItemsSource="{Binding Days}" SelectedIndex="{Binding Day2}" HorizontalAlignment="Stretch" />
+                        </Grid>
+                        <CheckBox Content="{l:Tr 'Neutral stadium'}" IsChecked="{Binding IsNeutral}" IsVisible="{Binding !HasSecondMatch}" />
+                        <CheckBox Content="{l:Tr 'Strong teams are drawn against weak ones'}" IsChecked="{Binding IsSeeded}" />
+                        <CheckBox Content="{l:Tr 'Extra time, otherwise penalties at once'}" IsChecked="{Binding HasRoundExtraTime}" />
+                        <StackPanel IsVisible="{Binding IsNational}">
+                            <TextBlock Text="{l:Tr 'Teams that join in this round'}" Classes="Head" Margin="0,8,0,4" />
+                            <Grid ColumnDefinitions="*, *, *, 40">
+                                <TextBlock Text="{l:Tr 'Division'}" Classes="Head" />
+                                <TextBlock Grid.Column="1" Text="{l:Tr 'From place'}" Classes="Head" />
+                                <TextBlock Grid.Column="2" Text="{l:Tr 'To place'}" Classes="Head" />
+                            </Grid>
+                            <ItemsControl ItemsSource="{Binding Entries}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:CupEntryRow">
+                                        <Grid ColumnDefinitions="*, *, *, 40" Margin="0,2">
+                                            <NumericUpDown Classes="Small" Value="{Binding Tier}" Minimum="1" Maximum="20" Increment="1" />
+                                            <NumericUpDown Grid.Column="1" Classes="Small" Value="{Binding From}" Minimum="1" Maximum="99" Increment="1" />
+                                            <NumericUpDown Grid.Column="2" Classes="Small" Value="{Binding To}" Minimum="1" Maximum="99" Increment="1" />
+                                            <Button Grid.Column="3" Classes="Action" Background="#6B7280" Content="✕"
+                                                    Command="{Binding $parent[ItemsControl].((vm:CupEditViewModel)DataContext).RemoveEntryCommand}" CommandParameter="{Binding}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{l:Tr 'Places of the last season, 99 = all others. Second teams do not play.'}" Classes="Hint" TextWrapping="Wrap" Margin="0,4,0,6" />
+                            <Button Classes="Action" Content="{l:Tr 'Add a division'}" Command="{Binding AddEntryCommand}" Padding="12,5" />
+                        </StackPanel>
+                        <TextBlock Text="{l:Tr 'The dates of the qualification and of the league phase are the same for all European cups and cannot be changed.'}" Classes="Hint" TextWrapping="Wrap" Margin="0,8,0,0" IsVisible="{Binding IsEuropean}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Background="#FDECEA" CornerRadius="6" Padding="12,8" Margin="8,4" IsVisible="{Binding HasProblems}">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{l:Tr 'This has to be changed before you can save:'}" Classes="Text" FontWeight="Bold" Foreground="#C0392B" />
+                    <ItemsControl ItemsSource="{Binding Problems}">
+                        <ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Classes="Text" TextWrapping="Wrap" Foreground="#C0392B" /></DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Classes="Action" Content="{l:Tr 'Draw all teams from the first round'}" Command="{Binding FixCupCommand}" Padding="12,5" Margin="0,4,0,0" IsVisible="{Binding IsNational}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

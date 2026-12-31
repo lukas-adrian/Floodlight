@@ -1,0 +1,199 @@
+{
+  "Presets": [
+    {
+      "NameKey": "TrainingPreset_Mixed",
+      "FallbackName": "Mixed Week",
+      "Schedule": {
+        "Monday": ["HardFitness", "Technique", "Passing"],
+        "Tuesday": ["Tackling", "Sprints", "PracticeMatch"],
+        "Wednesday": ["Shooting", "Heading", "Corners"],
+        "Thursday": ["ForestRun", "OffsideTrap", "Crossing"],
+        "Friday": ["Gymnastics", "Massage", "Relaxation"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    },
+    {
+      "NameKey": "TrainingPreset_LightStamina",
+      "FallbackName": "Light Fitness Training",
+      "Schedule": {
+        "Monday": ["LightFitness", "Walking", "Technique"],
+        "Tuesday": ["LightFitness", "Cycling", "Passing"],
+        "Wednesday": ["LightFitness", "Gymnastics", "FiveVSTwo"],
+        "Thursday": ["LightFitness", "Walking", "Technique"],
+        "Friday": ["Relaxation", "Massage", "Free"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    },
+    {
+      "NameKey": "TrainingPreset_HardStamina",
+      "FallbackName": "Hard Fitness Week",
+      "Schedule": {
+        "Monday": ["HardFitness", "ForestRun", "Strength"],
+        "Tuesday": ["HardFitness", "Sprints", "RelayRace"],
+        "Wednesday": ["HardFitness", "ForestRun", "Strength"],
+        "Thursday": ["HardFitness", "Sprints", "RelayRace"],
+        "Friday": ["HardFitness", "Gymnastics", "Massage"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    },
+    {
+      "NameKey": "TrainingPreset_BrutalStamina",
+      "FallbackName": "Brutal Fitness Week",
+      "Schedule": {
+        "Monday": ["BrutalFitness", "BrutalFitness", "Strength"],
+        "Tuesday": ["BrutalFitness", "BrutalFitness", "CircuitTraining"],
+        "Wednesday": ["BrutalFitness", "BrutalFitness", "Strength"],
+        "Thursday": ["BrutalFitness", "BrutalFitness", "CircuitTraining"],
+        "Friday": ["BrutalFitness", "ForestRun", "Massage"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    },
+    {
+      "NameKey": "TrainingPreset_Offside",
+      "FallbackName": "Offside Trap",
+      "Schedule": {
+        "Monday": ["OffsideTrap", "OffsideTrap", "OneVSOne"],
+        "Tuesday": ["OffsideTrap", "OffsideTrap", "CounterOffside"],
+        "Wednesday": ["OffsideTrap", "OffsideTrap", "OneVSOne"],
+        "Thursday": ["OffsideTrap", "OffsideTrap", "CounterOffside"],
+        "Friday": ["OffsideTrap", "DiscussionCircle", "Free"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    },
+    {
+      "NameKey": "TrainingPreset_BackFour",
+      "FallbackName": "Back Four",
+      "Schedule": {
+        "Monday": ["Tackling", "OneVSOne", "PracticeMatch"],
+        "Tuesday": ["Tackling", "SecondaryPositions", "PracticeMatch"],
+        "Wednesday": ["Tackling", "OneVSOne", "PracticeMatch"],
+        "Thursday": ["Tackling", "SecondaryPositions", "PracticeMatch"],
+        "Friday": ["Tackling", "DiscussionCircle", "Free"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    },
+    {
+      "NameKey": "TrainingPreset_Pressing",
+      "FallbackName": "Pressing",
+      "Schedule": {
+        "Monday": ["Pressing", "Sprints", "Overload"],
+        "Tuesday": ["Pressing", "Tackling", "Overload"],
+        "Wednesday": ["Pressing", "Sprints", "Overload"],
+        "Thursday": ["Pressing", "Tackling", "Overload"],
+        "Friday": ["Pressing", "Gymnastics", "Free"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    },
+    {
+      "NameKey": "TrainingPreset_Counter",
+      "FallbackName": "Counter-attacking",
+      "Schedule": {
+        "Monday": ["Sprints", "Overload", "Crossing"],
+        "Tuesday": ["Sprints", "Overload", "Shooting"],
+        "Wednesday": ["Sprints", "Overload", "Crossing"],
+        "Thursday": ["Sprints", "Overload", "Shooting"],
+        "Friday": ["Sprints", "CounterOffside", "Free"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    },
+    {
+      "NameKey": "TrainingPreset_SetPieces",
+      "FallbackName": "Set Pieces",
+      "Schedule": {
+        "Monday": ["Corners", "FreeKicks", "Heading"],
+        "Tuesday": ["ThrowIns", "Corners", "FreeKicks"],
+        "Wednesday": ["Corners", "FreeKicks", "Heading"],
+        "Thursday": ["ThrowIns", "Corners", "FreeKicks"],
+        "Friday": ["Heading", "Penalties", "Free"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    },
+    {
+      "NameKey": "TrainingPreset_Diving",
+      "FallbackName": "Diving",
+      "Schedule": {
+        "Monday": ["Diving", "Diving", "HiddenFouls"],
+        "Tuesday": ["IntentionalHandball", "Diving", "HiddenFouls"],
+        "Wednesday": ["Diving", "Diving", "HiddenFouls"],
+        "Thursday": ["IntentionalHandball", "Diving", "HiddenFouls"],
+        "Friday": ["Diving", "DiscussionCircle", "Free"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    },
+    {
+      "NameKey": "TrainingPreset_Duels",
+      "FallbackName": "Duels / Tackling",
+      "Schedule": {
+        "Monday": ["OneVSOne", "Tackling", "Strength"],
+        "Tuesday": ["OneVSOne", "Tackling", "Sprints"],
+        "Wednesday": ["OneVSOne", "Tackling", "Strength"],
+        "Thursday": ["OneVSOne", "Tackling", "Sprints"],
+        "Friday": ["OneVSOne", "Massage", "Free"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    },
+    {
+      "NameKey": "TrainingPreset_Agility",
+      "FallbackName": "Agility / Sharpness",
+      "Schedule": {
+        "Monday": ["Sprints", "RelayRace", "SoccerTennis"],
+        "Tuesday": ["Sprints", "RelayRace", "Technique"],
+        "Wednesday": ["Sprints", "RelayRace", "SoccerTennis"],
+        "Thursday": ["Sprints", "RelayRace", "Technique"],
+        "Friday": ["Sprints", "Gymnastics", "Free"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    },
+    {
+      "NameKey": "TrainingPreset_Technique",
+      "FallbackName": "Technique (General)",
+      "Schedule": {
+        "Monday": ["Technique", "SoloRun", "Passing"],
+        "Tuesday": ["Technique", "Crossing", "Shooting"],
+        "Wednesday": ["Technique", "SoloRun", "Passing"],
+        "Thursday": ["Technique", "Crossing", "Shooting"],
+        "Friday": ["GoalkeeperTraining", "SoccerTennis", "Free"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    },
+    {
+      "NameKey": "TrainingPreset_Recovery",
+      "FallbackName": "Recovery / Regeneration",
+      "Schedule": {
+        "Monday": ["Walking", "Swimming", "Relaxation"],
+        "Tuesday": ["Walking", "Swimming", "Gymnastics"],
+        "Wednesday": ["Walking", "Swimming", "Relaxation"],
+        "Thursday": ["Walking", "Swimming", "Gymnastics"],
+        "Friday": ["Massage", "Massage", "Free"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    },
+    {
+      "NameKey": "TrainingPreset_Fun",
+      "FallbackName": "Fun Week",
+      "Schedule": {
+        "Monday": ["SoccerTennis", "FiveVSTwo", "Free"],
+        "Tuesday": ["SoccerTennis", "FiveVSTwo", "DiscussionCircle"],
+        "Wednesday": ["SoccerTennis", "FiveVSTwo", "Free"],
+        "Thursday": ["SoccerTennis", "FiveVSTwo", "DiscussionCircle"],
+        "Friday": ["SoccerTennis", "Massage", "Free"],
+        "Saturday": ["Free", "Free", "Free"],
+        "Sunday": ["Free", "Free", "Free"]
+      }
+    }
+  ]
+}

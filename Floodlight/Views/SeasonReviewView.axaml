@@ -1,0 +1,61 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.SeasonReviewView"
+             x:DataType="vm:SeasonReviewViewModel">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+        <DataTemplate x:Key="SectionTemplate" x:DataType="vm:ReviewSection">
+            <Border Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" ClipToBounds="True" Margin="10">
+                <StackPanel>
+                    <Border Background="{DynamicResource StyleTitle}" Padding="10,8">
+                        <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="14" />
+                    </Border>
+                    <ItemsControl ItemsSource="{Binding Rows}" Margin="0,4">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ReviewRow">
+                                <Grid ColumnDefinitions="*, Auto" Margin="10,3">
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="13"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="13" FontWeight="Bold"
+                                               Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Panel>
+    <Grid RowDefinitions="*, Auto" MaxWidth="1500" Margin="10" IsVisible="{Binding IsAwardsVisible}">
+        <l:SeasonAwardsView DataContext="{Binding Awards}" />
+        <Button Grid.Row="1" Content="{l:Tr 'Season review'}" Command="{Binding ShowReviewCommand}"
+                HorizontalAlignment="Right" Margin="10" Padding="24,10" FontSize="15" FontWeight="Bold"
+                Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" />
+    </Grid>
+    <Grid RowDefinitions="Auto, *, Auto" MaxWidth="1500" Margin="10" TextElement.Foreground="{DynamicResource StyleText}"
+          IsVisible="{Binding !IsAwardsVisible}">
+        <Border Grid.Row="0" Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Margin="10" Padding="16,10">
+            <StackPanel Spacing="4">
+                <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="Bold" />
+                <TextBlock Text="{Binding Subtitle}" FontSize="15" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+        <ScrollViewer Grid.Row="1">
+            <Grid ColumnDefinitions="*, *, *">
+                <ItemsControl Grid.Column="0" ItemsSource="{Binding LeftSections}" ItemTemplate="{StaticResource SectionTemplate}" />
+                <ItemsControl Grid.Column="1" ItemsSource="{Binding MiddleSections}" ItemTemplate="{StaticResource SectionTemplate}" />
+                <ItemsControl Grid.Column="2" ItemsSource="{Binding RightSections}" ItemTemplate="{StaticResource SectionTemplate}" />
+            </Grid>
+        </ScrollViewer>
+        <Button Grid.Row="2" Content="{Binding ContinueText}" Command="{Binding ContinueCommand}"
+                HorizontalAlignment="Right" Margin="10" Padding="24,10" FontSize="15" FontWeight="Bold"
+                Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" />
+    </Grid>
+    </Panel>
+</UserControl>

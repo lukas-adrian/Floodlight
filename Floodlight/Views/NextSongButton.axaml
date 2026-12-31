@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Floodlight.Views.NextSongButton">
+    <UserControl.Styles>
+        <!-- Not striking, but clear under the mouse -->
+        <Style Selector="Button#Next"><Setter Property="Opacity" Value="0.5" /></Style>
+        <Style Selector="Button#Next:pointerover"><Setter Property="Opacity" Value="1" /></Style>
+    </UserControl.Styles>
+    <Button x:Name="Next" Content="♪" FontSize="20" Padding="8,2" Background="Transparent" BorderThickness="0"
+            Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=UserControl}}" ToolTip.Tip="♪" />
+</UserControl>

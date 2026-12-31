@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.StaffView"
+             x:DataType="vm:StaffViewModel">
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="ListBoxItem">
+            <Setter Property="Padding" Value="12,8" />
+        </Style>
+    </UserControl.Styles>
+    <Panel>
+        <Grid ColumnDefinitions="1.7*, *" TextElement.Foreground="{DynamicResource StyleText}">
+            <Border Classes="Box" VerticalAlignment="Top">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{Binding CostsText}" Classes="Title" /></Border>
+                    <ListBox ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow}" Background="{DynamicResource StylePanel}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:StaffRow">
+                                <Grid ColumnDefinitions="150, *, Auto" MinHeight="54">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding PostName}" Classes="Cell" FontWeight="Bold" />
+                                        <TextBlock Text="{Binding Stars}" FontSize="16" Foreground="{DynamicResource StyleWarn}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}" Classes="Cell" />
+                                        <TextBlock Text="{Binding Details}" Classes="Hint" />
+                                        <TextBlock Text="{Binding Effect}" Classes="Text" Foreground="{Binding EffectColor, Converter={StaticResource StringToColorConverter}}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" IsVisible="{Binding IsTaken}">
+                                        <Button Classes="Action" Content="{Binding ExtendText}" IsVisible="{Binding CanExtend}" ToolTip.Tip="{l:Tr 'Two more years, this will be the wage per season'}"
+                                                Command="{Binding $parent[UserControl].((vm:StaffViewModel)DataContext).ExtendCommand}" CommandParameter="{Binding}" />
+                                        <Button Classes="Action" Content="{Binding CourseText}" IsVisible="{Binding CanCourse}" ToolTip.Tip="{l:Tr 'With luck one star more. Until then one star is missing'}"
+                                                Command="{Binding $parent[UserControl].((vm:StaffViewModel)DataContext).StartCourseCommand}" CommandParameter="{Binding}" />
+                                        <Button Classes="Action" Background="#6B7280" Content="{Binding DismissText}"
+                                                Command="{Binding $parent[UserControl].((vm:StaffViewModel)DataContext).DismissCommand}" CommandParameter="{Binding}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <CheckBox Content="{l:Tr 'The office extends contracts on its own'}" IsChecked="{Binding ExtendsAlone}" Margin="12,4" Foreground="{DynamicResource StyleText}" />
+                </StackPanel>
+            </Border>
+            <StackPanel Grid.Column="1">
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><TextBlock Text="{Binding CandidatesTitle}" Classes="Title" /></Border>
+                        <TextBlock Text="{Binding PostText}" Classes="Text" Margin="12,8" />
+                        <TextBlock Text="{l:Tr 'Nobody is looking for a job at the moment.'}" Classes="Hint" Margin="12,8" IsVisible="{Binding HasNoCandidates}" />
+                        <ItemsControl ItemsSource="{Binding Candidates}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:CandidateRow">
+                                    <Border Classes="Row" Padding="12,8">
+                                        <StackPanel Spacing="2">
+                                            <Grid ColumnDefinitions="*, Auto">
+                                                <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Stars}" FontSize="16" Foreground="{DynamicResource StyleWarn}" />
+                                            </Grid>
+                                            <TextBlock Text="{Binding Quirk}" Classes="Hint" />
+                                            <TextBlock Text="{Binding Details}" Classes="Text" />
+                                            <TextBlock Text="{Binding Effect}" Classes="Text" />
+                                            <Button Classes="Action" Content="{Binding ButtonText}" Command="{Binding $parent[UserControl].((vm:StaffViewModel)DataContext).HireCommand}" CommandParameter="{Binding}" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{l:Tr 'New candidates come every month. Contracts run for two seasons, whoever has to go earlier gets half of the remaining wages.'}" Classes="Hint" Margin="12,8" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="Box" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <TextBlock Text="{Binding Message}" Classes="Text" FontWeight="Bold" Margin="12,10" Foreground="{Binding MessageColor, Converter={StaticResource StringToColorConverter}}" />
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Panel>
+</UserControl>

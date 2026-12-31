@@ -1,0 +1,90 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.AppointmentView"
+             x:DataType="vm:AppointmentViewModel"
+             x:Name="Root">
+
+    <UserControl.Styles>
+        <Style Selector="Button.Day">
+            <Setter Property="Height" Value="46" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="Padding" Value="2" />
+            <Setter Property="Background" Value="{DynamicResource StyleSelection}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.Day.selected">
+            <Setter Property="Background" Value="{DynamicResource StyleAccent}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.Day:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleSoftText}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border Background="#B0000000">
+        <Border Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Padding="22" Width="700" HorizontalAlignment="Center" VerticalAlignment="Center"
+                TextElement.Foreground="{DynamicResource StyleText}">
+            <StackPanel Spacing="12">
+                <StackPanel>
+                    <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="Bold" />
+                    <TextBlock Text="{Binding Subtitle}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" TextWrapping="Wrap" />
+                </StackPanel>
+                <TextBlock Text="{l:Tr 'Make an appointment for'}" FontWeight="Bold" />
+                <ComboBox ItemsSource="{Binding Kinds}" SelectedItem="{Binding SelectedKind}" HorizontalAlignment="Stretch" />
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <TextBlock Text="{l:Tr 'Day'}" FontWeight="Bold" />
+                    <TextBlock Text="{Binding SelectedText}" />
+                </StackPanel>
+                <StackPanel>
+                    <ItemsControl ItemsSource="{Binding WeekDays}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="7" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <ItemsControl ItemsSource="{Binding Dates}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="7" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DateChoice">
+                                <Panel IsVisible="{Binding IsShown}">
+                                    <!-- Also a full day says why -->
+                                    <Button Classes="Day" Classes.selected="{Binding IsSelected}" IsEnabled="{Binding IsFree}"
+                                            Command="{Binding #Root.((vm:AppointmentViewModel)DataContext)?.SelectCommand}" CommandParameter="{Binding .}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding DayText}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" />
+                                            <TextBlock Text="{Binding Reason}" FontSize="11" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                                       IsVisible="{Binding !IsFree}" />
+                                        </StackPanel>
+                                    </Button>
+                                </Panel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <TextBlock Text="{Binding Message}" FontSize="13" Foreground="{DynamicResource StyleBad}" TextWrapping="Wrap"
+                           IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+                    <Button Content="{l:Tr 'Player information'}" Command="{Binding ShowPlayerCommand}" Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" Padding="20,8" />
+                    <Button Content="{l:Tr 'Close'}" Command="{Binding CloseCommand}" Background="#6B7280" Foreground="White" Padding="20,8" />
+                    <Button Content="{l:Tr 'Make appointment'}" Command="{Binding ConfirmCommand}" Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" Padding="20,8" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Border>
+</UserControl>

@@ -1,0 +1,17 @@
+﻿{
+  "Name": "4-3-3",
+  "Remark": "Attacking",
+  "Slots": [
+    { "Zone": "Goalkeeper", "X": 0.5, "Y": 0.95 },
+    { "Zone": "LeftFullback", "X": 0.1, "Y": 0.80 },
+    { "Zone": "LeftCenterBack", "X": 0.35, "Y": 0.80 },
+    { "Zone": "RightCenterBack", "X": 0.65, "Y": 0.80 },
+    { "Zone": "RightFullback", "X": 0.9, "Y": 0.80 },
+    { "Zone": "CentralMidfielder", "X": 0.30, "Y": 0.50 },
+    { "Zone": "DefensiveMidfielder", "X": 0.5, "Y": 0.65 },
+    { "Zone": "CentralMidfielder", "X": 0.70, "Y": 0.50 },
+    { "Zone": "LeftWinger", "X": 0.1, "Y": 0.30 },
+    { "Zone": "Striker", "X": 0.5, "Y": 0.20 },
+    { "Zone": "RightWinger", "X": 0.9, "Y": 0.30 }
+  ]
+}

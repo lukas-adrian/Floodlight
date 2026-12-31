@@ -1,0 +1,179 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.PlayerDetailView"
+             x:DataType="vm:PlayerDetailViewModel">
+
+    <UserControl.Resources>
+        <converters:FileToBitmapConverter x:Key="FileToBitmapConverter" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+    </UserControl.Styles>
+
+    <!-- Overlay, the dark area behind it blocks the screen below -->
+    <Border Background="#B0000000">
+        <Border Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Padding="22" Width="1040" Height="770"
+                HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.Foreground="{DynamicResource StyleText}">
+            <Grid RowDefinitions="Auto, *, Auto">
+                <Grid ColumnDefinitions="Auto, *, Auto, Auto" Margin="0,0,0,12">
+                    <c:PlayerFace Player="{Binding Player}" Team="{Binding Team}" Age="{Binding Age}" Width="92" Height="92" Margin="0,0,16,0" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" FontSize="24" FontWeight="Bold" />
+                        <TextBlock Text="{Binding Subtitle}" FontSize="14" Foreground="{DynamicResource StyleSoftText}" />
+                    </StackPanel>
+                    <c:ClubCrest Grid.Column="2" Team="{Binding Team}" Width="58" Height="58" Margin="0,0,16,0" />
+                    <Border Grid.Column="3" Background="{DynamicResource StyleAccent}" CornerRadius="10" Padding="16,6" VerticalAlignment="Center">
+                        <StackPanel>
+                            <TextBlock Text="{Binding StrengthText}" FontSize="24" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
+                            <TextBlock Text="{l:Tr 'Strength'}" FontSize="11" Foreground="White" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Panel Grid.Row="1">
+                    <StackPanel Spacing="14">
+                        <Grid ColumnDefinitions="*, *, *">
+                            <StackPanel Margin="0,0,18,0">
+                                <TextBlock Text="{l:Tr 'Player'}" FontWeight="Bold" Margin="0,0,0,4" />
+                        <ItemsControl ItemsSource="{Binding Personal}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DetailRow">
+                                    <Grid ColumnDefinitions="*, Auto" Margin="0,2">
+                                        <TextBlock Text="{Binding Name}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="13" MaxWidth="260" TextWrapping="Wrap"
+                                                   TextAlignment="Right" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="0,0,18,0">
+                                <TextBlock Text="{l:Tr 'Contract'}" FontWeight="Bold" Margin="0,0,0,4" />
+                        <ItemsControl ItemsSource="{Binding Contract}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DetailRow">
+                                    <Grid ColumnDefinitions="*, Auto" Margin="0,2">
+                                        <TextBlock Text="{Binding Name}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="13" MaxWidth="260" TextWrapping="Wrap"
+                                                   TextAlignment="Right" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="{l:Tr 'Condition'}" FontWeight="Bold" Margin="0,0,0,4" />
+                                <ItemsControl ItemsSource="{Binding Values}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:PlayerValueRow">
+                                            <Grid ColumnDefinitions="80, *, 40" Margin="0,3">
+                                                <TextBlock Text="{Binding Name}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" />
+                                                <ProgressBar Grid.Column="1" Value="{Binding Value}" Maximum="100" MinWidth="0" Height="8"
+                                                             VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="2" Text="{Binding ValueText}" FontSize="13" TextAlignment="Right" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Text="{l:Tr 'Strong at'}" FontWeight="Bold" Margin="0,8,0,2" />
+                                <TextBlock Text="{Binding Strengths}" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource StyleGood}" />
+                                <ItemsControl ItemsSource="{Binding StrengthImages}" IsVisible="{Binding StrengthImages.Count}" Margin="0,2,0,0">
+                                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:SkillImage">
+                                            <Image Source="{Binding Path, Converter={StaticResource FileToBitmapConverter}}" Width="32" Height="32" Margin="0,0,5,3" ToolTip.Tip="{Binding Name}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Text="{l:Tr 'Weak at'}" FontWeight="Bold" Margin="0,8,0,2" />
+                                <TextBlock Text="{Binding Weaknesses}" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource StyleBad}" />
+                                <ItemsControl ItemsSource="{Binding WeaknessImages}" IsVisible="{Binding WeaknessImages.Count}" Margin="0,2,0,0">
+                                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:SkillImage">
+                                            <Image Source="{Binding Path, Converter={StaticResource FileToBitmapConverter}}" Width="32" Height="32" Margin="0,0,5,3" ToolTip.Tip="{Binding Name}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel>
+                            <DockPanel><l:PagerView DockPanel.Dock="Right" DataContext="{Binding Seasons}" /><TextBlock Text="{l:Tr 'Statistics'}" FontWeight="Bold" Margin="0,0,0,4" /></DockPanel>
+                            <Grid ColumnDefinitions="70,1.4*,1.4*,60,50,60,60,60,60">
+                                <TextBlock Grid.Column="0" Text="{l:Tr 'Season'}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource StyleSoftText}" />
+                                <TextBlock Grid.Column="1" Text="{l:Tr 'Club'}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource StyleSoftText}" />
+                                <TextBlock Grid.Column="2" Text="{l:Tr 'Competition'}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource StyleSoftText}" />
+                                <TextBlock Grid.Column="3" Text="{l:Tr 'Matches'}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource StyleSoftText}" />
+                                <TextBlock Grid.Column="4" Text="{l:Tr 'Goals'}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource StyleSoftText}" />
+                                <TextBlock Grid.Column="5" Text="{l:Tr 'Assists'}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource StyleSoftText}" />
+                                <TextBlock Grid.Column="6" Text="{l:Tr 'To nil'}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource StyleSoftText}" />
+                                <TextBlock Grid.Column="7" Text="{l:Tr 'Y / R'}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource StyleSoftText}" />
+                                <TextBlock Grid.Column="8" Text="{l:Tr 'Rating'}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource StyleSoftText}" />
+                            </Grid>
+                            <ItemsControl ItemsSource="{Binding Seasons.Page}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:PlayerSeasonRow">
+                                        <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,1,0,0" Padding="0,4">
+                                            <Grid ColumnDefinitions="70,1.4*,1.4*,60,50,60,60,60,60">
+                                                <TextBlock Grid.Column="0" Text="{Binding Season}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="1" Text="{Binding TeamName}" Background="Transparent" l:PlayerMenu.Club="{Binding Team}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Competition}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="3" Text="{Binding Matches}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="4" Text="{Binding Goals}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="5" Text="{Binding Assists}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="6" Text="{Binding CleanSheets}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="7" Text="{Binding Cards}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="8" Text="{Binding Rating}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+
+                        <StackPanel>
+                            <DockPanel><l:PagerView DockPanel.Dock="Right" DataContext="{Binding Stations}" /><TextBlock Text="{l:Tr 'Stations'}" FontWeight="Bold" Margin="0,0,0,4" /></DockPanel>
+                            <TextBlock Text="{l:Tr 'No transfers since the start of the game'}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" IsVisible="{Binding HasNoStations}" />
+                        <ItemsControl ItemsSource="{Binding Stations.Page}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DetailRow">
+                                    <Grid ColumnDefinitions="*, Auto" Margin="0,2">
+                                        <TextBlock Text="{Binding Name}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="13" MaxWidth="260" TextWrapping="Wrap"
+                                                   TextAlignment="Right" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        </StackPanel>
+                    </StackPanel>
+                </Panel>
+
+                <Grid Grid.Row="2" ColumnDefinitions="Auto, *, Auto" Margin="0,12,0,0">
+                    <!-- To the next player of the list -->
+                    <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding HasList}">
+                        <Button Content="&lt;" Command="{Binding PreviousCommand}" Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" Padding="16,8" FontWeight="Bold" />
+                        <TextBlock Text="{Binding ListText}" FontSize="13" Width="64" TextAlignment="Center" VerticalAlignment="Center" />
+                        <Button Content="&gt;" Command="{Binding NextCommand}" Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" Padding="16,8" FontWeight="Bold" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding VisitText}" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center" Margin="16,0" />
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10">
+                        <Button Content="{l:Tr 'Visit in hospital'}" Click="OnVisitClick" IsVisible="{Binding CanVisit}"
+                                Background="#1E8449" Foreground="White" Padding="20,8" />
+                        <Button Content="{Binding WatchText}" Command="{Binding ToggleWatchedCommand}" IsVisible="{Binding CanWatch}"
+                                Background="#D97706" Foreground="White" Padding="20,8" />
+                        <Button Content="{l:Tr 'Club'}" Command="{Binding ShowClubCommand}" Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" Padding="20,8" />
+                        <Button Content="{l:Tr 'Make an appointment'}" Command="{Binding PlanCommand}" Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" Padding="20,8" />
+                        <Button Content="{l:Tr 'Close'}" Command="{Binding CloseCommand}" Background="#6B7280" Foreground="White" Padding="24,8" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Border>
+</UserControl>

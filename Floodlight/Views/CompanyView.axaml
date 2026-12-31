@@ -1,0 +1,185 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.CompanyView"
+             x:DataType="vm:CompanyViewModel">
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Term">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+            <Setter Property="Padding" Value="10,5" />
+        </Style>
+        <Style Selector="Button.Term.active">
+            <Setter Property="Background" Value="#1E8449" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </UserControl.Styles>
+    <Grid ColumnDefinitions="*, 1.3*, *">
+        <!-- Legal form -->
+        <StackPanel>
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{Binding FormName}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,10" Spacing="8">
+                        <TextBlock Text="{Binding FormText}" Classes="Text" />
+                        <ItemsControl ItemsSource="{Binding Facts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                    <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="Box" IsVisible="{Binding HasNextForm}">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{Binding NextFormName}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,10" Spacing="8">
+                        <TextBlock Text="{Binding NextFormText}" Classes="Text" />
+                        <ItemsControl ItemsSource="{Binding VoteFacts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                    <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                        <Button Classes="Action" Content="{Binding VoteButtonText}" Command="{Binding VoteCommand}" IsVisible="{Binding CanVote}" Padding="16,6" />
+                        <TextBlock Text="{Binding VoteObstacle}" Classes="Text" FontWeight="Bold" IsVisible="{Binding !CanVote}" />
+                        <TextBlock Text="{l:Tr 'The members follow the trust of the board and the mood of the fans. Every new legal form costs some of this mood.'}" Classes="Hint" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="Box" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding Message}" Classes="Text" FontWeight="Bold" Margin="12,10" Foreground="{Binding MessageColor, Converter={StaticResource StringToColorConverter}}" />
+            </Border>
+            <TextBlock Text="{Binding RulesError}" Classes="Text" Foreground="{DynamicResource StyleBad}" IsVisible="{Binding RulesError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        </StackPanel>
+        <!-- Investors -->
+        <Border Grid.Column="1" Classes="Box">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Investors'}" Classes="Title" /></Border>
+                <TextBlock Text="{l:Tr 'Nobody else owns a part of the club.'}" Classes="Hint" Margin="12,8" IsVisible="{Binding HasNoInvestors}" />
+                <ItemsControl ItemsSource="{Binding Investors}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:InvestorRow">
+                                <Border Classes="Row">
+                                    <StackPanel Spacing="2">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Mood}" Classes="Cell" Foreground="{Binding MoodColor, Converter={StaticResource StringToColorConverter}}" />
+                                        </Grid>
+                                        <TextBlock Text="{Binding About}" Classes="Hint" />
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Details}" Classes="Text" />
+                                                <TextBlock Text="{Binding Demand}" Classes="Text" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Bottom">
+                                                <Button Classes="Action" Content="{Binding ButtonText}" Command="{Binding $parent[UserControl].((vm:CompanyViewModel)DataContext).BuyBackCommand}" CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Look for an investor'}" Classes="Title" /></Border>
+                <StackPanel Margin="12,10" Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ItemsControl ItemsSource="{Binding ShareOptions}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TermOption">
+                                <Button Classes="Term" Classes.active="{Binding IsSelected}" Content="{Binding Text}" Command="{Binding $parent[UserControl].((vm:CompanyViewModel)DataContext).SelectShareCommand}" CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                        <Button Classes="Action" Content="{l:Tr 'Get offers'}" Command="{Binding SearchCommand}" IsVisible="{Binding CanSearch}" Padding="16,6" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding SearchObstacle}" Classes="Hint" IsVisible="{Binding !CanSearch}" />
+                    <TextBlock Text="{l:Tr 'The money comes once, the dividend is due every year. Whoever is disappointed for too long complains to the board and sells to somebody else.'}" Classes="Hint" />
+                </StackPanel>
+                <StackPanel IsVisible="{Binding HasOffers}">
+                    <ItemsControl ItemsSource="{Binding Offers}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:InvestorRow">
+                                <Border Classes="Row">
+                                    <StackPanel Spacing="2">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Mood}" Classes="Cell" Foreground="{Binding MoodColor, Converter={StaticResource StringToColorConverter}}" />
+                                        </Grid>
+                                        <TextBlock Text="{Binding About}" Classes="Hint" />
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Details}" Classes="Text" />
+                                                <TextBlock Text="{Binding Demand}" Classes="Text" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Bottom">
+                                                <Button Classes="Action" Background="#6B7280" Content="{l:Tr 'Ask for more'}" Command="{Binding $parent[UserControl].((vm:CompanyViewModel)DataContext).AskForMoreCommand}" CommandParameter="{Binding}" />
+                                                <Button Classes="Action" Content="{Binding ButtonText}" Command="{Binding $parent[UserControl].((vm:CompanyViewModel)DataContext).AcceptCommand}" CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <!-- Stock exchange -->
+        <Border Grid.Column="2" Classes="Box">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Stock exchange'}" Classes="Title" /></Border>
+                <TextBlock Text="{l:Tr 'Only a public company has shares.'}" Classes="Hint" Margin="12,8" IsVisible="{Binding !IsStock}" />
+                <StackPanel Margin="12,10" Spacing="8" IsVisible="{Binding IsStock}">
+                    <ItemsControl ItemsSource="{Binding StockFacts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                    <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Border Background="{DynamicResource StyleField}" Height="90" HorizontalAlignment="Left" Width="400">
+                        <Polyline Points="{Binding Curve}" Stroke="#2563EB" StrokeThickness="2" />
+                    </Border>
+                    <Grid ColumnDefinitions="*, 130, 20">
+                        <TextBlock Text="{l:Tr 'Part of the club'}" Classes="Cell" />
+                        <NumericUpDown Grid.Column="1" Value="{Binding TradeShare}" Minimum="1" Maximum="100" Increment="1" FormatString="N0" />
+                        <TextBlock Grid.Column="2" Text="%" Classes="Cell" Margin="8,0,0,0" />
+                    </Grid>
+                    <Button Classes="Action" Content="{Binding SellText}" Command="{Binding SellSharesCommand}" IsVisible="{Binding CanSell}" Padding="16,6" />
+                    <Button Classes="Action" Background="#6B7280" Content="{Binding BuyText}" Command="{Binding BuySharesCommand}" IsVisible="{Binding CanBuy}" Padding="16,6" />
+                    <TextBlock Text="{Binding TradeObstacle}" Classes="Hint" IsVisible="{Binding TradeObstacle, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <TextBlock Text="{l:Tr 'Profit for the shareholders'}" Classes="Cell" />
+                    <ItemsControl ItemsSource="{Binding PayoutOptions}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TermOption">
+                                <Button Classes="Term" Classes.active="{Binding IsSelected}" Content="{Binding Text}" Command="{Binding $parent[UserControl].((vm:CompanyViewModel)DataContext).SelectPayoutCommand}" CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{l:Tr 'Paid at the end of the season, only from a profit and only for the part that is on the market. The more you pay, the higher the price.'}" Classes="Hint" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

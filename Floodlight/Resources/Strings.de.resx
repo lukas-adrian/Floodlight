@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Zone_Goalkeeper_Short" xml:space="preserve">
+    <value>TW</value>
+  </data>
+  <data name="Zone_Sweeper_Short" xml:space="preserve">
+    <value>LIB</value>
+  </data>
+  <data name="Zone_LeftFullback_Short" xml:space="preserve">
+    <value>LV</value>
+  </data>
+  <data name="Zone_LeftCenterBack_Short" xml:space="preserve">
+    <value>LIV</value>
+  </data>
+  <data name="Zone_CenterBack_Short" xml:space="preserve">
+    <value>IV</value>
+  </data>
+  <data name="Zone_RightCenterBack_Short" xml:space="preserve">
+    <value>RIV</value>
+  </data>
+  <data name="Zone_RightFullback_Short" xml:space="preserve">
+    <value>RV</value>
+  </data>
+  <data name="Zone_DefensiveMidfielder_Short" xml:space="preserve">
+    <value>DM</value>
+  </data>
+  <data name="Zone_LeftMidfielder_Short" xml:space="preserve">
+    <value>LM</value>
+  </data>
+  <data name="Zone_CentralMidfielder_Short" xml:space="preserve">
+    <value>ZM</value>
+  </data>
+  <data name="Zone_RightMidfielder_Short" xml:space="preserve">
+    <value>RM</value>
+  </data>
+  <data name="Zone_AttackingMidfielder_Short" xml:space="preserve">
+    <value>OM</value>
+  </data>
+  <data name="Zone_LeftWinger_Short" xml:space="preserve">
+    <value>LA</value>
+  </data>
+  <data name="Zone_RightWinger_Short" xml:space="preserve">
+    <value>RA</value>
+  </data>
+  <data name="Zone_Striker_Short" xml:space="preserve">
+    <value>ST</value>
+  </data>
+
+  <data name="Tactics_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Tactics_Reload" xml:space="preserve">
+    <value>Neu laden</value>
+  </data>
+
+  <data name="Tactics_Header_PlayStyle" xml:space="preserve">
+    <value>Spielweise</value>
+  </data>
+  <data name="Tactics_Header_Hardness" xml:space="preserve">
+    <value>Härte</value>
+  </data>
+  <data name="Tactics_Header_Commitment" xml:space="preserve">
+    <value>Einsatz</value>
+  </data>
+  <data name="Tactics_Header_SpecialTactic" xml:space="preserve">
+    <value>Spezialtaktik</value>
+  </data>
+  <data name="Tactics_Header_AttackSide" xml:space="preserve">
+    <value>Angriffsseite</value>
+  </data>
+  <data name="Tactics_Header_Passing" xml:space="preserve">
+    <value>Passspiel / Position</value>
+  </data>
+  <data name="Tactics_Header_Switches" xml:space="preserve">
+    <value>Schalter</value>
+  </data>
+
+  <data name="Tactics_Label_PassingLength" xml:space="preserve">
+    <value>Passlänge</value>
+  </data>
+  <data name="Tactics_Label_PassingRisk" xml:space="preserve">
+    <value>Passrisiko</value>
+  </data>
+  <data name="Tactics_Label_PositionalDiscipline" xml:space="preserve">
+    <value>Positionstreue</value>
+  </data>
+  <data name="Tactics_Label_DirtyTricks" xml:space="preserve">
+    <value>Miese Tricks</value>
+  </data>
+  <data name="Tactics_Label_OffsideTrap" xml:space="preserve">
+    <value>Abseitsfalle</value>
+  </data>
+  <data name="Tactics_Label_Pressing" xml:space="preserve">
+    <value>Pressing</value>
+  </data>
+  <data name="Tactics_Label_SweeperKeeper" xml:space="preserve">
+    <value>Torwart offensiv</value>
+  </data>
+  <data name="Tactics_Label_TimeWasting" xml:space="preserve">
+    <value>Zeitspiel</value>
+  </data>
+
+  <data name="Tactics_PlayStyle_TotalDefense" xml:space="preserve">
+    <value>Totalsperre</value>
+  </data>
+  <data name="Tactics_PlayStyle_CounterAttack" xml:space="preserve">
+    <value>Konter</value>
+  </data>
+  <data name="Tactics_PlayStyle_Cautious" xml:space="preserve">
+    <value>Vorsichtig</value>
+  </data>
+  <data name="Tactics_PlayStyle_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Tactics_PlayStyle_ControlledAttack" xml:space="preserve">
+    <value>Kontrolliert offensiv</value>
+  </data>
+  <data name="Tactics_PlayStyle_Offensive" xml:space="preserve">
+    <value>Offensiv</value>
+  </data>
+  <data name="Tactics_PlayStyle_AllOutAttack" xml:space="preserve">
+    <value>Volle Offensive</value>
+  </data>
+
+  <data name="Tactics_Hardness_UltraFair" xml:space="preserve">
+    <value>Super fair</value>
+  </data>
+  <data name="Tactics_Hardness_Fair" xml:space="preserve">
+    <value>Fair</value>
+  </data>
+  <data name="Tactics_Hardness_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Tactics_Hardness_Rough" xml:space="preserve">
+    <value>Rustikal</value>
+  </data>
+  <data name="Tactics_Hardness_Hard" xml:space="preserve">
+    <value>Hart</value>
+  </data>
+  <data name="Tactics_Hardness_Brutal" xml:space="preserve">
+    <value>Brutal</value>
+  </data>
+
+  <data name="Tactics_Commitment_None" xml:space="preserve">
+    <value>Kein</value>
+  </data>
+  <data name="Tactics_Commitment_Low" xml:space="preserve">
+    <value>Wenig</value>
+  </data>
+  <data name="Tactics_Commitment_Normal100" xml:space="preserve">
+    <value>Normal (100%)</value>
+  </data>
+  <data name="Tactics_Commitment_Percent110" xml:space="preserve">
+    <value>110%</value>
+  </data>
+  <data name="Tactics_Commitment_Percent120" xml:space="preserve">
+    <value>120%</value>
+  </data>
+  <data name="Tactics_Commitment_Percent150" xml:space="preserve">
+    <value>150%</value>
+  </data>
+
+  <data name="Tactics_SpecialTactic_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="Tactics_SpecialTactic_ShootOnSight" xml:space="preserve">
+    <value>Schießen bei jeder Gelegenheit</value>
+  </data>
+  <data name="Tactics_SpecialTactic_HighCrosses" xml:space="preserve">
+    <value>Hohe Flanken</value>
+  </data>
+  <data name="Tactics_SpecialTactic_ClearBall" xml:space="preserve">
+    <value>Ball wegschlagen</value>
+  </data>
+  <data name="Tactics_SpecialTactic_LongBallsToStrikers" xml:space="preserve">
+    <value>Lange Bälle auf Stürmer</value>
+  </data>
+  <data name="Tactics_SpecialTactic_SlowBuildUp" xml:space="preserve">
+    <value>Langsamer Aufbau</value>
+  </data>
+  <data name="Tactics_SpecialTactic_EndToEnd" xml:space="preserve">
+    <value>Offener Schlagabtausch</value>
+  </data>
+  <data name="Tactics_SpecialTactic_CalmDown" xml:space="preserve">
+    <value>Beruhigen</value>
+  </data>
+
+  <data name="Tactics_AttackSide_Right" xml:space="preserve">
+    <value>Rechts</value>
+  </data>
+  <data name="Tactics_AttackSide_Left" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="Tactics_AttackSide_Middle" xml:space="preserve">
+    <value>Mitte</value>
+  </data>
+  <data name="Tactics_AttackSide_Wings" xml:space="preserve">
+    <value>Außen</value>
+  </data>
+
+  <data name="Tactics_TimeWasting_Never" xml:space="preserve">
+    <value>Nie</value>
+  </data>
+  <data name="Tactics_TimeWasting_FinalStages" xml:space="preserve">
+    <value>In der Schlussphase</value>
+  </data>
+  <data name="Tactics_TimeWasting_Always" xml:space="preserve">
+    <value>Immer</value>
+  </data>
+</root>

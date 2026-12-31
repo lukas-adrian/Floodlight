@@ -1,0 +1,245 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             xmlns:converters="clr-namespace:Floodlight.Converters"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="750"
+             x:Class="Floodlight.Views.SimulateWeekView"
+             x:DataType="vm:SimulateWeekViewModel">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <!-- Past days step back, but stay readable -->
+        <Style Selector="Grid.Day.done">
+            <Setter Property="Opacity" Value="0.7" />
+        </Style>
+        <Style Selector="TextBlock.DayName.now">
+            <Setter Property="FontWeight" Value="Black" />
+        </Style>
+        <Style Selector="Border.DayCard">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleLine}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Border.DayCard.now">
+            <Setter Property="Background" Value="{DynamicResource StyleStar}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleWarn}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- MAIN: Next Match Info                   -->
+        <!-- ═══════════════════════════════════════ -->
+        <Grid RowDefinitions="Auto, *" IsVisible="{Binding !IsWeekVisible}">
+            <Border Grid.Row="0" Background="{DynamicResource StylePanel}" Padding="20">
+                <TextBlock Text="{l:Tr 'NEXT MATCH'}" FontSize="22" FontWeight="Black"
+                           Foreground="{DynamicResource StyleText}" HorizontalAlignment="Center" LetterSpacing="6"/>
+            </Border>
+            <StackPanel Grid.Row="1" HorizontalAlignment="Center"
+                        VerticalAlignment="Center" Spacing="16">
+                <TextBlock Text="{Binding CompetitionName}" FontSize="16"
+                           Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" LetterSpacing="3"/>
+                <TextBlock Text="{Binding DateText}" FontSize="20" FontWeight="Bold"
+                           Foreground="{DynamicResource StyleText}" HorizontalAlignment="Center"/>
+                <TextBlock Text="{l:Tr 'VS'}" FontSize="30" FontWeight="Black"
+                           Foreground="{DynamicResource StyleBad}" HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding OpponentName}" FontSize="36" FontWeight="Bold"
+                           Foreground="{DynamicResource StyleText}" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- OVERLAY: Weekly Simulation              -->
+        <!-- ═══════════════════════════════════════ -->
+        <Grid IsVisible="{Binding IsWeekVisible}" RowDefinitions="*, Auto">
+            <!-- Stop between two days -->
+            <Panel Grid.Row="1" Margin="30,0,30,20" MinHeight="44">
+                <StackPanel IsVisible="{Binding !IsPaused}">
+                    <Button Content="{l:Tr 'Stop after this day'}" Command="{Binding StopCommand}" IsEnabled="{Binding !IsStopRequested}"
+                            Background="#e67e22" Foreground="White" Padding="24,10" FontWeight="Bold" HorizontalAlignment="Right" />
+                </StackPanel>
+                <Border IsVisible="{Binding IsPaused}" Background="#7A4A00" CornerRadius="8" Padding="16,10">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding PauseText}" Foreground="White" FontSize="16" FontWeight="Bold" TextWrapping="Wrap" />
+                            <TextBlock Text="{l:Tr 'The week is stopped. The menu below can be used, the week goes on with the next day.'}" Foreground="#F3E3C8" FontSize="13" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="{l:Tr 'Continue week'}" Command="{Binding GoOnCommand}" Background="#1E8449" Foreground="White"
+                                Padding="24,10" FontWeight="Bold" />
+                    </Grid>
+                </Border>
+            </Panel>
+            <Grid ColumnDefinitions="200, *" Margin="30,30,30,12">
+
+                <!-- ─────────────────────────────── -->
+                <!-- LEFT: Day names panel           -->
+                <!-- ─────────────────────────────── -->
+                <Border Grid.Column="0"
+                        Background="{DynamicResource StylePanel}"
+                        CornerRadius="12,0,0,12"
+                        Padding="20,20,20,20">
+                    <Grid RowDefinitions="Auto, *">
+
+                        <TextBlock Grid.Row="0"
+                                   Text="{l:Tr 'WEEK'}" Foreground="{DynamicResource StyleAccent}"
+                                   FontSize="13" FontWeight="Black"
+                                   LetterSpacing="5"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,16"/>
+
+                        <!-- 7 day rows, each gets equal height -->
+                        <ItemsControl Grid.Row="1" ItemsSource="{Binding Week}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="7" Columns="1"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:RealDay">
+                                    <Grid ColumnDefinitions="*, Auto"
+                                          Classes="Day" Classes.done="{Binding IsProcessed}">
+                                        <TextBlock
+                                            Text="{Binding DayName}"
+                                            FontSize="18"
+                                            Classes="DayName" Classes.now="{Binding IsHighlighted}"
+                                            Foreground="{DynamicResource StyleText}"
+                                            VerticalAlignment="Center"/>
+                                        <Ellipse Grid.Column="1"
+                                                 Width="8" Height="8"
+                                                 Fill="#f1c40f"
+                                                 VerticalAlignment="Center"
+                                                 Margin="8,0,0,0"
+                                                 IsVisible="{Binding IsHighlighted}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+
+                <!-- ─────────────────────────────── -->
+                <!-- RIGHT: Weekly table (cards)     -->
+                <!-- ─────────────────────────────── -->
+                <Border Grid.Column="1"
+                        Background="{DynamicResource StylePanel}"
+                        CornerRadius="0,12,12,0"
+                        Padding="16,20,16,20">
+                    <Grid RowDefinitions="Auto, *">
+
+                        <!-- Column headers -->
+                        <Grid Grid.Row="0" ColumnDefinitions="*, *" Margin="4,0,4,12">
+                            <TextBlock Grid.Column="0"
+                                       Text="{l:Tr 'TRAINING'}" Foreground="{DynamicResource StyleSoftText}"
+                                       FontSize="11" FontWeight="Bold"
+                                       LetterSpacing="3" Margin="8,0"/>
+                            <TextBlock Grid.Column="1"
+                                       Text="{l:Tr 'EVENTS'}" Foreground="{DynamicResource StyleSoftText}"
+                                       FontSize="11" FontWeight="Bold"
+                                       LetterSpacing="3" Margin="8,0"/>
+                        </Grid>
+
+                        <!-- 7 day rows, UniformGrid keeps them equal height -->
+                        <ItemsControl Grid.Row="1" ItemsSource="{Binding Week}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="7" Columns="1"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:RealDay">
+                                    <Grid ColumnDefinitions="*, *"
+                                          Margin="0,3"
+                                          Classes="Day" Classes.done="{Binding IsProcessed}">
+
+                                        <!-- Training card -->
+                                        <Border Grid.Column="0"
+                                                Margin="4,2"
+                                                CornerRadius="8"
+                                                Classes="DayCard" Classes.now="{Binding IsHighlighted}"
+                                                Padding="12,8">
+                                            <StackPanel VerticalAlignment="Center" Spacing="4">
+                                                <TextBlock
+                                                    Text="{Binding TrainingSummary}"
+                                                    Foreground="{DynamicResource StyleText}"
+                                                    FontSize="14"
+                                                    TextWrapping="Wrap"/>
+                                                <TextBlock
+                                                    Text="{Binding InjuryText}"
+                                                    Foreground="{DynamicResource StyleBad}"
+                                                    FontSize="14" FontWeight="Bold"
+                                                    TextWrapping="Wrap"
+                                                    IsVisible="{Binding InjuryText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- Events card -->
+                                        <Border Grid.Column="1"
+                                                Margin="4,2"
+                                                CornerRadius="8"
+                                                Classes="DayCard" Classes.now="{Binding IsHighlighted}"
+                                                Padding="12,8">
+                                            <StackPanel Spacing="4" VerticalAlignment="Center">
+                                                <!-- Event 1 -->
+                                                <!-- <StackPanel Orientation="Horizontal" Spacing="6" -->
+                                                <!--             IsVisible="{Binding Event1, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"> -->
+                                                <!--     <TextBlock Text="📅" FontSize="12" VerticalAlignment="Center"/> -->
+                                                <!--     <TextBlock Text="{Binding Event1}" -->
+                                                <!--                Foreground="#f1c40f" -->
+                                                <!--                FontSize="13" FontWeight="SemiBold" -->
+                                                <!--                TextWrapping="Wrap" -->
+                                                <!--                VerticalAlignment="Center"/> -->
+                                                <!-- </StackPanel> -->
+                                                <!-- ~1~ Event 2 @1@ -->
+                                                <!-- <StackPanel Orientation="Horizontal" Spacing="6" -->
+                                                <!--             IsVisible="{Binding Event2, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"> -->
+                                                <!--     <TextBlock Text="📅" FontSize="12" VerticalAlignment="Center"/> -->
+                                                <!--     <TextBlock Text="{Binding Event2}" -->
+                                                <!--                Foreground="#f1c40f" -->
+                                                <!--                FontSize="13" FontWeight="SemiBold" -->
+                                                <!--                TextWrapping="Wrap" -->
+                                                <!--                VerticalAlignment="Center"/> -->
+                                                <!-- </StackPanel> -->
+                                                <StackPanel Orientation="Horizontal" Spacing="8"
+                                                            IsVisible="{Binding IsMatchDay}">
+                                                    <TextBlock Text="⚽" FontSize="14" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding MatchEventText}"
+                                                               Foreground="{DynamicResource StyleBad}"
+                                                               FontSize="14" FontWeight="Bold"
+                                                               VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                                <!-- Normal event -->
+                                                <TextBlock Text="{Binding Event1}" IsVisible="{Binding !IsMatchDay}"
+                                                           Foreground="{DynamicResource StyleWarn}" FontSize="13" TextWrapping="Wrap"/>
+                                                <!-- Empty placeholder -->
+                                                <TextBlock Text="—"
+                                                           Foreground="{DynamicResource StyleSoftText}"
+                                                           FontSize="13"
+                                                           VerticalAlignment="Center">
+                                                    <TextBlock.IsVisible>
+                                                        <MultiBinding>
+                                                            <Binding Path="Event1" Converter="{x:Static StringConverters.IsNullOrEmpty}"/>
+                                                        </MultiBinding>
+                                                    </TextBlock.IsVisible>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Border>
+
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+
+            </Grid>
+        </Grid>
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,194 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.BankView"
+             x:DataType="vm:BankViewModel">
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Term">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+            <Setter Property="Padding" Value="10,5" />
+        </Style>
+        <Style Selector="Button.Term.active">
+            <Setter Property="Background" Value="#1E8449" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </UserControl.Styles>
+    <StackPanel>
+        <Border Classes="Box">
+            <Grid ColumnDefinitions="Auto, *" Margin="12,8">
+                <ItemsControl ItemsSource="{Binding Facts}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="28" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:DetailRow">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" Classes="Head" />
+                                <TextBlock Text="{Binding Value}" Classes="Title" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <StackPanel Grid.Column="1" Margin="28,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Message}" Classes="Text" FontWeight="Bold" Foreground="{Binding MessageColor, Converter={StaticResource StringToColorConverter}}" />
+                    <TextBlock Text="{Binding BankError}" Classes="Text" Foreground="{DynamicResource StyleBad}" IsVisible="{Binding BankError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+        <Grid ColumnDefinitions="*, *, 1.4*">
+            <!-- Loans -->
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Bank loan'}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,10" Spacing="8">
+                        <Grid ColumnDefinitions="*, 180, 20">
+                            <TextBlock Text="{l:Tr 'Amount'}" Classes="Cell" />
+                            <c:MoneyBox Grid.Column="1" Amount="{Binding LoanAmount}" HorizontalContentAlignment="Right" />
+                            <TextBlock Grid.Column="2" Text="€" Classes="Cell" Margin="8,0,0,0" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding LoanTerms}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TermOption">
+                                <Button Classes="Term" Classes.active="{Binding IsSelected}" Content="{Binding Text}" Command="{Binding $parent[UserControl].((vm:BankViewModel)DataContext).SelectLoanTermCommand}" CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                        <ItemsControl ItemsSource="{Binding LoanFacts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                    <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                        <TextBlock Text="{Binding LoanLimitText}" Classes="Hint" />
+                        <Button Classes="Action" Content="{l:Tr 'Take the loan'}" Command="{Binding TakeLoanCommand}" Padding="16,6" />
+                        <TextBlock Text="{l:Tr 'Paid back on the first of every month. A loan taken since January does not help with the association on 30 June.'}" Classes="Hint" />
+                    </StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Running loans'}" Classes="Title" /></Border>
+                    <TextBlock Text="{l:Tr 'The club owes the bank nothing.'}" Classes="Hint" Margin="12,8" IsVisible="{Binding HasNoLoans}" />
+                    <ItemsControl ItemsSource="{Binding Loans}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:LoanRow">
+                                <Border Classes="Row">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                            <TextBlock Text="{Binding Details}" Classes="Hint" />
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Classes="Action" Background="#6B7280" Content="{Binding ButtonText}" VerticalAlignment="Center" Margin="8,0,0,0"
+                                                Command="{Binding $parent[UserControl].((vm:BankViewModel)DataContext).RepayCommand}" CommandParameter="{Binding}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <!-- Deposits -->
+            <Border Grid.Column="1" Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Fixed deposit'}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,10" Spacing="8">
+                        <Grid ColumnDefinitions="*, 180, 20">
+                            <TextBlock Text="{l:Tr 'Amount'}" Classes="Cell" />
+                            <c:MoneyBox Grid.Column="1" Amount="{Binding DepositAmount}" HorizontalContentAlignment="Right" />
+                            <TextBlock Grid.Column="2" Text="€" Classes="Cell" Margin="8,0,0,0" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding DepositTerms}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TermOption">
+                                <Button Classes="Term" Classes.active="{Binding IsSelected}" Content="{Binding Text}" Command="{Binding $parent[UserControl].((vm:BankViewModel)DataContext).SelectDepositTermCommand}" CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                        <ItemsControl ItemsSource="{Binding DepositFacts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                    <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                        <Button Classes="Action" Content="{l:Tr 'Invest'}" Command="{Binding OpenDepositCommand}" Padding="16,6" />
+                        <TextBlock Text="{l:Tr 'Safe, but the money cannot be used until the end. Whoever breaks the deposit gets no interest.'}" Classes="Hint" />
+                    </StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Running deposits'}" Classes="Title" /></Border>
+                    <TextBlock Text="{l:Tr 'No money is invested.'}" Classes="Hint" Margin="12,8" IsVisible="{Binding HasNoDeposits}" />
+                    <ItemsControl ItemsSource="{Binding Deposits}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DepositRow">
+                                <Border Classes="Row">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                            <TextBlock Text="{Binding Details}" Classes="Hint" />
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Classes="Action" Background="#6B7280" Content="{Binding ButtonText}" VerticalAlignment="Center" Margin="8,0,0,0"
+                                                Command="{Binding $parent[UserControl].((vm:BankViewModel)DataContext).BreakDepositCommand}" CommandParameter="{Binding}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <!-- Securities -->
+            <Border Grid.Column="2" Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Funds and shares'}" Classes="Title" /></Border>
+                    <Grid ColumnDefinitions="*, 60, 70, 85, 85" Margin="12,6,12,2">
+                        <TextBlock Grid.Column="1" Text="{l:Tr 'Price'}" Classes="Head" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="2" Text="{l:Tr '1 year'}" Classes="Head" HorizontalAlignment="Right" ToolTip.Tip="{l:Tr 'Change in the last 52 weeks, or since the start of the game'}" />
+                        <TextBlock Grid.Column="3" Text="{l:Tr 'Own'}" Classes="Head" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="4" Text="{l:Tr 'Profit'}" Classes="Head" HorizontalAlignment="Right" />
+                    </Grid>
+                    <ListBox ItemsSource="{Binding Securities}" SelectedItem="{Binding SelectedSecurity}" Background="{DynamicResource StylePanel}">
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem"><Setter Property="Padding" Value="12,5" /></Style>
+                        </ListBox.Styles>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SecurityRow">
+                                <Grid ColumnDefinitions="*, 60, 70, 85, 85" TextElement.Foreground="{DynamicResource StyleText}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                        <TextBlock Text="{Binding About}" Classes="Hint" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding Price}" Classes="Cell" HorizontalAlignment="Right" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Change}" Classes="Cell" HorizontalAlignment="Right" Foreground="{Binding ChangeColor, Converter={StaticResource StringToColorConverter}}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Value}" Classes="Cell" HorizontalAlignment="Right" />
+                                    <TextBlock Grid.Column="4" Text="{Binding Profit}" Classes="Cell" HorizontalAlignment="Right" Foreground="{Binding ProfitColor, Converter={StaticResource StringToColorConverter}}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Margin="12,8" Spacing="8">
+                        <Border Background="{DynamicResource StyleField}" Height="90" HorizontalAlignment="Left" Width="480">
+                            <Polyline Points="{Binding Curve}" Stroke="#2563EB" StrokeThickness="2" />
+                        </Border>
+                        <TextBlock Text="{Binding SecurityHint}" Classes="Hint" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <c:MoneyBox Amount="{Binding SecurityAmount}" Width="180" HorizontalContentAlignment="Right" />
+                            <TextBlock Text="€" Classes="Cell" />
+                            <Button Classes="Action" Content="{l:Tr 'Buy shares'}" Command="{Binding BuySecurityCommand}" Padding="16,6" />
+                            <Button Classes="Action" Content="{l:Tr 'Sell shares'}" Command="{Binding SellSecurityCommand}" Padding="16,6" Background="#6B7280" />
+                            <Button Classes="Action" Content="{l:Tr 'Sell all'}" Command="{Binding SellAllCommand}" Padding="16,6" Background="#6B7280" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>

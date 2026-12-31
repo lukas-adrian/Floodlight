@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.IncomeView"
+             x:DataType="vm:IncomeViewModel">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Action"><Setter Property="Padding" Value="12,6" /></Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto, *" Margin="12" TextElement.Foreground="{DynamicResource StyleText}">
+        <Border Classes="Box">
+            <Grid ColumnDefinitions="*, Auto" Margin="16,10">
+                <TextBlock Text="{l:Tr 'Your income'}" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
+                <Button Grid.Column="1" Classes="Action" Content="{l:Tr '◀ Back'}" Command="{Binding CloseCommand}" />
+            </Grid>
+        </Border>
+        <Grid Grid.Row="1" ColumnDefinitions="*, 400">
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'The last 20 seasons'}" Classes="Title" /></Border>
+                    <TextBlock Text="{l:Tr 'You have not earned anything yet.'}" Classes="Text" Margin="12,10" IsVisible="{Binding IsEmpty}" />
+                    <Grid ColumnDefinitions="90, 1.2*, 110, 110, 110, 110, 440" Margin="12,6" IsVisible="{Binding !IsEmpty}">
+                        <TextBlock Grid.Column="0" Text="{l:Tr 'Season'}" Classes="Head" />
+                        <TextBlock Grid.Column="1" Text="{l:Tr 'Club'}" Classes="Head" />
+                        <TextBlock Grid.Column="2" Text="{l:Tr 'Salary'}" Classes="Head" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="3" Text="{l:Tr 'Bonuses'}" Classes="Head" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="4" Text="{l:Tr 'Severance pay'}" Classes="Head" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="5" Text="{l:Tr 'Total'}" Classes="Head" HorizontalAlignment="Right" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Rows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:IncomeRow">
+                                <Border Classes="Row">
+                                    <Grid ColumnDefinitions="90, 1.2*, 110, 110, 110, 110, 440">
+                                        <TextBlock Grid.Column="0" Text="{Binding Season}" Classes="Cell" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Club}" Classes="Cell" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Salary}" Classes="Cell" HorizontalAlignment="Right" />
+                                        <TextBlock Grid.Column="3" Text="{Binding Bonus}" Classes="Cell" HorizontalAlignment="Right" />
+                                        <TextBlock Grid.Column="4" Text="{Binding Severance}" Classes="Cell" HorizontalAlignment="Right" />
+                                        <TextBlock Grid.Column="5" Text="{Binding Total}" Classes="Cell" HorizontalAlignment="Right" FontWeight="Bold" />
+                                        <Border Grid.Column="6" Width="{Binding Width}" Height="14" CornerRadius="3" Margin="16,0,0,0" HorizontalAlignment="Left" Background="{DynamicResource StyleAccent}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Overview'}" Classes="Title" /></Border>
+                    <ItemsControl ItemsSource="{Binding Facts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Border Classes="Row">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,519 @@
+// Events the manager has to answer. Add as many as you like, every one needs its own id.
+// perYear = how many per year on average, pause = days between two, repeatAfterYears = the same one waits that long
+// events:   texts with {player} pick a random player, {manager} and {club} work as well. condition (optional) as in humor_events.json
+//           choices: two to four answers, one of the outcomes happens. weight (optional, usual 1) makes one more likely than the others
+//           effects (optional): motivation, form, condition, freshness, injuryDays [from, to] for the player, teamMotivation, teamFreshness for everybody,
+//           money (for a top club, small clubs less), pitch (damage in %), fine (times the usual one), suspend (league matches),
+//           fanMood (-10 to 10), boardTrust and discipline (0 to 100 in total)
+//           later (optional): id of an event with "isSequel": true and [from, to] days. It comes for the same player
+{
+  "perYear": 7,
+  "pause": 20,
+  "repeatAfterYears": 4,
+  "events": [
+    {
+      "id": "barber_nose",
+      "title": {"en": "Trouble at the barber's", "de": "Ärger beim Friseur"},
+      "texts": {"en": "{player} was at the barber's. The barber is a fan of the rival, that can be seen now. {player} has broken his nose, that can be seen, too. The public prosecutor is investigating.", "de": "{player} war beim Friseur. Der ist Fan des Rivalen, das sieht man jetzt. {player} hat ihm die Nase gebrochen, das sieht man auch. Die Staatsanwaltschaft ermittelt."},
+      "choices": [
+        { "texts": {"en": "Heavy fine", "de": "Saftige Geldstrafe"}, "outcomes": [
+          {"texts": {"en": "{player} pays and will be wearing a cap for the time being. The case goes to court.", "de": "{player} zahlt und trägt vorerst Mütze. Die Sache kommt vor Gericht."}, "effects": {"fine": 3, "motivation": -5, "discipline": 2}, "later": {"id": "barber_court", "days": [21, 45]}} ] },
+        { "texts": {"en": "Suspend him for one league match", "de": "Für ein Ligaspiel suspendieren"}, "outcomes": [
+          {"texts": {"en": "One match to think about it. The board is pleased, {player} is not. The case goes to court.", "de": "Ein Spiel Denkpause. Der Vorstand ist zufrieden, {player} nicht. Die Sache kommt vor Gericht."}, "effects": {"suspend": 1, "motivation": -8, "boardTrust": 1, "discipline": 4}, "later": {"id": "barber_court", "days": [21, 45]}} ] },
+        { "texts": {"en": "Do nothing", "de": "Nichts tun"}, "outcomes": [
+          {"texts": {"en": "You say nothing about it. The newspaper does, on three pages with photos of the haircut. The case goes to court.", "de": "Du sagst nichts dazu. Die Zeitung schon, auf drei Seiten mit Fotos vom Haarschnitt. Die Sache kommt vor Gericht."}, "effects": {"fanMood": -1, "boardTrust": -2, "discipline": -4}, "later": {"id": "barber_court", "days": [21, 45]}} ] }
+      ]
+    },
+    {
+      "id": "barber_court",
+      "isSequel": true,
+      "title": {"en": "The verdict", "de": "Das Urteil"},
+      "texts": {"en": "{player} is in court today because of the barber's nose. He asks whether you are coming along.", "de": "{player} steht heute wegen der Nase des Friseurs vor Gericht. Er fragt, ob du mitkommst."},
+      "choices": [
+        { "texts": {"en": "Come along", "de": "Mitkommen"}, "outcomes": [
+          {"weight": 4, "texts": {"en": "Acquittal! The judge goes to the same barber. {player} will never forget that you were there.", "de": "Freispruch! Der Richter geht zum selben Friseur. {player} vergisst dir nicht, dass du da warst."}, "effects": {"motivation": 12}},
+          {"weight": 5, "texts": {"en": "Fine. The haircut was counted as a mitigating circumstance.", "de": "Geldstrafe. Der Haarschnitt wurde als mildernder Umstand gewertet."}, "effects": {"motivation": 2}},
+          {"texts": {"en": "30 days in prison! {player} misses the next four league matches. The food there is said to be healthier.", "de": "30 Tage Haft! {player} fehlt in den nächsten vier Ligaspielen. Das Essen dort soll gesünder sein."}, "effects": {"suspend": 4, "motivation": -8}} ] },
+        { "texts": {"en": "Stay at the training ground", "de": "Auf dem Trainingsplatz bleiben"}, "outcomes": [
+          {"weight": 4, "texts": {"en": "Acquittal! {player} comes straight to training and is in a good mood.", "de": "Freispruch! {player} kommt direkt zum Training und hat gute Laune."}, "effects": {"motivation": 7}},
+          {"weight": 5, "texts": {"en": "Fine. {player} pays, and the barber buys himself new scissors.", "de": "Geldstrafe. {player} zahlt, der Friseur kauft sich davon eine neue Schere."}, "effects": {"motivation": -3}},
+          {"texts": {"en": "30 days in prison! {player} misses the next four league matches and is disappointed in you.", "de": "30 Tage Haft! {player} fehlt in den nächsten vier Ligaspielen und ist von dir enttäuscht."}, "effects": {"suspend": 4, "motivation": -14}} ] }
+      ]
+    },
+    {
+      "id": "late_training",
+      "title": {"en": "Too late for training", "de": "Zu spät zum Training"},
+      "texts": {"en": "{player} is 40 minutes late for training. He says his alarm clock is injured.", "de": "{player} kommt 40 Minuten zu spät zum Training. Er sagt, sein Wecker sei verletzt."},
+      "choices": [
+        { "texts": {"en": "Fine", "de": "Geldstrafe"}, "outcomes": [
+          {"texts": {"en": "He pays. The next day he is there an hour early and does not find anybody.", "de": "Er zahlt. Am nächsten Tag ist er eine Stunde zu früh da und findet niemanden."}, "effects": {"fine": 1, "motivation": -3, "discipline": 3}} ] },
+        { "texts": {"en": "20 extra laps", "de": "20 Extrarunden"}, "outcomes": [
+          {"texts": {"en": "After twelve laps he remembers that he did hear the alarm clock after all.", "de": "Nach zwölf Runden fällt ihm ein, dass er den Wecker doch gehört hat."}, "effects": {"condition": 1, "freshness": -5, "motivation": -2, "discipline": 3}} ] },
+        { "texts": {"en": "Laugh about it", "de": "Darüber lachen"}, "outcomes": [
+          {"texts": {"en": "The team laughs with you. The next morning three alarm clocks are injured.", "de": "Die Mannschaft lacht mit. Am nächsten Morgen sind drei Wecker verletzt."}, "effects": {"motivation": 2, "teamMotivation": 1, "discipline": -5}} ] }
+      ]
+    },
+    {
+      "id": "dance_show",
+      "title": {"en": "Dancing on television", "de": "Tanzen im Fernsehen"},
+      "texts": {"en": "{player} has been invited to a dancing show on television. There are rehearsals three times a week. He has already bought the shoes.", "de": "{player} ist zu einer Tanzshow im Fernsehen eingeladen. Geprobt wird dreimal pro Woche. Die Schuhe hat er schon gekauft."},
+      "choices": [
+        { "texts": {"en": "Allow it", "de": "Erlauben"}, "outcomes": [
+          {"texts": {"en": "{player} dances into the final. The fan shop sells his shirt with sequins.", "de": "{player} tanzt sich ins Finale. Der Fanshop verkauft sein Trikot jetzt mit Pailletten."}, "effects": {"motivation": 8, "freshness": -8, "fanMood": 2}},
+          {"texts": {"en": "{player} is out in the first round. The jury says he is always in the wrong place. Your scouts had written the same.", "de": "{player} fliegt in der ersten Runde raus. Die Jury sagt, er stehe immer falsch. Genau das stand auch in deinem Scoutbericht."}, "effects": {"motivation": -6, "freshness": -4}} ] },
+        { "texts": {"en": "Forbid it", "de": "Verbieten"}, "outcomes": [
+          {"texts": {"en": "{player} accepts it. In the evenings waltzes can be heard from the dressing room.", "de": "{player} nimmt es hin. Abends hört man aus der Kabine Walzer."}, "effects": {"motivation": -5, "discipline": 2}} ] }
+      ]
+    },
+    {
+      "id": "bad_beer",
+      "title": {"en": "Germs in the beer", "de": "Keime im Bier"},
+      "texts": {"en": "Germs have been found in the stadium beer. The next home match is coming, and the fans are asking worried questions. Not about the germs.", "de": "Im Stadionbier wurden Keime gefunden. Das nächste Heimspiel kommt, und die Fans stellen besorgte Fragen. Nicht nach den Keimen."},
+      "choices": [
+        { "texts": {"en": "Buy expensive beer from somewhere else", "de": "Teures Bier von woanders kaufen"}, "outcomes": [
+          {"texts": {"en": "Nobody notices a difference. That says a lot about the old beer.", "de": "Keiner merkt einen Unterschied. Das sagt einiges über das alte Bier."}, "effects": {"money": -40000, "fanMood": 1}} ] },
+        { "texts": {"en": "Only serve alcohol-free drinks", "de": "Nur Alkoholfreies ausschenken"}, "outcomes": [
+          {"texts": {"en": "Many fans are seeing a match sober for the first time. Some have questions about your tactics.", "de": "Viele Fans sehen zum ersten Mal ein Spiel nüchtern. Einige haben Fragen zu deiner Taktik."}, "effects": {"fanMood": -3}} ] },
+        { "texts": {"en": "Keep quiet about it", "de": "Verschweigen"}, "outcomes": [
+          {"texts": {"en": "Nobody notices anything. One fan writes that the beer had more character than usual.", "de": "Es fällt niemandem auf. Ein Fan schreibt, das Bier habe diesmal mehr Charakter gehabt."}},
+          {"texts": {"en": "Half of the terrace stands in front of the toilets instead of the pitch. The board wants to know who knew about it.", "de": "Die halbe Kurve steht vor den Toiletten statt vor dem Spielfeld. Der Vorstand will wissen, wer davon wusste."}, "effects": {"fanMood": -6, "boardTrust": -4}} ] }
+      ]
+    },
+    {
+      "id": "cleaners",
+      "title": {"en": "The cleaners want more money", "de": "Die Reinigungskräfte wollen mehr Geld"},
+      "texts": {"en": "The cleaners want more money. Otherwise the stadium toilets will stay as they are after the last match.", "de": "Die Reinigungskräfte wollen mehr Geld. Sonst bleiben die Stadiontoiletten so, wie sie nach dem letzten Spiel sind."},
+      "choices": [
+        { "texts": {"en": "Pay", "de": "Zahlen"}, "outcomes": [
+          {"texts": {"en": "Everything shines. One fan got lost because he did not recognise the toilet.", "de": "Alles glänzt. Ein Fan hat sich verlaufen, weil er die Toilette nicht wiedererkannt hat."}, "effects": {"money": -30000, "fanMood": 1}} ] },
+        { "texts": {"en": "Negotiate", "de": "Verhandeln"}, "outcomes": [
+          {"texts": {"en": "You meet halfway and add new rubber gloves.", "de": "Ihr trefft euch in der Mitte und legt neue Gummihandschuhe drauf."}, "effects": {"money": -15000}},
+          {"texts": {"en": "They want to show you the toilets first. After that you pay more than they had asked for.", "de": "Sie zeigen dir vorher die Toiletten. Danach zahlst du mehr, als sie verlangt hatten."}, "effects": {"money": -38000, "fanMood": 1}} ] },
+        { "texts": {"en": "Refuse", "de": "Ablehnen"}, "outcomes": [
+          {"texts": {"en": "The toilets now have their own reviews on the internet. One star, and that is for the exit.", "de": "Die Toiletten haben jetzt eigene Bewertungen im Internet. Ein Stern, und der ist für den Ausgang."}, "effects": {"fanMood": -4}} ] }
+      ]
+    },
+    {
+      "id": "birthday_party",
+      "title": {"en": "Party before training", "de": "Feier vor dem Training"},
+      "texts": {"en": "{player} is having a party tonight and has invited the whole team. There is training tomorrow.", "de": "{player} feiert heute Abend und hat die ganze Mannschaft eingeladen. Morgen ist Training."},
+      "choices": [
+        { "texts": {"en": "Join in the party", "de": "Mitfeiern"}, "outcomes": [
+          {"texts": {"en": "You danced until four. The team loves you, your back does not.", "de": "Du hast bis vier getanzt. Die Mannschaft liebt dich, dein Rücken nicht."}, "effects": {"teamMotivation": 4, "teamFreshness": -5, "discipline": -3}} ] },
+        { "texts": {"en": "Home at eleven", "de": "Um elf ist Schluss"}, "outcomes": [
+          {"texts": {"en": "At eleven you switch off the light. At half past eleven somebody switches it on again.", "de": "Um elf machst du das Licht aus. Um halb zwölf macht es jemand wieder an."}, "effects": {"teamMotivation": 2, "teamFreshness": -2}} ] },
+        { "texts": {"en": "Forbid it", "de": "Verbieten"}, "outcomes": [
+          {"texts": {"en": "There is cake in the dressing room instead. One piece each, weighed.", "de": "Stattdessen gibt es Kuchen in der Kabine. Ein Stück für jeden, abgewogen."}, "effects": {"motivation": -5, "teamMotivation": -2, "discipline": 3}} ] }
+      ]
+    },
+    {
+      "id": "fitness_plan",
+      "title": {"en": "A new fitness programme", "de": "Ein neues Fitnessprogramm"},
+      "texts": {"en": "{player} has developed his own fitness programme and wants to test it with the team. It is called \"Pain is only a word\".", "de": "{player} hat ein eigenes Fitnessprogramm entwickelt und will es mit der Mannschaft testen. Es heißt „Schmerz ist nur ein Wort“."},
+      "choices": [
+        { "texts": {"en": "Give it a try", "de": "Ausprobieren"}, "outcomes": [
+          {"weight": 1.2, "texts": {"en": "It really works. The fitness coach has taken notes and now claims it was his idea.", "de": "Es wirkt tatsächlich. Der Fitnesstrainer hat mitgeschrieben und sagt jetzt, es sei seine Idee gewesen."}, "effects": {"motivation": 5, "teamFreshness": 4}},
+          {"texts": {"en": "After twenty minutes the team thinks of quite different words.", "de": "Nach zwanzig Minuten fallen der Mannschaft noch ganz andere Wörter ein."}, "effects": {"motivation": -3, "teamFreshness": -5}} ] },
+        { "texts": {"en": "Decline", "de": "Ablehnen"}, "outcomes": [
+          {"texts": {"en": "{player} now trains alone in the car park. Two pensioners are taking part.", "de": "{player} trainiert jetzt allein auf dem Parkplatz. Zwei Rentner machen mit."}, "effects": {"motivation": -3, "condition": 1}} ] }
+      ]
+    },
+    {
+      "id": "copied_crest",
+      "title": {"en": "Caps with your crest", "de": "Mützen mit eurem Wappen"},
+      "texts": {"en": "A well-known video maker is selling caps with a crest that looks suspiciously like that of {club}. He says the ball on it is a tomato.", "de": "Ein bekannter Videomacher verkauft Mützen mit einem Wappen, das dem von {club} verdächtig ähnlich sieht. Er sagt, der Ball darauf sei eine Tomate."},
+      "choices": [
+        { "texts": {"en": "Send him a lawyer", "de": "Anwalt einschalten"}, "outcomes": [
+          {"texts": {"en": "He pays and makes a video about it. It is 47 minutes long, and you do not come off well.", "de": "Er zahlt und macht ein Video darüber. Es ist 47 Minuten lang, und du kommst nicht gut weg."}, "effects": {"money": 20000, "fanMood": -3}} ] },
+        { "texts": {"en": "Work with him", "de": "Mit ihm zusammenarbeiten"}, "outcomes": [
+          {"weight": 1.5, "texts": {"en": "The caps are sold out in an hour. There is a tomato on your own ones now, too.", "de": "Die Mützen sind in einer Stunde ausverkauft. Auf euren eigenen ist jetzt auch eine Tomate."}, "effects": {"money": 50000, "fanMood": 2}},
+          {"texts": {"en": "He has changed his mind and is now a fan of the rival. 4,000 caps are standing in your office.", "de": "Er hat es sich anders überlegt und ist jetzt Fan des Rivalen. In deinem Büro stehen 4.000 Mützen."}, "effects": {"money": -15000}} ] },
+        { "texts": {"en": "Leave him alone", "de": "In Ruhe lassen"}, "outcomes": [
+          {"texts": {"en": "He thanks you in his next video. He calls you the nice man with the tomatoes.", "de": "Er bedankt sich im nächsten Video. Er nennt dich den netten Menschen mit den Tomaten."}, "effects": {"fanMood": 1}} ] }
+      ]
+    },
+    {
+      "id": "card_game",
+      "title": {"en": "Cards with the president", "de": "Karten mit dem Präsidenten"},
+      "texts": {"en": "The president invites you to a game of cards. He plays badly, but nobody has ever told him.", "de": "Der Präsident lädt dich zum Mau-Mau ein. Er spielt schlecht, aber das hat ihm noch nie jemand gesagt."},
+      "choices": [
+        { "texts": {"en": "Let him win", "de": "Ihn gewinnen lassen"}, "outcomes": [
+          {"texts": {"en": "He wins eleven times in a row and then explains the back four to you.", "de": "Er gewinnt elfmal in Folge und erklärt dir danach die Viererkette."}, "effects": {"boardTrust": 3}} ] },
+        { "texts": {"en": "Play to win", "de": "Auf Sieg spielen"}, "outcomes": [
+          {"texts": {"en": "He likes that and wants his revenge. Every Tuesday from now on.", "de": "Das gefällt ihm, er will Revanche. Ab jetzt jeden Dienstag."}, "effects": {"boardTrust": 2}},
+          {"texts": {"en": "He congratulates you, puts the cards away and asks how long your contract still runs.", "de": "Er gratuliert, legt die Karten weg und fragt, wie lange dein Vertrag noch läuft."}, "effects": {"boardTrust": -3}} ] },
+        { "texts": {"en": "Decline", "de": "Absagen"}, "outcomes": [
+          {"texts": {"en": "He plays against the treasurer. Since then there has been no money for new nets.", "de": "Er spielt gegen den Schatzmeister. Seitdem ist kein Geld für neue Tornetze da."}, "effects": {"boardTrust": -1}} ] }
+      ]
+    },
+    {
+      "id": "wife_post",
+      "condition": {"minAge": 21},
+      "title": {"en": "You as a clown", "de": "Du als Clown"},
+      "texts": {"en": "The wife of {player} has posted a picture of you as a clown. She says you do not understand her husband. It has 80,000 likes, three of them from your squad.", "de": "Die Frau von {player} hat ein Bild von dir als Clown gepostet. Sie sagt, du verstehst ihren Mann nicht. 80.000 Leuten gefällt das, drei davon aus deinem Kader."},
+      "choices": [
+        { "texts": {"en": "Talk to both of them", "de": "Mit beiden reden"}, "outcomes": [
+          {"weight": 1.5, "texts": {"en": "She apologises and brings a cake. {player} eats it alone.", "de": "Sie entschuldigt sich und bringt Kuchen mit. {player} isst ihn allein."}, "effects": {"motivation": 5}},
+          {"texts": {"en": "After two hours it is clear: she knows your lineups better than you do.", "de": "Nach zwei Stunden ist klar: Sie kennt deine Aufstellungen besser als du."}, "effects": {"motivation": -2, "teamMotivation": 2}} ] },
+        { "texts": {"en": "Fine for {player}", "de": "Geldstrafe für {player}"}, "outcomes": [
+          {"texts": {"en": "He pays at the club for his wife. He pays at home, too.", "de": "Er zahlt im Verein für seine Frau. Zu Hause zahlt er dann noch mal."}, "effects": {"fine": 1, "motivation": -7, "discipline": 2}} ] },
+        { "texts": {"en": "Do nothing", "de": "Nichts tun"}, "outcomes": [
+          {"texts": {"en": "The picture is hanging in the dressing room now. Nobody knows who did it. Everybody knows who did it.", "de": "Das Bild hängt jetzt in der Kabine. Keiner weiß, wer es war. Alle wissen, wer es war."}, "effects": {"teamMotivation": 2, "discipline": -3}} ] }
+      ]
+    },
+    {
+      "id": "late_console",
+      "title": {"en": "Game console until four", "de": "Konsole bis vier Uhr"},
+      "texts": {"en": "{player} has discovered an old football manager and played it until four in the morning. He says he is second in the table.", "de": "{player} hat einen alten Fußballmanager entdeckt und bis vier Uhr morgens gespielt. Er sagt, er sei Tabellenzweiter."},
+      "choices": [
+        { "texts": {"en": "Fine", "de": "Geldstrafe"}, "outcomes": [
+          {"texts": {"en": "He pays and asks whether he can pay it out of his transfer budget.", "de": "Er zahlt und fragt, ob das auch aus seinem Transferetat geht."}, "effects": {"fine": 1, "motivation": -3, "discipline": 3}} ] },
+        { "texts": {"en": "Send him to bed", "de": "Ins Bett schicken"}, "outcomes": [
+          {"texts": {"en": "He sleeps for eleven hours. In his dream he is relegated.", "de": "Er schläft elf Stunden. Im Traum steigt er ab."}, "effects": {"freshness": 3, "discipline": -1}} ] },
+        { "texts": {"en": "Ask about his tactics", "de": "Nach seiner Taktik fragen"}, "outcomes": [
+          {"texts": {"en": "You talk for an hour. He has some good ideas, and you will not tell anybody.", "de": "Ihr redet eine Stunde. Er hat ein paar gute Ideen, und du erzählst es keinem."}, "effects": {"motivation": 6, "freshness": -4, "discipline": -2}},
+          {"texts": {"en": "His tactics: buy the best players. You ask him to leave.", "de": "Seine Taktik: die besten Spieler kaufen. Du bittest ihn zu gehen."}, "effects": {"motivation": 1, "freshness": -4}} ] }
+      ]
+    },
+    {
+      "id": "rivals_shirt",
+      "title": {"en": "In the wrong shirt", "de": "Im falschen Trikot"},
+      "texts": {"en": "A photo shows {player} in the shirt of the rival. He says it was the only clean one.", "de": "Ein Foto zeigt {player} im Trikot des Rivalen. Er sagt, es sei das einzige saubere gewesen."},
+      "choices": [
+        { "texts": {"en": "Public apology", "de": "Öffentlich entschuldigen lassen"}, "outcomes": [
+          {"texts": {"en": "{player} apologises to the fans, word for word from a piece of paper. At the end he also reads out \"pause here\".", "de": "{player} entschuldigt sich bei den Fans, Wort für Wort vom Zettel. Am Ende liest er auch „hier Pause machen“ vor."}, "effects": {"motivation": -4, "fanMood": 1}} ] },
+        { "texts": {"en": "Fine for the fans' youth fund", "de": "Strafe für die Jugendkasse"}, "outcomes": [
+          {"texts": {"en": "The juniors get new balls. {player} has to pump them up himself.", "de": "Die Jugend bekommt neue Bälle. Aufpumpen muss sie {player} selbst."}, "effects": {"fine": 1, "motivation": -3, "fanMood": 2, "discipline": 2}} ] },
+        { "texts": {"en": "Defend him", "de": "Ihn verteidigen"}, "outcomes": [
+          {"texts": {"en": "You say everybody has done their washing too late at some time. The fans send washing powder.", "de": "Du sagst, jeder habe schon mal zu spät gewaschen. Die Fans schicken Waschpulver."}, "effects": {"motivation": 6, "fanMood": -2}} ] }
+      ]
+    },
+    {
+      "id": "autograph_child",
+      "title": {"en": "A letter from a fan", "de": "Brief von einem Fan"},
+      "texts": {"en": "A nine-year-old fan is in hospital and wishes for a visit from {player}. It would be this afternoon, during training.", "de": "Ein neunjähriger Fan liegt im Krankenhaus und wünscht sich einen Besuch von {player}. Es ginge nur heute Nachmittag, während des Trainings."},
+      "choices": [
+        { "texts": {"en": "Let him go", "de": "Ihn gehen lassen"}, "outcomes": [
+          {"texts": {"en": "{player} stays three hours instead of one. He comes back quieter than usual and trains better than ever.", "de": "{player} bleibt drei Stunden statt einer. Er kommt stiller zurück als sonst und trainiert so gut wie nie."}, "effects": {"motivation": 8, "condition": -1, "fanMood": 1}} ] },
+        { "texts": {"en": "The whole team goes", "de": "Die ganze Mannschaft fährt hin"}, "outcomes": [
+          {"texts": {"en": "The ward has never been that loud. The head nurse asks for quiet and then for an autograph.", "de": "So laut war es auf der Station noch nie. Die Oberschwester bittet um Ruhe und dann um ein Autogramm."}, "effects": {"teamMotivation": 3, "teamFreshness": -2, "fanMood": 2}} ] },
+        { "texts": {"en": "Training comes first", "de": "Training geht vor"}, "outcomes": [
+          {"texts": {"en": "A signed shirt is sent by post. {player} says nothing, but you notice it.", "de": "Ein signiertes Trikot geht per Post raus. {player} sagt nichts, aber du merkst es ihm an."}, "effects": {"motivation": -5, "discipline": 1}} ] }
+      ]
+    },
+    {
+      "id": "captain_dispute",
+      "title": {"en": "Argument at training", "de": "Streit im Training"},
+      "texts": {"en": "{player} and a team-mate have clashed at training. It was about a tackle, then about their mothers.", "de": "{player} ist im Training mit einem Mitspieler aneinandergeraten. Erst ging es um eine Grätsche, dann um die Mütter."},
+      "choices": [
+        { "texts": {"en": "Both have to apologise", "de": "Beide entschuldigen sich"}, "outcomes": [
+          {"texts": {"en": "They shake hands. Very long and very hard.", "de": "Sie geben sich die Hand. Sehr lange und sehr fest."}, "effects": {"motivation": 1, "discipline": 2}},
+          {"texts": {"en": "They hug and find out that their mothers know each other.", "de": "Sie umarmen sich und stellen fest, dass ihre Mütter sich kennen."}, "effects": {"motivation": 5, "teamMotivation": 2}} ] },
+        { "texts": {"en": "Send {player} to the changing room", "de": "{player} in die Kabine schicken"}, "outcomes": [
+          {"texts": {"en": "There is peace on the pitch. In the changing room a bin has broken.", "de": "Auf dem Platz ist Ruhe. In der Kabine ist ein Mülleimer kaputt."}, "effects": {"motivation": -5, "discipline": 3}} ] },
+        { "texts": {"en": "Let them fight it out", "de": "Ausfechten lassen"}, "outcomes": [
+          {"texts": {"en": "Nobody has ever run as much as in the last half hour. Some fire is good for the team.", "de": "So viel gelaufen wie in der letzten halben Stunde wurde noch nie. Etwas Feuer tut der Mannschaft gut."}, "effects": {"teamMotivation": 3, "teamFreshness": -2, "discipline": -3}},
+          {"texts": {"en": "{player} twists his foot in the scuffle.", "de": "{player} verdreht sich im Gerangel den Fuß."}, "effects": {"injuryDays": [4, 9], "discipline": -4}} ] }
+      ]
+    },
+    {
+      "id": "tv_documentary",
+      "title": {"en": "Cameras in the changing room", "de": "Kameras in der Kabine"},
+      "texts": {"en": "A television crew wants to make a documentary about {club}. The cameras would be there everywhere, even in the shower. \"Only from above\", they say.", "de": "Ein Fernsehteam will eine Doku über {club} drehen. Die Kameras wären überall dabei, auch in der Dusche. „Nur von oben“, sagen sie."},
+      "choices": [
+        { "texts": {"en": "Accept", "de": "Zusagen"}, "outcomes": [
+          {"texts": {"en": "The documentary is a success. The star is the groundsman.", "de": "Die Doku wird ein Erfolg. Der Star ist der Platzwart."}, "effects": {"money": 150000, "fanMood": 2, "teamFreshness": -2}},
+          {"texts": {"en": "In episode three your lineup can be read on the board. The opponents say thank you.", "de": "In Folge drei kann man an der Tafel deine Aufstellung lesen. Die Gegner bedanken sich."}, "effects": {"money": 150000, "teamMotivation": -3}} ] },
+        { "texts": {"en": "Only outside", "de": "Nur draußen"}, "outcomes": [
+          {"texts": {"en": "They film three hours of training and a dog. The dog gets more letters.", "de": "Sie filmen drei Stunden Training und einen Hund. Der Hund bekommt mehr Post."}, "effects": {"money": 50000, "fanMood": 1}} ] },
+        { "texts": {"en": "Decline", "de": "Ablehnen"}, "outcomes": [
+          {"texts": {"en": "The changing room stays private. The team thanks you with cake.", "de": "Die Kabine bleibt privat. Die Mannschaft bedankt sich mit Kuchen."}, "effects": {"teamMotivation": 2}} ] }
+      ]
+    },
+    {
+      "id": "lost_match_ball",
+      "title": {"en": "Neighbour versus club", "de": "Nachbar gegen Verein"},
+      "texts": {"en": "The neighbour of the training ground has collected 63 balls in his garden. He wants compensation for his roses, otherwise he keeps them.", "de": "Der Nachbar des Trainingsplatzes hat 63 Bälle in seinem Garten gesammelt. Er will Schadenersatz für seine Rosen, sonst behält er sie."},
+      "choices": [
+        { "texts": {"en": "Pay for the roses", "de": "Rosen bezahlen"}, "outcomes": [
+          {"texts": {"en": "You get all the balls back. One of them is from 1974.", "de": "Ihr bekommt alle Bälle zurück. Einer ist von 1974."}, "effects": {"money": -8000}} ] },
+        { "texts": {"en": "Give him a season ticket", "de": "Ihm eine Dauerkarte schenken"}, "outcomes": [
+          {"texts": {"en": "He is now your loudest fan. The roses also wear your colours.", "de": "Er ist jetzt euer lautester Fan. Auch die Rosen tragen eure Farben."}, "effects": {"fanMood": 1}},
+          {"texts": {"en": "He sells the ticket and buys a higher fence. From now on no ball comes back.", "de": "Er verkauft die Karte und kauft davon einen höheren Zaun. Ab jetzt kommt kein Ball mehr zurück."}, "effects": {"money": -6000}} ] },
+        { "texts": {"en": "Fetch the balls at night", "de": "Bälle nachts holen"}, "outcomes": [
+          {"texts": {"en": "Mission successful. Your assistant coach is still in the rose bush.", "de": "Einsatz erfolgreich. Dein Co-Trainer hängt noch im Rosenbusch."}, "effects": {"teamMotivation": 2}},
+          {"texts": {"en": "The neighbour has a dog. The newspaper has a photo.", "de": "Der Nachbar hat einen Hund. Die Zeitung hat ein Foto."}, "effects": {"boardTrust": -2, "teamMotivation": 1}} ] }
+      ]
+    },
+    {
+      "id": "vegan_week",
+      "title": {"en": "Only vegetables", "de": "Nur noch Gemüse"},
+      "texts": {"en": "The new cook wants to serve only vegetables for a week. The team has formed an emergency committee.", "de": "Der neue Koch will eine Woche lang nur Gemüse servieren. Die Mannschaft hat einen Krisenstab gebildet."},
+      "choices": [
+        { "texts": {"en": "Support the cook", "de": "Den Koch unterstützen"}, "outcomes": [
+          {"texts": {"en": "After three days everybody feels lighter. After five days the snack bar next door reports record sales.", "de": "Nach drei Tagen fühlen sich alle leichter. Nach fünf Tagen meldet die Imbissbude nebenan Rekordumsatz."}, "effects": {"teamFreshness": 3, "teamMotivation": -2}} ] },
+        { "texts": {"en": "Half and half", "de": "Halb und halb"}, "outcomes": [
+          {"texts": {"en": "The compromise is called schnitzel with peas. Everybody can live with it.", "de": "Der Kompromiss heißt Schnitzel mit Erbsen. Damit können alle leben."}, "effects": {"teamFreshness": 1}} ] },
+        { "texts": {"en": "Bring back the schnitzel", "de": "Schnitzel zurückholen"}, "outcomes": [
+          {"texts": {"en": "The changing room sings. The cook looks for his knife, only for the onions, he says.", "de": "Die Kabine singt. Der Koch sucht sein Messer, nur für die Zwiebeln, sagt er."}, "effects": {"teamMotivation": 3, "teamFreshness": -2}} ] }
+      ]
+    },
+    {
+      "id": "homesick",
+      "condition": {"foreign": true},
+      "title": {"en": "Homesick", "de": "Heimweh"},
+      "texts": {"en": "{player} has been sitting alone in the canteen for days. He misses his family at home.", "de": "{player} sitzt seit Tagen allein in der Kantine. Ihm fehlt seine Familie in der Heimat."},
+      "choices": [
+        { "texts": {"en": "Three days off", "de": "Drei Tage freigeben"}, "outcomes": [
+          {"texts": {"en": "He comes back with a full suitcase and a big smile. The suitcase contains sausage.", "de": "Er kommt mit vollem Koffer und breitem Lächeln zurück. Im Koffer ist Wurst."}, "effects": {"motivation": 10, "condition": -3}} ] },
+        { "texts": {"en": "Fly in the family", "de": "Familie einfliegen"}, "outcomes": [
+          {"texts": {"en": "His grandmother is now sitting in the stand and gives you tips. They are not bad.", "de": "Seine Oma sitzt jetzt auf der Tribüne und gibt dir Tipps. Sie sind nicht schlecht."}, "effects": {"money": -12000, "motivation": 12}} ] },
+        { "texts": {"en": "Have a talk", "de": "Mit ihm reden"}, "outcomes": [
+          {"texts": {"en": "It does him good that somebody listens. You both miss the evening meal.", "de": "Es tut ihm gut, dass jemand zuhört. Ihr verpasst beide das Abendessen."}, "effects": {"motivation": 5}},
+          {"texts": {"en": "He does not want to talk. You sit there for an hour and are silent together.", "de": "Er will nicht reden. Ihr sitzt eine Stunde da und schweigt zusammen."}, "effects": {"motivation": 1}} ] }
+      ]
+    },
+    {
+      "id": "sponsor_car",
+      "condition": {"minAge": 18},
+      "title": {"en": "Test drive", "de": "Probefahrt"},
+      "texts": {"en": "{player} has driven the sponsor's new car into the club pond. The indicator was on, he stresses.", "de": "{player} hat das neue Auto des Sponsors in den Vereinsteich gefahren. Er betont, dass er geblinkt hat."},
+      "choices": [
+        { "texts": {"en": "He pays for it", "de": "Er zahlt"}, "outcomes": [
+          {"texts": {"en": "He pays. The carp have moved in and do not want to leave.", "de": "Er zahlt. Die Karpfen sind eingezogen und wollen nicht mehr raus."}, "effects": {"fine": 3, "motivation": -6, "discipline": 2}} ] },
+        { "texts": {"en": "The club pays", "de": "Der Verein zahlt"}, "outcomes": [
+          {"texts": {"en": "The sponsor is calmed down. The board is not.", "de": "Der Sponsor ist beruhigt. Der Vorstand nicht."}, "effects": {"money": -45000, "motivation": 4, "boardTrust": -2}} ] },
+        { "texts": {"en": "Sell it as advertising", "de": "Als Werbung verkaufen"}, "outcomes": [
+          {"texts": {"en": "\"Even tight under water\": the advert runs on three channels.", "de": "„Auch unter Wasser dicht“: Der Spot läuft auf drei Sendern."}, "effects": {"money": 40000, "motivation": 4}},
+          {"weight": 1.3, "texts": {"en": "The sponsor does not find it funny. The car was not tight either.", "de": "Der Sponsor findet das nicht lustig. Dicht war das Auto auch nicht."}, "effects": {"money": -50000, "boardTrust": -1}} ] }
+      ]
+    },
+    {
+      "id": "fan_protest",
+      "title": {"en": "Protest of the fans", "de": "Protest der Fans"},
+      "texts": {"en": "The ultras find the tickets too expensive. They threaten to stay silent for a whole half.", "de": "Die Ultras finden die Karten zu teuer. Sie drohen, eine ganze Halbzeit lang zu schweigen."},
+      "choices": [
+        { "texts": {"en": "Give out cheap tickets", "de": "Billige Karten ausgeben"}, "outcomes": [
+          {"texts": {"en": "The terrace sings again. The treasurer hums along sadly.", "de": "Die Kurve singt wieder. Der Schatzmeister summt traurig mit."}, "effects": {"money": -60000, "fanMood": 5}} ] },
+        { "texts": {"en": "Invite them for a talk", "de": "Zum Gespräch einladen"}, "outcomes": [
+          {"texts": {"en": "You agree on free transport to one away match. Afterwards they sing for you in the corridor.", "de": "Ihr einigt euch auf freie Fahrt zu einem Auswärtsspiel. Danach singen sie für dich auf dem Flur."}, "effects": {"money": -20000, "fanMood": 3}},
+          {"texts": {"en": "After three hours you know all the songs, but nothing has been solved.", "de": "Nach drei Stunden kennst du alle Lieder, aber gelöst ist nichts."}, "effects": {"fanMood": -1}} ] },
+        { "texts": {"en": "Stay firm", "de": "Hart bleiben"}, "outcomes": [
+          {"texts": {"en": "It is so quiet that for the first time everybody hears what you shout onto the pitch.", "de": "Es ist so still, dass zum ersten Mal alle hören, was du aufs Feld rufst."}, "effects": {"fanMood": -5, "boardTrust": 2}} ] }
+      ]
+    },
+    {
+      "id": "fortune_teller",
+      "title": {"en": "Look into the crystal ball", "de": "Blick in die Glaskugel"},
+      "texts": {"en": "{player} has been to a fortune teller. She says he should not touch a ball on Tuesday.", "de": "{player} war bei einer Wahrsagerin. Sie sagt, er solle am Dienstag keinen Ball berühren."},
+      "choices": [
+        { "texts": {"en": "Give him Tuesday off", "de": "Dienstag freigeben"}, "outcomes": [
+          {"texts": {"en": "Nothing happens on Tuesday. On Wednesday he says that this is the proof.", "de": "Am Dienstag passiert nichts. Am Mittwoch sagt er, das sei der Beweis."}, "effects": {"motivation": 5, "condition": -2, "discipline": -2}} ] },
+        { "texts": {"en": "He has to train", "de": "Er muss trainieren"}, "outcomes": [
+          {"weight": 3, "texts": {"en": "He trains well and forgets the prophecy. On the way home he steps on a rubber duck.", "de": "Er trainiert gut und vergisst die Prophezeiung. Auf dem Heimweg tritt er auf eine Quietscheente."}, "effects": {"motivation": -1, "condition": 1, "discipline": 2}},
+          {"texts": {"en": "A ball hits him on the nose. The fortune teller sends her price list.", "de": "Ein Ball trifft ihn auf der Nase. Die Wahrsagerin schickt ihre Preisliste."}, "effects": {"injuryDays": [2, 5]}} ] },
+        { "texts": {"en": "Ask for the next result", "de": "Nach dem nächsten Ergebnis fragen"}, "outcomes": [
+          {"texts": {"en": "She says: \"It depends on the goals.\" You pay 80 euros for it.", "de": "Sie sagt: „Das hängt von den Toren ab.“ Dafür zahlst du 80 Euro."}, "effects": {"motivation": 3}} ] }
+      ]
+    },
+    {
+      "id": "new_haircut",
+      "title": {"en": "A bold haircut", "de": "Mutige Frisur"},
+      "texts": {"en": "{player} has had the club crest shaved into the back of his head. It is upside down.", "de": "{player} hat sich das Vereinswappen in den Hinterkopf rasieren lassen. Es steht auf dem Kopf."},
+      "choices": [
+        { "texts": {"en": "Praise him", "de": "Ihn loben"}, "outcomes": [
+          {"texts": {"en": "He is proud. The fans now copy it, also upside down.", "de": "Er ist stolz. Die Fans machen es jetzt nach, ebenfalls verkehrt herum."}, "effects": {"motivation": 6, "fanMood": 2}} ] },
+        { "texts": {"en": "Send him to the barber", "de": "Zum Friseur schicken"}, "outcomes": [
+          {"texts": {"en": "Now he is bald and says he runs faster that way.", "de": "Jetzt hat er eine Glatze und sagt, er laufe so schneller."}, "effects": {"motivation": -4, "discipline": 2}} ] },
+        { "texts": {"en": "Have him do a handstand for the photo", "de": "Fürs Foto Handstand machen lassen"}, "outcomes": [
+          {"weight": 3, "texts": {"en": "The picture goes around the world. The crest is the right way round.", "de": "Das Bild geht um die Welt. Das Wappen steht richtig."}, "effects": {"motivation": 4, "fanMood": 3}},
+          {"texts": {"en": "The handstand lasts two seconds, the sprain two weeks.", "de": "Der Handstand dauert zwei Sekunden, die Zerrung zwei Wochen."}, "effects": {"injuryDays": [8, 14]}} ] }
+      ]
+    },
+    {
+      "id": "young_exam",
+      "condition": {"maxAge": 19},
+      "title": {"en": "Exam or training camp", "de": "Prüfung oder Training"},
+      "texts": {"en": "{player} has an important school exam and asks for a week off to study.", "de": "{player} hat eine wichtige Schulprüfung und bittet um eine Woche frei zum Lernen."},
+      "choices": [
+        { "texts": {"en": "School comes first", "de": "Schule geht vor"}, "outcomes": [
+          {"weight": 2, "texts": {"en": "He passes. His mother writes to you that you are a good person.", "de": "Er besteht. Seine Mutter schreibt dir, dass du ein guter Mensch bist."}, "effects": {"motivation": 9, "condition": -4, "boardTrust": 1}},
+          {"texts": {"en": "He fails in maths. He had counted on extra time.", "de": "Er fällt in Mathe durch. Er hatte mit der Nachspielzeit gerechnet."}, "effects": {"motivation": 1, "condition": -4}} ] },
+        { "texts": {"en": "Half days", "de": "Halbe Tage"}, "outcomes": [
+          {"texts": {"en": "Mornings books, afternoons balls. He is tired but satisfied.", "de": "Vormittags Bücher, nachmittags Bälle. Er ist müde, aber zufrieden."}, "effects": {"motivation": 4, "freshness": -4}} ] },
+        { "texts": {"en": "Football comes first", "de": "Fußball geht vor"}, "outcomes": [
+          {"texts": {"en": "He trains and thinks about fractions. His mother calls you. For a long time.", "de": "Er trainiert und denkt an Bruchrechnen. Seine Mutter ruft dich an. Lange."}, "effects": {"motivation": -7, "condition": 1}} ] }
+      ]
+    },
+    {
+      "id": "stolen_mascot",
+      "title": {"en": "The mascot is gone", "de": "Das Maskottchen ist weg"},
+      "texts": {"en": "Somebody has stolen the mascot's costume. The rival has published a photo: it is sitting in their bar.", "de": "Jemand hat das Kostüm des Maskottchens gestohlen. Der Rivale zeigt ein Foto: Es sitzt bei ihnen an der Theke."},
+      "choices": [
+        { "texts": {"en": "Pay the ransom: a crate of beer", "de": "Lösegeld zahlen: ein Kasten Bier"}, "outcomes": [
+          {"texts": {"en": "The costume comes back washed. That had never happened before.", "de": "Das Kostüm kommt gewaschen zurück. Das gab es noch nie."}, "effects": {"money": -500, "fanMood": 1}} ] },
+        { "texts": {"en": "Report it to the police", "de": "Anzeige erstatten"}, "outcomes": [
+          {"texts": {"en": "The police ask for a description. \"Large, furry, always in a good mood.\"", "de": "Die Polizei bittet um eine Beschreibung. „Groß, Fell, immer gut gelaunt.“"}, "effects": {"fanMood": -1}} ] },
+        { "texts": {"en": "Kidnap their mascot", "de": "Ihr Maskottchen entführen"}, "outcomes": [
+          {"weight": 1.5, "texts": {"en": "Exchange at midnight at the motorway services. The fans celebrate you.", "de": "Austausch um Mitternacht an der Raststätte. Die Fans feiern dich."}, "effects": {"fanMood": 4, "boardTrust": -1}},
+          {"texts": {"en": "It was the wrong costume. There was still somebody in it.", "de": "Es war das falsche Kostüm. Es steckte noch jemand drin."}, "effects": {"money": -10000, "boardTrust": -3, "fanMood": 1}} ] }
+      ]
+    },
+    {
+      "id": "speed_camera",
+      "condition": {"minAge": 18},
+      "title": {"en": "Caught by the camera", "de": "Geblitzt"},
+      "texts": {"en": "{player} was caught by a speed camera on the way to training: 94 in a 30 zone. He did not want to be late.", "de": "{player} wurde auf dem Weg zum Training geblitzt: 94 in der Dreißigerzone. Er wollte nicht zu spät kommen."},
+      "choices": [
+        { "texts": {"en": "Fine", "de": "Geldstrafe"}, "outcomes": [
+          {"texts": {"en": "He pays twice, at the town hall and with you. The photo is good, though.", "de": "Er zahlt doppelt, beim Amt und bei dir. Das Foto ist aber gut geworden."}, "effects": {"fine": 1.5, "motivation": -4, "discipline": 3}} ] },
+        { "texts": {"en": "He has to come by bike", "de": "Er kommt jetzt mit dem Rad"}, "outcomes": [
+          {"texts": {"en": "For four weeks he cycles. His legs are grateful, his hairstyle is not.", "de": "Vier Wochen lang fährt er Rad. Die Beine danken es ihm, die Frisur nicht."}, "effects": {"condition": 3, "motivation": -2, "discipline": 2}} ] },
+        { "texts": {"en": "At least he was on time", "de": "Immerhin war er pünktlich"}, "outcomes": [
+          {"texts": {"en": "The next day three others are on time in the same way.", "de": "Am nächsten Tag sind drei andere auf dieselbe Art pünktlich."}, "effects": {"motivation": 2, "discipline": -4, "boardTrust": -1}} ] }
+      ]
+    },
+    {
+      "id": "grass_pigs",
+      "condition": {"months": [9, 10, 11, 12, 1, 2, 3]},
+      "title": {"en": "Visitors on the pitch", "de": "Besuch auf dem Rasen"},
+      "texts": {"en": "Wild boars have been on the pitch overnight. The groundsman is crying, the boars are full.", "de": "Über Nacht waren Wildschweine auf dem Rasen. Der Platzwart weint, die Schweine sind satt."},
+      "choices": [
+        { "texts": {"en": "Lay new turf", "de": "Neuen Rasen legen"}, "outcomes": [
+          {"texts": {"en": "The pitch is like a carpet. The groundsman now sleeps in the centre circle.", "de": "Der Platz ist wie ein Teppich. Der Platzwart schläft jetzt im Mittelkreis."}, "effects": {"money": -70000}} ] },
+        { "texts": {"en": "Everybody helps with repairs", "de": "Alle flicken mit"}, "outcomes": [
+          {"texts": {"en": "The team spends an afternoon with spades. Some have found their true talent.", "de": "Die Mannschaft verbringt einen Nachmittag mit Spaten. Einige haben ihr wahres Talent gefunden."}, "effects": {"teamMotivation": 2, "teamFreshness": -3, "pitch": 6}} ] },
+        { "texts": {"en": "Leave it like that", "de": "So lassen"}, "outcomes": [
+          {"texts": {"en": "The ball now does things that no coach can teach.", "de": "Der Ball macht jetzt Dinge, die kein Trainer beibringen kann."}, "effects": {"pitch": 20, "fanMood": -1}} ] }
+      ]
+    },
+    {
+      "id": "transfer_rumour",
+      "title": {"en": "Rumour in the newspaper", "de": "Gerücht in der Zeitung"},
+      "texts": {"en": "The newspaper says {player} wants to leave. The source is \"a person who was standing nearby\".", "de": "Die Zeitung schreibt, {player} wolle weg. Die Quelle ist „eine Person, die in der Nähe stand“."},
+      "choices": [
+        { "texts": {"en": "Deny it at once", "de": "Sofort dementieren"}, "outcomes": [
+          {"texts": {"en": "You say he stays. The newspaper writes: \"Strangely quick denial\".", "de": "Du sagst, er bleibt. Die Zeitung schreibt: „Auffällig schnelles Dementi“."}, "effects": {"motivation": 5, "fanMood": 1}} ] },
+        { "texts": {"en": "Ask {player}", "de": "{player} fragen"}, "outcomes": [
+          {"texts": {"en": "He knows nothing about it, but asks which club it is supposed to be.", "de": "Er weiß von nichts, fragt aber, welcher Verein es denn sein soll."}, "effects": {"motivation": 3}},
+          {"texts": {"en": "He admits that he was the person standing nearby.", "de": "Er gibt zu, dass er die Person war, die in der Nähe stand."}, "effects": {"motivation": -2, "discipline": 1}} ] },
+        { "texts": {"en": "No comment", "de": "Kein Kommentar"}, "outcomes": [
+          {"texts": {"en": "From \"no comment\" the newspaper makes a double page. The fans are worried.", "de": "Aus „kein Kommentar“ macht die Zeitung eine Doppelseite. Die Fans sind besorgt."}, "effects": {"motivation": -4, "fanMood": -2}} ] }
+      ]
+    },
+    {
+      "id": "ghost_hotel",
+      "title": {"en": "The haunted hotel", "de": "Das Spukhotel"},
+      "texts": {"en": "The team does not want to stay in the hotel booked for the away trip any more. {player} says it is haunted.", "de": "Die Mannschaft will nicht mehr in das gebuchte Hotel für die Auswärtsfahrt. {player} sagt, dort spukt es."},
+      "choices": [
+        { "texts": {"en": "Book a better hotel", "de": "Ein besseres Hotel buchen"}, "outcomes": [
+          {"texts": {"en": "Four stars, no ghosts. The minibar is haunted, however, it is empty.", "de": "Vier Sterne, keine Geister. Nur in der Minibar spukt es, sie ist leer."}, "effects": {"money": -18000, "teamMotivation": 3}} ] },
+        { "texts": {"en": "Stay there", "de": "Dort bleiben"}, "outcomes": [
+          {"weight": 2, "texts": {"en": "The ghost turns out to be the kit man looking for the toilet.", "de": "Der Geist stellt sich als Zeugwart heraus, der die Toilette sucht."}, "effects": {"teamMotivation": 2}},
+          {"texts": {"en": "Nobody sleeps. In the morning there are eleven men in one room.", "de": "Keiner schläft. Am Morgen liegen elf Mann in einem Zimmer."}, "effects": {"teamFreshness": -5}} ] },
+        { "texts": {"en": "Put {player} in the haunted room", "de": "{player} ins Spukzimmer legen"}, "outcomes": [
+          {"texts": {"en": "He sleeps marvellously. The ghost complains about the snoring.", "de": "Er schläft hervorragend. Der Geist beschwert sich über das Schnarchen."}, "effects": {"motivation": 2, "teamMotivation": 2, "freshness": 2}} ] }
+      ]
+    },
+    {
+      "id": "charity_match",
+      "title": {"en": "Match for a good cause", "de": "Spiel für den guten Zweck"},
+      "texts": {"en": "The local children's hospice asks for a charity match. The team has already had a tough few weeks.", "de": "Das Kinderhospiz am Ort bittet um ein Benefizspiel. Die Mannschaft hat schon anstrengende Wochen hinter sich."},
+      "choices": [
+        { "texts": {"en": "Of course we play", "de": "Natürlich spielen wir"}, "outcomes": [
+          {"texts": {"en": "The stadium is full, and nobody counts the goals. The team is tired and happy.", "de": "Das Stadion ist voll, und keiner zählt die Tore. Die Mannschaft ist müde und glücklich."}, "effects": {"teamMotivation": 3, "teamFreshness": -5, "fanMood": 3, "boardTrust": 1}} ] },
+        { "texts": {"en": "Send the second row", "de": "Die zweite Reihe schickt ihr hin"}, "outcomes": [
+          {"texts": {"en": "The substitutes play as if it were a final. A nice day.", "de": "Die Ersatzspieler spielen, als wäre es ein Finale. Ein schöner Tag."}, "effects": {"teamMotivation": 1, "teamFreshness": -1, "fanMood": 1}} ] },
+        { "texts": {"en": "Donate instead", "de": "Stattdessen spenden"}, "outcomes": [
+          {"texts": {"en": "The hospice says thank you with a painted picture. It now hangs in your office.", "de": "Das Hospiz bedankt sich mit einem gemalten Bild. Es hängt jetzt in deinem Büro."}, "effects": {"money": -40000, "fanMood": 1}} ] }
+      ]
+    },
+    {
+      "id": "podcast",
+      "title": {"en": "The podcast", "de": "Der Podcast"},
+      "texts": {"en": "{player} has started a podcast. In the first episode he explains for 90 minutes why he is criticised unfairly.", "de": "{player} hat einen Podcast gestartet. In der ersten Folge erklärt er 90 Minuten lang, warum er zu Unrecht kritisiert wird."},
+      "choices": [
+        { "texts": {"en": "Be his guest", "de": "Zu Gast sein"}, "outcomes": [
+          {"weight": 1.5, "texts": {"en": "You are funny, honest and 40 minutes too long. The fans love it.", "de": "Du bist witzig, ehrlich und 40 Minuten zu lang. Die Fans lieben es."}, "effects": {"motivation": 6, "fanMood": 3}},
+          {"texts": {"en": "The microphone was already on when you talked about the president.", "de": "Das Mikrofon lief schon, als du über den Präsidenten geredet hast."}, "effects": {"motivation": 3, "fanMood": 1, "boardTrust": -4}} ] },
+        { "texts": {"en": "Forbid it", "de": "Verbieten"}, "outcomes": [
+          {"texts": {"en": "The last episode is called \"I am not allowed to say anything\" and lasts two hours.", "de": "Die letzte Folge heißt „Ich darf nichts sagen“ und dauert zwei Stunden."}, "effects": {"motivation": -6, "discipline": 2}} ] },
+        { "texts": {"en": "Let him do it", "de": "Ihn machen lassen"}, "outcomes": [
+          {"texts": {"en": "He has 14 listeners. One of them is you.", "de": "Er hat 14 Hörer. Einer davon bist du."}, "effects": {"motivation": 3}} ] }
+      ]
+    },
+    {
+      "id": "ice_bath",
+      "title": {"en": "The ice bath", "de": "Das Eisbad"},
+      "texts": {"en": "The fitness coach has bought an ice bath. Two degrees. The team is standing around it and looking at {player}.", "de": "Der Fitnesstrainer hat ein Eisbad gekauft. Zwei Grad. Die Mannschaft steht drum herum und schaut {player} an."},
+      "choices": [
+        { "texts": {"en": "You go in first", "de": "Du gehst zuerst rein"}, "outcomes": [
+          {"weight": 1.5, "texts": {"en": "You last four minutes. After that nobody dares to say no.", "de": "Du hältst vier Minuten durch. Danach traut sich keiner mehr, Nein zu sagen."}, "effects": {"teamMotivation": 3, "teamFreshness": 4}},
+          {"texts": {"en": "You last four seconds. The scream can be heard as far as the car park.", "de": "Du hältst vier Sekunden durch. Der Schrei ist bis zum Parkplatz zu hören."}, "effects": {"teamMotivation": 4}} ] },
+        { "texts": {"en": "{player} goes first", "de": "{player} geht zuerst"}, "outcomes": [
+          {"weight": 2, "texts": {"en": "He comes out blue and refreshed. The team applauds.", "de": "Er kommt blau und erfrischt heraus. Die Mannschaft klatscht."}, "effects": {"freshness": 8, "motivation": 2}},
+          {"texts": {"en": "He catches a cold, quite a proper one.", "de": "Er holt sich eine Erkältung, und zwar eine ordentliche."}, "effects": {"injuryDays": [3, 6]}} ] },
+        { "texts": {"en": "Use it for drinks", "de": "Für Getränke benutzen"}, "outcomes": [
+          {"texts": {"en": "Never before has the summer party been so well cooled.", "de": "So gut gekühlt war das Vereinsfest noch nie."}, "effects": {"teamMotivation": 2, "discipline": -1}} ] }
+      ]
+    },
+    {
+      "id": "father_agent",
+      "condition": {"maxAge": 22},
+      "title": {"en": "The father as an agent", "de": "Der Vater als Berater"},
+      "texts": {"en": "The father of {player} is standing in your office. He has brought statistics about his son since kindergarten.", "de": "Der Vater von {player} steht in deinem Büro. Er hat Statistiken über seinen Sohn dabei, seit dem Kindergarten."},
+      "choices": [
+        { "texts": {"en": "Listen to him", "de": "Ihm zuhören"}, "outcomes": [
+          {"texts": {"en": "At four years of age he had a pass rate of 91 percent. You are impressed.", "de": "Mit vier hatte er eine Passquote von 91 Prozent. Du bist beeindruckt."}, "effects": {"motivation": 6}} ] },
+        { "texts": {"en": "Throw him out", "de": "Ihn hinauswerfen"}, "outcomes": [
+          {"texts": {"en": "He goes and takes a seat in the stand. With a megaphone.", "de": "Er geht und setzt sich auf die Tribüne. Mit Megafon."}, "effects": {"motivation": -6, "discipline": 1}} ] },
+        { "texts": {"en": "Hire him as a scout", "de": "Ihn als Scout einstellen"}, "outcomes": [
+          {"texts": {"en": "He finds a great talent straight away: his younger son.", "de": "Er findet sofort ein Riesentalent: seinen jüngeren Sohn."}, "effects": {"money": -10000, "motivation": 5}},
+          {"texts": {"en": "His reports on opponents are excellent, 80 pages each.", "de": "Seine Berichte über die Gegner sind ausgezeichnet, je 80 Seiten."}, "effects": {"money": -10000, "motivation": 4, "teamMotivation": 1}} ] }
+      ]
+    },
+    {
+      "id": "power_cut",
+      "title": {"en": "No electricity", "de": "Stromausfall"},
+      "texts": {"en": "There is no electricity at the training ground. The showers are cold and the video analysis is cancelled.", "de": "Am Trainingsgelände ist der Strom weg. Die Duschen sind kalt, und die Videoanalyse fällt aus."},
+      "choices": [
+        { "texts": {"en": "Rent a generator", "de": "Ein Aggregat mieten"}, "outcomes": [
+          {"texts": {"en": "Everything works again. It is louder than your terrace, though.", "de": "Alles läuft wieder. Es ist allerdings lauter als eure Kurve."}, "effects": {"money": -9000}} ] },
+        { "texts": {"en": "Forest run and lake", "de": "Waldlauf und Badesee"}, "outcomes": [
+          {"texts": {"en": "Mud, laughter and cold water. The team wants a power cut every week now.", "de": "Matsch, Gelächter und kaltes Wasser. Die Mannschaft will jetzt jede Woche Stromausfall."}, "effects": {"teamMotivation": 4, "teamFreshness": -2}} ] },
+        { "texts": {"en": "Everybody has the day off", "de": "Alle bekommen frei"}, "outcomes": [
+          {"texts": {"en": "Everybody goes home. Only then does somebody find the switch.", "de": "Alle fahren nach Hause. Erst dann findet jemand den Schalter."}, "effects": {"teamFreshness": 4, "discipline": -1}} ] }
+      ]
+    },
+    {
+      "id": "bet_debts",
+      "condition": {"minAge": 18},
+      "title": {"en": "Card debts", "de": "Spielschulden"},
+      "texts": {"en": "{player} asks you for an advance. He owes his team-mates money from playing cards on the coach.", "de": "{player} bittet dich um einen Vorschuss. Er schuldet seinen Mitspielern Geld vom Kartenspielen im Bus."},
+      "choices": [
+        { "texts": {"en": "Forbid playing for money", "de": "Spielen um Geld verbieten"}, "outcomes": [
+          {"texts": {"en": "From now on they play for press-ups. {player} is getting broad shoulders.", "de": "Ab jetzt wird um Liegestütze gespielt. {player} bekommt breite Schultern."}, "effects": {"condition": 2, "teamMotivation": -1, "discipline": 4}} ] },
+        { "texts": {"en": "Give him the advance", "de": "Vorschuss geben"}, "outcomes": [
+          {"weight": 1.5, "texts": {"en": "He pays his debts and stops. This time really, he says.", "de": "Er zahlt seine Schulden und hört auf. Diesmal wirklich, sagt er."}, "effects": {"motivation": 5}},
+          {"texts": {"en": "On the next journey he wants to win it back. You can guess the rest.", "de": "Auf der nächsten Fahrt will er es zurückgewinnen. Den Rest kannst du dir denken."}, "effects": {"motivation": -3, "discipline": -4}} ] },
+        { "texts": {"en": "Join the game", "de": "Selbst mitspielen"}, "outcomes": [
+          {"texts": {"en": "You win everything and give it back. Since then nobody has touched a card.", "de": "Du gewinnst alles und gibst es zurück. Seitdem hat keiner mehr eine Karte angefasst."}, "effects": {"teamMotivation": 3, "discipline": 3}},
+          {"texts": {"en": "You owe the goalkeeper 40 euros now.", "de": "Du schuldest jetzt dem Torwart 40 Euro."}, "effects": {"teamMotivation": 3, "discipline": -3}} ] }
+      ]
+    },
+    {
+      "id": "new_song",
+      "title": {"en": "The club song", "de": "Die Vereinshymne"},
+      "texts": {"en": "The president has written a new club song. He sings it to you. All six verses.", "de": "Der Präsident hat eine neue Vereinshymne geschrieben. Er singt sie dir vor. Alle sechs Strophen."},
+      "choices": [
+        { "texts": {"en": "Praise it", "de": "Loben"}, "outcomes": [
+          {"texts": {"en": "It will be played before the next match. The fans arrive a little later from now on.", "de": "Sie wird vor dem nächsten Spiel gespielt. Die Fans kommen ab jetzt etwas später."}, "effects": {"boardTrust": 4, "fanMood": -3}} ] },
+        { "texts": {"en": "Be honest", "de": "Ehrlich sein"}, "outcomes": [
+          {"texts": {"en": "He is silent for a long time. Then he says that his wife had said the same.", "de": "Er schweigt lange. Dann sagt er, seine Frau habe dasselbe gesagt."}, "effects": {"boardTrust": 1}},
+          {"texts": {"en": "He sings it to you again, slower, so that you understand it.", "de": "Er singt sie dir noch mal vor, langsamer, damit du sie verstehst."}, "effects": {"boardTrust": -3}} ] },
+        { "texts": {"en": "Let the fans vote", "de": "Die Fans abstimmen lassen"}, "outcomes": [
+          {"texts": {"en": "97 percent want the old one. The president suspects the choir.", "de": "97 Prozent wollen die alte. Der Präsident verdächtigt den Chor."}, "effects": {"fanMood": 3, "boardTrust": -1}} ] }
+      ]
+    }
+  ]
+}

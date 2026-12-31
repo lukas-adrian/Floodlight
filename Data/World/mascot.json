@@ -1,0 +1,52 @@
+// The mascot in the menu bar. Made to be changed by hand.
+// place:   page of the menu, or Win, Draw, Loss after a match and Menu for the main menu
+// picture: file in Styles/<style>/Images/Mascot without .png. Every style and every league tier (Tier2, Tier3 ...) can have its own
+//          normal_winter.png is shown instead of normal.png from December to February, the same with every other name. It may be missing
+// hover:   picture while the mouse is on it, may be missing
+// tips:    what it says after a click, one after the other
+// A missing picture is replaced by "normal" of the same folder, so every folder needs that one. Without any there is no mascot.
+[
+  { "place": "MENU", "picture": "normal", "hover": "wave", "tips": [
+    { "en": "Nice to see you! The team is waiting.", "de": "Schön, dass du da bist! Die Mannschaft wartet schon." } ] },
+  { "place": "LINEUP", "picture": "normal", "hover": "wave", "tips": [
+    { "en": "A right click on a player opens talks, bonuses and set pieces.", "de": "Ein Rechtsklick auf einen Spieler öffnet Gespräche, Prämien und Standards." },
+    { "en": "Look at the freshness before you choose the team.", "de": "Schau auf die Frische, bevor du aufstellst." } ] },
+  { "place": "SQUAD", "picture": "notes", "tips": [
+    { "en": "A click on a column head sorts the list. The third click takes the sorting away.", "de": "Ein Klick auf den Spaltenkopf sortiert die Liste. Der dritte Klick hebt die Sortierung auf." },
+    { "en": "You do not need all the columns? Choose your own under Columns.", "de": "Du brauchst nicht alle Spalten? Unter Spalten wählst du deine eigenen." } ] },
+  { "place": "INJURED", "picture": "injured", "tips": [
+    { "en": "From five days on you can visit an injured player. He will be glad.", "de": "Ab fünf Tagen Verletzung kannst du einen Spieler besuchen. Er freut sich." } ] },
+  { "place": "TACTICS", "picture": "training", "tips": [
+    { "en": "Pressing and the offside trap work better if you train them.", "de": "Pressing und Abseitsfalle klappen besser, wenn du sie trainierst." } ] },
+  { "place": "TRAINING", "picture": "strict", "hover": "training", "tips": [
+    { "en": "Hard training costs freshness. Plan some rest before the match.", "de": "Hartes Training kostet Frische. Plane vor dem Spiel etwas Ruhe ein." } ] },
+  { "place": "STADIUM", "picture": "build", "hover": "build_happy", "tips": [
+    { "en": "Bigger stands only help if they get full.", "de": "Größere Tribünen helfen nur, wenn sie auch voll werden." } ] },
+  { "place": "GROUNDS", "picture": "build", "hover": "build_happy", "tips": [
+    { "en": "Every building costs upkeep. Do not build everything at once.", "de": "Jedes Gebäude kostet Unterhalt. Bau nicht alles auf einmal." } ] },
+  { "place": "FINANCE", "picture": "budget", "hover": "finance", "tips": [
+    { "en": "Talk with all sponsors before you sign. Every demand costs patience.", "de": "Sprich mit allen Sponsoren, bevor du unterschreibst. Jede Forderung kostet Geduld." },
+    { "en": "The last word of a sponsor is really the last one.", "de": "Das letzte Wort eines Sponsors ist wirklich das letzte." } ] },
+  { "place": "TRANSFERS", "picture": "transfers", "tips": [
+    { "en": "The star puts a player on your watchlist.", "de": "Mit dem Stern kommt ein Spieler auf deine Merkliste." },
+    { "en": "The transfer window is open in July, August and January.", "de": "Das Transferfenster ist im Juli, August und Januar offen." } ] },
+  { "place": "YOUTH", "picture": "youth", "tips": [
+    { "en": "Look at your own juniors before you buy somebody.", "de": "Schau dir erst den eigenen Nachwuchs an, bevor du jemanden kaufst." } ] },
+  { "place": "CAREER", "picture": "board", "tips": [
+    { "en": "A calm board forgives more. Keep an eye on its mood.", "de": "Ein ruhiger Vorstand verzeiht mehr. Behalte die Stimmung im Auge." } ] },
+  { "place": "CALENDAR", "picture": "calendar", "tips": [
+    { "en": "Appointments and training camps are in the calendar, too.", "de": "Termine und Trainingslager stehen auch im Kalender." } ] },
+  { "place": "STATISTICS", "picture": "press", "tips": [
+    { "en": "Under Trophies you find the titles of this game.", "de": "Unter Trophäen findest du die Titel aus diesem Spielstand." } ] },
+  { "place": "SAVELOAD", "picture": "normal", "hover": "wave", "tips": [
+    { "en": "The game has three autosaves. Your own saves stay as they are.", "de": "Das Spiel hat drei Autosaves. Deine eigenen Spielstände bleiben, wie sie sind." } ] },
+  { "place": "SETTINGS", "picture": "normal", "hover": "sad", "tips": [
+    { "en": "F11 changes between window and full screen.", "de": "Mit F11 wechselst du zwischen Fenster und Vollbild." },
+    { "en": "You can switch me off here. I would be a little sad.", "de": "Hier kannst du mich ausschalten. Ein bisschen traurig wäre ich schon." } ] },
+  { "place": "WIN", "picture": "cheer", "tips": [
+    { "en": "Won! Well deserved.", "de": "Gewonnen! Und verdient obendrein." } ] },
+  { "place": "DRAW", "picture": "normal", "tips": [
+    { "en": "A draw. We can live with it.", "de": "Unentschieden. Damit können wir leben." } ] },
+  { "place": "LOSS", "picture": "sad", "tips": [
+    { "en": "Lost. The next match is the most important one now.", "de": "Verloren. Jetzt zählt nur das nächste Spiel." } ] }
+]

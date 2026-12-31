@@ -1,0 +1,373 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             xmlns:views="clr-namespace:Floodlight.Views"
+             xmlns:converters="clr-namespace:Floodlight.Converters"
+             mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="720"
+             x:Class="Floodlight.Views.MatchSimulationView"
+             x:DataType="vm:MatchSimulationViewModel">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+        <ItemsPanelTemplate x:Key="TwoColumns">
+            <UniformGrid Columns="2" />
+        </ItemsPanelTemplate>
+        <DataTemplate x:Key="NoteRow" x:DataType="vm:MatchNoteRow">
+            <Grid ColumnDefinitions="*, Auto, 28" Margin="0,1,10,1">
+                <TextBlock Text="{Binding Name}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="3" Margin="3,0">
+                    <TextBlock Text="{Binding GoalsText}" FontSize="11" VerticalAlignment="Center" />
+                    <Border Width="7" Height="10" CornerRadius="1" Background="#F4C20D" BorderBrush="#7A5F00" BorderThickness="0.5" IsVisible="{Binding HasYellowCard}" />
+                </StackPanel>
+                <TextBlock Grid.Column="2" Text="{Binding NoteText}" FontSize="12" FontWeight="Bold" TextAlignment="Right" />
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <Style Selector="Border.Result.new">
+            <Setter Property="Background" Value="#FDE68A" />
+        </Style>
+        <!-- Ticker: goals are bold and coloured, cards have a symbol -->
+        <Style Selector="Border.Line">
+            <Setter Property="Padding" Value="8,2" />
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
+        <Style Selector="Border.Line TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="Border.Line.soft TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource StyleSoftText}" />
+        </Style>
+        <Style Selector="Border.Line.pause">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+        </Style>
+        <Style Selector="Border.Line.pause TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="TextAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.Line.goal TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleGood}" />
+        </Style>
+        <Style Selector="Border.Line.against TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleBad}" />
+        </Style>
+        <Style Selector="Button.Goal /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.Goal.shown">
+            <Style.Animations>
+                <Animation Duration="0:0:0.3" Easing="CubicEaseOut">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="ScaleTransform.ScaleX" Value="0.7" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="0.7" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="ScaleTransform.ScaleX" Value="1" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="1" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+    </UserControl.Styles>
+
+    <Panel>
+    <!-- Lineup screen for substitutions and positions, replaces the match while paused -->
+    <Panel IsVisible="{Binding IsPaused}">
+        <views:FormationView DataContext="{Binding TeamPanel}" />
+    </Panel>
+
+    <Viewbox IsVisible="{Binding !IsPaused}">
+        <Grid Width="1280" Height="720">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.65*" />
+                <ColumnDefinition Width="0.35*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ========== COLUMN 0: MAIN CONTENT ========== -->
+            <Grid Grid.Column="0" RowDefinitions="Auto, Auto, *">
+
+                <!-- Row 0: Scoreboard -->
+                <Border Classes="ManagementArea" Padding="16,10">
+                    <Grid ColumnDefinitions="*, Auto, *" RowDefinitions="Auto, Auto">
+                        <TextBlock Grid.Row="1" Grid.ColumnSpan="3" Text="{Binding HomeScorers}" ToolTip.Tip="{Binding HomeScorers}" Width="375" Height="32" HorizontalAlignment="Left"
+                                   FontSize="12" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" Background="Transparent" />
+                        <TextBlock Grid.Row="1" Grid.ColumnSpan="3" Text="{Binding AwayScorers}" ToolTip.Tip="{Binding AwayScorers}" Width="375" Height="32" HorizontalAlignment="Right"
+                                   FontSize="12" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" TextAlignment="Right" Background="Transparent" />
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <c:ClubCrest Team="{Binding HomeTeam}" Width="48" Height="48" />
+                            <c:ClubShirt Team="{Binding HomeTeam}" Width="48" Height="48" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="0" Text="{Binding HomeTeamName}" Background="Transparent" l:PlayerMenu.Club="{Binding HomeTeam}" Margin="116,0,0,0" TextWrapping="Wrap" MaxLines="2"
+                                   FontSize="21" FontWeight="Bold"
+                                   Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" />
+
+                        <StackPanel Grid.Column="1" Margin="30,0">
+                        <TextBlock Text="{Binding CompetitionText}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock Text="{Binding HomeScore}" FontSize="36" FontWeight="Black" Foreground="{DynamicResource StyleText}" />
+                            <TextBlock Text=" - " FontSize="36" FontWeight="Black" Foreground="{DynamicResource StyleSoftText}" Margin="10,0" />
+                            <TextBlock Text="{Binding AwayScore}" FontSize="36" FontWeight="Black" Foreground="{DynamicResource StyleText}" />
+                        </StackPanel>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="2" Text="{Binding AwayTeamName}" Background="Transparent" l:PlayerMenu.Club="{Binding AwayTeam}" Margin="0,0,116,0" TextAlignment="Right" TextWrapping="Wrap" MaxLines="2"
+                                   FontSize="21" FontWeight="Bold"
+                                   Foreground="{DynamicResource StyleText}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+                            <c:ClubShirt Team="{Binding AwayTeam}" IsAway="{Binding IsAwayShirt}" Width="48" Height="48" />
+                            <c:ClubCrest Team="{Binding AwayTeam}" Width="48" Height="48" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Row 1: Squads, small so that the ticker has room -->
+                <Grid Grid.Row="1" ColumnDefinitions="*, *">
+                    <Border Grid.Column="0" Classes="ManagementArea" Padding="12,6">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,2">
+                                <TextBlock Text="{l:Tr 'SQUAD'}" FontWeight="Bold" FontSize="12" />
+                                <TextBlock Text="{Binding HomeTactics.PlayStyle, Converter={x:Static l:EnumNameConverter.Instance}}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" />
+                            </StackPanel>
+                            <Border Background="{DynamicResource StylePanel}" CornerRadius="4" Padding="6,2" TextElement.Foreground="{DynamicResource StyleText}">
+                                <ItemsControl ItemsSource="{Binding HomeNotes}" ItemsPanel="{StaticResource TwoColumns}" ItemTemplate="{StaticResource NoteRow}" />
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Classes="ManagementArea" Padding="12,6">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,2">
+                                <TextBlock Text="{l:Tr 'SQUAD'}" FontWeight="Bold" FontSize="12" />
+                                <TextBlock Text="{Binding AwayTactics.PlayStyle, Converter={x:Static l:EnumNameConverter.Instance}}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" />
+                            </StackPanel>
+                            <Border Background="{DynamicResource StylePanel}" CornerRadius="4" Padding="6,2" TextElement.Foreground="{DynamicResource StyleText}">
+                                <ItemsControl ItemsSource="{Binding AwayNotes}" ItemsPanel="{StaticResource TwoColumns}" ItemTemplate="{StaticResource NoteRow}" />
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Row 2: Match Events -->
+                <Border Grid.Row="2" Classes="ManagementArea" Padding="10">
+                    <Grid RowDefinitions="Auto, *">
+                        <Grid ColumnDefinitions="Auto, *, Auto, Auto" Margin="0,0,0,6">
+                            <!-- The most important tactics without a break, the rest is behind the button for the team -->
+                            <Panel Grid.Column="2" Margin="0,0,16,0" IsVisible="{Binding IsSimulating}">
+                            <StackPanel Orientation="Horizontal" Spacing="8" DataContext="{Binding TeamPanel.MatchPanel}">
+                                <TextBlock Text="{l:Tr 'Tactics'}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" VerticalAlignment="Center" />
+                                <ComboBox ItemsSource="{Binding PlayStyles}" SelectedItem="{Binding SelectedPlayStyle}" DisplayMemberBinding="{ReflectionBinding Text}" Width="165"
+                                          ToolTip.Tip="{l:Tr 'Play style, counts from the next minute on'}" />
+                                <ComboBox ItemsSource="{Binding Commitments}" SelectedItem="{Binding SelectedCommitment}" DisplayMemberBinding="{ReflectionBinding Text}" Width="150"
+                                          ToolTip.Tip="{l:Tr 'Commitment, more of it costs strength'}" />
+                                <CheckBox Content="{l:Tr 'Pressing'}" IsChecked="{Binding IsPressing}" MinWidth="0" ToolTip.Tip="{Binding PressingText}" />
+                            </StackPanel>
+                            </Panel>
+                            <TextBlock Text="{l:Tr 'MATCH EVENTS'}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{Binding TextError}" FontSize="12" Foreground="{DynamicResource StyleBad}" Margin="10,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="3" ItemsSource="{Binding TickerDetails}" SelectedItem="{Binding SelectedDetail}" MinWidth="130"
+                                      ToolTip.Tip="{l:Tr 'How much text is shown'}" />
+                        </Grid>
+                        <!-- Light background, the text must be readable in front of the crowd -->
+                        <Border Grid.Row="1" Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Padding="4" ClipToBounds="True" TextElement.Foreground="{DynamicResource StyleText}">
+                        <ScrollViewer>
+                            <ItemsControl ItemsSource="{Binding MatchLog}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:MatchLogLine">
+                                        <Border Classes="Line" Classes.goal="{Binding IsOwnGoal}" Classes.against="{Binding IsGoalAgainst}" Classes.pause="{Binding IsBreak}" Classes.soft="{Binding IsSoft}">
+                                            <Grid ColumnDefinitions="Auto, *">
+                                                <Border Width="9" Height="13" CornerRadius="1" Margin="0,0,6,0" Background="#F4C20D" BorderBrush="#7A5F00" BorderThickness="0.5" IsVisible="{Binding IsYellow}" />
+                                                <Border Width="9" Height="13" CornerRadius="1" Margin="0,0,6,0" Background="#D32F2F" IsVisible="{Binding IsRed}" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Text}" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ========== COLUMN 1: SIDEBAR ========== -->
+            <Grid Grid.Column="1" RowDefinitions="*, Auto, Auto" Margin="8,0,0,0">
+
+                <!-- Top Section: Cycling Info -->
+                <Border Classes="ManagementArea" Padding="10,6">
+                    <DockPanel>
+                        <!-- Navigation Arrows -->
+                        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto, *, Auto" Margin="0,0,0,6">
+                            <Button Grid.Column="0" Content="◀" Width="30"
+                                    Command="{Binding PreviousInfoCommand}"
+                                    Background="Transparent" BorderThickness="1" />
+                            <TextBlock Grid.Column="1" Text="{Binding CurrentInfoTitle}"
+                                       FontWeight="Bold" FontSize="14"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Button Grid.Column="2" Content="▶" Width="30"
+                                    Command="{Binding NextInfoCommand}"
+                                    Background="Transparent" BorderThickness="1" />
+                        </Grid>
+
+                        <!-- Scrollable Content Area -->
+                        <!-- Light background, the text must be readable in front of the crowd -->
+                        <Border Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" VerticalAlignment="Top" Padding="6" TextElement.Foreground="{DynamicResource StyleText}">
+                        <ScrollViewer>
+                            <StackPanel>
+                                <!-- League Table View -->
+                                <StackPanel IsVisible="{Binding IsLeagueTableView}">
+                                    <Grid ColumnDefinitions="24, *, 30, 30, 30" Margin="4,0,4,5">
+                                        <TextBlock Grid.Column="1" Text="{l:Tr 'Team'}" FontWeight="Bold" FontSize="12" />
+                                        <TextBlock Text="{l:Tr 'P'}" FontWeight="Bold" FontSize="12" Grid.Column="2" />
+                                        <TextBlock Text="{l:Tr 'GD'}" FontWeight="Bold" FontSize="12" Grid.Column="3" />
+                                        <TextBlock Text="{l:Tr 'Pts'}" FontWeight="Bold" FontSize="12" Grid.Column="4" />
+                                    </Grid>
+                                    <ItemsControl ItemsSource="{Binding LeagueTable}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <!-- Own club and opponent are coloured -->
+                                                <Border Background="{Binding RowColor, Converter={StaticResource StringToColorConverter}}" BorderBrush="{DynamicResource StyleAccentText}" BorderThickness="{Binding Separator}" CornerRadius="3" Padding="4,1"
+                                                        l:PlayerMenu.Club="{Binding Team}" TextElement.Foreground="{Binding TextColor, Converter={StaticResource StringToColorConverter}}">
+                                                    <Grid ColumnDefinitions="24, *, 30, 30, 30">
+                                                        <TextBlock Text="{Binding Place}" FontSize="11" />
+                                                        <TextBlock Text="{Binding Team.Name}" FontSize="11" Grid.Column="1" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Text="{Binding Played}" FontSize="11" Grid.Column="2" />
+                                                        <TextBlock Text="{Binding GoalDifference}" FontSize="11" Grid.Column="3" />
+                                                        <TextBlock Text="{Binding Points}" FontSize="11" FontWeight="Bold" Grid.Column="4" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+
+                                <!-- Results View -->
+                                <StackPanel IsVisible="{Binding IsResultsView}">
+                                    <TextBlock Text="{l:Tr 'No other match at the same time.'}" FontSize="12" Margin="4" IsVisible="{Binding HasNoOtherResults}" />
+                                    <ItemsControl ItemsSource="{Binding OtherResults}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <!-- Yellow for some minutes after a goal -->
+                                                <Border Classes="Result" Classes.new="{Binding IsNew}" CornerRadius="3" Padding="4,2">
+                                                    <StackPanel>
+                                                        <Grid ColumnDefinitions="*, 44, *">
+                                                            <TextBlock Text="{Binding HomeTeamName}" l:PlayerMenu.Club="{Binding HomeTeam}" Background="Transparent" FontSize="11" TextTrimming="CharacterEllipsis" />
+                                                            <TextBlock Grid.Column="1" Text="{Binding ScoreText}" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" />
+                                                            <TextBlock Grid.Column="2" Text="{Binding AwayTeamName}" l:PlayerMenu.Club="{Binding AwayTeam}" Background="Transparent" FontSize="11" TextTrimming="CharacterEllipsis" TextAlignment="Right" />
+                                                        </Grid>
+                                                        <TextBlock Text="{Binding LastGoalText}" FontSize="10" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center"
+                                                                   IsVisible="{Binding LastGoalText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+
+                                <!-- Top Scorer View -->
+                                <StackPanel IsVisible="{Binding IsTopScorerView}">
+                                    <Grid ColumnDefinitions="*, *, 40" Margin="4,0,4,5">
+                                        <TextBlock Text="{l:Tr 'Player'}" FontWeight="Bold" FontSize="12" />
+                                        <TextBlock Text="{l:Tr 'Team'}" FontWeight="Bold" FontSize="12" Grid.Column="1" />
+                                        <TextBlock Text="{l:Tr 'Goals'}" FontWeight="Bold" FontSize="12" Grid.Column="2" />
+                                    </Grid>
+                                    <ItemsControl ItemsSource="{Binding TopScorers}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="{Binding RowColor, Converter={StaticResource StringToColorConverter}}" CornerRadius="3" Padding="4,2"
+                                                        l:PlayerMenu.Player="{Binding Player}" TextElement.Foreground="{Binding TextColor, Converter={StaticResource StringToColorConverter}}">
+                                                    <Grid ColumnDefinitions="*, *, 40">
+                                                        <TextBlock Text="{Binding Name}" FontSize="11" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Text="{Binding TeamName}" FontSize="11" Grid.Column="1" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Text="{Binding Goals}" FontSize="11" FontWeight="Bold" Grid.Column="2" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                        </Border>
+                    </DockPanel>
+                </Border>
+
+                <!-- Statistics -->
+                <Border Grid.Row="1" Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Margin="10,0" Padding="14,6" TextElement.Foreground="{DynamicResource StyleText}">
+                    <ItemsControl ItemsSource="{Binding Statistics}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:LiveStatRow">
+                                <StackPanel Margin="0,3">
+                                    <Grid ColumnDefinitions="60, *, 60">
+                                        <TextBlock Text="{Binding Home}" FontSize="14" FontWeight="Bold" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Away}" FontSize="14" FontWeight="Bold" TextAlignment="Right" />
+                                    </Grid>
+                                    <c:ShareBar Height="6" Margin="0,1,0,0" Share="{Binding Share}" HomeBrush="#1E8449" AwayBrush="#D97706" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+
+                <!-- Bottom Section: Current Minute + Speed Controls -->
+                <Border Grid.Row="2" Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Margin="10,8,10,10" Padding="14,8">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Grid>
+                            <Ellipse Width="54" Height="54" Stroke="{DynamicResource StyleText}" StrokeThickness="2" Fill="Transparent" />
+                            <TextBlock Text="{Binding CurrentMinute}" FontSize="21" FontWeight="Bold" Foreground="{DynamicResource StyleText}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                        <StackPanel Grid.Column="1" Margin="16,0" VerticalAlignment="Center">
+                            <TextBlock Text="{l:Tr 'GAME SPEED'}" FontSize="11" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+                            <Slider Minimum="1" Maximum="{Binding MaxSpeed}" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding SpeedLevel}" />
+                            <Panel>
+                                <TextBlock Text="{l:Tr 'slow'}" FontSize="11" Foreground="{DynamicResource StyleSoftText}" />
+                                <TextBlock Text="{l:Tr 'fast'}" FontSize="11" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Right" />
+                            </Panel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="6" VerticalAlignment="Center" IsVisible="{Binding IsSimulating}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Button Content="{Binding StopText}" Command="{Binding ToggleStopCommand}" ToolTip.Tip="{l:Tr 'Everything stands still, you still see the match'}" Width="76" HorizontalContentAlignment="Center"
+                                        Background="#1E8449" Foreground="White" FontWeight="Bold" CornerRadius="4" Padding="6,8" />
+                                <Button Content="{l:Tr 'TO THE TEAM'}" Command="{Binding PauseResumeCommand}" ToolTip.Tip="{l:Tr 'Stops the match for substitutions, tactics and talks'}" Width="112" HorizontalContentAlignment="Center"
+                                        Background="#B45309" Foreground="White" FontWeight="Bold" CornerRadius="4" Padding="6,8" />
+                            </StackPanel>
+                            <Button Content="{l:Tr 'Simulate the rest'}" Command="{Binding SkipToEndCommand}" IsVisible="{Binding IsStopped}" ToolTip.Tip="{l:Tr 'Plays the rest at once. The assistant coach substitutes.'}"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#6B7280" Foreground="White" CornerRadius="4" Padding="6,5" FontSize="12" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Goal, a click goes on -->
+            <Button Grid.ColumnSpan="2" Classes="Goal" Background="Transparent" Padding="0" HorizontalAlignment="Center" VerticalAlignment="Center" Command="{Binding ContinueAfterGoalCommand}" IsVisible="{Binding IsGoalVisible}">
+                <ContentControl Content="{Binding Goal}">
+                    <ContentControl.ContentTemplate>
+                        <DataTemplate x:DataType="vm:GoalBanner">
+                            <Border Classes="Goal shown" Width="700" Padding="30,20" CornerRadius="14" BorderBrush="White" BorderThickness="4" BoxShadow="0 8 40 0 #A0000000"
+                                    Background="{Binding Color, Converter={StaticResource StringToColorConverter}}"
+                                    TextElement.Foreground="{Binding TextColor, Converter={StaticResource StringToColorConverter}}">
+                                <StackPanel>
+                                    <TextBlock Text="{l:Tr 'GOAL!!!'}" FontSize="96" FontWeight="Black" HorizontalAlignment="Center" />
+                                    <StackPanel Orientation="Horizontal" Spacing="14" HorizontalAlignment="Center">
+                                        <c:ClubCrest Team="{Binding Team}" Width="52" Height="52" />
+                                        <TextBlock Text="{Binding Team.Name}" FontSize="30" FontWeight="Bold" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding Score}" FontSize="40" FontWeight="Black" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Scorer}" FontSize="22" Margin="0,8,0,0" TextAlignment="Center" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ContentControl.ContentTemplate>
+                </ContentControl>
+            </Button>
+        </Grid>
+    </Viewbox>
+    </Panel>
+</UserControl>

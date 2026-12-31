@@ -1,0 +1,128 @@
+// Buildings on the club grounds. Made to be changed by hand.
+// map:           5 x 5 parcels of 20 x 20 tiles, north is on top. S = stadium, M = meadow, F = forest, C = city (expensive, the houses have to go first).
+//                Half of the clubs get the map mirrored. The nine parcels in the middle should stay meadows, old saves need them.
+//                A road of 2 tiles runs between the parcels, so 18 x 18 tiles of a parcel can be used.
+// landPerTile:   price of a meadow, forest costs 30 % less. cityFactor: a city parcel costs so many times as much, cityWeeks: until the houses are gone. clearing: to cut down one tile of trees
+// width, height: tiles on the map, one tile is about 10 metres. At most 18. They stay the same at every level.
+// about:         what the player reads about it
+// look:          how it is drawn: parking, kiosk, tent, house, block, hall, canopy, carousel, enclosure, park. "floors": height
+// max:           so many of them are allowed, 0 = no limit
+// loud / quiet:  a quiet building earns 20 % less next to a loud one or to the stadium
+// improves:      quiet buildings next to it earn 10 % more, the same next to a forest
+// sales:         matchday sales, "perVisitor" is a share of the usual ticket price, "guests" the visitors one building can serve
+// effect:        visitors (percent), youth (skill points per year), healing (chance per day), attraction (good name of the club)
+// levels:        cost, weeks, income and upkeep per season for a top club, smaller clubs pay and earn less.
+//                "spaces" are parking spaces, "value" belongs to the effect. The amounts are totals of the level, cost only the step.
+{
+  "landPerTile": 6700,
+  "clearing": 4000,
+  "cityFactor": 4,
+  "cityWeeks": 12,
+  "map": [
+    "CCCCF",
+    "FMMMF",
+    "MMSMM",
+    "FMMMC",
+    "FFMCC" ],
+  "buildings": [
+    { "id": "parking", "look": "parking", "symbol": "P", "color": "#64748B", "width": 6, "height": 6, "loud": true,
+      "names": { "en": "Car park", "de": "Parkplatz" },
+      "about": { "en": "Spaces for the cars of the fans. Whoever finds none stays at home. The levels make it higher, not wider.", "de": "Stellplätze für die Autos der Fans. Wer keinen findet, bleibt zu Hause. Beim Ausbau wird er höher, nicht breiter." },
+     
+      "levels": [
+        { "cost": 150000, "weeks": 2, "upkeep": 5000, "spaces": 400 },
+        { "cost": 900000, "weeks": 5, "upkeep": 20000, "spaces": 900 },
+        { "cost": 2500000, "weeks": 8, "upkeep": 50000, "spaces": 1800 },
+        { "cost": 4500000, "weeks": 12, "upkeep": 90000, "spaces": 3000 },
+        { "cost": 7000000, "weeks": 16, "upkeep": 140000, "spaces": 4500 } ] },
+    { "id": "snack_bar", "look": "kiosk", "symbol": "🍟", "color": "#FBBF24", "width": 3, "height": 3, "sales": { "perVisitor": 0.03, "guests": 4000 },
+      "names": { "en": "Snack bar", "de": "Pommesbude" },
+      "about": { "en": "Chips and sausages for the fans, earns money at every home match.", "de": "Pommes und Wurst für die Fans, verdient an jedem Heimspiel." },
+      "levels": [ { "cost": 40000, "weeks": 1, "upkeep": 4000 } ] },
+    { "id": "beer_stand", "look": "kiosk", "symbol": "🍺", "color": "#F59E0B", "width": 3, "height": 3, "sales": { "perVisitor": 0.035, "guests": 4000 },
+      "names": { "en": "Beer stand", "de": "Bierstand" },
+      "about": { "en": "Beer in plastic cups, earns money at every home match.", "de": "Bier im Plastikbecher, verdient an jedem Heimspiel." },
+      "levels": [ { "cost": 50000, "weeks": 1, "upkeep": 5000 } ] },
+    { "id": "ice_cream", "look": "kiosk", "symbol": "🍦", "color": "#F9A8D4", "width": 3, "height": 3, "max": 3, "sales": { "perVisitor": 0.02, "guests": 3000 },
+      "names": { "en": "Ice cream parlour", "de": "Eisdiele" },
+      "about": { "en": "Ice cream for families, on match days and in between.", "de": "Eis für Familien, am Spieltag und dazwischen." },
+      "levels": [ { "cost": 50000, "weeks": 1, "income": 6000, "upkeep": 6000 } ] },
+    { "id": "beer_tent", "look": "tent", "symbol": "🎪", "color": "#D97706", "width": 6, "height": 3, "max": 2, "loud": true, "sales": { "perVisitor": 0.05, "guests": 9000 },
+      "names": { "en": "Beer tent", "de": "Bierzelt" },
+      "about": { "en": "Room for many thirsty fans before and after the match. Loud neighbours.", "de": "Platz für viele durstige Fans vor und nach dem Spiel. Lauter Nachbar." },
+      "levels": [ { "cost": 160000, "weeks": 2, "upkeep": 25000 } ] },
+    { "id": "pizzeria", "look": "hall", "floors": 2, "symbol": "🍕", "color": "#F87171", "width": 6, "height": 3, "max": 2, "sales": { "perVisitor": 0.05, "guests": 4000 },
+      "names": { "en": "Pizzeria", "de": "Pizzeria" },
+      "about": { "en": "Open the whole week, on match days it is full.", "de": "Die ganze Woche offen, am Spieltag voll." },
+      "levels": [ { "cost": 280000, "weeks": 4, "income": 40000, "upkeep": 20000 } ] },
+    { "id": "row_house", "look": "house", "symbol": "🏠", "color": "#FDBA74", "width": 6, "height": 3, "quiet": true,
+      "names": { "en": "Terraced houses", "de": "Reihenhaus" },
+      "about": { "en": "Small houses with a garden. Tenants like peace, a park or a forest.", "de": "Kleine Häuser mit Garten. Mieter mögen Ruhe, einen Park oder Wald." },
+      "levels": [ { "cost": 400000, "weeks": 8, "income": 38000, "upkeep": 5000 } ] },
+    { "id": "apartments", "look": "block", "floors": 4, "symbol": "🏘", "color": "#FB923C", "width": 6, "height": 6, "quiet": true,
+      "names": { "en": "Apartment building", "de": "Mehrfamilienhaus" },
+      "about": { "en": "Many flats on little land. Tenants like peace, a park or a forest.", "de": "Viele Wohnungen auf wenig Fläche. Mieter mögen Ruhe, einen Park oder Wald." },
+      "levels": [ { "cost": 1500000, "weeks": 14, "income": 150000, "upkeep": 25000 } ] },
+    { "id": "tower", "look": "block", "floors": 7, "symbol": "🏢", "color": "#A78BFA", "width": 6, "height": 6, "max": 2, "quiet": true,
+      "names": { "en": "High-rise", "de": "Hochhaus" },
+      "about": { "en": "Flats up to the clouds. Can be raised several times.", "de": "Wohnungen bis in die Wolken. Lässt sich mehrmals aufstocken." },
+     
+      "levels": [
+        { "cost": 4000000, "weeks": 20, "income": 380000, "upkeep": 60000 },
+        { "cost": 5000000, "weeks": 16, "income": 860000, "upkeep": 130000 },
+        { "cost": 8000000, "weeks": 20, "income": 1650000, "upkeep": 270000 },
+        { "cost": 14000000, "weeks": 24, "income": 3000000, "upkeep": 500000 },
+        { "cost": 25000000, "weeks": 30, "income": 5500000, "upkeep": 1000000 } ] },
+    { "id": "shopping_centre", "look": "hall", "floors": 3, "symbol": "🛍", "color": "#38BDF8", "width": 12, "height": 9, "max": 1, "loud": true,
+      "names": { "en": "Shopping centre", "de": "Einkaufszentrum" },
+      "about": { "en": "Shops under one roof. A lot of rent, a lot of noise.", "de": "Läden unter einem Dach. Viel Miete, viel Lärm." },
+      "levels": [ { "cost": 12000000, "weeks": 30, "income": 1500000, "upkeep": 450000 } ] },
+    { "id": "hotel", "look": "block", "floors": 6, "symbol": "🏨", "color": "#818CF8", "width": 9, "height": 6, "max": 1, "quiet": true, "effect": "visitors",
+      "names": { "en": "Hotel", "de": "Hotel" },
+      "about": { "en": "Beds for guests from far away, so a few more fans come to the matches.", "de": "Betten für Gäste von weit her, dadurch kommen etwas mehr Fans zu den Spielen." },
+      "levels": [ { "cost": 5000000, "weeks": 24, "income": 750000, "upkeep": 380000, "value": 1 } ] },
+    { "id": "cinema", "look": "hall", "floors": 3, "symbol": "🎬", "color": "#475569", "width": 6, "height": 6, "max": 1,
+      "names": { "en": "Cinema", "de": "Kino" },
+      "about": { "en": "Steady income in the evening.", "de": "Sichere Einnahmen am Abend." },
+      "levels": [ { "cost": 1500000, "weeks": 12, "income": 300000, "upkeep": 170000 } ] },
+    { "id": "petrol_station", "look": "canopy", "symbol": "⛽", "color": "#22D3EE", "width": 6, "height": 3, "max": 1, "loud": true,
+      "names": { "en": "Petrol station", "de": "Tankstelle" },
+      "about": { "en": "Petrol and rolls round the clock. Not nice to live next to.", "de": "Benzin und Brötchen rund um die Uhr. Kein schöner Nachbar." },
+      "levels": [ { "cost": 500000, "weeks": 6, "income": 130000, "upkeep": 85000 } ] },
+    { "id": "disco", "look": "hall", "floors": 2, "symbol": "🪩", "color": "#E879F9", "width": 6, "height": 6, "max": 1, "loud": true,
+      "names": { "en": "Disco", "de": "Disco" },
+      "about": { "en": "Earns the most for its price, but nobody sleeps next to it.", "de": "Bringt für seinen Preis am meisten, aber daneben schläft niemand." },
+      "levels": [ { "cost": 700000, "weeks": 8, "income": 250000, "upkeep": 160000 } ] },
+    { "id": "carousel", "look": "carousel", "symbol": "🎠", "color": "#F472B6", "width": 3, "height": 3, "max": 1, "loud": true, "effect": "visitors",
+      "names": { "en": "Carousel", "de": "Karussell" },
+      "about": { "en": "The children pull their parents to the stadium.", "de": "Die Kinder ziehen ihre Eltern ins Stadion." },
+      "levels": [ { "cost": 250000, "weeks": 3, "income": 30000, "upkeep": 35000, "value": 0.5 } ] },
+    { "id": "mascot", "look": "enclosure", "symbol": "🐐", "color": "#A3E635", "width": 6, "height": 3, "max": 1, "effect": "visitors",
+      "names": { "en": "Mascot enclosure", "de": "Maskottchengehege" },
+      "about": { "en": "Home of the mascot. Fans like to visit it before the match.", "de": "Zuhause des Maskottchens. Fans besuchen es gern vor dem Spiel." },
+      "levels": [ { "cost": 120000, "weeks": 3, "upkeep": 20000, "value": 0.5 } ] },
+    { "id": "park", "look": "park", "symbol": "🌳", "color": "#4ADE80", "width": 6, "height": 6, "max": 4, "improves": true,
+      "names": { "en": "Park", "de": "Park" },
+      "about": { "en": "Green and quiet. Houses next to it earn more rent.", "de": "Grün und ruhig. Häuser daneben bringen mehr Miete." },
+      "levels": [ { "cost": 200000, "weeks": 4, "upkeep": 10000 } ] },
+    { "id": "clubhouse", "look": "house", "floors": 2, "symbol": "🏛", "color": "#FDE68A", "width": 6, "height": 6, "max": 1, "effect": "attraction",
+      "names": { "en": "Clubhouse", "de": "Vereinsheim" },
+      "about": { "en": "Meeting point of the members. The club gets a better name with players.", "de": "Treffpunkt der Mitglieder. Der Verein bekommt bei Spielern einen besseren Ruf." },
+     
+      "levels": [
+        { "cost": 600000, "weeks": 8, "income": 30000, "upkeep": 40000, "value": 0.1 },
+        { "cost": 1500000, "weeks": 10, "income": 70000, "upkeep": 90000, "value": 0.2 },
+        { "cost": 4000000, "weeks": 16, "income": 150000, "upkeep": 200000, "value": 0.3 } ] },
+    { "id": "boarding_school", "look": "block", "floors": 3, "symbol": "🎒", "color": "#2DD4BF", "width": 9, "height": 6, "max": 1, "quiet": true, "effect": "youth",
+      "names": { "en": "Youth boarding school", "de": "Jugendinternat" },
+      "about": { "en": "Talents live and learn here and improve faster.", "de": "Hier wohnen und lernen die Talente und werden schneller besser." },
+     
+      "levels": [
+        { "cost": 2000000, "weeks": 16, "upkeep": 120000, "value": 0.05 },
+        { "cost": 3000000, "weeks": 16, "upkeep": 250000, "value": 0.1 } ] },
+    { "id": "clinic", "look": "block", "floors": 4, "symbol": "🏥", "color": "#FCA5A5", "width": 6, "height": 6, "max": 1, "effect": "healing",
+      "names": { "en": "Sports clinic", "de": "Sportklinik" },
+      "about": { "en": "Doctors around the corner, injured players are back earlier.", "de": "Ärzte um die Ecke, Verletzte sind schneller zurück." },
+      "levels": [ { "cost": 3000000, "weeks": 16, "income": 60000, "upkeep": 220000, "value": 0.15 } ] }
+  ]
+}

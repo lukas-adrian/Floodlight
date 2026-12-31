@@ -1,0 +1,844 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Menu_Exit" xml:space="preserve">
+        <value>Exit</value>
+    </data>
+  <data name="Position_GK_Short" xml:space="preserve">
+    <value>TW</value>
+  </data>
+  <data name="Position_SW_Short" xml:space="preserve">
+    <value>LIB</value>
+  </data>
+  <data name="Position_CB_Short" xml:space="preserve">
+    <value>IV</value>
+  </data>
+  <data name="Position_LB_Short" xml:space="preserve">
+    <value>LV</value>
+  </data>
+  <data name="Position_RB_Short" xml:space="preserve">
+    <value>RV</value>
+  </data>
+  <data name="Position_RWB_Short" xml:space="preserve">
+    <value>RAV</value>
+  </data>
+  <data name="Position_LWB_Short" xml:space="preserve">
+    <value>LAV</value>
+  </data>
+  <data name="Position_DM_Short" xml:space="preserve">
+    <value>DM</value>
+  </data>
+  <data name="Position_CM_Short" xml:space="preserve">
+    <value>ZM</value>
+  </data>
+  <data name="Position_AM_Short" xml:space="preserve">
+    <value>OM</value>
+  </data>
+  <data name="Position_RM_Short" xml:space="preserve">
+    <value>RM</value>
+  </data>
+  <data name="Position_LM_Short" xml:space="preserve">
+    <value>LM</value>
+  </data>
+  <data name="Position_RW_Short" xml:space="preserve">
+    <value>RA</value>
+  </data>
+  <data name="Position_LW_Short" xml:space="preserve">
+    <value>LA</value>
+  </data>
+  <data name="Position_ST_Short" xml:space="preserve">
+    <value>ST</value>
+  </data>
+  <data name="Position_GK_Long" xml:space="preserve">
+    <value>Torwart</value>
+  </data>
+  <data name="Position_SW_Long" xml:space="preserve">
+    <value>Libero</value>
+  </data>
+  <data name="Position_CB_Long" xml:space="preserve">
+    <value>Innenverteidiger</value>
+  </data>
+  <data name="Position_LB_Long" xml:space="preserve">
+    <value>Linker Verteidiger</value>
+  </data>
+  <data name="Position_RB_Long" xml:space="preserve">
+    <value>Rechter Verteidiger</value>
+  </data>
+  <data name="Position_DM_Long" xml:space="preserve">
+    <value>Defensives Mittelfeld</value>
+  </data>
+  <data name="Position_CM_Long" xml:space="preserve">
+    <value>Zentrales Mittelfeld</value>
+  </data>
+  <data name="Position_AM_Long" xml:space="preserve">
+    <value>Offensives Mittelfeld</value>
+  </data>
+  <data name="Position_RM_Long" xml:space="preserve">
+    <value>Rechtes Mittelfeld</value>
+  </data>
+  <data name="Position_LM_Long" xml:space="preserve">
+    <value>Linkes Mittelfeld</value>
+  </data>
+  <data name="Position_RW_Long" xml:space="preserve">
+    <value>Rechter Außenstürmer</value>
+  </data>
+  <data name="Position_LW_Long" xml:space="preserve">
+    <value>Linker Außenstürmer</value>
+  </data>
+  <data name="Position_ST_Long" xml:space="preserve">
+    <value>Mittelstürmer</value>
+  </data>
+  <data name="StrongFoot_Left_Short" xml:space="preserve">
+    <value>L</value>
+  </data>
+  <data name="StrongFoot_Right_Short" xml:space="preserve">
+    <value>R</value>
+  </data>
+  <data name="StrongFoot_Both_Short" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="StrongFoot_Left_Long" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="StrongFoot_Right_Long" xml:space="preserve">
+    <value>Rechts</value>
+  </data>
+  <data name="StrongFoot_Both_Long" xml:space="preserve">
+    <value>Beidfüßig</value>
+  </data>
+  <data name="Menu_NewGame" xml:space="preserve">
+    <value>Neues Spiel</value>
+  </data>
+  <data name="Menu_LoadGame" xml:space="preserve">
+    <value>Spiel laden</value>
+  </data>
+  <data name="Menu_Options" xml:space="preserve">
+    <value>Optionen</value>
+  </data>
+  <data name="Menu_Lineup" xml:space="preserve">
+    <value>Aufstellung</value>
+  </data>
+  <data name="Menu_Tactics" xml:space="preserve">
+    <value>Taktik</value>
+  </data>
+  <data name="Menu_Training" xml:space="preserve">
+    <value>Ausbildung</value>
+  </data>
+  <data name="Menu_Stadium" xml:space="preserve">
+    <value>Stadion</value>
+  </data>
+  <data name="Menu_Finance" xml:space="preserve">
+    <value>Finanzen</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Menu_NextWeek" xml:space="preserve">
+    <value>NÄCHSTE WOCHE</value>
+  </data>
+  <data name="Position_RWB_Long" xml:space="preserve">
+    <value>Rechter Außenverteidiger</value>
+  </data>
+  <data name="Position_LWB_Long" xml:space="preserve">
+    <value>Linker Außenverteidiger</value>
+  </data>
+  <!-- Training Types -->
+  <data name="Training_LightFitness" xml:space="preserve">
+    <value>leichte Kondition</value>
+  </data>
+  <data name="Training_HardFitness" xml:space="preserve">
+    <value>harte Kondition</value>
+  </data>
+  <data name="Training_BrutalFitness" xml:space="preserve">
+    <value>brutale Kondition</value>
+  </data>
+  <data name="Training_Strength" xml:space="preserve">
+    <value>Krafttraining</value>
+  </data>
+  <data name="Training_Cycling" xml:space="preserve">
+    <value>Radfahren</value>
+  </data>
+  <data name="Training_RelayRace" xml:space="preserve">
+    <value>Staffellauf</value>
+  </data>
+  <data name="Training_PunishmentTraining" xml:space="preserve">
+    <value>Straftraining</value>
+  </data>
+  <data name="Training_ForestRun" xml:space="preserve">
+    <value>Waldlauf</value>
+  </data>
+  <data name="Training_CircuitTraining" xml:space="preserve">
+    <value>Zirkeltraining</value>
+  </data>
+  <data name="Training_Appealing" xml:space="preserve">
+    <value>Reklamieren</value>
+  </data>
+  <data name="Training_DiscussionCircle" xml:space="preserve">
+    <value>Diskussionsrunde</value>
+  </data>
+  <data name="Training_SoloRun" xml:space="preserve">
+    <value>Alleingang</value>
+  </data>
+  <data name="Training_Technique" xml:space="preserve">
+    <value>Technik</value>
+  </data>
+  <data name="Training_Penalties" xml:space="preserve">
+    <value>Elfmeter</value>
+  </data>
+  <data name="Training_Crossing" xml:space="preserve">
+    <value>Flanken</value>
+  </data>
+  <data name="Training_SoccerTennis" xml:space="preserve">
+    <value>Fußballtennis</value>
+  </data>
+  <data name="Training_Heading" xml:space="preserve">
+    <value>Kopfball</value>
+  </data>
+  <data name="Training_Passing" xml:space="preserve">
+    <value>Passspiel</value>
+  </data>
+  <data name="Training_Shooting" xml:space="preserve">
+    <value>Torschuss</value>
+  </data>
+  <data name="Training_GoalkeeperTraining" xml:space="preserve">
+    <value>Torwarttraining</value>
+  </data>
+  <data name="Training_Free" xml:space="preserve">
+    <value>Frei</value>
+  </data>
+  <data name="Training_FiveVSTwo" xml:space="preserve">
+    <value>5 vs 2</value>
+  </data>
+  <data name="Training_Gymnastik" xml:space="preserve">
+    <value>Gymnastik</value>
+  </data>
+  <data name="Training_Swimming" xml:space="preserve">
+    <value>Schwimmen</value>
+  </data>
+  <data name="Training_Walking" xml:space="preserve">
+    <value>Spatzieren</value>
+  </data>
+  <data name="Training_Relaxation" xml:space="preserve">
+    <value>Entspannung</value>
+  </data>
+  <data name="Training_Massage" xml:space="preserve">
+    <value>Massage</value>
+  </data>
+  <data name="Training_IntentionalHandball" xml:space="preserve">
+    <value>Abs. Handspiel</value>
+  </data>
+  <data name="Training_Diving" xml:space="preserve">
+    <value>Schwalben</value>
+  </data>
+  <data name="Training_HiddenFouls" xml:space="preserve">
+    <value>HiddenFouls</value>
+  </data>
+  <data name="Training_SecondaryPositions" xml:space="preserve">
+    <value>Fremde Positionen</value>
+  </data>
+  <data name="Training_Sprints" xml:space="preserve">
+    <value>Sprints</value>
+  </data>
+  <data name="Training_Tackling" xml:space="preserve">
+    <value>Zweikampf</value>
+  </data>
+  <data name="Training_PracticeMatch" xml:space="preserve">
+    <value>Trainingsspiel</value>
+  </data>
+  <data name="Training_Overload" xml:space="preserve">
+    <value>Überzahlspiel</value>
+  </data>
+  <data name="Training_OneVSOne" xml:space="preserve">
+    <value>1 vs 1</value>
+  </data>
+  <data name="Training_OffsideTrap" xml:space="preserve">
+    <value>Abseitsfalle</value>
+  </data>
+  <data name="Training_CounterOffside" xml:space="preserve">
+    <value>Anti-Abseitsfalle</value>
+  </data>
+  <data name="Training_Corners" xml:space="preserve">
+    <value>Ecken</value>
+  </data>
+  <data name="Training_ThrowIns" xml:space="preserve">
+    <value>Einwurf</value>
+  </data>
+  <data name="Training_FreeKicks" xml:space="preserve">
+    <value>Freistoß</value>
+  </data>
+  <data name="Training_Pressing" xml:space="preserve">
+    <value>Pressing</value>
+  </data>
+  <!-- Days of Week -->
+  <data name="Day_Monday" xml:space="preserve">
+    <value>Montag</value>
+  </data>
+  <data name="Day_Tuesday" xml:space="preserve">
+    <value>Dienstag</value>
+  </data>
+  <data name="Day_Wednesday" xml:space="preserve">
+    <value>Mittwoch</value>
+  </data>
+  <data name="Day_Thursday" xml:space="preserve">
+    <value>Donnerstag</value>
+  </data>
+  <data name="Day_Friday" xml:space="preserve">
+    <value>Freitag</value>
+  </data>
+  <data name="Day_Saturday" xml:space="preserve">
+    <value>Samstag</value>
+  </data>
+  <data name="Day_Sunday" xml:space="preserve">
+    <value>Sonntag</value>
+  </data>
+  <!-- Training Categories -->
+  <data name="TrainingCategory_Strength" xml:space="preserve">
+    <value>Kraft-Kondition</value>
+  </data>
+  <data name="TrainingCategory_Psychology" xml:space="preserve">
+    <value>Psychologisches</value>
+  </data>
+  <data name="TrainingCategory_Technique" xml:space="preserve">
+    <value>Technik</value>
+  </data>
+  <data name="TrainingCategory_Regeneration" xml:space="preserve">
+    <value>Erholung</value>
+  </data>
+  <data name="TrainingCategory_DirtyTricks" xml:space="preserve">
+    <value>Fiese Tricks</value>
+  </data>
+  <data name="TrainingCategory_GamePlayBehavior" xml:space="preserve">
+    <value>Spielverhalten</value>
+  </data>
+  <data name="TrainingCategory_Tactics" xml:space="preserve">
+    <value>Taktik</value>
+  </data>
+  <!-- Training Presets -->
+  <data name="TrainingPreset_Mixed" xml:space="preserve">
+    <value>Gemischte Woche</value>
+  </data>
+  <data name="TrainingPreset_Shooting" xml:space="preserve">
+    <value>Torschusswoche</value>
+  </data>
+  <data name="TrainingPreset_Stamina" xml:space="preserve">
+    <value>Konditionswoche</value>
+  </data>
+  <data name="TrainingPreset_Recovery" xml:space="preserve">
+    <value>Regeneration</value>
+  </data>
+  <data name="TrainingPreset_Technique" xml:space="preserve">
+    <value>Technikwoche</value>
+  </data>
+  <data name="TrainingPreset_Tactics" xml:space="preserve">
+    <value>Taktikwoche</value>
+  </data>
+  <data name="TrainingPreset_SetPieces" xml:space="preserve">
+    <value>Standard-Woche</value>
+  </data>
+  <data name="TrainingPreset_Defense" xml:space="preserve">
+    <value>Abwehr-Spezial</value>
+  </data>
+  <data name="TrainingPreset_Attack" xml:space="preserve">
+    <value>Sturm-Spezial</value>
+  </data>
+  <data name="TrainingPreset_LightStamina" xml:space="preserve">
+    <value>leichtes Konditionstraining</value>
+  </data>
+  <data name="TrainingPreset_HardStamina" xml:space="preserve">
+    <value>harte Konditionswoche</value>
+  </data>
+  <data name="TrainingPreset_BrutalStamina" xml:space="preserve">
+    <value>brutale Konditionswoche</value>
+  </data>
+  <data name="TrainingPreset_Offside" xml:space="preserve">
+    <value>Abseitsfalle</value>
+  </data>
+  <data name="TrainingPreset_BackFour" xml:space="preserve">
+    <value>Viererkette</value>
+  </data>
+  <data name="TrainingPreset_Pressing" xml:space="preserve">
+    <value>Pressing</value>
+  </data>
+  <data name="TrainingPreset_Counter" xml:space="preserve">
+    <value>Konterspiel</value>
+  </data>
+  <data name="TrainingPreset_Diving" xml:space="preserve">
+    <value>Schwalben</value>
+  </data>
+  <data name="TrainingPreset_Duels" xml:space="preserve">
+    <value>Zweikampf</value>
+  </data>
+  <data name="TrainingPreset_Agility" xml:space="preserve">
+    <value>Spritzigkeit</value>
+  </data>
+  <data name="TrainingPreset_GameBehavior" xml:space="preserve">
+    <value>Spielverhalten</value>
+  </data>
+  <data name="TrainingPreset_Fun" xml:space="preserve">
+    <value>Spaßwoche</value>
+  </data>
+  <data name="Tactics_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Tactics_Reload" xml:space="preserve">
+    <value>Neu laden</value>
+  </data>
+  <data name="Tactics_Header_PlayStyle" xml:space="preserve">
+    <value>Spielweise</value>
+  </data>
+  <data name="Tactics_Header_Hardness" xml:space="preserve">
+    <value>Härte</value>
+  </data>
+  <data name="Tactics_Header_Commitment" xml:space="preserve">
+    <value>Einsatz</value>
+  </data>
+  <data name="Tactics_Header_SpecialTactic" xml:space="preserve">
+    <value>Spezialtaktik</value>
+  </data>
+  <data name="Tactics_Header_AttackSide" xml:space="preserve">
+    <value>Angriffsseite</value>
+  </data>
+  <data name="Tactics_Header_Passing" xml:space="preserve">
+    <value>Passspiel / Position</value>
+  </data>
+  <data name="Tactics_Header_Switches" xml:space="preserve">
+    <value>Schalter</value>
+  </data>
+  <data name="Tactics_Label_PassingLength" xml:space="preserve">
+    <value>Passlänge</value>
+  </data>
+  <data name="Tactics_Label_PassingRisk" xml:space="preserve">
+    <value>Passrisiko</value>
+  </data>
+  <data name="Tactics_Label_PositionalDiscipline" xml:space="preserve">
+    <value>Positionstreue</value>
+  </data>
+  <data name="Tactics_Label_DirtyTricks" xml:space="preserve">
+    <value>Miese Tricks</value>
+  </data>
+  <data name="Tactics_Label_OffsideTrap" xml:space="preserve">
+    <value>Abseitsfalle</value>
+  </data>
+  <data name="Tactics_Label_Pressing" xml:space="preserve">
+    <value>Pressing</value>
+  </data>
+  <data name="Tactics_Label_SweeperKeeper" xml:space="preserve">
+    <value>Mitspielender Torwart</value>
+  </data>
+  <data name="Tactics_Label_TimeWasting" xml:space="preserve">
+    <value>Zeitspiel</value>
+  </data>
+  <data name="Tactics_PlayStyle_TotalDefense" xml:space="preserve">
+    <value>Abwehrriegel</value>
+  </data>
+  <data name="Tactics_PlayStyle_CounterAttack" xml:space="preserve">
+    <value>Konter</value>
+  </data>
+  <data name="Tactics_PlayStyle_Cautious" xml:space="preserve">
+    <value>Vorsichtig</value>
+  </data>
+  <data name="Tactics_PlayStyle_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Tactics_PlayStyle_ControlledAttack" xml:space="preserve">
+    <value>Kontrolliert Offensiv</value>
+  </data>
+  <data name="Tactics_PlayStyle_Offensive" xml:space="preserve">
+    <value>Offensiv</value>
+  </data>
+  <data name="Tactics_PlayStyle_AllOutAttack" xml:space="preserve">
+    <value>Volle Offensive</value>
+  </data>
+  <data name="Tactics_Hardness_UltraFair" xml:space="preserve">
+    <value>Super fair</value>
+  </data>
+  <data name="Tactics_Hardness_Fair" xml:space="preserve">
+    <value>Fair</value>
+  </data>
+  <data name="Tactics_Hardness_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Tactics_Hardness_Rough" xml:space="preserve">
+    <value>Hart</value>
+  </data>
+  <data name="Tactics_Hardness_Hard" xml:space="preserve">
+    <value>Sehr Hart</value>
+  </data>
+  <data name="Tactics_Hardness_Brutal" xml:space="preserve">
+    <value>Brutal</value>
+  </data>
+  <data name="Tactics_Commitment_None" xml:space="preserve">
+    <value>Keiner</value>
+  </data>
+  <data name="Tactics_Commitment_Low" xml:space="preserve">
+    <value>Wenig</value>
+  </data>
+  <data name="Tactics_Commitment_Normal100" xml:space="preserve">
+    <value>Normal (100%)</value>
+  </data>
+  <data name="Tactics_Commitment_Percent110" xml:space="preserve">
+    <value>110%</value>
+  </data>
+  <data name="Tactics_Commitment_Percent120" xml:space="preserve">
+    <value>120%</value>
+  </data>
+  <data name="Tactics_Commitment_Percent150" xml:space="preserve">
+    <value>150%</value>
+  </data>
+  <data name="Tactics_SpecialTactic_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="Tactics_SpecialTactic_ShootOnSight" xml:space="preserve">
+    <value>Schießen bei jeder Gelegenheit</value>
+  </data>
+  <data name="Tactics_SpecialTactic_HighCrosses" xml:space="preserve">
+    <value>Hohe Flanken</value>
+  </data>
+  <data name="Tactics_SpecialTactic_ClearBall" xml:space="preserve">
+    <value>Ball wegschlagen</value>
+  </data>
+  <data name="Tactics_SpecialTactic_LongBallsToStrikers" xml:space="preserve">
+    <value>Lange Bälle auf Stürmer</value>
+  </data>
+  <data name="Tactics_SpecialTactic_SlowBuildUp" xml:space="preserve">
+    <value>Langsamer Aufbau</value>
+  </data>
+  <data name="Tactics_SpecialTactic_EndToEnd" xml:space="preserve">
+    <value>Offener Schlagabtausch</value>
+  </data>
+  <data name="Tactics_SpecialTactic_CalmDown" xml:space="preserve">
+    <value>Ruhe ins Spiel bringen</value>
+  </data>
+  <data name="Tactics_TimeWasting_Never" xml:space="preserve">
+    <value>Nie</value>
+  </data>
+  <data name="Tactics_TimeWasting_FinalStages" xml:space="preserve">
+    <value>In der Schlussphase</value>
+  </data>
+  <data name="Tactics_TimeWasting_Always" xml:space="preserve">
+    <value>Immer</value>
+  </data>
+  <data name="Tactics_AttackSide_Right" xml:space="preserve">
+    <value>Über Rechts!</value>
+  </data>
+  <data name="Tactics_AttackSide_Left" xml:space="preserve">
+    <value>Über Links!</value>
+  </data>
+  <data name="Tactics_AttackSide_Middle" xml:space="preserve">
+    <value>Durch die Mitte!</value>
+  </data>
+  <data name="Tactics_AttackSide_Wings" xml:space="preserve">
+    <value>Über die Flügel!</value>
+  </data>
+  <!-- Skin Colors -->
+  <data name="SkinColor_Light" xml:space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="SkinColor_Dark" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="SkinColor_Black" xml:space="preserve">
+    <value>Schwarz</value>
+  </data>
+  <data name="SkinColor_Asian" xml:space="preserve">
+    <value>Asiatisch</value>
+  </data>
+  <!-- Hair Colors -->
+  <data name="HairColor_LightBlond" xml:space="preserve">
+    <value>Hellblond</value>
+  </data>
+  <data name="HairColor_Blond" xml:space="preserve">
+    <value>Blond</value>
+  </data>
+  <data name="HairColor_Brown" xml:space="preserve">
+    <value>Braun</value>
+  </data>
+  <data name="HairColor_Red" xml:space="preserve">
+    <value>Rot</value>
+  </data>
+  <data name="HairColor_Black" xml:space="preserve">
+    <value>Schwarz</value>
+  </data>
+  <data name="HairColor_Bald" xml:space="preserve">
+    <value>Glatze</value>
+  </data>
+  <data name="HairColor_Grey" xml:space="preserve">
+    <value>Grau</value>
+  </data>
+  <!-- Talent -->
+  <data name="Talent_Mega" xml:space="preserve">
+    <value>Megatalent</value>
+  </data>
+  <data name="Talent_High" xml:space="preserve">
+    <value>Talent</value>
+  </data>
+  <data name="Talent_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Talent_Low" xml:space="preserve">
+    <value>Wenig Begabt</value>
+  </data>
+  <data name="Talent_None" xml:space="preserve">
+    <value>Zwei linke Füße</value>
+  </data>
+  <!-- Health -->
+  <data name="Health_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Health_Robust" xml:space="preserve">
+    <value>Robust</value>
+  </data>
+  <data name="Health_Fragile" xml:space="preserve">
+    <value>Anfällig</value>
+  </data>
+  <data name="Health_KneeProblems" xml:space="preserve">
+    <value>Knieprobleme</value>
+  </data>
+  <data name="Health_FastRecovery" xml:space="preserve">
+    <value>Schnell wieder fit</value>
+  </data>
+  <data name="Health_SlowRecovery" xml:space="preserve">
+    <value>Dauert bis wieder fit</value>
+  </data>
+  <data name="Health_Whiny" xml:space="preserve">
+    <value>Wehleidig</value>
+  </data>
+  <!-- Audience -->
+  <data name="Audience_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Audience_Favorite" xml:space="preserve">
+    <value>Liebling</value>
+  </data>
+  <data name="Audience_Hated" xml:space="preserve">
+    <value>Hassfigur</value>
+  </data>
+  <!-- Hair Styles -->
+  <data name="HairStyle_ExtremelyShort" xml:space="preserve">
+    <value>Extrem Kurz</value>
+  </data>
+  <data name="HairStyle_Short" xml:space="preserve">
+    <value>Kurz</value>
+  </data>
+  <data name="HairStyle_Curly" xml:space="preserve">
+    <value>Wuschelkopf</value>
+  </data>
+  <data name="HairStyle_Long" xml:space="preserve">
+    <value>Lang</value>
+  </data>
+  <!-- Player Properties -->
+  <data name="PlayerProperty_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="PlayerProperty_Fighter" xml:space="preserve">
+    <value>Kämpfernatur</value>
+  </data>
+  <data name="PlayerProperty_TrainingWorldChamp" xml:space="preserve">
+    <value>Trainingsweltmeister</value>
+  </data>
+  <data name="PlayerProperty_Lazy" xml:space="preserve">
+    <value>Trainingsfauler Spieler</value>
+  </data>
+  <data name="PlayerProperty_Kicker" xml:space="preserve">
+    <value>Treter</value>
+  </data>
+  <data name="PlayerProperty_FairPlayer" xml:space="preserve">
+    <value>Fairer Spieler</value>
+  </data>
+  <data name="PlayerProperty_Mimosa" xml:space="preserve">
+    <value>Mimose</value>
+  </data>
+  <data name="PlayerProperty_Rascal" xml:space="preserve">
+    <value>Schlitzohr</value>
+  </data>
+  <data name="PlayerProperty_Specialist" xml:space="preserve">
+    <value>Spezialist</value>
+  </data>
+  <data name="PlayerProperty_Allrounder" xml:space="preserve">
+    <value>Allrounder</value>
+  </data>
+  <data name="PlayerProperty_Flexible" xml:space="preserve">
+    <value>Flexibler Spieler</value>
+  </data>
+  <data name="PlayerProperty_RefFavorite" xml:space="preserve">
+    <value>Schiriliebling</value>
+  </data>
+  <data name="PlayerProperty_HomePlayer" xml:space="preserve">
+    <value>Heimspieler</value>
+  </data>
+  <data name="PlayerProperty_FairWeatherPlayer" xml:space="preserve">
+    <value>Schönwetterfußballer</value>
+  </data>
+  <data name="PlayerProperty_Joker" xml:space="preserve">
+    <value>Joker</value>
+  </data>
+  <data name="PlayerProperty_Egoist" xml:space="preserve">
+    <value>Egoist</value>
+  </data>
+  <data name="PlayerProperty_Carefree" xml:space="preserve">
+    <value>Bruder Leichtfuß</value>
+  </data>
+  <!-- Player Characters -->
+  <data name="PlayerCharacter_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="PlayerCharacter_Leader" xml:space="preserve">
+    <value>Führungsperson</value>
+  </data>
+  <data name="PlayerCharacter_Hothead" xml:space="preserve">
+    <value>Hitzkopf</value>
+  </data>
+  <data name="PlayerCharacter_Cheerful" xml:space="preserve">
+    <value>Frohnatur</value>
+  </data>
+  <data name="PlayerCharacter_NervesOfSteel" xml:space="preserve">
+    <value>Mann ohne Nerven</value>
+  </data>
+  <data name="PlayerCharacter_BundleOfNerves" xml:space="preserve">
+    <value>Nervenbündel</value>
+  </data>
+  <data name="PlayerCharacter_Phlegmatic" xml:space="preserve">
+    <value>Phlegmatiker</value>
+  </data>
+  <data name="PlayerCharacter_MoneyGrubber" xml:space="preserve">
+    <value>Geldgeier</value>
+  </data>
+  <data name="PlayerCharacter_ClubFan" xml:space="preserve">
+    <value>Vereinsanhänger</value>
+  </data>
+  <data name="PlayerCharacter_ModelProfessional" xml:space="preserve">
+    <value>Musterprofi</value>
+  </data>
+  <data name="PlayerCharacter_ScandalMonger" xml:space="preserve">
+    <value>Skandalnudel</value>
+  </data>
+  <data name="PlayerCharacter_Sensitive" xml:space="preserve">
+    <value>Sensibelchen</value>
+  </data>
+  <data name="PlayerCharacter_StarAttitude" xml:space="preserve">
+    <value>Starallüren</value>
+  </data>
+  <data name="PlayerCharacter_TeenStar" xml:space="preserve">
+    <value>Teenie-Star</value>
+  </data>
+  <data name="PlayerCharacter_Troublemaker" xml:space="preserve">
+    <value>Unruhestifter</value>
+  </data>
+  <data name="PlayerCharacter_Sulky" xml:space="preserve">
+    <value>Leberwurst</value>
+  </data>
+  <data name="PlayerCharacter_Figurehead" xml:space="preserve">
+    <value>Integrationsfigur</value>
+  </data>
+  <!-- Skills -->
+  <data name="Skill_Heading" xml:space="preserve">
+    <value>Kopfball</value>
+  </data>
+  <data name="Skill_Tackling" xml:space="preserve">
+    <value>Zweikampf</value>
+  </data>
+  <data name="Skill_Speed" xml:space="preserve">
+    <value>Schnelligkeit</value>
+  </data>
+  <data name="Skill_ShotPower" xml:space="preserve">
+    <value>Schusskraft</value>
+  </data>
+  <data name="Skill_Penalties" xml:space="preserve">
+    <value>Elfmeter</value>
+  </data>
+  <data name="Skill_FreeKicks" xml:space="preserve">
+    <value>Freistöße</value>
+  </data>
+  <data name="Skill_Crossing" xml:space="preserve">
+    <value>Flanken</value>
+  </data>
+  <data name="Skill_GoalInstinct" xml:space="preserve">
+    <value>Torinstinkt</value>
+  </data>
+  <data name="Skill_Stamina" xml:space="preserve">
+    <value>Laufstärke</value>
+  </data>
+  <data name="Skill_Technique" xml:space="preserve">
+    <value>Technik</value>
+  </data>
+  <data name="Skill_BallWizard" xml:space="preserve">
+    <value>Ballzauberer</value>
+  </data>
+  <data name="Skill_Playmaker" xml:space="preserve">
+    <value>Spielmacher</value>
+  </data>
+  <data name="Skill_BackFour" xml:space="preserve">
+    <value>Viererkette</value>
+  </data>
+  <data name="Skill_Vision" xml:space="preserve">
+    <value>Spielübersicht</value>
+  </data>
+  <data name="Skill_BallHolding" xml:space="preserve">
+    <value>Ball halten</value>
+  </data>
+  <data name="Skill_Dribbling" xml:space="preserve">
+    <value>Dribbling</value>
+  </data>
+  <data name="Skill_PenaltyKiller" xml:space="preserve">
+    <value>Elfmetertöter</value>
+  </data>
+  <data name="Skill_Reflexes" xml:space="preserve">
+    <value>Starke Reflexe</value>
+  </data>
+  <data name="Skill_RushingOut" xml:space="preserve">
+    <value>Herauslaufen</value>
+  </data>
+  <data name="Skill_Punching" xml:space="preserve">
+    <value>Fausten</value>
+  </data>
+  <data name="Skill_BallSecurity" xml:space="preserve">
+    <value>Ballsicherheit</value>
+  </data>
+  <data name="Skill_LongKicks" xml:space="preserve">
+    <value>Weite Abschläge</value>
+  </data>
+  <data name="Skill_LongThrows" xml:space="preserve">
+    <value>Weite Abwürfe</value>
+  </data>
+  <data name="Skill_OneOnOne" xml:space="preserve">
+    <value>1 vs 1</value>
+  </data>
+  <data name="Menu_Calendar" xml:space="preserve">
+    <value>Kalender</value>
+  </data>
+  <data name="Menu_Statistics" xml:space="preserve">
+    <value>Statistiken</value>
+  </data>
+  <data name="Menu_Transfers" xml:space="preserve">
+    <value>Transfers</value>
+  </data>
+  <data name="Menu_Simulate" xml:space="preserve">
+    <value>SIMULIERE</value>
+  </data>
+  <data name="Menu_SaveLoad" xml:space="preserve">
+    <value>Speichern/Laden</value>
+  </data>
+  <data name="Training_Gymnastics" xml:space="preserve">
+    <value>Gymnastik</value>
+  </data>
+  <data name="Training_TeamOuting" xml:space="preserve">
+    <value>Mannschaftsabend</value>
+  </data>
+  <data name="TrainingCategory_Physical" xml:space="preserve">
+    <value>Kraft-Kondition</value>
+  </data>
+  <data name="TrainingCategory_Psychological" xml:space="preserve">
+    <value>Psychologisches</value>
+  </data>
+</root>

@@ -1,0 +1,156 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.PrivateLifeView"
+             x:DataType="vm:PrivateLifeViewModel"
+             x:Name="PrivateRoot">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Action"><Setter Property="Padding" Value="12,6" /></Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto, *" Margin="12" TextElement.Foreground="{DynamicResource StyleText}">
+        <Border Classes="Box">
+            <Grid ColumnDefinitions="Auto, *, Auto, Auto" Margin="16,10">
+                <TextBlock Text="{l:Tr 'Private life'}" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{Binding Message}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource StyleAccent}" Margin="24,0"
+                           TextWrapping="Wrap" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2" Text="{Binding MoneyText}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,20,0" />
+                <Button Grid.Column="3" Classes="Action" Content="{l:Tr '◀ Back'}" Command="{Binding CloseCommand}" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*, 460, 440">
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Your home'}" Classes="Title" /></Border>
+                    <ItemsControl ItemsSource="{Binding Homes}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:HomeRow">
+                                <Border Classes="Row">
+                                    <Grid ColumnDefinitions="*, 230, 120" MinHeight="48">
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Bold" />
+                                            <TextBlock Text="{Binding Info}" Classes="Hint" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding Price}" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                        <Button Grid.Column="2" Classes="Action" Content="{Binding ButtonText}" HorizontalAlignment="Right" IsVisible="{Binding CanMove}"
+                                                Command="{Binding #PrivateRoot.((vm:PrivateLifeViewModel)DataContext).MoveCommand}" CommandParameter="{Binding}" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Obstacle}" Classes="Hint" Classes.total="{Binding IsHere}" TextAlignment="Right" VerticalAlignment="Center" IsVisible="{Binding HasObstacle}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Column="1">
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Relationship'}" Classes="Title" /></Border>
+                        <TextBlock Text="{Binding PartnerText}" FontSize="15" TextWrapping="Wrap" Margin="12,10" />
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="12,0,12,10" IsVisible="{Binding IsSingle}">
+                            <TextBlock Text="{l:Tr 'You are looking for:'}" Classes="Cell" />
+                            <ComboBox ItemsSource="{Binding Wishes}" SelectedItem="{Binding Wish}" Width="220">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:WishRow"><TextBlock Text="{Binding Name}" /></DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        <ItemsControl ItemsSource="{Binding PartnerFacts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DetailRow">
+                                    <Border Classes="Row">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <WrapPanel Margin="8" IsVisible="{Binding HasMet}">
+                            <Button Classes="Action" Margin="4" Content="{l:Tr 'Yes, gladly'}" Command="{Binding AcceptCommand}" />
+                            <Button Classes="Action" Margin="4" Background="#6B7280" Content="{l:Tr 'Rather not'}" Command="{Binding DeclineCommand}" />
+                        </WrapPanel>
+                        <StackPanel Margin="12,10" Spacing="8" IsVisible="{Binding HasPartner}">
+                            <Grid ColumnDefinitions="90, *" ToolTip.Tip="{l:Tr 'Time together and a nice home help. Without doing anything it slowly goes back to normal.'}">
+                                <TextBlock Text="{l:Tr 'Harmony'}" Classes="Cell" />
+                                <ProgressBar Grid.Column="1" Value="{Binding Harmony}" Maximum="100" Height="12" MinWidth="0" Foreground="{Binding HarmonyColor, Converter={StaticResource StringToColorConverter}}" />
+                            </Grid>
+                            <CheckBox Content="{l:Tr 'We would like to have children'}" IsChecked="{Binding WantsChildren}" />
+                            <WrapPanel>
+                                <Button Classes="Action" Margin="0,0,8,0" Content="{l:Tr 'Propose marriage'}" Command="{Binding ProposeCommand}" IsVisible="{Binding CanPropose}" />
+                                <TextBlock Text="{Binding ProposalHint}" Classes="Hint" VerticalAlignment="Center" Margin="0,0,8,0" IsVisible="{Binding ProposalHint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                <Button Classes="Action" Background="#6B7280" Content="{l:Tr 'Separate ...'}" Command="{Binding AskSeparationCommand}" />
+                            </WrapPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding IsSeparating}">
+                                <TextBlock Text="{Binding SeparationText}" Classes="Cell" />
+                                <Button Classes="Action" Background="#C0392B" Content="{l:Tr 'Separate'}" Command="{Binding SeparateCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Free time'}" Classes="Title" /></Border>
+                        <ItemsControl ItemsSource="{Binding Activities}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ActivityRow">
+                                    <Border Classes="Row">
+                                        <Grid ColumnDefinitions="*, 70, 150" MinHeight="30">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Price}" Classes="Cell" HorizontalAlignment="Right" />
+                                            <Button Grid.Column="2" Classes="Action" Content="{l:Tr 'Go'}" HorizontalAlignment="Right" IsVisible="{Binding IsPossible}"
+                                                    Command="{Binding #PrivateRoot.((vm:PrivateLifeViewModel)DataContext).DoCommand}" CommandParameter="{Binding}" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Obstacle}" Classes="Hint" TextAlignment="Right" VerticalAlignment="Center" Margin="10,0,0,0" IsVisible="{Binding !IsPossible}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="12,8,12,0" IsVisible="{Binding HasHobbies}">
+                            <TextBlock Text="{l:Tr 'Your hobby:'}" Classes="Cell" />
+                            <ComboBox ItemsSource="{Binding Hobbies}" SelectedItem="{Binding OwnHobby}" Width="280">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:HobbyRow"><TextBlock Text="{Binding Name}" /></DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        <TextBlock Text="{l:Tr 'Once per week. All of this is voluntary and has no influence on football.'}" Classes="Hint" Margin="12,8" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <Border Grid.Column="2" Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Children'}" Classes="Title" /></Border>
+                    <TextBlock Text="{l:Tr 'No children yet.'}" Classes="Text" Margin="12,10" IsVisible="{Binding HasNoChildren}" />
+                    <TextBlock Text="{Binding ChildHint}" Classes="Text" FontWeight="Bold" Margin="12,10" IsVisible="{Binding ChildHint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <ItemsControl ItemsSource="{Binding Children}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ChildRow">
+                                <Border Classes="Row">
+                                    <Grid ColumnDefinitions="130, 70, *" MinHeight="36">
+                                        <TextBox Text="{Binding Name, UpdateSourceTrigger=LostFocus}" MaxLength="20" Padding="8,4" MinHeight="0" VerticalAlignment="Center" ToolTip.Tip="{l:Tr 'You can change the name.'}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Age}" Classes="Cell" Margin="10,0,0,0" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Info}" Classes="Cell" Margin="8,0,0,0" IsVisible="{Binding !CanJoin}" />
+                                        <Button Grid.Column="2" Classes="Action" Content="{l:Tr 'Into the academy'}" HorizontalAlignment="Right" IsVisible="{Binding CanJoin}"
+                                                Command="{Binding #PrivateRoot.((vm:PrivateLifeViewModel)DataContext).JoinCommand}" CommandParameter="{Binding}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

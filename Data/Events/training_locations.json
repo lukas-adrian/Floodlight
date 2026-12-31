@@ -1,0 +1,919 @@
+[
+  {
+    "id": "heimat",
+    "names": {
+      "en": "Home Ground",
+      "de": "Heimisches Gelände"
+    },
+    "descriptions": {
+      "en": "Cheap and without a journey. A little of everything.",
+      "de": "Billig und ohne Reise. Von allem ein bisschen."
+    },
+    "countries": {
+      "en": "Germany",
+      "de": "Deutschland"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 0.5,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 1.0
+      },
+      {
+        "field": "Form",
+        "delta": 0.15
+      }
+    ],
+    "color": "#7f8c8d"
+  },
+  {
+    "id": "kaltenjoch",
+    "names": {
+      "en": "Kaltenjoch",
+      "de": "Kaltenjoch"
+    },
+    "descriptions": {
+      "en": "Mountain air and steep paths. Hard work for the stamina.",
+      "de": "Bergluft und steile Wege. Harte Arbeit für die Kondition."
+    },
+    "countries": {
+      "en": "Austria",
+      "de": "Österreich"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.0,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 3.0
+      },
+      {
+        "field": "Freshness",
+        "delta": -2.0
+      }
+    ],
+    "color": "#2ecc71"
+  },
+  {
+    "id": "rasenburg",
+    "names": {
+      "en": "Rasenburg Sports Centre",
+      "de": "Sportzentrum Rasenburg"
+    },
+    "descriptions": {
+      "en": "Perfect pitches and video analysis. Good for the form.",
+      "de": "Perfekte Plätze und Videoanalyse. Gut für die Form."
+    },
+    "countries": {
+      "en": "Netherlands",
+      "de": "Niederlande"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.3,
+    "dailyEffects": [
+      {
+        "field": "Form",
+        "delta": 0.6
+      },
+      {
+        "field": "Condition",
+        "delta": 0.5
+      }
+    ],
+    "color": "#3498db"
+  },
+  {
+    "id": "lindensee",
+    "names": {
+      "en": "Lindensee Hotel",
+      "de": "Seehotel Lindensee"
+    },
+    "descriptions": {
+      "en": "Campfire, raft building and karaoke. The team grows together.",
+      "de": "Lagerfeuer, Floßbau und Karaoke. Die Mannschaft wächst zusammen."
+    },
+    "countries": {
+      "en": "Germany",
+      "de": "Deutschland"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 0.9,
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 3.0
+      },
+      {
+        "field": "Freshness",
+        "delta": 1.0
+      }
+    ],
+    "color": "#e67e22"
+  },
+  {
+    "id": "costa_palmera",
+    "names": {
+      "en": "Costa Palmera",
+      "de": "Costa Palmera"
+    },
+    "descriptions": {
+      "en": "Sun, sea and massages. Tired legs become fresh again.",
+      "de": "Sonne, Meer und Massagen. Müde Beine werden wieder frisch."
+    },
+    "countries": {
+      "en": "Spain",
+      "de": "Spanien"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.5,
+    "dailyEffects": [
+      {
+        "field": "Freshness",
+        "delta": 5.0
+      },
+      {
+        "field": "Motivation",
+        "delta": 1.0
+      }
+    ],
+    "color": "#f39c12"
+  },
+  {
+    "id": "al_sabir",
+    "names": {
+      "en": "Al Sabir Resort",
+      "de": "Al Sabir Resort"
+    },
+    "descriptions": {
+      "en": "Luxury with everything a professional needs. Unfortunately also the bill.",
+      "de": "Luxus mit allem, was ein Profi braucht. Leider auch die Rechnung."
+    },
+    "countries": {
+      "en": "Gulf",
+      "de": "Golfregion"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 2.8,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 2.0
+      },
+      {
+        "field": "Form",
+        "delta": 0.4
+      },
+      {
+        "field": "Freshness",
+        "delta": 2.0
+      },
+      {
+        "field": "Motivation",
+        "delta": 1.0
+      }
+    ],
+    "color": "#f1c40f"
+  },
+  {
+    "id": "birkenried",
+    "names": {
+      "en": "Birkenried Sports School",
+      "de": "Sportschule Birkenried"
+    },
+    "descriptions": {
+      "en": "Bunk beds, linoleum and a very strict caretaker. You train a lot here.",
+      "de": "Etagenbetten, Linoleum und ein sehr strenger Hausmeister. Hier wird viel trainiert."
+    },
+    "countries": {
+      "en": "Germany",
+      "de": "Deutschland"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 0.6,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 2.0
+      },
+      {
+        "field": "Freshness",
+        "delta": -1.0
+      },
+      {
+        "field": "Motivation",
+        "delta": -0.5
+      }
+    ],
+    "color": "#95a5a6"
+  },
+  {
+    "id": "wattenhof",
+    "names": {
+      "en": "Wattenhof by the Sea",
+      "de": "Wattenhof am Meer"
+    },
+    "descriptions": {
+      "en": "Runs through the mudflats and always headwind.",
+      "de": "Läufe durchs Watt und immer Gegenwind."
+    },
+    "countries": {
+      "en": "Germany",
+      "de": "Deutschland"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 0.8,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 2.5
+      },
+      {
+        "field": "Freshness",
+        "delta": -1.5
+      },
+      {
+        "field": "Motivation",
+        "delta": 0.5
+      }
+    ],
+    "color": "#5dade2"
+  },
+  {
+    "id": "fichtenberg",
+    "names": {
+      "en": "Fichtenberg Forest Hotel",
+      "de": "Waldhotel Fichtenberg"
+    },
+    "descriptions": {
+      "en": "Silence, good air and early nights.",
+      "de": "Stille, gute Luft und frühe Nachtruhe."
+    },
+    "countries": {
+      "en": "Germany",
+      "de": "Deutschland"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 0.7,
+    "dailyEffects": [
+      {
+        "field": "Freshness",
+        "delta": 3.0
+      },
+      {
+        "field": "Form",
+        "delta": 0.1
+      }
+    ],
+    "color": "#27ae60"
+  },
+  {
+    "id": "gletscherblick",
+    "names": {
+      "en": "Gletscherblick Alpine Centre",
+      "de": "Alpenzentrum Gletscherblick"
+    },
+    "descriptions": {
+      "en": "Altitude training at 1,800 metres. The first two days hurt.",
+      "de": "Höhentraining auf 1800 Metern. Die ersten beiden Tage tun weh."
+    },
+    "countries": {
+      "en": "Switzerland",
+      "de": "Schweiz"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.8,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 4.5
+      },
+      {
+        "field": "Form",
+        "delta": 0.1
+      },
+      {
+        "field": "Freshness",
+        "delta": -2.5
+      }
+    ],
+    "color": "#48c9b0"
+  },
+  {
+    "id": "almrausch",
+    "names": {
+      "en": "Almrausch Farm",
+      "de": "Almrausch-Hof"
+    },
+    "descriptions": {
+      "en": "Hay, cowbells and dumplings. The mood is excellent, the scales are not.",
+      "de": "Heu, Kuhglocken und Knödel. Die Stimmung ist bestens, die Waage nicht."
+    },
+    "countries": {
+      "en": "Austria",
+      "de": "Österreich"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 0.8,
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 4.0
+      },
+      {
+        "field": "Freshness",
+        "delta": 0.5
+      },
+      {
+        "field": "Condition",
+        "delta": -0.5
+      }
+    ],
+    "color": "#58d68d"
+  },
+  {
+    "id": "dolomara",
+    "names": {
+      "en": "Dolomara",
+      "de": "Dolomara"
+    },
+    "descriptions": {
+      "en": "Mountains in the morning, tactics in the afternoon, pasta in the evening.",
+      "de": "Morgens Berge, nachmittags Taktik, abends Nudeln."
+    },
+    "countries": {
+      "en": "Italy",
+      "de": "Italien"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.2,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 2.0
+      },
+      {
+        "field": "Form",
+        "delta": 0.3
+      }
+    ],
+    "color": "#af7ac5"
+  },
+  {
+    "id": "porto_celeste",
+    "names": {
+      "en": "Porto Celeste",
+      "de": "Porto Celeste"
+    },
+    "descriptions": {
+      "en": "Old football school by the sea. Here you learn to defend.",
+      "de": "Alte Fußballschule am Meer. Hier lernt man das Verteidigen."
+    },
+    "countries": {
+      "en": "Italy",
+      "de": "Italien"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.4,
+    "dailyEffects": [
+      {
+        "field": "Form",
+        "delta": 0.6
+      },
+      {
+        "field": "Motivation",
+        "delta": 1.0
+      }
+    ],
+    "color": "#5499c7"
+  },
+  {
+    "id": "sao_lourico",
+    "names": {
+      "en": "Quinta São Lourico",
+      "de": "Quinta São Lourico"
+    },
+    "descriptions": {
+      "en": "Short ways, soft grass and mild evenings.",
+      "de": "Kurze Wege, weicher Rasen und milde Abende."
+    },
+    "countries": {
+      "en": "Portugal",
+      "de": "Portugal"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.3,
+    "dailyEffects": [
+      {
+        "field": "Form",
+        "delta": 0.4
+      },
+      {
+        "field": "Freshness",
+        "delta": 2.0
+      }
+    ],
+    "color": "#f5b041"
+  },
+  {
+    "id": "isla_verana",
+    "names": {
+      "en": "Isla Verana",
+      "de": "Isla Verana"
+    },
+    "descriptions": {
+      "en": "The classic. Half of the league is staying at the same hotel.",
+      "de": "Der Klassiker. Die halbe Liga wohnt im selben Hotel."
+    },
+    "countries": {
+      "en": "Spain",
+      "de": "Spanien"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.6,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 1.5
+      },
+      {
+        "field": "Form",
+        "delta": 0.3
+      },
+      {
+        "field": "Freshness",
+        "delta": 1.0
+      },
+      {
+        "field": "Motivation",
+        "delta": 0.5
+      }
+    ],
+    "color": "#eb984e"
+  },
+  {
+    "id": "playa_dorada",
+    "names": {
+      "en": "Playa Dorada",
+      "de": "Playa Dorada"
+    },
+    "descriptions": {
+      "en": "Beach football and long evenings. The curfew is a recommendation.",
+      "de": "Strandfußball und lange Abende. Die Nachtruhe ist eine Empfehlung."
+    },
+    "countries": {
+      "en": "Spain",
+      "de": "Spanien"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.1,
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 4.5
+      },
+      {
+        "field": "Freshness",
+        "delta": -0.5
+      }
+    ],
+    "color": "#f7dc6f"
+  },
+  {
+    "id": "belgarde",
+    "names": {
+      "en": "Belgarde Academy",
+      "de": "Akademie Belgarde"
+    },
+    "descriptions": {
+      "en": "Technique, passing, technique. Everything is filmed and measured.",
+      "de": "Technik, Passspiel, Technik. Alles wird gefilmt und vermessen."
+    },
+    "countries": {
+      "en": "France",
+      "de": "Frankreich"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.5,
+    "dailyEffects": [
+      {
+        "field": "Form",
+        "delta": 0.8
+      },
+      {
+        "field": "Motivation",
+        "delta": -0.5
+      }
+    ],
+    "color": "#2e86c1"
+  },
+  {
+    "id": "thornbury",
+    "names": {
+      "en": "Thornbury Hall",
+      "de": "Thornbury Hall"
+    },
+    "descriptions": {
+      "en": "Heavy ground, hard tackles, tea at five.",
+      "de": "Schwerer Boden, harte Zweikämpfe, Tee um fünf."
+    },
+    "countries": {
+      "en": "England",
+      "de": "England"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.6,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 2.5
+      },
+      {
+        "field": "Form",
+        "delta": 0.5
+      },
+      {
+        "field": "Freshness",
+        "delta": -1.5
+      }
+    ],
+    "color": "#7d6608"
+  },
+  {
+    "id": "fjordheim",
+    "names": {
+      "en": "Fjordheim",
+      "de": "Fjordheim"
+    },
+    "descriptions": {
+      "en": "Cold water, warm sauna. After that nobody feels his legs any more, in a good way.",
+      "de": "Kaltes Wasser, warme Sauna. Danach spürt keiner mehr seine Beine, im guten Sinne."
+    },
+    "countries": {
+      "en": "Norway",
+      "de": "Norwegen"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.2,
+    "dailyEffects": [
+      {
+        "field": "Freshness",
+        "delta": 4.0
+      },
+      {
+        "field": "Condition",
+        "delta": 0.5
+      }
+    ],
+    "color": "#5d6d7e"
+  },
+  {
+    "id": "tammikoski",
+    "names": {
+      "en": "Tammikoski",
+      "de": "Tammikoski"
+    },
+    "descriptions": {
+      "en": "Cross-country skiing instead of running. For everybody who can stand on skis.",
+      "de": "Langlauf statt Laufen. Für alle, die auf Skiern stehen können."
+    },
+    "countries": {
+      "en": "Finland",
+      "de": "Finnland"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.0,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 3.5
+      },
+      {
+        "field": "Form",
+        "delta": -0.1
+      },
+      {
+        "field": "Freshness",
+        "delta": -1.5
+      },
+      {
+        "field": "Motivation",
+        "delta": 0.5
+      }
+    ],
+    "color": "#aed6f1"
+  },
+  {
+    "id": "zelenograv",
+    "names": {
+      "en": "Zelenograv",
+      "de": "Zelenograv"
+    },
+    "descriptions": {
+      "en": "Cheap, good and with excellent dumplings.",
+      "de": "Günstig, gut und mit hervorragenden Knödeln."
+    },
+    "countries": {
+      "en": "Czech Republic",
+      "de": "Tschechien"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 0.6,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 1.0
+      },
+      {
+        "field": "Form",
+        "delta": 0.1
+      },
+      {
+        "field": "Motivation",
+        "delta": 1.0
+      }
+    ],
+    "color": "#a04000"
+  },
+  {
+    "id": "jezioro",
+    "names": {
+      "en": "Jezioro Biale",
+      "de": "Jezioro Biale"
+    },
+    "descriptions": {
+      "en": "Lakes, rowing boats and an honest training pitch.",
+      "de": "Seen, Ruderboote und ein ehrlicher Trainingsplatz."
+    },
+    "countries": {
+      "en": "Poland",
+      "de": "Polen"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 0.7,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 1.5
+      },
+      {
+        "field": "Motivation",
+        "delta": 1.5
+      },
+      {
+        "field": "Freshness",
+        "delta": -0.5
+      }
+    ],
+    "color": "#1abc9c"
+  },
+  {
+    "id": "vodena_dolina",
+    "names": {
+      "en": "Vodena Dolina Spa",
+      "de": "Kurbad Vodena Dolina"
+    },
+    "descriptions": {
+      "en": "Thermal baths and massages. You train between two baths.",
+      "de": "Thermalbäder und Massagen. Trainiert wird zwischen zwei Bädern."
+    },
+    "countries": {
+      "en": "Slovenia",
+      "de": "Slowenien"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.0,
+    "dailyEffects": [
+      {
+        "field": "Freshness",
+        "delta": 4.5
+      },
+      {
+        "field": "Condition",
+        "delta": -0.5
+      }
+    ],
+    "color": "#76d7c4"
+  },
+  {
+    "id": "korali",
+    "names": {
+      "en": "Korali Bay",
+      "de": "Bucht von Korali"
+    },
+    "descriptions": {
+      "en": "Clear water and friendlies against the village team.",
+      "de": "Klares Wasser und Testkicks gegen die Dorfmannschaft."
+    },
+    "countries": {
+      "en": "Croatia",
+      "de": "Kroatien"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.1,
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 2.0
+      },
+      {
+        "field": "Form",
+        "delta": 0.2
+      },
+      {
+        "field": "Freshness",
+        "delta": 1.0
+      }
+    ],
+    "color": "#3498db"
+  },
+  {
+    "id": "agios_petros",
+    "names": {
+      "en": "Agios Petros",
+      "de": "Agios Petros"
+    },
+    "descriptions": {
+      "en": "Every hill has 300 steps. The players have counted them.",
+      "de": "Jeder Hügel hat 300 Stufen. Die Spieler haben sie gezählt."
+    },
+    "countries": {
+      "en": "Greece",
+      "de": "Griechenland"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.2,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 3.0
+      },
+      {
+        "field": "Motivation",
+        "delta": 1.0
+      },
+      {
+        "field": "Freshness",
+        "delta": -1.0
+      }
+    ],
+    "color": "#5dade2"
+  },
+  {
+    "id": "altinkum",
+    "names": {
+      "en": "Altinkum Football Village",
+      "de": "Fußballdorf Altinkum"
+    },
+    "descriptions": {
+      "en": "Twelve pitches in a row and a buffet without end.",
+      "de": "Zwölf Plätze nebeneinander und ein Büfett ohne Ende."
+    },
+    "countries": {
+      "en": "Turkey",
+      "de": "Türkei"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.0,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 1.5
+      },
+      {
+        "field": "Form",
+        "delta": 0.2
+      },
+      {
+        "field": "Motivation",
+        "delta": 0.5
+      }
+    ],
+    "color": "#e74c3c"
+  },
+  {
+    "id": "ras_melah",
+    "names": {
+      "en": "Ras Melah",
+      "de": "Ras Melah"
+    },
+    "descriptions": {
+      "en": "Runs through the dunes. The desert teaches patience.",
+      "de": "Dünenläufe. Die Wüste lehrt Geduld."
+    },
+    "countries": {
+      "en": "Morocco",
+      "de": "Marokko"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 1.3,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 3.5
+      },
+      {
+        "field": "Motivation",
+        "delta": 0.5
+      },
+      {
+        "field": "Freshness",
+        "delta": -1.5
+      }
+    ],
+    "color": "#d35400"
+  },
+  {
+    "id": "palmetto",
+    "names": {
+      "en": "Palmetto Training Base",
+      "de": "Trainingsbasis Palmetto"
+    },
+    "descriptions": {
+      "en": "The latest equipment, and a laboratory for sweat.",
+      "de": "Die neuesten Geräte und ein Labor für Schweiß."
+    },
+    "countries": {
+      "en": "Florida",
+      "de": "Florida"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 2.4,
+    "dailyEffects": [
+      {
+        "field": "Condition",
+        "delta": 2.0
+      },
+      {
+        "field": "Form",
+        "delta": 0.6
+      },
+      {
+        "field": "Freshness",
+        "delta": 1.0
+      }
+    ],
+    "color": "#ec7063"
+  },
+  {
+    "id": "praia_do_sol",
+    "names": {
+      "en": "Praia do Sol",
+      "de": "Praia do Sol"
+    },
+    "descriptions": {
+      "en": "Where football is a dance. The journey is long, the joy is great.",
+      "de": "Wo Fußball ein Tanz ist. Die Reise ist lang, die Freude groß."
+    },
+    "countries": {
+      "en": "Brazil",
+      "de": "Brasilien"
+    },
+    "mapX": 0.5,
+    "mapY": 0.3,
+    "costMultiplier": 2.2,
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 4.0
+      },
+      {
+        "field": "Form",
+        "delta": 0.6
+      },
+      {
+        "field": "Freshness",
+        "delta": -1.0
+      }
+    ],
+    "color": "#f4d03f"
+  }
+]

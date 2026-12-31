@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:m="using:Floodlight.Core.Models"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.ResultMatrixView"
+             x:Name="Root"
+             x:DataType="vm:ResultMatrix">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <StackPanel Margin="10,6">
+        <ItemsControl ItemsSource="{Binding Teams}" Margin="150,0,0,4">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="m:Team">
+                    <Border Width="{Binding #Root.((vm:ResultMatrix)DataContext).CellWidth, FallbackValue=36}" Background="Transparent" ToolTip.Tip="{Binding Name}">
+                        <c:ClubCrest Team="{Binding}" Width="20" Height="20" />
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding Rows}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ResultRow">
+                    <Border Background="{Binding RowColor, Converter={StaticResource StringToColorConverter}}" Padding="0,4">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Width="150" Text="{Binding Team.Name}" FontSize="13" TextTrimming="CharacterEllipsis" Background="Transparent" l:PlayerMenu.Club="{Binding Team}" VerticalAlignment="Center" />
+                            <ItemsControl ItemsSource="{Binding Cells}">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ResultCell">
+                                        <TextBlock Width="{Binding #Root.((vm:ResultMatrix)DataContext).CellWidth, FallbackValue=36}" Text="{Binding Text}" FontSize="12" TextAlignment="Center"
+                                                   Background="Transparent" Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" ToolTip.Tip="{Binding Tooltip}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Text="{l:Tr 'Home teams on the left, away teams at the top. Green = home win, red = away win.'}" FontSize="12" Margin="0,8,0,2" Foreground="{DynamicResource StyleSoftText}" />
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.DecisionView"
+             x:DataType="vm:DecisionViewModel">
+
+    <!-- Overlay, the dark area behind it blocks the screen below -->
+    <Border Background="#B0000000">
+        <Border Background="{DynamicResource StyleStar}" CornerRadius="12" Padding="26" Width="620" HorizontalAlignment="Center" VerticalAlignment="Center"
+                TextElement.Foreground="{DynamicResource StyleText}">
+            <StackPanel Spacing="14">
+                <TextBlock Text="{Binding Title}" FontSize="24" FontWeight="Bold" TextWrapping="Wrap" />
+                <Border BorderBrush="#F59E0B" BorderThickness="4,0,0,0" Padding="14,4">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{Binding Date, StringFormat={}{0:dddd\, dd.MM.yyyy}}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" />
+                        <TextBlock Text="{Binding Text}" FontSize="16" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <ItemsControl ItemsSource="{Binding Options}" IsVisible="{Binding !IsDecided}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:DecisionOption">
+                            <Button Content="{Binding Text}" Command="{Binding $parent[ItemsControl].((vm:DecisionViewModel)DataContext).ChooseCommand}" CommandParameter="{Binding}"
+                                    Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" Padding="16,10" Margin="0,0,0,8"
+                                    FontWeight="Bold" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <StackPanel Spacing="8" IsVisible="{Binding IsDecided}">
+                    <TextBlock Text="{Binding Result}" FontSize="16" FontWeight="Bold" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Effect}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource StyleWarn}" TextWrapping="Wrap"
+                               IsVisible="{Binding Effect, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <Button Content="{l:Tr 'Continue'}" Command="{Binding CloseCommand}" Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}"
+                            Padding="24,10" FontWeight="Bold" HorizontalAlignment="Right" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Border>
+</UserControl>

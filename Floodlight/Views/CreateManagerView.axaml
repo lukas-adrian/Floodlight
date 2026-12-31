@@ -1,0 +1,92 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.CreateManagerView"
+             x:DataType="vm:CreateManagerViewModel"
+             x:Name="CreateRoot">
+    
+    <Grid RowDefinitions="Auto, *, Auto" Margin="40">
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Text="{l:Tr 'CREATE MANAGER'}" FontSize="24" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="0,20" />
+
+        <!-- Form Area -->
+        <Grid Grid.Row="1" ColumnDefinitions="*, 60, *" VerticalAlignment="Center">
+        <StackPanel Spacing="16" VerticalAlignment="Center">
+
+            <!-- Face -->
+            <Grid ColumnDefinitions="Auto, *" IsVisible="{Binding Face.HasPictures}">
+                <Border Width="172" Height="172" CornerRadius="12" Background="#DCE6F0" ClipToBounds="True" VerticalAlignment="Top" Margin="0,0,16,0">
+                    <Image Source="{Binding Face.Picture}" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                </Border>
+                <l:ManagerPictureView Grid.Column="1" DataContext="{Binding Face}" HorizontalAlignment="Left" />
+            </Grid>
+
+            <!-- First Name -->
+            <Grid ColumnDefinitions="Auto, *">
+                <TextBlock Grid.Column="0" Text="{l:Tr 'First Name:'}" VerticalAlignment="Center" Width="100" />
+                <TextBox Grid.Column="1" Text="{Binding FirstName}" Watermark="{l:Tr 'Enter first name'}" />
+            </Grid>
+
+            <!-- Last Name -->
+            <Grid ColumnDefinitions="Auto, *">
+                <TextBlock Grid.Column="0" Text="{l:Tr 'Last Name:'}" VerticalAlignment="Center" Width="100" />
+                <TextBox Grid.Column="1" Text="{Binding LastName}" Watermark="{l:Tr 'Enter last name'}" />
+            </Grid>
+
+            <!-- Birth Date -->
+            <Grid ColumnDefinitions="Auto, *">
+                <TextBlock Grid.Column="0" Text="{l:Tr 'Birth Date:'}" VerticalAlignment="Center" Width="100"/>
+                <DatePicker Grid.Column="1" SelectedDate="{Binding BirthDate}"/>
+            </Grid>
+
+            <!-- Nationality (text for now, later dropdown) -->
+            <Grid ColumnDefinitions="Auto, *">
+                <TextBlock Grid.Column="0" Text="{l:Tr 'Nationality:'}" VerticalAlignment="Center" Width="100" />
+                <TextBox Grid.Column="1" Text="{Binding Nationality}" Watermark="{l:Tr 'Enter nationality'}" />
+            </Grid>
+
+        </StackPanel>
+
+        <!-- Skills -->
+        <StackPanel Grid.Column="2" Spacing="8" VerticalAlignment="Center">
+            <TextBlock Text="{l:Tr 'How good is your manager?'}" FontSize="16" FontWeight="Bold" />
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <RadioButton Content="{l:Tr 'Beginner'}" GroupName="Start" IsChecked="{Binding IsBeginner, Mode=OneWay}" Command="{Binding ChooseStartCommand}" CommandParameter="Beginner" />
+                <RadioButton Content="{l:Tr 'Experienced'}" GroupName="Start" IsChecked="{Binding IsExperienced, Mode=OneWay}" Command="{Binding ChooseStartCommand}" CommandParameter="Experienced" />
+                <RadioButton Content="{l:Tr 'Star'}" GroupName="Start" IsChecked="{Binding IsStar, Mode=OneWay}" Command="{Binding ChooseStartCommand}" CommandParameter="Star" />
+            </StackPanel>
+            <TextBlock Text="{Binding PointsText}" FontWeight="Bold" />
+            <ItemsControl ItemsSource="{Binding Skills}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:StartSkillRow">
+                        <Grid ColumnDefinitions="*, Auto, 40, Auto" Margin="0,4">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+                                <TextBlock Text="{Binding Use}" FontSize="12" Opacity="0.7" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="−" Padding="12,4" Command="{Binding #CreateRoot.((vm:CreateManagerViewModel)DataContext).LowerCommand}" CommandParameter="{Binding}" />
+                            <TextBlock Grid.Column="2" Text="{Binding Level}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Button Grid.Column="3" Content="+" Padding="12,4" Command="{Binding #CreateRoot.((vm:CreateManagerViewModel)DataContext).RaiseCommand}" CommandParameter="{Binding}" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+        </Grid>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20" Margin="0,20">
+            <Button Content="{l:Tr 'Back'}" Command="{Binding GoBackCommand}" Padding="30,10" />
+            <Button Content="{l:Tr 'Continue'}" Command="{Binding ContinueCommand}"
+                    IsEnabled="{Binding CanContinue}"
+                    Background="#4CAF50" Foreground="White" Padding="30,10" />
+        </StackPanel>
+
+    </Grid>
+</UserControl>

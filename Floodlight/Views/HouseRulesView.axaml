@@ -1,0 +1,102 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.HouseRulesView"
+             x:DataType="vm:HouseRulesViewModel">
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Term">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+            <Setter Property="Padding" Value="10,5" />
+        </Style>
+        <Style Selector="Button.Term.active">
+            <Setter Property="Background" Value="#1E8449" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </UserControl.Styles>
+    <Grid ColumnDefinitions="*, *" TextElement.Foreground="{DynamicResource StyleText}">
+        <StackPanel>
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Food'}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,10" Spacing="6">
+                    <ItemsControl ItemsSource="{Binding FoodOptions}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TermOption">
+                                <Button Classes="Term" Classes.active="{Binding IsSelected}" Content="{Binding Text}" Margin="0,0,6,6"
+                                        Command="{Binding $parent[UserControl].((vm:HouseRulesViewModel)DataContext).SelectFoodCommand}" CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding FoodText}" Classes="Text" TextWrapping="Wrap" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Curfew'}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,10" Spacing="6">
+                    <ItemsControl ItemsSource="{Binding CurfewOptions}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TermOption">
+                                <Button Classes="Term" Classes.active="{Binding IsSelected}" Content="{Binding Text}" Margin="0,0,6,6"
+                                        Command="{Binding $parent[UserControl].((vm:HouseRulesViewModel)DataContext).SelectCurfewCommand}" CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding CurfewText}" Classes="Text" TextWrapping="Wrap" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Detective'}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,10" Spacing="6">
+                    <ItemsControl ItemsSource="{Binding DetectiveOptions}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TermOption">
+                                <Button Classes="Term" Classes.active="{Binding IsSelected}" Content="{Binding Text}" Margin="0,0,6,6"
+                                        Command="{Binding $parent[UserControl].((vm:HouseRulesViewModel)DataContext).SelectDetectiveCommand}" CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding DetectiveText}" Classes="Text" TextWrapping="Wrap" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <TextBlock Background="{DynamicResource StylePanel}" Padding="12,8" Text="{l:Tr 'The stricter the rules, the more often somebody breaks them. A model professional likes order.'}" Foreground="{DynamicResource StyleSoftText}" FontSize="13" TextWrapping="Wrap" Margin="12,4" />
+        </StackPanel>
+        <Border Grid.Column="1" Classes="Box" VerticalAlignment="Top">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'What people say'}" Classes="Title" /></Border>
+                <TextBlock Text="{Binding DisciplineText}" Classes="Text" FontWeight="Bold" Margin="12,8,12,4" />
+                <TextBlock Text="{l:Tr 'Nothing has been heard yet. Either all are good, or nobody has been caught.'}" Classes="Text" TextWrapping="Wrap" Margin="12,4,12,10" IsVisible="{Binding HasNoReports}" />
+                <ItemsControl ItemsSource="{Binding Reports}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:BreachRow">
+                            <Border Classes="Row" Background="Transparent" l:PlayerMenu.Player="{Binding Player}">
+                                <StackPanel Margin="12,6" Spacing="4">
+                                    <TextBlock Text="{Binding Source}" Classes="Hint" />
+                                    <TextBlock Text="{Binding Text}" Classes="Text" TextWrapping="Wrap" />
+                                    <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsOpen}">
+                                        <Button Content="{l:Tr 'Let it pass'}" Command="{Binding $parent[UserControl].((vm:HouseRulesViewModel)DataContext).IgnoreCommand}" CommandParameter="{Binding}" Classes="Action" Padding="10,4" Background="#6B7280" />
+                                        <Button Content="{l:Tr 'Have a word'}" Command="{Binding $parent[UserControl].((vm:HouseRulesViewModel)DataContext).TalkCommand}" CommandParameter="{Binding}" Classes="Action" Padding="10,4" />
+                                        <Button Content="{l:Tr 'Extra laps'}" Command="{Binding $parent[UserControl].((vm:HouseRulesViewModel)DataContext).RunCommand}" CommandParameter="{Binding}" Classes="Action" Padding="10,4" />
+                                        <Button Content="{Binding FineText}" Command="{Binding $parent[UserControl].((vm:HouseRulesViewModel)DataContext).FineCommand}" CommandParameter="{Binding}" Classes="Action" Padding="10,4" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Result}" Classes="Text" FontStyle="Italic" Foreground="{DynamicResource StyleGood}" TextWrapping="Wrap"
+                                               IsVisible="{Binding Result, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,17 @@
+﻿{
+  "Name": "4-2-3-1 (Standard)",
+  "Remark": "Midfield Block",
+  "Slots": [
+    { "Zone": "Goalkeeper", "X": 0.5, "Y": 0.95 },
+    { "Zone": "LeftFullback", "X": 0.1, "Y": 0.80 },
+    { "Zone": "LeftCenterBack", "X": 0.35, "Y": 0.80 },
+    { "Zone": "RightCenterBack", "X": 0.65, "Y": 0.80 },
+    { "Zone": "RightFullback", "X": 0.9, "Y": 0.80 },
+    { "Zone": "DefensiveMidfielder", "X": 0.3, "Y": 0.60 },
+    { "Zone": "DefensiveMidfielder", "X": 0.7, "Y": 0.60 },
+    { "Zone": "LeftMidfielder", "X": 0.1, "Y": 0.45 },
+    { "Zone": "AttackingMidfielder", "X": 0.5, "Y": 0.40 },
+    { "Zone": "RightMidfielder", "X": 0.9, "Y": 0.45 },
+    { "Zone": "Striker", "X": 0.5, "Y": 0.20 }
+  ]
+}

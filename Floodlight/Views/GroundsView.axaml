@@ -1,0 +1,164 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.GroundsView"
+             x:DataType="vm:GroundsViewModel">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="Border.Box">
+            <Setter Property="Background" Value="{DynamicResource StylePanel}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource StyleCorners}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleBorder}" />
+            <Setter Property="BorderThickness" Value="{DynamicResource StyleBorderThickness}" />
+            <Setter Property="ClipToBounds" Value="True" />
+            <Setter Property="Margin" Value="10" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+        <Style Selector="TextBlock.Title">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.Head">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleSoftText}" />
+        </Style>
+        <Style Selector="TextBlock.Cell">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <Style Selector="Button.Tab">
+            <Setter Property="Background" Value="{DynamicResource StylePanel}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+            <Setter Property="Padding" Value="12,5" />
+        </Style>
+        <Style Selector="Button.Tab.active">
+            <Setter Property="Background" Value="{DynamicResource StyleAccent}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.Action">
+            <Setter Property="Background" Value="{DynamicResource StyleAccent}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Padding" Value="8,2" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+        </Style>
+    </UserControl.Styles>
+
+        <Grid ColumnDefinitions="*, 430" RowDefinitions="Auto, *" Margin="4" TextElement.Foreground="{DynamicResource StyleText}">
+            <Border Grid.ColumnSpan="2" Classes="Box" Padding="14,8">
+                <Grid ColumnDefinitions="*, Auto, Auto">
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="{l:Tr 'Club grounds'}" FontSize="18" FontWeight="Bold" />
+                        <TextBlock Text="{Binding Overview}" FontSize="13" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding CatalogError}" FontSize="13" Foreground="{DynamicResource StyleBad}" TextWrapping="Wrap" IsVisible="{Binding CatalogError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{l:TrFormat 'Balance: {0}', Value={Binding BalanceText}}" Classes="Title" Margin="0,0,16,0" />
+                    <Button Grid.Column="2" Content="{l:Tr 'To the stadium'}" Command="{Binding ShowStadiumCommand}" Classes="Action" Padding="14,6" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1" Classes="Box" VerticalAlignment="Stretch" Margin="10,0,10,10">
+                <Panel>
+                    <c:GroundsMap x:Name="Map" Manager="{Binding MapManager}" Stadium="{Binding MapStadium}" Team="{Binding Team}" Cars="{Binding CarShare}"
+                                  Selection="{Binding Selection}" Version="{Binding Version}" TileCommand="{Binding ClickTileCommand}"
+                                  Hints="{Binding Hints}" HintCommand="{Binding ClickHintCommand}" Cursor="Hand" />
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="10" HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <Button Content="+" Click="OnZoomIn" Classes="Action" Padding="12,4" FontSize="16" ToolTip.Tip="{l:Tr 'Closer, also with the mouse wheel'}" />
+                        <Button Content="−" Click="OnZoomOut" Classes="Action" Padding="12,4" FontSize="16" ToolTip.Tip="{l:Tr 'Further away, also with the mouse wheel'}" />
+                        <Button Content="{l:Tr 'Whole map'}" Click="OnShowAll" Classes="Action" Padding="12,6" />
+                        <Button Content="{l:Tr 'Stadium'}" Click="OnShowStadium" Classes="Action" Padding="12,6" />
+                        <Button Content="{Binding HintsText}" Command="{Binding ToggleHintsCommand}" Classes="Action" Padding="12,6" />
+                    </StackPanel>
+                    <Border Background="#CC1F2937" CornerRadius="6" Padding="8,3" Margin="10" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsHitTestVisible="False">
+                        <TextBlock Text="{l:Tr 'Drag to move, wheel to zoom'}" FontSize="12" Foreground="White" />
+                    </Border>
+                </Panel>
+            </Border>
+
+            <Grid Grid.Row="1" Grid.Column="1" RowDefinitions="Auto, Auto, *">
+                <Border Classes="Box" Padding="14,10" Margin="0,0,10,10">
+                    <StackPanel Spacing="6" MinHeight="118">
+                        <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="Bold" />
+                        <TextBlock Text="{Binding Details}" FontSize="13" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding Message}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource StyleWarn}" TextWrapping="Wrap" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        <WrapPanel>
+                            <Button Content="{Binding BuildText}" Command="{Binding BuildCommand}" IsVisible="{Binding BuildText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Classes="Action" Background="{DynamicResource StyleAccent}" HorizontalAlignment="Left" Margin="0,0,8,4" Padding="12,5" />
+                            <Button Content="{Binding UpgradeText}" Command="{Binding UpgradeCommand}" IsVisible="{Binding UpgradeText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Classes="Action" Background="{DynamicResource StyleAccent}" HorizontalAlignment="Left" Margin="0,0,8,4" Padding="12,5" />
+                            <Button Content="{Binding LandText}" Command="{Binding BuyLandCommand}" IsVisible="{Binding LandText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Classes="Action" Background="{DynamicResource StyleAccent}" HorizontalAlignment="Left" Margin="0,0,8,4" Padding="12,5" />
+                            <Button Content="{Binding DemolishText}" Command="{Binding DemolishCommand}" IsVisible="{Binding DemolishText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Classes="Action" Background="#C0392B" HorizontalAlignment="Left" Margin="0,0,8,4" Padding="12,5" />
+                            <Button Content="{l:Tr 'Clear selection'}" Command="{Binding CancelCommand}" Classes="Action" Background="#6B7280" HorizontalAlignment="Left" Margin="0,0,0,4" Padding="12,5" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Row="1" Classes="Box" Padding="14,10" Margin="0,0,10,10">
+                    <StackPanel Spacing="5">
+                        <Grid ColumnDefinitions="*, Auto, Auto">
+                            <TextBlock Text="{l:Tr 'Parking'}" Classes="Title" />
+                            <TextBlock Grid.Column="1" Text="{l:Tr 'Euros per car'}" Classes="Cell" Margin="0,0,8,0" />
+                            <NumericUpDown Grid.Column="2" Value="{Binding ParkingFee}" Minimum="0" Maximum="20" Increment="1" FormatString="N0" Width="110"
+                                           ToolTip.Tip="{l:Tr 'A high fee keeps fans away'}" />
+                        </Grid>
+                        <TextBlock Text="{Binding ParkingText}" FontSize="13" />
+                        <ProgressBar Value="{Binding ParkingShare}" Maximum="100" Height="8" Foreground="{Binding ParkingColor, Converter={StaticResource StringToColorConverter}}" />
+                        <TextBlock Text="{Binding ParkingHint}" FontSize="12" Foreground="{Binding ParkingColor, Converter={StaticResource StringToColorConverter}}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Row="2" Classes="Box" VerticalAlignment="Stretch" Margin="0,0,10,10">
+                    <Grid RowDefinitions="Auto, *">
+                        <Border Background="{DynamicResource StyleTitle}" Padding="10,6">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="{l:Tr 'Build'}" Command="{Binding ShowTypesCommand}" Classes="Tab" Classes.active="{Binding !IsOwnedTab}" />
+                                <Button Content="{Binding OwnedTitle}" Command="{Binding ShowOwnedCommand}" Classes="Tab" Classes.active="{Binding IsOwnedTab}" />
+                            </StackPanel>
+                        </Border>
+                        <ListBox Grid.Row="1" ItemsSource="{Binding Types}" SelectedItem="{Binding SelectedType}" IsVisible="{Binding !IsOwnedTab}" Background="{DynamicResource StylePanel}">
+                            <ListBox.Styles>
+                                <Style Selector="ListBoxItem"><Setter Property="Padding" Value="10,4" /><Setter Property="Foreground" Value="{DynamicResource StyleText}" /></Style>
+                                <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource StyleField}" /><Setter Property="Foreground" Value="{DynamicResource StyleText}" /></Style>
+                                <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource StyleSelection}" /><Setter Property="Foreground" Value="{DynamicResource StyleText}" /></Style>
+                            </ListBox.Styles>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:GroundsTypeRow">
+                                    <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto">
+                                        <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                        <TextBlock Grid.Column="1" Text="{Binding CountText}" Classes="Cell" />
+                                        <StackPanel Grid.Row="1" Grid.ColumnSpan="2">
+                                            <TextBlock Text="{Binding Info}" FontSize="12" />
+                                            <TextBlock Text="{Binding Effect}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <ListBox Grid.Row="1" ItemsSource="{Binding Owned}" SelectedItem="{Binding SelectedOwned}" Background="{DynamicResource StylePanel}" IsVisible="{Binding IsOwnedTab}">
+                            <ListBox.Styles>
+                                <Style Selector="ListBoxItem"><Setter Property="Padding" Value="10,4" /><Setter Property="Foreground" Value="{DynamicResource StyleText}" /></Style>
+                                <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource StyleField}" /><Setter Property="Foreground" Value="{DynamicResource StyleText}" /></Style>
+                                <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource StyleSelection}" /><Setter Property="Foreground" Value="{DynamicResource StyleText}" /></Style>
+                            </ListBox.Styles>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OwnedBuildingRow">
+                                    <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto">
+                                        <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Result}" Classes="Cell" Foreground="{Binding ResultColor, Converter={StaticResource StringToColorConverter}}" />
+                                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Info}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" TextWrapping="Wrap"
+                                                   IsVisible="{Binding Info, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+</UserControl>

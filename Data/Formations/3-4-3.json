@@ -1,0 +1,17 @@
+{
+  "Name": "3-4-3",
+  "Remark": "Triple Attack",
+  "Slots": [
+    { "Zone": "Goalkeeper", "X": 0.5, "Y": 0.95 },
+    { "Zone": "LeftCenterBack", "X": 0.2, "Y": 0.80 },
+    { "Zone": "CenterBack", "X": 0.5, "Y": 0.80 },
+    { "Zone": "RightCenterBack", "X": 0.8, "Y": 0.80 },
+    { "Zone": "LeftMidfielder", "X": 0.1, "Y": 0.55 },
+    { "Zone": "CentralMidfielder", "X": 0.35, "Y": 0.55 },
+    { "Zone": "CentralMidfielder", "X": 0.65, "Y": 0.55 },
+    { "Zone": "RightMidfielder", "X": 0.9, "Y": 0.55 },
+    { "Zone": "LeftWinger", "X": 0.2, "Y": 0.25 },
+    { "Zone": "Striker", "X": 0.5, "Y": 0.15 },
+    { "Zone": "RightWinger", "X": 0.8, "Y": 0.25 }
+  ]
+}

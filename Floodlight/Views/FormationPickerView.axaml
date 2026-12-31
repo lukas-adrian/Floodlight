@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:controls="using:Floodlight.Controls"
+             x:Class="Floodlight.Views.FormationPickerView"
+             x:DataType="vm:FormationPickerViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Button.Tile">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleLine}" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="6" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.Tile.chosen">
+            <Setter Property="BorderBrush" Value="#F59E0B" />
+        </Style>
+        <Style Selector="Button.Small">
+            <Setter Property="Background" Value="#374151" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Padding" Value="5,1" />
+            <Setter Property="Margin" Value="0,4,4,0" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border Background="{DynamicResource StyleSolidPanel}" Padding="10" Width="426" TextElement.Foreground="{DynamicResource StyleText}">
+        <StackPanel Spacing="8">
+            <ScrollViewer MaxHeight="470">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{l:Tr 'Own formations'}" FontWeight="Bold" IsVisible="{Binding HasSaved}" />
+                    <ItemsControl ItemsSource="{Binding SavedTiles}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FormationTile">
+                                <Panel Width="130" Margin="0,0,4,4">
+                                    <Button Classes="Tile" Classes.chosen="{Binding IsSelected}" CommandParameter="{Binding}"
+                                            Command="{Binding Picker.ChooseCommand}">
+                                        <StackPanel Spacing="4">
+                                            <controls:FormationDots Slots="{Binding Formation.Slots}" Width="60" Height="74" />
+                                            <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="Bold" TextWrapping="Wrap" TextAlignment="Center"
+                                                       Foreground="{DynamicResource StyleText}" />
+                                        </StackPanel>
+                                    </Button>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                        <Button Content="✎" ToolTip.Tip="{l:Tr 'Rename'}" Classes="Small" CommandParameter="{Binding}"
+                                                Command="{Binding Picker.StartRenameCommand}" />
+                                        <Button Content="✕" ToolTip.Tip="{l:Tr 'Delete'}" Classes="Small" CommandParameter="{Binding}"
+                                                Command="{Binding Picker.DeleteCommand}" />
+                                    </StackPanel>
+                                </Panel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{l:Tr 'Formations'}" FontWeight="Bold" IsVisible="{Binding HasSaved}" />
+                    <ItemsControl ItemsSource="{Binding Tiles}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FormationTile">
+                                <Panel Width="130" Margin="0,0,4,4">
+                                    <Button Classes="Tile" Classes.chosen="{Binding IsSelected}" CommandParameter="{Binding}"
+                                            Command="{Binding Picker.ChooseCommand}">
+                                        <StackPanel Spacing="4">
+                                            <controls:FormationDots Slots="{Binding Formation.Slots}" Width="60" Height="74" />
+                                            <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="Bold" TextWrapping="Wrap" TextAlignment="Center"
+                                                       Foreground="{DynamicResource StyleText}" />
+                                        </StackPanel>
+                                    </Button>
+                                </Panel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+            <TextBlock Text="{Binding NameTitle}" FontWeight="Bold" TextWrapping="Wrap" />
+            <Grid ColumnDefinitions="*, 8, Auto">
+                <TextBox Text="{Binding NewName}" PlaceholderText="{l:Tr 'Name'}" MaxLength="40" />
+                <Button Grid.Column="2" Content="{Binding NameButton}" Command="{Binding SaveCommand}" Background="#1E8449" Foreground="White" FontWeight="Bold" />
+            </Grid>
+            <TextBlock Text="{Binding Message}" FontSize="13" TextWrapping="Wrap" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        </StackPanel>
+    </Border>
+</UserControl>

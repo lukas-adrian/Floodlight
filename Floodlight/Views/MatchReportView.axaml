@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.MatchReportView"
+             x:DataType="vm:MatchReportViewModel">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+        <DataTemplate x:Key="EventTemplate" x:DataType="vm:PostMatchEventRow">
+            <Grid ColumnDefinitions="40,22,*" Margin="0,2">
+                <TextBlock Text="{Binding Minute}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" />
+                <TextBlock Grid.Column="1" Text="{Binding Symbol}" FontSize="13" Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
+                <TextBlock Grid.Column="2" Text="{Binding Text}" FontSize="13" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Text}" />
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="PlayerTemplate" x:DataType="vm:ReportPlayerRow">
+            <Grid ColumnDefinitions="44,*,44,44" Margin="0,1">
+                <TextBlock Text="{Binding Position}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" />
+                <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="2" Text="{Binding Minutes}" FontSize="13" TextAlignment="Right" Foreground="{DynamicResource StyleSoftText}" />
+                <TextBlock Grid.Column="3" Text="{Binding Note}" FontSize="13" FontWeight="Bold" TextAlignment="Right" Foreground="{Binding NoteColor, Converter={StaticResource StringToColorConverter}}" />
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <StackPanel Margin="20,14" TextElement.Foreground="{DynamicResource StyleText}">
+        <TextBlock Text="{Binding Title}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+        <Grid ColumnDefinitions="*,Auto,*" Margin="0,8,0,10">
+            <StackPanel>
+                <c:ClubCrest Team="{Binding HomeTeam}" Width="36" Height="36" />
+                <TextBlock Text="{Binding HomeTeam.Name}" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,4,0,0" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="16,0">
+                <TextBlock Text="{Binding ResultText}" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" />
+                <TextBlock Text="{Binding HalfTimeText}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <c:ClubCrest Team="{Binding AwayTeam}" Width="36" Height="36" />
+                <TextBlock Text="{Binding AwayTeam.Name}" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,4,0,0" />
+            </StackPanel>
+        </Grid>
+        <TextBlock Text="{Binding VisitorsText}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" Margin="0,0,0,10"
+                   IsVisible="{Binding VisitorsText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <Grid ColumnDefinitions="*,24,*">
+            <ItemsControl ItemsSource="{Binding HomeEvents}" ItemTemplate="{StaticResource EventTemplate}" />
+            <ItemsControl Grid.Column="2" ItemsSource="{Binding AwayEvents}" ItemTemplate="{StaticResource EventTemplate}" />
+        </Grid>
+        <TextBlock Text="{l:Tr 'Minutes and notes'}" FontSize="13" FontWeight="Bold" Margin="0,12,0,4" IsVisible="{Binding HasPlayers}" />
+        <Grid ColumnDefinitions="*,24,*" IsVisible="{Binding HasPlayers}">
+            <ItemsControl ItemsSource="{Binding HomePlayers}" ItemTemplate="{StaticResource PlayerTemplate}" />
+            <ItemsControl Grid.Column="2" ItemsSource="{Binding AwayPlayers}" ItemTemplate="{StaticResource PlayerTemplate}" />
+        </Grid>
+    </StackPanel>
+</UserControl>

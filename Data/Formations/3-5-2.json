@@ -1,0 +1,17 @@
+﻿{
+  "Name": "3-5-2",
+  "Remark": "Wingback System",
+  "Slots": [
+    { "Zone": "Goalkeeper", "X": 0.5, "Y": 0.95 },
+    { "Zone": "LeftCenterBack", "X": 0.2, "Y": 0.80 },
+    { "Zone": "CenterBack", "X": 0.5, "Y": 0.80 },
+    { "Zone": "RightCenterBack", "X": 0.8, "Y": 0.80 },
+    { "Zone": "LeftMidfielder", "X": 0.10, "Y": 0.60 },
+    { "Zone": "CentralMidfielder", "X": 0.3, "Y": 0.55 },
+    { "Zone": "CentralMidfielder", "X": 0.5, "Y": 0.50 },
+    { "Zone": "CentralMidfielder", "X": 0.7, "Y": 0.55 },
+    { "Zone": "RightMidfielder", "X": 0.90, "Y": 0.60 },
+    { "Zone": "Striker", "X": 0.3, "Y": 0.25 },
+    { "Zone": "Striker", "X": 0.7, "Y": 0.25 }
+  ]
+}

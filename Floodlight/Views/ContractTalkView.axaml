@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.ContractTalkView"
+             x:DataType="vm:ContractTalkViewModel">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Action"><Setter Property="Padding" Value="18,9" /></Style>
+    </UserControl.Styles>
+
+    <!-- Overlay, the dark area behind it blocks the screen below -->
+    <Border Background="#B0000000">
+        <Border Background="{DynamicResource StyleSolidPanel}" CornerRadius="12" Padding="24" Width="1080" HorizontalAlignment="Center" VerticalAlignment="Center"
+                TextElement.Foreground="{DynamicResource StyleText}">
+            <StackPanel Spacing="14">
+                <Grid ColumnDefinitions="*, Auto, Auto">
+                    <TextBlock Text="{Binding Title}" FontSize="24" FontWeight="Bold" />
+                    <TextBlock Grid.Column="1" Text="{l:Tr 'Patience'}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" Margin="0,0,10,0" />
+                    <TextBlock Grid.Column="2" Text="{Binding PatienceText}" FontSize="22" Foreground="{DynamicResource StyleAccent}" VerticalAlignment="Center" />
+                </Grid>
+                <Grid ColumnDefinitions="*, 24, 440" Height="470">
+                    <ItemsControl ItemsSource="{Binding Lines}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:NegotiationLine">
+                                <Border Background="{Binding Color, Converter={StaticResource StringToColorConverter}}" CornerRadius="10" Padding="12,7" Margin="0,4" MaxWidth="500"
+                                        HorizontalAlignment="{Binding Alignment}">
+                                    <TextBlock Text="{Binding Text}" FontSize="14" TextWrapping="Wrap" />
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Grid.Column="2" Spacing="6">
+                        <TextBlock Text="{l:Tr 'Offer of the club'}" FontSize="15" FontWeight="Bold" />
+                        <ItemsControl ItemsSource="{Binding Offer}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DetailRow">
+                                    <Border Classes="Row">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <StackPanel Spacing="6" Margin="12,8,0,0" IsVisible="{Binding IsRunning}">
+                            <TextBlock Text="{l:Tr 'Your demand in euros'}" FontSize="15" FontWeight="Bold" />
+                            <Grid ColumnDefinitions="*, 190">
+                                <TextBlock Text="{l:Tr 'Salary per year'}" Classes="Cell" />
+                                <NumericUpDown Grid.Column="1" Value="{Binding Salary}" Minimum="0" Increment="{Binding SalaryStep}" FormatString="N0" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*, 190">
+                                <TextBlock Text="{l:Tr 'Bonus per point'}" Classes="Cell" />
+                                <NumericUpDown Grid.Column="1" Value="{Binding PointBonus}" Minimum="0" Increment="{Binding BonusStep}" FormatString="N0" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*, 190">
+                                <TextBlock Text="{l:Tr 'Title or promotion'}" Classes="Cell" />
+                                <NumericUpDown Grid.Column="1" Value="{Binding TitleBonus}" Minimum="0" Increment="{Binding SalaryStep}" FormatString="N0" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*, 190">
+                                <TextBlock Text="{l:Tr 'Goal of the season'}" Classes="Cell" />
+                                <NumericUpDown Grid.Column="1" Value="{Binding GoalBonus}" Minimum="0" Increment="{Binding SalaryStep}" FormatString="N0" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*, Auto, 80">
+                                <TextBlock Text="{l:Tr 'Seasons'}" Classes="Cell" />
+                                <TextBlock Grid.Column="1" Text="{Binding UntilText}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" Margin="0,0,10,0" />
+                                <ComboBox Grid.Column="2" ItemsSource="{Binding YearChoices}" SelectedItem="{Binding Years}" HorizontalAlignment="Stretch" />
+                            </Grid>
+                            <CheckBox Content="{l:Tr 'With release clause'}" IsChecked="{Binding WantsClause}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+                <Grid ColumnDefinitions="*, Auto">
+                    <TextBlock Text="{Binding Hint}" Classes="Hint" VerticalAlignment="Center" Margin="0,0,20,0" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                        <Button Classes="Action" Content="{l:Tr 'Leave'}" Background="#6B7280" Command="{Binding CloseCommand}" IsVisible="{Binding CanLeave}" />
+                        <Button Classes="Action" Content="{l:Tr 'Accept the offer'}" Background="#1E8449" Command="{Binding AcceptCommand}" IsVisible="{Binding IsRunning}" />
+                        <Button Classes="Action" Content="{l:Tr 'Demand'}" FontWeight="Bold" Command="{Binding DemandCommand}" IsVisible="{Binding IsRunning}" />
+                        <Button Classes="Action" Content="{l:Tr 'Continue'}" FontWeight="Bold" Command="{Binding CloseCommand}" IsVisible="{Binding IsOver}" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Border>
+</UserControl>

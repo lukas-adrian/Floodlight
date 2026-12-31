@@ -1,0 +1,61 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Floodlight.Views.TeamView"
+             x:DataType="vm:TeamViewModel">
+    <Grid RowDefinitions="Auto, *">
+        <!-- FIX: Bind to TeamName directly -->
+        <TextBlock Grid.Row="0" Text="{Binding TeamName}" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"
+                   Margin="20" />
+
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl ItemsSource="{Binding Players}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#3d566e" BorderThickness="0,0,0,1" Padding="10">
+                            <Grid ColumnDefinitions="*, Auto, 50, 45">
+
+                                <TextBlock Grid.Column="0" Text="{Binding ShortName}"
+                                           Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" />
+
+                                <ItemsControl Grid.Column="1" ItemsSource="{Binding ActiveSkills}"
+                                              VerticalAlignment="Center" Margin="10,0">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{Binding Color}"
+                                                    Width="16" Height="16"
+                                                    CornerRadius="2" Margin="1,0"
+                                                    ToolTip.Tip="{Binding Name}">
+                                                <TextBlock Text="{Binding Abbreviation}"
+                                                           FontSize="10" Foreground="White"
+                                                           FontWeight="Bold" HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                            </Border>
+                                        </DataTemplate>
+
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <TextBlock Grid.Column="2" Text="{Binding Position}"
+                                           Foreground="#85c1e9" HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+
+                                <TextBlock Grid.Column="3" Text="{Binding MainSkill, StringFormat=\{0:0.0\}}"
+                                           Foreground="Yellow" FontWeight="Bold"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

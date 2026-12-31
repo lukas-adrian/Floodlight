@@ -1,0 +1,80 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Calendar Slot Button -->
+    <Style Selector="Button.SlotBtn">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Height" Value="80"/>
+    </Style>
+
+    <!-- Calendar Slot Border (Inner) -->
+    <Style Selector="Border.TrainingSlot">
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="#999"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+    </Style>
+
+    <!-- Slot Text -->
+    <Style Selector="TextBlock.SlotText">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="#333"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="TextAlignment" Value="Center"/>
+    </Style>
+
+    <!-- Calendar Slot Hover -->
+    <Style Selector="Button.SlotBtn:pointerover /template/ ContentPresenter">
+        <Setter Property="BorderBrush" Value="#3498db"/>
+        <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+
+    <!-- Selector Overlay Button -->
+    <Style Selector="Button.SlotBtn">
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="Background" Value="#1a3d1a"/> <Setter Property="BorderBrush" Value="#0a1f0a"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="CornerRadius" Value="2"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+    </Style>
+
+    <Style Selector="Border.TrainingItem">
+        <Setter Property="Padding" Value="5,0,0,0"/> <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+    </Style>
+
+    <Style Selector="TextBlock.AnstossText">
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="TextWrapping" Value="NoWrap"/>
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+
+    <Style Selector="Button.SelectorBtn">
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Width" Value="180"/> <Setter Property="Height" Value="45"/>
+        <Setter Property="Background" Value="#2c3e50"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="#bdc3c7"/>
+    </Style>
+
+    <Style Selector="Button.SelectorBtn:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#34495e"/>
+        <Setter Property="BorderBrush" Value="#f1c40f"/>
+    </Style>
+
+</Styles>

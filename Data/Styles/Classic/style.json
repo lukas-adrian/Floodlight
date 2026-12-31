@@ -1,0 +1,14 @@
+{
+  "name": "Classic",
+  "panel": "#F4ECD8",
+  "panelOpacity": 1,
+  "panelTitle": "#D9C39A",
+  "panelBorder": "#6B4423",
+  "panelBorderThickness": 2,
+  "panelCorners": 2,
+  "glass": "#E8DCC0",
+  "glassOpacity": 0.95,
+  "accent": "#2F6B3A",
+  "menu": "#3B2616",
+  "text": "#2B1D10"
+}

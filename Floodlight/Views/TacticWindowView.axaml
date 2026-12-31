@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.TacticWindowView"
+             x:DataType="vm:TacticWindowViewModel">
+
+    <!-- Overlay, the dark area behind it blocks the screen below -->
+    <Border Background="#B0000000">
+        <Border Background="{DynamicResource StyleSolidPanel}" CornerRadius="12" Margin="20" Padding="6" TextElement.Foreground="{DynamicResource StyleText}">
+            <DockPanel>
+                <Button DockPanel.Dock="Bottom" Content="{l:Tr 'Close'}" Command="{Binding CloseCommand}" HorizontalAlignment="Right" Margin="0,0,16,10" Padding="30,8"
+                        Background="#1E8449" Foreground="White" FontWeight="Bold" />
+                <ContentControl Content="{Binding Tactics}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                    <ContentControl.ContentTemplate>
+                        <DataTemplate x:DataType="vm:TacticViewModel">
+                            <l:TacticView />
+                        </DataTemplate>
+                    </ContentControl.ContentTemplate>
+                </ContentControl>
+            </DockPanel>
+        </Border>
+    </Border>
+</UserControl>

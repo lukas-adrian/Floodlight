@@ -1,0 +1,83 @@
+// Food, curfew and the detective. Made to be changed by hand.
+// All levels go from 1 = very strict to 5 = everything is allowed, 3 is usual and changes nothing.
+// condition:  percent less loss of condition per level with stricter food
+// freshness:  points per night and level with a stricter curfew
+// mood:       points of motivation per day and level with looser rules
+// breaches:   chance per player and day that somebody breaks a rule, for the levels 1 to 5
+// foodDamage, nightDamage: points of condition or freshness the player loses
+// reactionDays: afterwards everybody thinks that you do not mind
+// food, night: every report keeps its number in the saves, so add new texts only at the end
+// detectives: costs = percent of the usual wages per season, finds = percent of the breaches, wrong = percent of the reports that are not true
+// press:      percent of the breaches that are in the newspaper, even without a detective
+{
+  "condition": 3,
+  "freshness": 0.3,
+  "mood": 0.15,
+  "breaches": [ 0.0016, 0.0012, 0.0008, 0.0005, 0.0003 ],
+  "foodDamage": 2,
+  "nightDamage": 10,
+  "reactionDays": 7,
+  "press": 8,
+  "detectives": [
+    { "costs": 0, "finds": 0, "wrong": 0, "names": { "en": "No detective", "de": "Kein Detektiv" } },
+    { "costs": 0.05, "finds": 25, "wrong": 20, "names": { "en": "The groundsman's nephew", "de": "Der Neffe vom Platzwart" } },
+    { "costs": 0.15, "finds": 50, "wrong": 10, "names": { "en": "Detective agency", "de": "Detektei" } },
+    { "costs": 0.4, "finds": 85, "wrong": 3, "names": { "en": "Star detective with a hat", "de": "Meisterdetektiv mit Hut" } }
+  ],
+  "food": [
+    { "en": "{player} was seen behind a kebab shop. He said he only wanted to ask the way. With garlic sauce.", "de": "{player} wurde hinter einer Dönerbude gesehen. Angeblich wollte er nur nach dem Weg fragen. Mit Knoblauchsoße." },
+    { "en": "{player} ordered a family pizza. He lives alone.", "de": "{player} hat eine Familienpizza bestellt. Er wohnt allein." },
+    { "en": "{player} hides chocolate in his shin pads.", "de": "{player} versteckt Schokolade in den Schienbeinschonern." },
+    { "en": "{player} has a loyalty card at the chip shop. It is his third.", "de": "{player} hat eine Stempelkarte an der Pommesbude. Es ist schon die dritte." },
+    { "en": "{player} swapped his salad for two schnitzels in the canteen. The cook is still crying.", "de": "{player} hat in der Kantine den Salat gegen zwei Schnitzel getauscht. Die Köchin weint immer noch." },
+    { "en": "{player} was at a child's birthday party and ate the whole cake. He was not invited.", "de": "{player} war auf einem Kindergeburtstag und hat die ganze Torte gegessen. Eingeladen war er nicht." },
+    { "en": "The delivery driver calls {player} by his first name.", "de": "Der Pizzabote duzt {player} inzwischen." },
+    { "en": "{player} drank a protein shake. It was a milkshake with whipped cream.", "de": "{player} trank einen Eiweißshake. Es war ein Milchshake mit Sahne." },
+    { "en": "{player} won a hot dog eating contest. The cup is in his locker.", "de": "{player} hat ein Wettessen mit Würstchen gewonnen. Der Pokal steht in seinem Spind." },
+    { "en": "{player} had a burger instead of the planned meal.", "de": "{player} hat statt des vorgesehenen Essens einen Burger gegessen." },
+    { "en": "{player} skipped the team dinner and ate fast food.", "de": "{player} hat das Mannschaftsessen ausgelassen und Fast Food gegessen." },
+    { "en": "{player} is two kilos over his playing weight.", "de": "{player} liegt zwei Kilo über seinem Spielgewicht." },
+    { "en": "{player} did not keep to the nutrition plan at the weekend.", "de": "{player} hat sich am Wochenende nicht an den Ernährungsplan gehalten." },
+    { "en": "{player} drank several beers the evening before training.", "de": "{player} hat am Abend vor dem Training mehrere Biere getrunken." },
+    { "en": "The fitness coach complains about the eating habits of {player}.", "de": "Der Fitnesstrainer beschwert sich über die Essgewohnheiten von {player}." },
+    { "en": "{player} came to training without breakfast and had to stop early.", "de": "{player} kam ohne Frühstück zum Training und musste früher aufhören." },
+    { "en": "{player} was seen in a fast food restaurant.", "de": "{player} wurde in einem Schnellrestaurant gesehen." },
+    { "en": "{player} replaced lunch with crisps and soft drinks.", "de": "{player} hat das Mittagessen durch Chips und Limonade ersetzt." },
+    { "en": "{player} left out the agreed recovery drink again.", "de": "{player} hat das vereinbarte Regenerationsgetränk wieder weggelassen." },
+    { "en": "The blood values of {player} show that he eats badly.", "de": "Die Blutwerte von {player} zeigen, dass er sich schlecht ernährt." },
+    { "en": "{player} refused the meal in the canteen and went out to eat.", "de": "{player} hat das Essen in der Kantine abgelehnt und ist auswärts essen gegangen." },
+    { "en": "{player} has eaten fast food several times this week.", "de": "{player} hat diese Woche mehrmals Fast Food gegessen." },
+    { "en": "{player} does not keep to the agreed diet.", "de": "{player} hält sich nicht an die vereinbarte Ernährung." },
+    { "en": "{player} drank alcohol at a restaurant in the evening.", "de": "{player} hat abends in einem Restaurant Alkohol getrunken." },
+    { "en": "{player} skipped the appointment with the nutritionist.", "de": "{player} hat den Termin bei der Ernährungsberatung nicht wahrgenommen." },
+    { "en": "{player} had sweets instead of dinner.", "de": "{player} hat statt des Abendessens Süßigkeiten gegessen." }
+  ],
+  "night": [
+    { "en": "{player} sang in a karaoke bar at 3 a.m. Nobody asked for an encore.", "de": "{player} sang um 3 Uhr nachts in einer Karaokebar. Eine Zugabe wollte niemand." },
+    { "en": "{player} climbed out of the window with a rope of bed sheets. He lives on the ground floor.", "de": "{player} hat sich mit Bettlaken aus dem Fenster abgeseilt. Er wohnt im Erdgeschoss." },
+    { "en": "{player} was on the dance floor until dawn. The DJ has asked for his autograph and for a break.", "de": "{player} stand bis zum Morgengrauen auf der Tanzfläche. Der DJ bat um ein Autogramm und um eine Pause." },
+    { "en": "{player} came home at 5 a.m. and wished the milkman good night.", "de": "{player} kam um 5 Uhr nach Hause und wünschte dem Zeitungsboten eine gute Nacht." },
+    { "en": "{player} put a dummy into his bed. It had more hair than he has.", "de": "{player} hat eine Puppe in sein Bett gelegt. Sie hatte mehr Haare als er." },
+    { "en": "{player} played video games until 4 a.m. As the manager he had dismissed himself twice.", "de": "{player} spielte bis 4 Uhr Fußballmanager. Er hat sich dabei zweimal selbst entlassen." },
+    { "en": "{player} was found asleep in a shopping trolley. It was at least a big one.", "de": "{player} schlief in einem Einkaufswagen. Immerhin in einem großen." },
+    { "en": "{player} said he was visiting his grandmother. She has been at the disco with him.", "de": "{player} war angeblich bei seiner Oma. Sie war mit ihm in der Disco." },
+    { "en": "{player} bought a round for the whole pub and paid with your name.", "de": "{player} gab in der Kneipe eine Lokalrunde aus und ließ auf deinen Namen anschreiben." },
+    { "en": "{player} came home an hour after the curfew.", "de": "{player} kam eine Stunde nach dem Zapfenstreich nach Hause." },
+    { "en": "{player} was in a club until two in the morning.", "de": "{player} war bis zwei Uhr nachts in einem Club." },
+    { "en": "{player} could not be reached during the evening check.", "de": "{player} war bei der Abendkontrolle nicht zu erreichen." },
+    { "en": "{player} left the birthday of a friend much too late.", "de": "{player} hat die Geburtstagsfeier eines Freundes viel zu spät verlassen." },
+    { "en": "{player} came to training visibly tired.", "de": "{player} kam sichtlich übermüdet zum Training." },
+    { "en": "{player} was seen in the city centre after midnight.", "de": "{player} wurde nach Mitternacht in der Innenstadt gesehen." },
+    { "en": "{player} missed the curfew because of a long drive.", "de": "{player} hat wegen einer langen Autofahrt den Zapfenstreich verpasst." },
+    { "en": "{player} was in a casino until late at night.", "de": "{player} war bis spät in die Nacht in einem Casino." },
+    { "en": "Neighbours complained about a loud party at the house of {player}.", "de": "Nachbarn haben sich über eine laute Feier bei {player} beschwert." },
+    { "en": "{player} arrived late for the morning session and had hardly slept.", "de": "{player} kam zu spät zum Morgentraining und hatte kaum geschlafen." },
+    { "en": "{player} spent the night away from home without telling anyone.", "de": "{player} war über Nacht weg, ohne Bescheid zu sagen." },
+    { "en": "{player} was still in a bar at one in the morning.", "de": "{player} saß um ein Uhr nachts noch in einer Bar." },
+    { "en": "{player} was at a concert and came home after the curfew.", "de": "{player} war auf einem Konzert und kam nach dem Zapfenstreich nach Hause." },
+    { "en": "{player} was out with friends until midnight.", "de": "{player} war bis Mitternacht mit Freunden unterwegs." },
+    { "en": "{player} came home twenty minutes late.", "de": "{player} kam zwanzig Minuten zu spät nach Hause." },
+    { "en": "{player} was not at home in the evening and did not answer the phone.", "de": "{player} war abends nicht zu Hause und ging nicht ans Telefon." },
+    { "en": "{player} was seen in a nightclub two days before the match.", "de": "{player} wurde zwei Tage vor dem Spiel in einem Nachtclub gesehen." }
+  ]
+}

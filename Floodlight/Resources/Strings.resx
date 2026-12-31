@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  
+  <!-- TacticalZone Short Names -->
+  <data name="Zone_Goalkeeper_Short" xml:space="preserve">
+    <value>GK</value>
+  </data>
+  <data name="Zone_Sweeper_Short" xml:space="preserve">
+    <value>SW</value>
+  </data>
+  <data name="Zone_LeftFullback_Short" xml:space="preserve">
+    <value>LB</value>
+  </data>
+  <data name="Zone_LeftCenterBack_Short" xml:space="preserve">
+    <value>LCB</value>
+  </data>
+  <data name="Zone_CenterBack_Short" xml:space="preserve">
+    <value>CB</value>
+  </data>
+  <data name="Zone_RightCenterBack_Short" xml:space="preserve">
+    <value>RCB</value>
+  </data>
+  <data name="Zone_RightFullback_Short" xml:space="preserve">
+    <value>RF</value>
+  </data>
+  <data name="Zone_DefensiveMidfielder_Short" xml:space="preserve">
+    <value>DM</value>
+  </data>
+  <data name="Zone_LeftMidfielder_Short" xml:space="preserve">
+    <value>LM</value>
+  </data>
+  <data name="Zone_CentralMidfielder_Short" xml:space="preserve">
+    <value>CM</value>
+  </data>
+  <data name="Zone_RightMidfielder_Short" xml:space="preserve">
+    <value>RM</value>
+  </data>
+  <data name="Zone_AttackingMidfielder_Short" xml:space="preserve">
+    <value>AM</value>
+  </data>
+  <data name="Zone_LeftWinger_Short" xml:space="preserve">
+    <value>LW</value>
+  </data>
+  <data name="Zone_RightWinger_Short" xml:space="preserve">
+    <value>RW</value>
+  </data>
+  <data name="Zone_Striker_Short" xml:space="preserve">
+    <value>ST</value>
+  </data>
+
+  <data name="Tactics_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Tactics_Reload" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+
+  <data name="Tactics_Header_PlayStyle" xml:space="preserve">
+    <value>Play Style</value>
+  </data>
+  <data name="Tactics_Header_Hardness" xml:space="preserve">
+    <value>Hardness</value>
+  </data>
+  <data name="Tactics_Header_Commitment" xml:space="preserve">
+    <value>Commitment</value>
+  </data>
+  <data name="Tactics_Header_SpecialTactic" xml:space="preserve">
+    <value>Special Tactic</value>
+  </data>
+  <data name="Tactics_Header_AttackSide" xml:space="preserve">
+    <value>Attack Side</value>
+  </data>
+  <data name="Tactics_Header_Passing" xml:space="preserve">
+    <value>Passing / Position</value>
+  </data>
+  <data name="Tactics_Header_Switches" xml:space="preserve">
+    <value>Switches</value>
+  </data>
+
+  <data name="Tactics_Label_PassingLength" xml:space="preserve">
+    <value>Passing Length</value>
+  </data>
+  <data name="Tactics_Label_PassingRisk" xml:space="preserve">
+    <value>Passing Risk</value>
+  </data>
+  <data name="Tactics_Label_PositionalDiscipline" xml:space="preserve">
+    <value>Positional Discipline</value>
+  </data>
+  <data name="Tactics_Label_DirtyTricks" xml:space="preserve">
+    <value>Dirty Tricks</value>
+  </data>
+  <data name="Tactics_Label_OffsideTrap" xml:space="preserve">
+    <value>Offside Trap</value>
+  </data>
+  <data name="Tactics_Label_Pressing" xml:space="preserve">
+    <value>Pressing</value>
+  </data>
+  <data name="Tactics_Label_SweeperKeeper" xml:space="preserve">
+    <value>Sweeper Keeper</value>
+  </data>
+  <data name="Tactics_Label_TimeWasting" xml:space="preserve">
+    <value>Time Wasting</value>
+  </data>
+
+  <data name="Tactics_PlayStyle_TotalDefense" xml:space="preserve">
+    <value>Total Defense</value>
+  </data>
+  <data name="Tactics_PlayStyle_CounterAttack" xml:space="preserve">
+    <value>Counter Attack</value>
+  </data>
+  <data name="Tactics_PlayStyle_Cautious" xml:space="preserve">
+    <value>Cautious</value>
+  </data>
+  <data name="Tactics_PlayStyle_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Tactics_PlayStyle_ControlledAttack" xml:space="preserve">
+    <value>Controlled Attack</value>
+  </data>
+  <data name="Tactics_PlayStyle_Offensive" xml:space="preserve">
+    <value>Offensive</value>
+  </data>
+  <data name="Tactics_PlayStyle_AllOutAttack" xml:space="preserve">
+    <value>All-Out Attack</value>
+  </data>
+
+  <data name="Tactics_Hardness_UltraFair" xml:space="preserve">
+    <value>Ultra Fair</value>
+  </data>
+  <data name="Tactics_Hardness_Fair" xml:space="preserve">
+    <value>Fair</value>
+  </data>
+  <data name="Tactics_Hardness_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Tactics_Hardness_Rough" xml:space="preserve">
+    <value>Rough</value>
+  </data>
+  <data name="Tactics_Hardness_Hard" xml:space="preserve">
+    <value>Hard</value>
+  </data>
+  <data name="Tactics_Hardness_Brutal" xml:space="preserve">
+    <value>Brutal</value>
+  </data>
+
+  <data name="Tactics_Commitment_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Tactics_Commitment_Low" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="Tactics_Commitment_Normal100" xml:space="preserve">
+    <value>Normal (100%)</value>
+  </data>
+  <data name="Tactics_Commitment_Percent110" xml:space="preserve">
+    <value>110%</value>
+  </data>
+  <data name="Tactics_Commitment_Percent120" xml:space="preserve">
+    <value>120%</value>
+  </data>
+  <data name="Tactics_Commitment_Percent150" xml:space="preserve">
+    <value>150%</value>
+  </data>
+
+  <data name="Tactics_SpecialTactic_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Tactics_SpecialTactic_ShootOnSight" xml:space="preserve">
+    <value>Shoot on Sight</value>
+  </data>
+  <data name="Tactics_SpecialTactic_HighCrosses" xml:space="preserve">
+    <value>High Crosses</value>
+  </data>
+  <data name="Tactics_SpecialTactic_ClearBall" xml:space="preserve">
+    <value>Clear Ball</value>
+  </data>
+  <data name="Tactics_SpecialTactic_LongBallsToStrikers" xml:space="preserve">
+    <value>Long Balls to Strikers</value>
+  </data>
+  <data name="Tactics_SpecialTactic_SlowBuildUp" xml:space="preserve">
+    <value>Slow Build-Up</value>
+  </data>
+  <data name="Tactics_SpecialTactic_EndToEnd" xml:space="preserve">
+    <value>End-to-End</value>
+  </data>
+  <data name="Tactics_SpecialTactic_CalmDown" xml:space="preserve">
+    <value>Calm Down</value>
+  </data>
+
+  <data name="Tactics_AttackSide_Right" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Tactics_AttackSide_Left" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Tactics_AttackSide_Middle" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Tactics_AttackSide_Wings" xml:space="preserve">
+    <value>Wings</value>
+  </data>
+
+  <data name="Tactics_TimeWasting_Never" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="Tactics_TimeWasting_FinalStages" xml:space="preserve">
+    <value>Final Stages</value>
+  </data>
+  <data name="Tactics_TimeWasting_Always" xml:space="preserve">
+    <value>Always</value>
+  </data>
+</root>

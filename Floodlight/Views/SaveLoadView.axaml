@@ -1,0 +1,122 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="500"
+             x:Class="Floodlight.Views.SaveLoadView"
+             x:DataType="vm:SaveLoadViewModel">
+    
+    <Border Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" BorderBrush="{DynamicResource StyleBorder}" BorderThickness="{DynamicResource StyleBorderThickness}" Padding="20" Margin="16">
+        <Grid RowDefinitions="Auto, Auto, *, Auto, Auto, Auto" ColumnDefinitions="*, 1.5*" RowSpacing="15" ColumnSpacing="15">
+            
+            <!-- Title -->
+            <TextBlock Grid.Row="0" Grid.ColumnSpan="2" 
+                       Text="{Binding Title}" 
+                       FontSize="24" FontWeight="Bold" Foreground="{DynamicResource StyleText}" 
+                       HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            
+            <!-- Left Column: Existing Saves -->
+            <DockPanel Grid.Row="1" Grid.Column="0" LastChildFill="False">
+                <TextBlock Text="{l:Tr 'Saved Games'}" FontWeight="Bold" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center"/>
+                <CheckBox DockPanel.Dock="Right" Content="{l:Tr 'Show autosaves'}" IsChecked="{Binding ShowAutosaves}" Foreground="{DynamicResource StyleText}"/>
+            </DockPanel>
+            
+            <ListBox Grid.Row="2" Grid.Column="0" 
+                     ItemsSource="{Binding Saves}"
+                     SelectedItem="{Binding SelectedSave}"
+                     Background="{DynamicResource StyleField}" CornerRadius="8" MinHeight="200">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Classes="save" Classes.autosave="{Binding IsAutosave}">
+                            <StackPanel.Styles>
+                                <Style Selector="StackPanel.save">
+                                    <Setter Property="Margin" Value="5" />
+                                </Style>
+                                <Style Selector="StackPanel.autosave">
+                                    <Setter Property="Margin" Value="32,0,5,0" />
+                                </Style>
+                            </StackPanel.Styles>
+                            <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" Foreground="{DynamicResource StyleText}"/>
+                            <TextBlock Text="{Binding DateText}" FontSize="12" Foreground="{DynamicResource StyleSoftText}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            
+            <!-- Right Column: Actions -->
+            <!-- New Save section (hidden in LoadOnly mode) -->
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="{l:Tr 'New Save'}" 
+                       FontWeight="Bold" Foreground="{DynamicResource StyleText}" Margin="0,0,0,5"
+                       IsVisible="{Binding ShowSaveControls}"/>
+            
+            <StackPanel Grid.Row="2" Grid.Column="1" Spacing="15">
+                <TextBox PlaceholderText="{l:Tr 'Enter save name'}" PlaceholderForeground="{DynamicResource StyleSoftText}"
+                         Text="{Binding NewSaveName}"
+                         IsVisible="{Binding ShowSaveControls}"/>
+                
+                <Button Content="{l:Tr 'Save New'}" Command="{Binding SaveNewCommand}"
+                        Background="#2ecc71" Foreground="White" Padding="15,8"
+                        CornerRadius="8"
+                        IsVisible="{Binding ShowSaveControls}"/>
+                
+                <Separator Background="{DynamicResource StyleLine}" Margin="0,5"
+                           IsVisible="{Binding ShowSaveControls}"/>
+                
+                <Button Content="{l:Tr 'Overwrite Selected'}" Command="{Binding OverwriteCommand}"
+                        IsEnabled="{Binding CanOverwrite}"
+                        Background="#e67e22" Foreground="White" Padding="15,8"
+                        CornerRadius="8"
+                        IsVisible="{Binding ShowSaveControls}"/>
+                
+                <Button Content="{l:Tr 'Load Selected'}" Command="{Binding LoadCommand}"
+                        IsEnabled="{Binding SelectedSave, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" Padding="15,8"
+                        CornerRadius="8"/>
+                
+                <Button Content="{Binding DeleteText}" Command="{Binding DeleteCommand}"
+                        IsEnabled="{Binding SelectedSave, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        Background="#e74c3c" Foreground="White" Padding="15,8"
+                        CornerRadius="8"/>
+
+                <Button Content="{Binding DeleteGameText}" Command="{Binding DeleteGameCommand}"
+                        IsEnabled="{Binding SelectedSave, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        Background="#e74c3c" Foreground="White" Padding="15,8"
+                        CornerRadius="8"/>
+            </StackPanel>
+            
+            <!-- Status Message -->
+            <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding StatusMessage}" 
+                       Foreground="{DynamicResource StyleWarn}" HorizontalAlignment="Center"/>
+            
+            <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" 
+                        HorizontalAlignment="Center" Spacing="20" Margin="0,10"
+                        IsVisible="{Binding ShowSaveControls}">
+    
+                <CheckBox Content="{l:Tr 'Autosave'}" IsChecked="{Binding AutosaveEnabled}" 
+                          Foreground="{DynamicResource StyleText}"/>
+    
+                <TextBlock Text="{l:Tr 'Every'}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center"/>
+    
+                <ComboBox ItemsSource="{Binding AutosaveFrequencies}" 
+                          SelectedItem="{Binding AutosaveFrequency}"
+                          IsEnabled="{Binding AutosaveEnabled}"
+                          Width="80"/>
+    
+                <TextBlock Text="{l:Tr 'weeks'}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center"/>
+    
+                <TextBlock Text="{l:Tr 'Every game has 3 autosaves, a new one replaces the oldest. Your own saves stay as they are.'}" Foreground="{DynamicResource StyleSoftText}"
+                           VerticalAlignment="Center"/>
+    
+            </StackPanel>
+            
+            <!-- During a game the menu leads to the other views -->
+            <Button Grid.Row="5" Grid.ColumnSpan="2" Content="{l:Tr 'Back'}" IsVisible="{Binding !ShowSaveControls}"
+                    Command="{Binding CloseCommand}"
+                    Background="#95a5a6" Foreground="White" Padding="30,10"
+                    CornerRadius="8" HorizontalAlignment="Center"/>
+            
+        </Grid>
+    </Border>
+</UserControl>

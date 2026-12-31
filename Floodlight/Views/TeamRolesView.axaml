@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.TeamRolesView"
+             x:DataType="vm:TeamRolesViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Button.Choice">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+            <Setter Property="Padding" Value="8,5" />
+            <Setter Property="Margin" Value="0,0,0,3" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.Choice.chosen /template/ ContentPresenter">
+            <Setter Property="Background" Value="#1E8449" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Overlay, the dark area behind it blocks the screen below -->
+    <Border Background="#B0000000">
+        <Border Background="{DynamicResource StyleSolidPanel}" CornerRadius="12" Padding="22" Width="1160" HorizontalAlignment="Center" VerticalAlignment="Center"
+                TextElement.Foreground="{DynamicResource StyleText}">
+            <StackPanel Spacing="12">
+                <TextBlock Text="{l:Tr 'Captain &amp; set pieces'}" FontSize="24" FontWeight="Bold" />
+                <ItemsControl ItemsSource="{Binding Roles}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:RoleRow">
+                            <StackPanel Margin="5,0">
+                                <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="Bold" />
+                                <TextBlock Text="{Binding Tooltip}" FontSize="12" Height="50" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Tooltip}"
+                                           Foreground="{DynamicResource StyleSoftText}" Classes.missing="{Binding IsMissing}">
+                                    <TextBlock.Styles>
+                                        <!-- The chosen player is not on the pitch -->
+                                        <Style Selector="TextBlock.missing">
+                                            <Setter Property="FontWeight" Value="Bold" />
+                                        </Style>
+                                    </TextBlock.Styles>
+                                </TextBlock>
+                                <Border Background="#1E8449" CornerRadius="4" Padding="8,6" Margin="0,4,0,8">
+                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" />
+                                </Border>
+                                <ItemsControl ItemsSource="{Binding Choices}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:RoleChoice">
+                                            <Button Command="{Binding Choose}" Classes="Choice" Classes.chosen="{Binding IsChosen}" IsHitTestVisible="{Binding !IsChosen}"
+                                                    ToolTip.Tip="{Binding Text}">
+                                                <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" />
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button Content="{l:Tr 'Done'}" Command="{Binding CloseCommand}" Background="#1E8449" Foreground="White" Padding="28,9" FontWeight="Bold" HorizontalAlignment="Right" />
+            </StackPanel>
+        </Border>
+    </Border>
+</UserControl>

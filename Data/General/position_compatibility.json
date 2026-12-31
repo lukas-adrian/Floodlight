@@ -1,0 +1,52 @@
+﻿[
+  { "Natural": "GK", "Assigned": "Any", "Multiplier": 0.10 },
+  { "Natural": "Any", "Assigned": "GK", "Multiplier": 0.05 },
+
+  { "Natural": "ST", "Assigned": "AM", "Multiplier": 0.85 },
+  { "Natural": "ST", "Assigned": "LW", "Multiplier": 0.80 },
+  { "Natural": "ST", "Assigned": "RW", "Multiplier": 0.80 },
+  { "Natural": "ST", "Assigned": "CM", "Multiplier": 0.50 },
+
+  { "Natural": "AM", "Assigned": "ST", "Multiplier": 0.85 },
+  { "Natural": "AM", "Assigned": "CM", "Multiplier": 0.90 },
+  { "Natural": "AM", "Assigned": "LM", "Multiplier": 0.85 },
+  { "Natural": "AM", "Assigned": "RM", "Multiplier": 0.85 },
+
+  { "Natural": "LM", "Assigned": "LW", "Multiplier": 0.90 },
+  { "Natural": "LM", "Assigned": "RM", "Multiplier": 0.85 },
+  { "Natural": "RM", "Assigned": "RW", "Multiplier": 0.90 },
+  { "Natural": "RM", "Assigned": "LM", "Multiplier": 0.85 },
+
+  { "Natural": "LW", "Assigned": "RW", "Multiplier": 0.85 },
+  { "Natural": "LW", "Assigned": "LM", "Multiplier": 0.90 },
+  { "Natural": "LW", "Assigned": "ST", "Multiplier": 0.80 },
+
+  { "Natural": "RW", "Assigned": "LW", "Multiplier": 0.85 },
+  { "Natural": "RW", "Assigned": "RM", "Multiplier": 0.90 },
+  { "Natural": "RW", "Assigned": "ST", "Multiplier": 0.80 },
+
+  { "Natural": "CM", "Assigned": "AM", "Multiplier": 0.90 },
+  { "Natural": "CM", "Assigned": "DM", "Multiplier": 0.90 },
+  { "Natural": "CM", "Assigned": "LM", "Multiplier": 0.80 },
+  { "Natural": "CM", "Assigned": "RM", "Multiplier": 0.80 },
+
+  { "Natural": "DM", "Assigned": "CM", "Multiplier": 0.90 },
+  { "Natural": "DM", "Assigned": "CB", "Multiplier": 0.80 },
+  { "Natural": "DM", "Assigned": "SW", "Multiplier": 0.80 },
+
+  { "Natural": "CB", "Assigned": "SW", "Multiplier": 0.95 },
+  { "Natural": "CB", "Assigned": "DM", "Multiplier": 0.75 },
+  { "Natural": "CB", "Assigned": "RB", "Multiplier": 0.70 },
+  { "Natural": "CB", "Assigned": "LB", "Multiplier": 0.70 },
+
+  { "Natural": "RB", "Assigned": "LB", "Multiplier": 0.85 },
+  { "Natural": "RB", "Assigned": "RWB", "Multiplier": 0.95 },
+  { "Natural": "RB", "Assigned": "CB", "Multiplier": 0.75 },
+
+  { "Natural": "LB", "Assigned": "RB", "Multiplier": 0.85 },
+  { "Natural": "LB", "Assigned": "LWB", "Multiplier": 0.95 },
+  { "Natural": "LB", "Assigned": "CB", "Multiplier": 0.75 },
+
+  { "Natural": "RWB", "Assigned": "RM", "Multiplier": 0.90 },
+  { "Natural": "LWB", "Assigned": "LM", "Multiplier": 0.90 }
+]

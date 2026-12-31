@@ -1,0 +1,44 @@
+{
+  // Invented names, one is drawn for every offer
+  "stations": [ "Kanal Elf", "Anstoß TV", "Flutlicht Plus", "Tribüne 24", "Ballwechsel Media", "Nordkurve Live", "Sechzehner TV", "Abpfiff Medien",
+    "Stadionblick", "Das Vierte Tor", "Bolzplatz TV", "Konterwelle", "Rundfunk Fünfmeterraum", "Eckball Direkt", "Sportkanal Libero", "Halbzeit Drei" ],
+  // Sponsors for shirts, stadium and boards, invented as well
+  "sponsors": [
+    "Nordlinga", "Vantello", "Kupferhof", "Brauberg", "Solmarin", "Tecvia", "Haldenbau", "Rivanto",
+    "Mobilorn", "Frischora", "Aquavena", "Luminast", "Steinfurt & Co", "Orbitel", "Weidenbräu", "Glasperl",
+    "Kronholz", "Velomira", "Datavio", "Hafenkrone", "Zementis", "Pastavia", "Regiofrisch", "Turbonik",
+    "Schraubfix", "Almgold", "Reisewind", "Ferrolux", "Brezelkönig Wamsler", "Dachdecker Pohlmanski", "Mostrella", "Quellgrund",
+    "Kabelius", "Pfannenheld", "Zahnradwerk Uhlig", "Sockenreich", "Fliesen Trappmann", "Gurkenhof Bessler", "Mettigel & Söhne", "Lampionia",
+    "Autohaus Quast", "Bettenparadies Knoll", "Senfonie", "Wurstwelt Krause", "Aldermoor", "Balkonia Markisen", "Bärenbräu Tannau", "Birkenhall",
+    "Blechwerk Söllinger", "Blitzbau Ketteler", "Bohnenkrone Kaffee", "Brillen Augustin", "Brückner & Pohle", "Capronello", "Computerhaus Zirbel", "Dachsberger",
+    "Deichland", "Dentaflor", "Donnerbräu", "Drahtesel Räder", "Druckerei Mommenthal", "Edelholz Quint", "Eisenwaren Dreher", "Elbkontor Seifert",
+    "Energie Hohenwart", "Fahrschule Bremser", "Farbenreich", "Feinkost Oltmanns", "Klarborn Sprudel", "Fernweh Reisen", "Flaschenpost Getränke", "Flottwerk",
+    "Frostalia Eis", "Gartencenter Rosenstiel", "Gerüstbau Himmelreich", "Goldhalm", "Grünhof Molkerei", "Gummiwerk Sasse", "Hammerl Werkzeuge", "Harzfeuer Kamine",
+    "Heideblick", "Heizung Glutmann", "Holzwurm Möbel", "Hörgeräte Lauscher", "Hotel Drei Tannen", "Immergrün Versicherung", "Installateur Rohrbeck", "Kachelkontor",
+    "Karosserie Beulke", "Käserei Almbach", "Kellerbräu Nolte", "Kiesgrube Sander", "Klimafrey", "Knäckeland", "Knopf & Faden", "Kräuterhaus Minzel",
+    "Kronfeld Bank", "Küchen Schnabelweit", "Lackprofi", "Landkornia", "Laufsteg Schuhe", "Leuchtenwelt Strahlmann", "Logistik Packan", "Lorberg Pharma",
+    "Malermeister Klecks", "Marzipania", "Matratzen Schlummer", "Metallbau Rostig & Sohn", "Mietwagen Rolland", "Milchhof Wiesental", "Mondrian Fliesen", "Moosbacher",
+    "Mühlhofer Brot", "Naturstein Granitza", "Nebelhorn Reederei", "Nordkraft", "Nudelfabrik Penna", "Obsthof Apfelbeck", "Optimello", "Paketfix",
+    "Palettenkönig", "Parkett Dielmann", "Pellworm Tee", "Pilzland Champignons", "Planen Wetterfest", "Polarina", "Printwerk Süd", "Puddingwerk",
+    "Quarkula", "Rasenprofi Halm", "Reifen Runde", "Ritterbräu", "Rolladen Sonntag", "Rübezahl Zucker", "Saftladen Pressler", "Sanitär Tropf",
+    "Schlosserei Riegel", "Schneckental Weine", "Schreinerei Spanholz", "Seifenkontor", "Sicherheitsdienst Wachtel", "Silberfurt", "Solarhof Lenz", "Spedition Eilig",
+    "Spielwaren Purzel", "Stadtwerke Lindenau", "Stahlhaus Ammer", "Steuerbüro Pfennig", "Stromelio", "Südpol Kühltechnik", "Tankhof Diesler", "Teppich Florian",
+    "Tiefbau Grubert", "Tierfutter Napf", "Tischlein Catering", "Treppenbau Stufke", "Trikotage Maschke", "Uhren Tickmann", "Umzüge Kistenmacher", "Vitamilla",
+    "Volta Elektro", "Wäscherei Blütenweiß", "Waffelhaus", "Moosquelle", "Wattwurm Kabel", "Weinkeller Trollinger", "Werkstatt Ölfuß", "Wetterfels Jacken",
+    "Winterhart Reifen", "Wolkenlos Bettwaren", "Wurzelpeter Pflanzen", "Zaunkönig", "Zeltstadt", "Ziegelei Rotmann", "Zimtstern Bäckerei", "Zweirad Speiche",
+    "Alvenda", "Brixomat", "Corvelis", "Domivo", "Estrelux", "Fintora", "Gravion", "Hexalon",
+    "Inovara", "Jorvanta", "Kelvaris", "Lumetra", "Movanto", "Nexoria", "Orvella", "Prismano",
+    "Quantiva", "Rosalto", "Sentaro", "Trivano", "Umbrela", "Verdano", "Xantaro", "Yolvita",
+    "Zenturix"
+  ],
+  // Shares of the usual television money: safe part, part for the place (first = all, last = nothing), years
+  "television": [
+    { "fixed": 0.96, "place": 0.0, "years": 3 },
+    { "fixed": 0.85, "place": 0.3, "years": 1 },
+    { "fixed": 0.70, "place": 0.55, "years": 2 }
+  ],
+  // National cups: money for the final as share of the usual wages in the first league. Every round before pays half of the next one
+  "cupFinal": 0.06,
+  // Further cups of a country pay this part of it
+  "otherCups": 0.4
+}

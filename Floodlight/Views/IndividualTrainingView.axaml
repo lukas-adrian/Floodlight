@@ -1,0 +1,163 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:models="using:Floodlight.Core.Models"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.IndividualTrainingView"
+             x:DataType="vm:IndividualTrainingViewModel">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="Button.Sort">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0,2" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+            <Setter Property="ContentTemplate">
+                <DataTemplate x:DataType="vm:TrainingColumn">
+                    <StackPanel Orientation="Horizontal" Spacing="2" Background="Transparent" ToolTip.Tip="{Binding Name}">
+                        <TextBlock Text="{Binding Head}" FontWeight="Bold" FontSize="12" />
+                        <TextBlock Text="{Binding Arrow}" FontSize="9" Foreground="{DynamicResource StyleAccent}" VerticalAlignment="Center"
+                                   IsVisible="{Binding Arrow, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    </StackPanel>
+                </DataTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Border.Row">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.Row:pointerover">
+            <Setter Property="Background" Value="{DynamicResource StyleSelection}" />
+        </Style>
+        <Style Selector="Button.Cell">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="Margin" Value="4,2" />
+            <Setter Property="Padding" Value="4,3" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+    </UserControl.Styles>
+
+    <Panel>
+        <Border Padding="16,4,16,12">
+            <Grid RowDefinitions="Auto, *, Auto">
+                <Border Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Padding="12,6" Margin="0,0,0,8">
+                <Grid ColumnDefinitions="Auto, *, Auto, Auto">
+                    <TextBlock Grid.Column="1" Text="{l:Tr 'Individual training'}" Foreground="{DynamicResource StyleText}" FontSize="22" FontWeight="Bold"
+                               VerticalAlignment="Center" />
+                    <l:PagerView Grid.Column="2" DataContext="{Binding Rows}" Margin="0,0,40,0" />
+                    <Button Grid.Column="3" Content="{l:Tr 'Intensity for all ▾'}" Click="All_Click" Background="#2563EB" Foreground="White" Padding="16,9" />
+                </Grid>
+                </Border>
+
+                <Border Grid.Row="1" Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Padding="12,6" TextElement.Foreground="{DynamicResource StyleText}" VerticalAlignment="Top">
+                    <StackPanel>
+                    <Grid ColumnDefinitions="*, 44, 40, 48, 48, 48, 48, 48, 48, 90, 190, 100, 110, 120, 130" Height="28">
+                        <Button Grid.Column="0" Classes="Sort" Content="{Binding Columns[0]}" Command="{Binding SortCommand}" CommandParameter="{Binding Columns[0]}" HorizontalContentAlignment="Left" />
+                        <Button Grid.Column="1" Classes="Sort" Content="{Binding Columns[1]}" Command="{Binding SortCommand}" CommandParameter="{Binding Columns[1]}" />
+                        <Button Grid.Column="2" Classes="Sort" Content="{Binding Columns[2]}" Command="{Binding SortCommand}" CommandParameter="{Binding Columns[2]}" />
+                        <Button Grid.Column="3" Classes="Sort" Content="{Binding Columns[3]}" Command="{Binding SortCommand}" CommandParameter="{Binding Columns[3]}" />
+                        <Button Grid.Column="4" Classes="Sort" Content="{Binding Columns[4]}" Command="{Binding SortCommand}" CommandParameter="{Binding Columns[4]}" />
+                        <Button Grid.Column="5" Classes="Sort" Content="{Binding Columns[5]}" Command="{Binding SortCommand}" CommandParameter="{Binding Columns[5]}" />
+                        <Button Grid.Column="6" Classes="Sort" Content="{Binding Columns[6]}" Command="{Binding SortCommand}" CommandParameter="{Binding Columns[6]}" />
+                        <Button Grid.Column="7" Classes="Sort" Content="{Binding Columns[7]}" Command="{Binding SortCommand}" CommandParameter="{Binding Columns[7]}" />
+                        <Button Grid.Column="8" Classes="Sort" Content="{Binding Columns[8]}" Command="{Binding SortCommand}" CommandParameter="{Binding Columns[8]}" />
+                        <TextBlock Grid.Column="9" Text="{l:Tr 'Skills'}" FontWeight="Bold" FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        <TextBlock Grid.Column="10" Text="{l:Tr 'Focus'}" FontWeight="Bold" FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Center" ToolTip.Tip="{l:Tr 'Learns this skill in every unit, much faster if the team trains it too. More than three players with the same focus slow each other down. A new position is learned faster with the unit Secondary positions and in matches on that position.'}" Background="Transparent" />
+                        <TextBlock Grid.Column="11" Text="{l:Tr 'Intensity'}" FontWeight="Bold" FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Center" ToolTip.Tip="{l:Tr 'Easy tires less, hard brings more condition and learns faster, but tires and injures more. Build-up is for injured and unfit players.'}" Background="Transparent" />
+                        <TextBlock Grid.Column="12" Text="{l:Tr 'Today'}" FontWeight="Bold" FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Center" ToolTip.Tip="{l:Tr 'What really counts today. Rules and very tired or unfit players change the intensity.'}" Background="Transparent" />
+                        <TextBlock Grid.Column="13" Text="{l:Tr 'Extra shift'}" FontWeight="Bold" FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Center" ToolTip.Tip="{l:Tr 'One more unit per training day this week. Players with good condition and motivation take it as a punishment.'}" Background="Transparent" />
+                        <TextBlock Grid.Column="14" Text="{l:Tr 'Youth match'}" FontWeight="Bold" FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Center" ToolTip.Tip="{l:Tr 'Plays with the youth on Sunday if he had no match. Brings condition and form, but regular players do not like it.'}" Background="Transparent" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Rows.Page}" l:PlayerMenu.List="{Binding Rows.Players}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:IndividualRow">
+                                <Border Classes="Row" BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,1,0,0" Height="31" l:PlayerMenu.Player="{Binding Player}">
+                                    <Grid ColumnDefinitions="*, 44, 40, 48, 48, 48, 48, 48, 48, 90, 190, 100, 110, 120, 130">
+                                        <TextBlock Text="{Binding Player.ShortName}" FontWeight="Bold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="1" Text="{Binding PositionText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Age}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="3" Text="{Binding Strength}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="4" Text="{Binding Condition}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding ConditionColor, Converter={StaticResource StringToColorConverter}}" />
+                                        <TextBlock Grid.Column="5" Text="{Binding Freshness}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding FreshnessColor, Converter={StaticResource StringToColorConverter}}" />
+                                        <TextBlock Grid.Column="6" Text="{Binding Form}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="7" Text="{Binding Motivation}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="8" Text="{Binding Minutes}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <ItemsControl Grid.Column="9" ItemsSource="{Binding Skills}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal" Spacing="2" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="models:SpecialSkill">
+                                                    <Border Background="{Binding Color, Converter={StaticResource StringToColorConverter}}" CornerRadius="2" Padding="3,1"
+                                                            ToolTip.Tip="{Binding Name}">
+                                                        <TextBlock Text="{Binding Abbreviation}" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <Button Grid.Column="10" Classes="Cell" Click="Focus_Click">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding FocusText}" FontSize="12" HorizontalAlignment="Center" />
+                                                <ProgressBar Value="{Binding FocusProgress}" Maximum="100" Height="4" MinHeight="4" Width="160" MinWidth="0"
+                                                             Foreground="{DynamicResource StyleGood}" IsVisible="{Binding HasFocus}" />
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Grid.Column="11" Classes="Cell" Content="{Binding IntensityText}" Command="{Binding NextIntensityCommand}" Foreground="White"
+                                                Background="{Binding IntensityColor, Converter={StaticResource StringToColorConverter}}" />
+                                        <Border Grid.Column="12" Background="Transparent" ToolTip.Tip="{Binding TodayTooltip}">
+                                            <TextBlock Text="{Binding TodayText}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Classes.changed="{Binding IsChanged}">
+                                                <TextBlock.Styles>
+                                                    <Style Selector="TextBlock.changed">
+                                                        <Setter Property="Foreground" Value="{DynamicResource StyleWarn}" />
+                                                        <Setter Property="FontWeight" Value="Bold" />
+                                                    </Style>
+                                                </TextBlock.Styles>
+                                            </TextBlock>
+                                        </Border>
+                                        <CheckBox Grid.Column="13" IsChecked="{Binding HasExtraShift}" HorizontalAlignment="Center" MinWidth="0" MinHeight="0" Padding="0" />
+                                        <CheckBox Grid.Column="14" IsChecked="{Binding PlaysWithYouth}" HorizontalAlignment="Center" MinWidth="0" MinHeight="0" Padding="0" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="2" Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Padding="12,6" Margin="0,8,0,0">
+                <Grid ColumnDefinitions="Auto, *">
+                    <TextBlock Text="{l:Tr 'In the week after a match'}" Foreground="{DynamicResource StyleText}" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,14,0" />
+                    <ItemsControl Grid.Column="1" ItemsSource="{Binding Rules}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="8" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:MinuteRule">
+                                <Button Click="Rule_Click" Foreground="White" Padding="14,5" Width="190" HorizontalContentAlignment="Center"
+                                        Background="{Binding Color, Converter={StaticResource StringToColorConverter}}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" FontSize="11" HorizontalAlignment="Center" />
+                                        <TextBlock Text="{Binding Text}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Panel>
+</UserControl>

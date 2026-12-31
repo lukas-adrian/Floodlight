@@ -1,0 +1,153 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:views="using:Floodlight.Views"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.CupMatchView"
+             x:DataType="vm:CupMatchViewModel"
+             x:Name="Root">
+
+    <UserControl.Resources>
+        <!-- Fields on a white box, the colours of the dark theme can hardly be seen there -->
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+        <DataTemplate x:Key="FormTemplate" x:DataType="vm:FormRow">
+            <Border Background="{Binding Color, Converter={StaticResource StringToColorConverter}}" CornerRadius="5" Width="36" Padding="0,3" ToolTip.Tip="{Binding Details}">
+                <TextBlock Text="{Binding ResultText}" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="TextBlock.better">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleGood}" />
+        </Style>
+        <Style Selector="Button.Bonus">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+            <Setter Property="Padding" Value="4,8" />
+            <Setter Property="Width" Value="100" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.Bonus.selected">
+            <Setter Property="Background" Value="#1E8449" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </UserControl.Styles>
+
+    <StackPanel MaxWidth="1240" Margin="20" VerticalAlignment="Center" TextElement.Foreground="{DynamicResource StyleText}">
+        <Border Classes="Box">
+            <StackPanel Margin="20,12">
+                <TextBlock Text="{Binding Title}" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" />
+                <TextBlock Text="{Binding Subtitle}" FontSize="15" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <Grid ColumnDefinitions="*, 470">
+            <Border Classes="Box">
+                <StackPanel>
+                    <Grid ColumnDefinitions="*, 120, *" Margin="16,18,16,8">
+                        <StackPanel Grid.Column="0" Spacing="6" Background="Transparent" views:PlayerMenu.Club="{Binding Home}">
+                                <c:ClubCrest Team="{Binding Home}" Width="84" Height="84" />
+                                <TextBlock Text="{Binding Home.Name}" FontSize="19" FontWeight="Bold" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding PlaceText}" Classes="Text" Foreground="{DynamicResource StyleSoftText}" TextAlignment="Center" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="2" Spacing="6" Background="Transparent" views:PlayerMenu.Club="{Binding Away}">
+                                <c:ClubCrest Team="{Binding Away}" Width="84" Height="84" />
+                                <TextBlock Text="{Binding Away.Name}" FontSize="19" FontWeight="Bold" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                    </Grid>
+                    <TextBlock Text="{Binding ChanceText}" FontSize="14" HorizontalAlignment="Center" Margin="12,4,12,12" />
+                    <ItemsControl ItemsSource="{Binding Rows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CompareRow">
+                                <Border Classes="Row">
+                                    <Grid ColumnDefinitions="*, 140, *">
+                                        <TextBlock Text="{Binding First}" Classes="Cell" Classes.better="{Binding IsFirstBetter}" HorizontalAlignment="Right" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Second}" Classes="Cell" Classes.better="{Binding IsSecondBetter}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Grid ColumnDefinitions="*, 140, *" Margin="12,8" IsVisible="{Binding HasForm}">
+                        <ItemsControl Grid.Column="0" ItemsSource="{Binding HomeForm}" ItemTemplate="{StaticResource FormTemplate}" HorizontalAlignment="Right">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="5" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            </ItemsControl>
+                        <TextBlock Grid.Column="1" Text="{l:Tr 'Last matches'}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+                        <ItemsControl Grid.Column="2" ItemsSource="{Binding AwayForm}" ItemTemplate="{StaticResource FormTemplate}" HorizontalAlignment="Left">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="5" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            </ItemsControl>
+                    </Grid>
+                    <Button Content="{l:Tr 'Look at the opponent'}" Command="{Binding ShowOpponentCommand}" Classes="Action" Padding="14,6" Margin="12" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Column="1">
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><TextBlock Text="{Binding BonusTitle}" Classes="Title" /></Border>
+                        <StackPanel Margin="12,12" Spacing="10">
+                            <ItemsControl ItemsSource="{Binding BonusOptions}">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:CupBonusOption">
+                                        <Button Content="{Binding Text}" Classes="Bonus" Classes.selected="{Binding IsSelected}"
+                                                Command="{Binding #Root.((vm:CupMatchViewModel)DataContext).ChooseBonusCommand}" CommandParameter="{Binding .}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{Binding BonusText}" Classes="Text" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><TextBlock Text="{Binding TicketsTitle}" Classes="Title" /></Border>
+                        <TextBlock Text="{Binding NoTicketsText}" Classes="Text" Margin="12" IsVisible="{Binding !HasTickets}" />
+                        <ContentControl Content="{Binding Tickets}" IsVisible="{Binding HasTickets}">
+                            <ContentControl.ContentTemplate>
+                                <DataTemplate x:DataType="vm:TicketsViewModel">
+                                    <StackPanel Margin="12,12" Spacing="10">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <StackPanel>
+                                    <TextBlock Text="{l:Tr 'Standing'}" Classes="Head" />
+                                    <NumericUpDown Value="{Binding MatchStanding}" Minimum="1" Increment="1" FormatString="N0" Width="125" />
+                                </StackPanel>
+                                            <StackPanel>
+                                    <TextBlock Text="{l:Tr 'Seat'}" Classes="Head" />
+                                    <NumericUpDown Value="{Binding MatchSeat}" Minimum="1" Increment="1" FormatString="N0" Width="125" />
+                                </StackPanel>
+                                            <StackPanel>
+                                    <TextBlock Text="{l:Tr 'VIP'}" Classes="Head" />
+                                    <NumericUpDown Value="{Binding MatchVip}" Minimum="1" Increment="5" FormatString="N0" Width="125" />
+                                </StackPanel>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding UsualText}" Classes="Cell" />
+                                        <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto">
+                                            <TextBlock Text="{l:Tr 'Visitors'}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Selected.VisitorsText}" Classes="Cell" HorizontalAlignment="Right" />
+                                            <TextBlock Grid.Row="1" Text="{l:Tr 'Sold places'}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" Margin="0,5" />
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Selected.FillText}" Classes="Cell" HorizontalAlignment="Right" />
+                                            <TextBlock Grid.Row="2" Text="{l:Tr 'Income'}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Selected.IncomeText}" Classes="Cell total" HorizontalAlignment="Right" />
+                                        </Grid>
+                                        <TextBlock Text="{Binding MatchText}" Classes="Text" />
+                                        <Button Content="{l:Tr 'Reset prices'}" Command="{Binding ResetMatchCommand}" Classes="Action" Padding="12,5" IsVisible="{Binding Selected.Match.IsOwnPrice}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ContentControl.ContentTemplate>
+                        </ContentControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <Button Content="{l:Tr 'Continue'}" Command="{Binding ContinueCommand}" Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" Padding="24,10" FontWeight="Bold"
+                Margin="8" HorizontalAlignment="Right" />
+    </StackPanel>
+</UserControl>

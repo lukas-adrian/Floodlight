@@ -1,0 +1,248 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:converters="clr-namespace:Floodlight.Converters"
+             mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="720"
+             x:Class="Floodlight.Views.TacticView"
+             x:DataType="vm:TacticViewModel"
+             x:Name="TacticViewRoot">
+    <UserControl.Resources>
+        <converters:FileToBitmapConverter x:Key="FileToBitmapConverter"/>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="ToggleButton.TacticTile">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="{DynamicResource StyleField}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleLine}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="ToggleButton.TacticTile:pointerover">
+            <Setter Property="Background" Value="{DynamicResource StyleSelection}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleSoftText}"/>
+        </Style>
+        <Style Selector="ToggleButton.TacticTile:checked /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource StyleAccent}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleAccent}"/>
+        </Style>
+
+        <Style Selector="ToggleButton.TacticTile TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}"/>
+        </Style>
+        <Style Selector="ToggleButton.TacticTile:checked TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource StyleAccentText}"/>
+        </Style>
+
+        <Style Selector="Button.TacticCycler">
+            <Setter Property="Background" Value="{DynamicResource StyleField}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleLine}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="Button.TacticCycler:pointerover">
+            <Setter Property="Background" Value="{DynamicResource StyleSelection}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleSoftText}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Border Padding="16">
+        <Grid RowDefinitions="Auto, *" ColumnDefinitions="*">
+            <Border Grid.Row="0" Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" BorderBrush="{DynamicResource StyleBorder}" BorderThickness="{DynamicResource StyleBorderThickness}" Padding="12,8" Margin="0,0,0,12">
+            <DockPanel LastChildFill="True">
+                <TextBlock Text="{Binding TitleText}"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource StyleText}"
+                           VerticalAlignment="Center" DockPanel.Dock="Left"/>
+
+                <TextBlock Text="{l:Tr 'Every change counts at once and is kept.'}" FontSize="13" Foreground="{DynamicResource StyleSoftText}"
+                           HorizontalAlignment="Right" VerticalAlignment="Center" IsVisible="{Binding IsUsual}" />
+            </DockPanel>
+            </Border>
+
+            <ScrollViewer Grid.Row="1">
+                <Grid ColumnDefinitions="360,16,*">
+                    <StackPanel Grid.Column="0" Spacing="16">
+                        <Border Background="{DynamicResource StylePanel}" Padding="12" CornerRadius="{DynamicResource StyleCorners}">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="{Binding PlayStyleHeaderText}" Foreground="{DynamicResource StyleText}" FontSize="16" FontWeight="Bold"/>
+
+                                <Button Classes="TacticCycler" PointerPressed="OnCyclerPressed"
+                                        Command="{Binding CyclePlayStyleCommand}"
+                                        HorizontalAlignment="Stretch"
+                                        Padding="12" Margin="0,4,0,0">
+                                    <DockPanel>
+                                        <Image Width="56" Height="56"
+                                               Source="{Binding SelectedPlayStyleOption.IconPath, Converter={StaticResource FileToBitmapConverter}}"
+                                               DockPanel.Dock="Left" Margin="0,0,12,0"/>
+                                        <TextBlock Text="{Binding SelectedPlayStyleOption.Text}"
+                                                   Foreground="{DynamicResource StyleText}" FontSize="18" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="{DynamicResource StylePanel}" Padding="12" CornerRadius="{DynamicResource StyleCorners}">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="{Binding HardnessHeaderText}" Foreground="{DynamicResource StyleText}" FontSize="16" FontWeight="Bold"/>
+                                <TextBlock Text="{l:Tr 'Harder tackles win more balls, but bring cards and hurt the opponents.'}" Foreground="{DynamicResource StyleSoftText}" FontSize="12" TextWrapping="Wrap"/>
+
+                                <Button Classes="TacticCycler" PointerPressed="OnCyclerPressed"
+                                        Command="{Binding CycleHardnessCommand}"
+                                        HorizontalAlignment="Stretch"
+                                        Padding="12" Margin="0,4,0,0">
+                                    <DockPanel>
+                                        <Image Width="56" Height="56"
+                                               Source="{Binding SelectedHardnessOption.IconPath, Converter={StaticResource FileToBitmapConverter}}"
+                                               DockPanel.Dock="Left" Margin="0,0,12,0"/>
+                                        <TextBlock Text="{Binding SelectedHardnessOption.Text}"
+                                                   Foreground="{DynamicResource StyleText}" FontSize="18" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="{DynamicResource StylePanel}" Padding="12" CornerRadius="{DynamicResource StyleCorners}">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="{Binding CommitmentHeaderText}" Foreground="{DynamicResource StyleText}" FontSize="16" FontWeight="Bold"/>
+                                <TextBlock Text="{l:Tr 'More effort creates more chances, but the legs get heavy and injuries more likely.'}" Foreground="{DynamicResource StyleSoftText}" FontSize="12" TextWrapping="Wrap"/>
+
+                                <Button Classes="TacticCycler" PointerPressed="OnCyclerPressed"
+                                        Command="{Binding CycleCommitmentCommand}"
+                                        HorizontalAlignment="Stretch"
+                                        Padding="12" Margin="0,4,0,0">
+                                    <DockPanel>
+                                        <Image Width="56" Height="56"
+                                               Source="{Binding SelectedCommitmentOption.IconPath, Converter={StaticResource FileToBitmapConverter}}"
+                                               DockPanel.Dock="Left" Margin="0,0,12,0"/>
+                                        <TextBlock Text="{Binding SelectedCommitmentOption.Text}"
+                                                   Foreground="{DynamicResource StyleText}" FontSize="18" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Spacing="16">
+                        <Grid ColumnDefinitions="*,*">
+                            <Border Grid.Column="0" Background="{DynamicResource StylePanel}" Padding="12" CornerRadius="{DynamicResource StyleCorners}">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="{Binding SpecialTacticHeaderText}" Foreground="{DynamicResource StyleText}" FontSize="16" FontWeight="Bold"/>
+                                    <TextBlock Text="{l:Tr 'Every special tactic has a price, for example more chances but worse shots.'}" Foreground="{DynamicResource StyleSoftText}" FontSize="12" TextWrapping="Wrap"/>
+                                    <ItemsControl ItemsSource="{Binding SpecialTacticOptions}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel ItemWidth="220" ItemHeight="64" Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:TacticOptionViewModel">
+                                                <ToggleButton x:CompileBindings="False"
+                                                              Classes="TacticTile"
+                                                              IsChecked="{Binding IsSelected}"
+                                                              Command="{Binding DataContext.SelectSpecialTacticCommand, ElementName=TacticViewRoot}"
+                                                              CommandParameter="{Binding .}"
+                                                              Padding="8" Margin="4">
+                                                    <DockPanel>
+                                                        <Image Width="32" Height="32" IsVisible="{Binding HasIcon}"
+                                                               Source="{Binding IconPath, Converter={StaticResource FileToBitmapConverter}}"
+                                                               DockPanel.Dock="Left" Margin="0,0,8,0"/>
+                                                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                                    </DockPanel>
+                                                </ToggleButton>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="1" Background="{DynamicResource StylePanel}" Padding="12" CornerRadius="{DynamicResource StyleCorners}" Margin="16,0,0,0">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="{Binding AttackSideHeaderText}" Foreground="{DynamicResource StyleText}" FontSize="16" FontWeight="Bold"/>
+                                    <TextBlock Text="{l:Tr 'Your players run at the defender of this side. Look for the weak spot of the opponent.'}" Foreground="{DynamicResource StyleSoftText}" FontSize="12" TextWrapping="Wrap"/>
+                                    <ItemsControl ItemsSource="{Binding AttackSideOptions}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel ItemWidth="220" ItemHeight="64" Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:TacticOptionViewModel">
+                                                <ToggleButton x:CompileBindings="False"
+                                                              Classes="TacticTile"
+                                                              IsChecked="{Binding IsSelected}"
+                                                              Command="{Binding DataContext.ToggleAttackSideCommand, ElementName=TacticViewRoot}" ToolTip.Tip="{Binding Tip}"
+                                                              CommandParameter="{Binding .}"
+                                                              Padding="8" Margin="4">
+                                                    <DockPanel>
+                                                        <Image Width="32" Height="32" IsVisible="{Binding HasIcon}"
+                                                               Source="{Binding IconPath, Converter={StaticResource FileToBitmapConverter}}"
+                                                               DockPanel.Dock="Left" Margin="0,0,8,0"/>
+                                                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                                    </DockPanel>
+                                                </ToggleButton>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Border Background="{DynamicResource StylePanel}" Padding="12" CornerRadius="{DynamicResource StyleCorners}">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="{Binding PassingHeaderText}" Foreground="{DynamicResource StyleText}" FontSize="16" FontWeight="Bold"/>
+                                <Grid MaxWidth="640" HorizontalAlignment="Left" ColumnDefinitions="Auto,150,Auto" RowDefinitions="Auto,Auto,Auto">
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding PassingLengthLabelText}" ToolTip.Tip="{l:Tr 'Short: safe passes. Long: the defence has no time, but the ball is lost more often. Fast players like long balls.'}" Foreground="{DynamicResource StyleSoftText}" VerticalAlignment="Center"/>
+                                    <Slider Grid.Row="0" Grid.Column="1" Height="28" Minimum="0" Maximum="6" Value="{Binding PassingLength}" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight" Margin="12,0"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding PassingLength}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center"/>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding PassingRiskLabelText}" ToolTip.Tip="{l:Tr 'Risky passes arrive less often, but give better chances.'}" Foreground="{DynamicResource StyleSoftText}" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                                    <Slider Grid.Row="1" Grid.Column="1" Height="28" Minimum="0" Maximum="6" Value="{Binding PassingRisk}" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight" Margin="12,8,12,0"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding PassingRisk}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" Margin="0,8,0,0"/>
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding PositionalDisciplineLabelText}" ToolTip.Tip="{l:Tr 'High: good defence. Low: more freedom for the attack.'}" Foreground="{DynamicResource StyleSoftText}" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                                    <Slider Grid.Row="2" Grid.Column="1" Height="28" Minimum="0" Maximum="6" Value="{Binding PositionalDiscipline}" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight" Margin="12,8,12,0"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding PositionalDiscipline}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="{DynamicResource StylePanel}" Padding="12" CornerRadius="{DynamicResource StyleCorners}">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="{Binding SwitchesHeaderText}" Foreground="{DynamicResource StyleText}" FontSize="16" FontWeight="Bold"/>
+                                <WrapPanel>
+                                    <CheckBox Content="{Binding DirtyTricksLabelText}" ToolTip.Tip="{l:Tr 'A little stronger in the tackle, but more cards.'}" IsChecked="{Binding DirtyTricks}" Foreground="{DynamicResource StyleText}" Margin="0,0,16,8"/>
+                                    <CheckBox Content="{Binding OffsideTrapLabelText}" ToolTip.Tip="{l:Tr 'Stops many attacks. Who beats the trap is alone in front of the goal.'}" IsChecked="{Binding OffsideTrap}" Foreground="{DynamicResource StyleText}" Margin="0,0,16,8"/>
+                                    <CheckBox Content="{Binding PressingLabelText}" ToolTip.Tip="{l:Tr 'Wins the ball earlier, costs stamina and brings more cards. The strength rises with stamina and tackling of the players.'}" IsChecked="{Binding Pressing}" Foreground="{DynamicResource StyleText}" Margin="0,0,16,8"/>
+                                    <CheckBox Content="{Binding SweeperKeeperLabelText}" ToolTip.Tip="{l:Tr 'Good against long balls, bad against crosses.'}" IsChecked="{Binding SweeperKeeper}" Foreground="{DynamicResource StyleText}" Margin="0,0,16,8"/>
+                                </WrapPanel>
+                                <TextBlock Text="{Binding OffsideStrengthText}" Foreground="{DynamicResource StyleText}" FontSize="13" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding PressingStrengthText}" Foreground="{DynamicResource StyleText}" FontSize="13" TextWrapping="Wrap" />
+
+                                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding TimeWastingLabelText}" ToolTip.Tip="{l:Tr 'Never when behind. Fewer attacks for both teams, always brings extra cards.'}" Foreground="{DynamicResource StyleSoftText}" VerticalAlignment="Center"/>
+                                    <ComboBox Width="220"
+                                              ItemsSource="{Binding TimeWastingOptions}"
+                                              SelectedItem="{Binding SelectedTimeWastingOption}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Text}"/>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</UserControl>

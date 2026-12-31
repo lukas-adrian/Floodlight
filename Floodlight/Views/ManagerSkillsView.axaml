@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.ManagerSkillsView"
+             x:DataType="vm:ManagerSkillsViewModel"
+             x:Name="SkillsRoot">
+
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Action"><Setter Property="Padding" Value="12,6" /></Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto, *" Margin="12" TextElement.Foreground="{DynamicResource StyleText}">
+        <Border Classes="Box">
+            <Grid ColumnDefinitions="Auto, *, Auto, Auto" Margin="16,10">
+                <TextBlock Text="{l:Tr 'Your skills'}" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{Binding Message}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource StyleAccent}" Margin="24,0" TextWrapping="Wrap" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2" Text="{Binding MoneyText}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,20,0" />
+                <Button Grid.Column="3" Classes="Action" Content="{l:Tr '◀ Back'}" Command="{Binding CloseCommand}" />
+            </Grid>
+        </Border>
+        <Border Grid.Row="1" Classes="Box">
+            <StackPanel>
+                <Border Classes="BoxTitle">
+                    <Grid ColumnDefinitions="420, 80, *, 190, 100, 190">
+                        <TextBlock Text="{l:Tr 'Skill'}" Classes="Title" />
+                        <TextBlock Grid.Column="1" Text="{l:Tr 'Level'}" Classes="Title" />
+                        <TextBlock Grid.Column="3" Text="{l:Tr 'Focus'}" Classes="Title" />
+                        <TextBlock Grid.Column="4" Text="{l:Tr 'Course'}" Classes="Title" HorizontalAlignment="Right" />
+                    </Grid>
+                </Border>
+                <ItemsControl ItemsSource="{Binding Rows}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ManagerSkillRow">
+                            <Border Classes="Row">
+                                <Grid ColumnDefinitions="420, 80, *, 190, 100, 190" MinHeight="46">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Bold" />
+                                        <TextBlock Text="{Binding Use}" Classes="Hint" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding LevelText}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" />
+                                    <ProgressBar Grid.Column="2" Value="{Binding Level, Mode=OneWay}" Maximum="15" Height="12" MinWidth="0" Margin="0,0,30,0" Foreground="{DynamicResource StyleAccent}" />
+                                    <CheckBox Grid.Column="3" Content="{l:Tr 'learn faster'}" IsChecked="{Binding IsFocus, Mode=OneWay}" ToolTip.Tip="{l:Tr 'One skill at most. It grows twice as fast.'}"
+                                              Command="{Binding #SkillsRoot.((vm:ManagerSkillsViewModel)DataContext).SetFocusCommand}" CommandParameter="{Binding}" />
+                                    <TextBlock Grid.Column="4" Text="{Binding Price}" Classes="Cell" HorizontalAlignment="Right" IsVisible="{Binding CanLearn}" />
+                                    <Button Grid.Column="5" Classes="Action" Content="{l:Tr 'Take the course'}" HorizontalAlignment="Right" IsVisible="{Binding CanLearn}"
+                                            Command="{Binding #SkillsRoot.((vm:ManagerSkillsViewModel)DataContext).LearnCommand}" CommandParameter="{Binding}" />
+                                    <TextBlock Grid.Column="5" Text="{Binding CourseText}" Classes="Hint" TextAlignment="Right" VerticalAlignment="Center" IsVisible="{Binding HasCourseText}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{l:Tr 'All skills grow slowly by themselves while you have a club. Focus and courses are only for those who want more. Level 6 is a usual manager.'}" Classes="Hint" Margin="12,10" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

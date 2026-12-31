@@ -1,0 +1,78 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.PartnersView"
+             x:DataType="vm:PartnersViewModel">
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+    </UserControl.Styles>
+    <Grid ColumnDefinitions="*, 560">
+        <StackPanel>
+            <Border Classes="Box" IsVisible="{Binding HasNoPartners}">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Partner clubs'}" Classes="Title" /></Border>
+                    <TextBlock Text="{l:Tr 'You have no partner yet. A smaller club lets your talents play, a bigger one lends you good players.'}" Classes="Text" TextWrapping="Wrap" Margin="12,10" />
+                </StackPanel>
+            </Border>
+            <ItemsControl ItemsSource="{Binding Rows}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PartnerRow">
+                        <Border Classes="Box">
+                            <StackPanel>
+                                <Border Classes="BoxTitle"><TextBlock Text="{Binding Team.Name}" Classes="Title" Background="Transparent" l:PlayerMenu.Club="{Binding Team}" /></Border>
+                                <StackPanel Margin="12,8" Spacing="8">
+                                <ItemsControl ItemsSource="{Binding Facts}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:DetailRow">
+                                            <Grid ColumnDefinitions="180, *" Margin="0,3">
+                                                <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding CanLend}">
+                                    <ComboBox ItemsSource="{Binding Players}" SelectedItem="{Binding SelectedPlayer}" MinWidth="220" />
+                                    <Button Content="{l:Tr 'Lend to the partner'}" Command="{Binding $parent[UserControl].((vm:PartnersViewModel)DataContext).LendCommand}" CommandParameter="{Binding}" Classes="Action" Padding="14,6" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding LendingHint}" Classes="Hint" IsVisible="{Binding HasLoans}" />
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button Content="{l:Tr 'Extend'}" Command="{Binding $parent[UserControl].((vm:PartnersViewModel)DataContext).ExtendCommand}" CommandParameter="{Binding}" IsVisible="{Binding CanExtend}" Classes="Action" Padding="14,6" />
+                                    <Button Content="{Binding EndText}" Command="{Binding $parent[UserControl].((vm:PartnersViewModel)DataContext).EndCommand}" CommandParameter="{Binding}" Classes="Action" Background="#6B7280" Padding="14,6" />
+                                </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+        <Border Grid.Column="1" Classes="Box" VerticalAlignment="Top">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'New partner'}" Classes="Title" /></Border>
+                <StackPanel Margin="12,10" Spacing="8">
+                    <ComboBox ItemsSource="{Binding Leagues}" SelectedItem="{Binding SelectedLeague}" HorizontalAlignment="Stretch" />
+                    <ComboBox ItemsSource="{Binding Clubs}" SelectedItem="{Binding SelectedClub}" HorizontalAlignment="Stretch" />
+                    <CheckBox IsChecked="{Binding WithLoans}"><TextBlock Text="{Binding LoansText}" Classes="Cell" Foreground="{DynamicResource StyleText}" TextWrapping="Wrap" /></CheckBox>
+                    <CheckBox IsChecked="{Binding WithPrices}"><TextBlock Text="{Binding PricesText}" Classes="Cell" Foreground="{DynamicResource StyleText}" TextWrapping="Wrap" /></CheckBox>
+                    <CheckBox IsChecked="{Binding WithYouth}"><TextBlock Text="{Binding YouthText}" Classes="Cell" Foreground="{DynamicResource StyleText}" TextWrapping="Wrap" /></CheckBox>
+                    <ItemsControl ItemsSource="{Binding OfferFacts}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:DetailRow">
+                                            <Grid ColumnDefinitions="180, *" Margin="0,3">
+                                                <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                    <TextBlock Text="{Binding Obstacle}" Classes="Cell" Foreground="{DynamicResource StyleBad}" TextWrapping="Wrap" IsVisible="{Binding Obstacle, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <Button Content="{l:Tr 'Offer a cooperation'}" Command="{Binding ProposeCommand}" IsVisible="{Binding CanPropose}" Classes="Action" Padding="16,6" />
+                    <TextBlock Text="{Binding Message}" Classes="Cell" FontWeight="Bold" Foreground="{DynamicResource StyleWarn}" TextWrapping="Wrap" />
+                    <TextBlock Text="{l:Tr 'Clubs from your own league are rivals. After a refusal you have to wait some months.'}" Classes="Hint" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,595 @@
+{
+  "yearShift": 10,
+  "countries": [
+    {
+      "countryId": 17,
+      "code": "EN",
+      "file": "LandEngl.sav",
+      "startMonth": 8,
+      "startWeek": 1,
+      "endMonth": 5,
+      "endWeek": 4,
+      "winterBreakStartMonth": 0,
+      "winterBreakStartWeek": 0,
+      "winterBreakEndMonth": 0,
+      "winterBreakEndWeek": 0,
+      "leagues": [
+        {
+          "name": "Premier League",
+          "tier": 1,
+          "file": "Liga1Eng.sav",
+          "teams": 20,
+          "rounds": 2,
+          "relegationSpots": 3,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 0,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "Championship",
+          "tier": 2,
+          "file": "Liga2Eng.sav",
+          "teams": 24,
+          "rounds": 2,
+          "relegationSpots": 3,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 2,
+          "promotionPlayoffSpots": 4,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "League One",
+          "tier": 3,
+          "file": "Liga3Eng.sav",
+          "teams": 24,
+          "rounds": 2,
+          "relegationSpots": 4,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 2,
+          "promotionPlayoffSpots": 4,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "League Two",
+          "tier": 4,
+          "file": "liga4eng.sav",
+          "teams": 24,
+          "rounds": 2,
+          "relegationSpots": 2,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 3,
+          "promotionPlayoffSpots": 4,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "National League",
+          "tier": 5,
+          "file": null,
+          "teams": 24,
+          "rounds": 2,
+          "relegationSpots": 0,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 1,
+          "promotionPlayoffSpots": 4,
+          "playoffAgainstUpperLeague": false
+        }
+      ]
+    },
+    {
+      "countryId": 15,
+      "code": "DE",
+      "file": "LandDeut.sav",
+      "startMonth": 8,
+      "startWeek": 3,
+      "endMonth": 5,
+      "endWeek": 3,
+      "winterBreakStartMonth": 12,
+      "winterBreakStartWeek": 3,
+      "winterBreakEndMonth": 1,
+      "winterBreakEndWeek": 3,
+      "leagues": [
+        {
+          "name": "1. Bundesliga",
+          "tier": 1,
+          "file": "Liga1Deu.sav",
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 2,
+          "relegationPlayoffSpots": 1,
+          "promotionSpots": 0,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "2. Bundesliga",
+          "tier": 2,
+          "file": "Liga2Deu.sav",
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 2,
+          "relegationPlayoffSpots": 1,
+          "promotionSpots": 2,
+          "promotionPlayoffSpots": 1,
+          "playoffAgainstUpperLeague": true
+        },
+        {
+          "name": "3. Liga Nord",
+          "tier": 3,
+          "file": "LigaRLNo.sav",
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 2,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 1,
+          "promotionPlayoffSpots": 1,
+          "playoffAgainstUpperLeague": true
+        },
+        {
+          "name": "3. Liga Süd",
+          "tier": 3,
+          "file": "LigaRLOs.sav",
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 2,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 1,
+          "promotionPlayoffSpots": 1,
+          "playoffAgainstUpperLeague": true
+        },
+        {
+          "name": "Regionalliga Staffel 1",
+          "tier": 4,
+          "file": null,
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 0,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 2,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "Regionalliga Staffel 2",
+          "tier": 4,
+          "file": null,
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 0,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 2,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        }
+      ]
+    },
+    {
+      "countryId": 25,
+      "code": "NL",
+      "file": "LandHoll.sav",
+      "startMonth": 8,
+      "startWeek": 3,
+      "endMonth": 5,
+      "endWeek": 3,
+      "winterBreakStartMonth": 12,
+      "winterBreakStartWeek": 4,
+      "winterBreakEndMonth": 1,
+      "winterBreakEndWeek": 1,
+      "leagues": [
+        {
+          "name": "Eredivisie",
+          "tier": 1,
+          "file": "liga1hol.sav",
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 2,
+          "relegationPlayoffSpots": 1,
+          "promotionSpots": 0,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "Eerste Divisie",
+          "tier": 2,
+          "file": null,
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 0,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 2,
+          "promotionPlayoffSpots": 1,
+          "playoffAgainstUpperLeague": true
+        }
+      ]
+    },
+    {
+      "countryId": 64,
+      "code": "ES",
+      "file": "LandSpan.sav",
+      "startMonth": 8,
+      "startWeek": 1,
+      "endMonth": 5,
+      "endWeek": 4,
+      "winterBreakStartMonth": 12,
+      "winterBreakStartWeek": 4,
+      "winterBreakEndMonth": 1,
+      "winterBreakEndWeek": 1,
+      "leagues": [
+        {
+          "name": "Primera División",
+          "tier": 1,
+          "file": "Liga1Spa.sav",
+          "teams": 20,
+          "rounds": 2,
+          "relegationSpots": 3,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 0,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "Segunda División",
+          "tier": 2,
+          "file": "liga2spa.sav",
+          "teams": 22,
+          "rounds": 2,
+          "relegationSpots": 4,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 2,
+          "promotionPlayoffSpots": 4,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "Primera Federación",
+          "tier": 3,
+          "file": null,
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 0,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 4,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        }
+      ]
+    },
+    {
+      "countryId": 29,
+      "code": "IT",
+      "file": "LandItal.sav",
+      "startMonth": 8,
+      "startWeek": 1,
+      "endMonth": 5,
+      "endWeek": 4,
+      "winterBreakStartMonth": 12,
+      "winterBreakStartWeek": 4,
+      "winterBreakEndMonth": 1,
+      "winterBreakEndWeek": 1,
+      "leagues": [
+        {
+          "name": "Serie A",
+          "tier": 1,
+          "file": "Liga1Ita.sav",
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 3,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 0,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "Serie B",
+          "tier": 2,
+          "file": "liga2ita.sav",
+          "teams": 20,
+          "rounds": 2,
+          "relegationSpots": 4,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 2,
+          "promotionPlayoffSpots": 4,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "Serie C",
+          "tier": 3,
+          "file": null,
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 0,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 3,
+          "promotionPlayoffSpots": 4,
+          "playoffAgainstUpperLeague": false
+        }
+      ]
+    },
+    {
+      "countryId": 21,
+      "code": "FR",
+      "file": "LandFran.sav",
+      "startMonth": 8,
+      "startWeek": 1,
+      "endMonth": 5,
+      "endWeek": 4,
+      "winterBreakStartMonth": 12,
+      "winterBreakStartWeek": 4,
+      "winterBreakEndMonth": 1,
+      "winterBreakEndWeek": 1,
+      "leagues": [
+        {
+          "name": "Ligue 1",
+          "tier": 1,
+          "file": "Liga1Fra.sav",
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 2,
+          "relegationPlayoffSpots": 1,
+          "promotionSpots": 0,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "Ligue 2",
+          "tier": 2,
+          "file": "Liga2Fra.sav",
+          "teams": 22,
+          "rounds": 2,
+          "relegationSpots": 2,
+          "relegationPlayoffSpots": 1,
+          "promotionSpots": 2,
+          "promotionPlayoffSpots": 1,
+          "playoffAgainstUpperLeague": true
+        },
+        {
+          "name": "National",
+          "tier": 3,
+          "file": null,
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 0,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 2,
+          "promotionPlayoffSpots": 1,
+          "playoffAgainstUpperLeague": true
+        }
+      ]
+    },
+    {
+      "countryId": 48,
+      "code": "AT",
+      "file": "LandOest.sav",
+      "startMonth": 8,
+      "startWeek": 3,
+      "endMonth": 5,
+      "endWeek": 3,
+      "winterBreakStartMonth": 12,
+      "winterBreakStartWeek": 3,
+      "winterBreakEndMonth": 1,
+      "winterBreakEndWeek": 3,
+      "leagues": [
+        {
+          "name": "Bundesliga",
+          "tier": 1,
+          "file": "liga1oes.sav",
+          "teams": 10,
+          "rounds": 4,
+          "relegationSpots": 1,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 0,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "2. Liga",
+          "tier": 2,
+          "file": null,
+          "teams": 10,
+          "rounds": 4,
+          "relegationSpots": 0,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 1,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        }
+      ]
+    },
+    {
+      "countryId": 60,
+      "code": "CH",
+      "file": "LandSchw.sav",
+      "startMonth": 8,
+      "startWeek": 3,
+      "endMonth": 5,
+      "endWeek": 3,
+      "winterBreakStartMonth": 12,
+      "winterBreakStartWeek": 3,
+      "winterBreakEndMonth": 1,
+      "winterBreakEndWeek": 3,
+      "leagues": [
+        {
+          "name": "Super League",
+          "tier": 1,
+          "file": "liga1swz.sav",
+          "teams": 12,
+          "rounds": 3,
+          "relegationSpots": 1,
+          "relegationPlayoffSpots": 1,
+          "promotionSpots": 0,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "Challenge League",
+          "tier": 2,
+          "file": null,
+          "teams": 12,
+          "rounds": 3,
+          "relegationSpots": 0,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 1,
+          "promotionPlayoffSpots": 1,
+          "playoffAgainstUpperLeague": true
+        }
+      ]
+    },
+    {
+      "countryId": 58,
+      "code": "SCO",
+      "file": "LandScho.sav",
+      "startMonth": 8,
+      "startWeek": 1,
+      "endMonth": 5,
+      "endWeek": 4,
+      "winterBreakStartMonth": 12,
+      "winterBreakStartWeek": 4,
+      "winterBreakEndMonth": 1,
+      "winterBreakEndWeek": 1,
+      "leagues": [
+        {
+          "name": "Premiership",
+          "tier": 1,
+          "file": "liga1sch.sav",
+          "teams": 10,
+          "rounds": 4,
+          "relegationSpots": 1,
+          "relegationPlayoffSpots": 1,
+          "promotionSpots": 0,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "Championship",
+          "tier": 2,
+          "file": null,
+          "teams": 10,
+          "rounds": 4,
+          "relegationSpots": 0,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 1,
+          "promotionPlayoffSpots": 1,
+          "playoffAgainstUpperLeague": true
+        }
+      ]
+    },
+    {
+      "countryId": 52,
+      "code": "PT",
+      "file": "LandPort.sav",
+      "startMonth": 8,
+      "startWeek": 3,
+      "endMonth": 5,
+      "endWeek": 3,
+      "winterBreakStartMonth": 12,
+      "winterBreakStartWeek": 4,
+      "winterBreakEndMonth": 1,
+      "winterBreakEndWeek": 1,
+      "leagues": [
+        {
+          "name": "Primeira Liga",
+          "tier": 1,
+          "file": "liga1por.sav",
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 2,
+          "relegationPlayoffSpots": 1,
+          "promotionSpots": 0,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "Segunda Liga",
+          "tier": 2,
+          "file": null,
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 0,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 2,
+          "promotionPlayoffSpots": 1,
+          "playoffAgainstUpperLeague": true
+        }
+      ]
+    },
+    {
+      "countryId": 68,
+      "code": "TR",
+      "file": "LandTuer.sav",
+      "startMonth": 8,
+      "startWeek": 3,
+      "endMonth": 5,
+      "endWeek": 3,
+      "winterBreakStartMonth": 12,
+      "winterBreakStartWeek": 4,
+      "winterBreakEndMonth": 1,
+      "winterBreakEndWeek": 1,
+      "leagues": [
+        {
+          "name": "Süper Lig",
+          "tier": 1,
+          "file": "liga1tue.sav",
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 3,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 0,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false
+        },
+        {
+          "name": "1. Lig",
+          "tier": 2,
+          "file": null,
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 0,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 2,
+          "promotionPlayoffSpots": 4,
+          "playoffAgainstUpperLeague": false
+        }
+      ]
+    },
+    {
+      "countryId": 9,
+      "code": "BR",
+      "file": null,
+      "startMonth": 8,
+      "startWeek": 3,
+      "endMonth": 5,
+      "endWeek": 3,
+      "winterBreakStartMonth": 12,
+      "winterBreakStartWeek": 4,
+      "winterBreakEndMonth": 1,
+      "winterBreakEndWeek": 1,
+      "leagues": [
+        {
+          "name": "Série A",
+          "tier": 1,
+          "file": null,
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 4,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 0,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false,
+          "strength": 7.5
+        },
+        {
+          "name": "Série B",
+          "tier": 2,
+          "file": null,
+          "teams": 18,
+          "rounds": 2,
+          "relegationSpots": 0,
+          "relegationPlayoffSpots": 0,
+          "promotionSpots": 4,
+          "promotionPlayoffSpots": 0,
+          "playoffAgainstUpperLeague": false,
+          "strength": 6.0
+        }
+      ]
+    }
+  ]
+}

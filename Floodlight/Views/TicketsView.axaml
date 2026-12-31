@@ -1,0 +1,150 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:views="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.TicketsView"
+             x:DataType="vm:TicketsViewModel"
+             x:Name="Root">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Match">
+            <Setter Property="Background" Value="{DynamicResource StylePanel}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleLine}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Padding" Value="12,4" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.Match:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+        </Style>
+        <Style Selector="Button.Match.selected">
+            <Setter Property="Background" Value="{DynamicResource StyleSelection}" />
+        </Style>
+        <Style Selector="Button.Match.selected:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource StyleSelection}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid ColumnDefinitions="*, 440">
+        <Border Classes="Box">
+            <StackPanel>
+                <Border Classes="BoxTitle">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <TextBlock Text="{l:Tr 'Home matches of the season'}" Classes="Title" />
+                        <TextBlock Grid.Column="1" Text="{Binding TotalText}" Classes="Title" />
+                    </Grid>
+                </Border>
+                <Grid ColumnDefinitions="130, 1.9*, 1.1*, 130, 1.1*, 1.2*, 60, 1.1*" Margin="12,6">
+                    <TextBlock Text="{l:Tr 'Date'}" Classes="Head" />
+                    <TextBlock Grid.Column="1" Text="{l:Tr 'Opponent'}" Classes="Head" />
+                    <TextBlock Grid.Column="2" Text="{l:Tr 'Competition'}" Classes="Head" />
+                    <TextBlock Grid.Column="4" Text="{l:Tr 'Standing / seat / VIP'}" Classes="Head" />
+                    <TextBlock Grid.Column="5" Text="{l:Tr 'Visitors'}" Classes="Head" HorizontalAlignment="Right" />
+                    <TextBlock Grid.Column="7" Text="{l:Tr 'Income'}" Classes="Head" HorizontalAlignment="Right" />
+                </Grid>
+                <ItemsControl ItemsSource="{Binding Matches}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:TicketRow">
+                            <Button Classes="Match" Classes.selected="{Binding IsSelected}"
+                                    Command="{Binding #Root.((vm:TicketsViewModel)DataContext).SelectCommand}" CommandParameter="{Binding .}">
+                                <Grid ColumnDefinitions="130, 1.9*, 1.1*, 130, 1.1*, 1.2*, 60, 1.1*">
+                                    <TextBlock Text="{Binding DateText}" Classes="Cell" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Opponent}" Background="Transparent" l:PlayerMenu.Club="{Binding Match.Opponent}" Classes="Cell" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Competition}" Classes="Cell" />
+                                    <Border Grid.Column="3" Background="#B45309" CornerRadius="8" Padding="8,1" HorizontalAlignment="Left" VerticalAlignment="Center" IsVisible="{Binding IsTopMatch}">
+                                        <TextBlock Text="{Binding TopText}" FontSize="11" FontWeight="Bold" Foreground="White" />
+                                    </Border>
+                                    <TextBlock Grid.Column="4" Text="{Binding PricesText}" Classes="Cell" Foreground="{Binding PricesColor, Converter={StaticResource StringToColorConverter}}" />
+                                    <TextBlock Grid.Column="5" Text="{Binding VisitorsText}" Classes="Cell" HorizontalAlignment="Right" />
+                                    <TextBlock Grid.Column="6" Text="{Binding FillText}" Classes="Cell" HorizontalAlignment="Right" Foreground="{Binding FillColor, Converter={StaticResource StringToColorConverter}}" />
+                                    <TextBlock Grid.Column="7" Text="{Binding IncomeText}" Classes="Cell" HorizontalAlignment="Right" />
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Column="1">
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Prices for all matches'}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,10" Spacing="10">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <StackPanel>
+                                <TextBlock Text="{l:Tr 'Standing'}" Classes="Head" />
+                                <NumericUpDown Value="{Binding StandingPrice}" Minimum="1" Increment="1" FormatString="N0" Width="125" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{l:Tr 'Seat'}" Classes="Head" />
+                                <NumericUpDown Value="{Binding SeatPrice}" Minimum="1" Increment="1" FormatString="N0" Width="125" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{l:Tr 'VIP'}" Classes="Head" />
+                                <NumericUpDown Value="{Binding VipPrice}" Minimum="1" Increment="5" FormatString="N0" Width="125" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <TextBlock Text="{Binding UsualText}" Classes="Cell" />
+                            <Button Content="{l:Tr 'Use these'}" Command="{Binding UseUsualPricesCommand}" Classes="Action" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{l:Tr 'Surcharge for top matches in percent'}" Classes="Head" />
+                            <NumericUpDown Value="{Binding Surcharge}" Minimum="0" Maximum="50" Increment="5" FormatString="N0" Width="125" HorizontalAlignment="Left" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Season tickets'}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,8" Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="{l:Tr 'Discount'}" Classes="Cell" />
+                            <ComboBox ItemsSource="{Binding SeasonDiscounts}" SelectedItem="{Binding SeasonDiscount}" MinWidth="110"
+                                      ToolTip.Tip="{l:Tr 'Money in the summer and more people at every league match, but less per ticket. Not for cup matches.'}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding SeasonText}" Classes="Text" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Prices for one match'}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,10" Spacing="10">
+                        <TextBlock Text="{Binding MatchTitle}" FontSize="15" FontWeight="Bold" TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasSelection}">
+                            <StackPanel>
+                                <TextBlock Text="{l:Tr 'Standing'}" Classes="Head" />
+                                <NumericUpDown Value="{Binding MatchStanding}" Minimum="1" Increment="1" FormatString="N0" Width="125" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{l:Tr 'Seat'}" Classes="Head" />
+                                <NumericUpDown Value="{Binding MatchSeat}" Minimum="1" Increment="1" FormatString="N0" Width="125" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{l:Tr 'VIP'}" Classes="Head" />
+                                <NumericUpDown Value="{Binding MatchVip}" Minimum="1" Increment="5" FormatString="N0" Width="125" />
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock Text="{Binding MatchText}" Classes="Text" />
+                        <Button Content="{l:Tr 'Reset prices'}" Command="{Binding ResetMatchCommand}" Classes="Action" Padding="12,5" IsVisible="{Binding HasSelection}" />
+                        <TextBlock Classes="Hint" Text="{l:Tr 'Click on a match in the list to change its prices. Blue prices are only for this match. The visitors are an estimate for the place of the budget.'}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

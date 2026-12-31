@@ -1,0 +1,75 @@
+# Floodlight
+
+Ein Fußballmanager im Stil der Klassiker aus den 90ern und 2000ern, nur moderner. Kostenlos, für einen Spieler, auf Deutsch und Englisch.
+
+*A football manager in the style of the classics. Free, single player, in German and English. The documentation is in German.*
+
+**Stand:** Version 0.9.0, in Entwicklung. Fehler sind möglich, und Spielstände können mit einer neuen Version unbrauchbar werden.
+
+## Was es kann
+- Mehrere Länder und Ligen mit Auf- und Abstieg, nationale Pokale, Supercups und Europapokale
+- Aufstellung per Ziehen, eigene Formationen, Taktik und Ansprachen vor dem Spiel und in der Pause
+- Live-Spiel mit Konferenz, Wechseln und Tabelle bis zur aktuellen Minute, oder sofort simulieren
+- Training mit Trainingslagern und Einzeltraining, neue Positionen lernen, Jugend und zweite Mannschaft
+- Transfers, Leihen, Verträge, Sponsoren, Kredite, Rechtsform und Vorstand
+- Stadion und Vereinsgelände ausbauen, Eintrittspreise, Fanartikel
+- Ereignisse mit eigener Entscheidung, Humor und Privatleben (abschaltbar)
+- Zwei Editoren: einer für Datenbanken, einer für das Aussehen
+
+Die mitgelieferte Welt „floodlight_invented“ hat erfundene Vereine und Spieler. Wer Anstoss 3 oder We Are Football besitzt, kann im Datenbank-Editor die Daten aus seinem eigenen Spiel übernehmen.
+
+Floodlight ist ein Hobbyprojekt und steht in keiner Verbindung zu den genannten Spielen, ihren Herstellern oder zu Vereinen und Verbänden.
+
+## Voraussetzungen
+- Windows 10 oder 11, 64 Bit (nur unter Windows 11 getestet)
+- Bildschirm mit mindestens 1600 × 900 Punkten
+
+## Portable Fassung
+ZIP entpacken und `Floodlight.Desktop.exe` starten. Es muss nichts installiert werden, .NET ist enthalten.
+
+Für Linux (64 Bit) gibt es eine eigene Fassung als `tar.gz`, bisher ohne Ton. Unter Pop!_OS startet sie, mehr ist noch nicht getestet.
+
+Die 3D-Ansicht des Stadions ist freiwillig und kommt als eigenes Paket. Es wird in den Ordner des Spiels entpackt, so dass dort der Ordner `Stadium3D` liegt.
+
+Alles Eigene liegt im Unterordner `Data\User`: Spielstände, Einstellungen, Datenbanken, Wappen, Töne, Formationen und Stile. Der Ordner des Spiels darf deshalb nicht unter „Programme“ liegen.
+
+Bei einer neuen Version das Paket über den alten Ordner entpacken und alles überschreiben. `Data\User` bleibt dabei erhalten. Dateien aus älteren Fassungen (zum Beispiel `Data\Saves`) zieht das Spiel beim ersten Start selbst dorthin um.
+
+## Selbst bauen
+Benötigt wird das .NET SDK 10 oder neuer.
+
+Echte Vereinsdaten gehören nicht zum Repository. Eigene Fassungen von `club_looks.json`, `club_stadiums.json`, `club_boards.json` und `club_ties.json` kommen nach `Data/User/World` und haben Vorrang. `Data/User` ist nicht im Git.
+
+```
+dotnet build Floodlight.Desktop -c Debug -p:Platform=x64
+dotnet build Floodlight.Editor
+dotnet build Floodlight.StyleEditor
+```
+
+Die portable Fassung (PowerShell 7), das Ergebnis liegt in `Portable`:
+
+```
+pwsh portable.ps1
+pwsh portable.ps1 -Linux
+```
+
+Töne und Musik sind aus Lizenzgründen nicht im Repository. Eigene Dateien kommen in die Ordner unter `Data/Sounds`, dort liegt eine Anleitung.
+
+## Aufbau
+| Ordner | Inhalt |
+|---|---|
+| `Floodlight` | Oberfläche (Avalonia, MVVM) |
+| `Floodlight.Core` | Spielregeln, Simulation, Datenbank (SQLite, EF Core) |
+| `Floodlight.Desktop` | Startprogramm |
+| `Floodlight.Editor`, `Floodlight.StyleEditor` | die beiden Editoren |
+| `Floodlight.CLI` | Werkzeuge für die Entwicklung |
+| `Data` | Welt, Texte, Übersetzungen, Bilder und Stile, vieles davon als JSON änderbar |
+
+## Lizenz
+Copyright (C) 2026 Lukasz Adrian Sikora
+
+Floodlight steht unter der [PolyForm Noncommercial License 1.0.0](LICENSE.md). Der Quellcode ist offen: Du darfst ihn ansehen, kopieren, ändern und weitergeben, solange kein Geld damit verdient wird. Die Lizenz und der Hinweis „Required Notice“ müssen dabeibleiben.
+
+Für eine kommerzielle Nutzung ist eine eigene Vereinbarung nötig, Kontakt über [github.com/lukas-adrian](https://github.com/lukas-adrian).
+
+Verwendete Bibliotheken, Töne und Musik haben eigene Lizenzen. Sie stehen im Spiel unter „Mitwirkende“ und in `Data/General/credits.json`.

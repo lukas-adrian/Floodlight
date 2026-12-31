@@ -1,0 +1,17 @@
+{
+  "Name": "Default",
+  "PlayStyle": "ControlledAttack",
+  "Hardness": "Normal",
+  "Commitment": "Normal100",
+  "AttackSide": "Wings",
+  "SpecialTactic": "SlowBuildUp",
+  "TimeWasting": "Always",
+  "DirtyTricks": false,
+  "OffsideTrap": true,
+  "Pressing": true,
+  "SweeperKeeper": true,
+  "PassingLength": 4,
+  "PassingRisk": 2,
+  "PositionalDiscipline": 1,
+  "SpecialWinBonusEur": null
+}

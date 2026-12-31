@@ -1,0 +1,192 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.Editor.ViewModels"
+             x:Class="Floodlight.Editor.Views.LeaguesView"
+             x:DataType="vm:WorldEditViewModel">
+    <UserControl.Styles>
+        <Style Selector="Button.Tree">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="12,3" />
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
+        <Style Selector="Button.Tree.league"><Setter Property="Padding" Value="36,3,12,3" /></Style>
+        <Style Selector="Button.Tree.selected"><Setter Property="Background" Value="#CFE5FF" /></Style>
+        <Style Selector="Button.Tree TextBlock.Name"><Setter Property="FontWeight" Value="Bold" /></Style>
+        <Style Selector="Button.Tree.league TextBlock.Name"><Setter Property="FontWeight" Value="Normal" /></Style>
+    </UserControl.Styles>
+    <Grid ColumnDefinitions="400, *, 480">
+        <Border Classes="Box">
+            <Grid RowDefinitions="Auto, *, Auto">
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Leagues by country'}" Classes="Title" /></Border>
+                <ScrollViewer Grid.Row="1">
+                    <ItemsControl ItemsSource="{Binding Tree}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TreeRow">
+                                <Button Classes="Tree" Classes.league="{Binding IsLeague}" Classes.selected="{Binding IsSelected}"
+                                        Command="{Binding $parent[ItemsControl].((vm:WorldEditViewModel)DataContext).OpenRowCommand}" CommandParameter="{Binding}">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <TextBlock Text="{Binding Name}" Classes="Cell Name" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Details}" Classes="Hint" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+                <Button Grid.Row="2" Classes="Action" Content="{l:Tr 'New league'}" Command="{Binding AskNewLeagueCommand}" Padding="12,5" Margin="12,8" />
+            </Grid>
+        </Border>
+        <Border Grid.Column="1" Classes="Box" VerticalAlignment="Top">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{Binding LeagueName}" Classes="Title" /></Border>
+                <ItemsControl ItemsSource="{Binding Teams}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:TeamRow">
+                            <Button Classes="Tree" Command="{Binding $parent[ItemsControl].((vm:WorldEditViewModel)DataContext).OpenTeamCommand}" CommandParameter="{Binding}">
+                                <TextBlock Text="{Binding Name}" Classes="Cell" />
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Grid ColumnDefinitions="Auto, *, Auto" Margin="12,8">
+                    <Button Classes="Action" Content="{l:Tr 'New club'}" Command="{Binding AddTeamCommand}" Padding="12,5" />
+                    <TextBlock Grid.Column="1" Text="{l:Tr 'A click on a club opens it.'}" Classes="Hint" VerticalAlignment="Center" Margin="12,0" />
+                    <Button Grid.Column="2" Classes="Action" Background="#C0392B" Content="{l:Tr 'Delete league'}" Command="{Binding RemoveLeagueCommand}" IsVisible="{Binding !IsRemovingLeague}" IsEnabled="{Binding CanRemoveLeague}" Padding="12,5" />
+                </Grid>
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Classes="Box" IsVisible="{Binding IsNewLeague}" VerticalAlignment="Top">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'New league'}" Classes="Title" /></Border>
+                <StackPanel Margin="12,4,12,12">
+                    <TextBlock Text="{l:Tr 'Country'}" Classes="Head" Margin="0,8,0,2" />
+                    <ComboBox ItemsSource="{Binding Countries}" SelectedItem="{Binding NewCountry}" HorizontalAlignment="Stretch" MaxDropDownHeight="500">
+                        <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="{Binding NewLeagueHint}" Classes="Hint" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    <TextBlock Text="{l:Tr 'Name'}" Classes="Head" Margin="0,8,0,2" />
+                    <TextBox Text="{Binding NewLeagueName}" MaxLength="40" />
+                    <Grid ColumnDefinitions="*, 12, *">
+                        <StackPanel><TextBlock Text="{l:Tr 'Invented clubs'}" Classes="Head" Margin="0,8,0,2" /><NumericUpDown Value="{Binding NewTeams}" Minimum="0" Maximum="24" Increment="1" FormatString="0" /></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Text="{l:Tr 'Strength'}" Classes="Head" Margin="0,8,0,2" /><NumericUpDown Value="{Binding NewStrength}" Minimum="1" Maximum="13" Increment="0.5" FormatString="0.0" /></StackPanel>
+                    </Grid>
+                    <TextBlock Text="{l:Tr 'With 0 clubs the league is empty. Then move clubs from other leagues into it under Clubs.'}" Classes="Hint" TextWrapping="Wrap" Margin="0,6,0,0" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,12,0,0">
+                        <Button Classes="Action" Content="{l:Tr 'Add league'}" Command="{Binding AddLeagueCommand}" Padding="12,5" />
+                        <Button Classes="Action" Background="#6B7280" Content="{l:Tr 'Cancel'}" Command="{Binding CancelNewLeagueCommand}" Padding="12,5" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Classes="Box" IsVisible="{Binding IsRemovingLeague}" VerticalAlignment="Top">
+            <StackPanel>
+                <Border Classes="BoxTitle" Background="#FDECEA"><TextBlock Text="{l:Tr 'Delete league'}" Classes="Title" Foreground="#C0392B" /></Border>
+                <StackPanel Margin="12" Spacing="8">
+                    <TextBlock Text="{Binding LeagueName}" Classes="Text" FontWeight="Bold" />
+                    <ItemsControl ItemsSource="{Binding LeagueLosses}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="16, *" Margin="0,3">
+                                    <TextBlock Text="•" Classes="Text" />
+                                    <TextBlock Grid.Column="1" Text="{Binding}" Classes="Text" TextWrapping="Wrap" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{l:Tr 'The database only changes when you save. Until then you can discard everything. Games you have already started stay as they are.'}" Classes="Hint" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                        <Button Classes="Action" Background="#C0392B" Content="{l:Tr 'Delete for good'}" Command="{Binding RemoveLeagueCommand}" Padding="12,5" />
+                        <Button Classes="Action" Background="#6B7280" Content="{l:Tr 'Cancel'}" Command="{Binding CancelRemoveCommand}" Padding="12,5" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Classes="Box" VerticalAlignment="Top">
+            <Border.IsVisible>
+                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                    <Binding Path="!IsNewLeague" />
+                    <Binding Path="!IsRemovingLeague" />
+                </MultiBinding>
+            </Border.IsVisible>
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{Binding LeagueName}" Classes="Title" /></Border>
+                <StackPanel Margin="12,4,12,12" DataContext="{Binding LeagueEdit}" x:DataType="vm:LeagueEditViewModel">
+                    <TextBox Text="{Binding $parent[UserControl].((vm:WorldEditViewModel)DataContext).LeagueName}" MaxLength="40" Margin="0,4,0,6" />
+                    <TextBlock Text="{Binding InfoText}" Classes="Text" TextWrapping="Wrap" />
+                    <Button Classes="Action" Content="{l:Tr 'Play this league with matches and a table'}" Command="{Binding PlayCommand}" Padding="12,5" Margin="0,10,0,0" IsVisible="{Binding IsSide}" />
+                    <StackPanel IsVisible="{Binding HasRules}">
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,4">
+                        <Button Classes="Action" Background="#6B7280" Content="{Binding UpText}" Command="{Binding MoveCommand}" CommandParameter="Up" Padding="10,5" IsVisible="{Binding UpText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                        <Button Classes="Action" Background="#6B7280" Content="{Binding DownText}" Command="{Binding MoveCommand}" CommandParameter="Down" Padding="10,5" IsVisible="{Binding DownText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    </StackPanel>
+                    <Grid ColumnDefinitions="*, 76, 130" Margin="0,1">
+                        <TextBlock Text="{l:Tr 'First matchday, week of the month'}" Classes="Cell" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Weeks}" SelectedItem="{Binding StartWeek}" HorizontalAlignment="Stretch" Margin="0,0,6,0" /><ComboBox Grid.Column="2" ItemsSource="{Binding StartMonths}" SelectedItem="{Binding StartMonth}" HorizontalAlignment="Stretch" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*, 76, 130" Margin="0,1">
+                        <TextBlock Text="{l:Tr 'Last matchday, week of the month'}" Classes="Cell" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Weeks}" SelectedItem="{Binding EndWeek}" HorizontalAlignment="Stretch" Margin="0,0,6,0" /><ComboBox Grid.Column="2" ItemsSource="{Binding EndMonths}" SelectedItem="{Binding EndMonth}" HorizontalAlignment="Stretch" />
+                    </Grid>
+                    <CheckBox Content="{l:Tr 'Winter break'}" IsChecked="{Binding HasBreak}" />
+                    <Grid ColumnDefinitions="*, 76, 130" Margin="0,1" IsVisible="{Binding HasBreak}">
+                        <TextBlock Text="{l:Tr 'Break from'}" Classes="Cell" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Weeks}" SelectedItem="{Binding BreakStartWeek}" HorizontalAlignment="Stretch" Margin="0,0,6,0" /><ComboBox Grid.Column="2" ItemsSource="{Binding BreakStartMonths}" SelectedItem="{Binding BreakStartMonth}" HorizontalAlignment="Stretch" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*, 76, 130" Margin="0,1" IsVisible="{Binding HasBreak}">
+                        <TextBlock Text="{l:Tr 'Break until'}" Classes="Cell" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Weeks}" SelectedItem="{Binding BreakEndWeek}" HorizontalAlignment="Stretch" Margin="0,0,6,0" /><ComboBox Grid.Column="2" ItemsSource="{Binding BreakEndMonths}" SelectedItem="{Binding BreakEndMonth}" HorizontalAlignment="Stretch" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*, 130" Margin="0,1">
+                        <TextBlock Text="{l:Tr 'Matches against every opponent'}" Classes="Cell" TextWrapping="Wrap" />
+                        <NumericUpDown Grid.Column="1" Value="{Binding Rounds}" Minimum="1" Maximum="4" Increment="1" FormatString="0" />
+                    </Grid>
+                    <TextBlock Text="{l:Tr 'Upwards'}" Classes="Head" Margin="0,8,0,2" IsVisible="{Binding HasLeagueAbove}" />
+                    <Grid ColumnDefinitions="*, 130" Margin="0,1" IsVisible="{Binding HasLeagueAbove}">
+                        <TextBlock Text="{l:Tr 'Teams that go up directly'}" Classes="Cell" TextWrapping="Wrap" />
+                        <NumericUpDown Grid.Column="1" Value="{Binding PromotionSpots}" Minimum="0" Maximum="10" Increment="1" FormatString="0" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*, 130" Margin="0,1" IsVisible="{Binding HasLeagueAbove}">
+                        <TextBlock Text="{l:Tr 'Teams in the playoff for one more place'}" Classes="Cell" TextWrapping="Wrap" />
+                        <NumericUpDown Grid.Column="1" Value="{Binding PlayoffSpots}" Minimum="0" Maximum="8" Increment="1" FormatString="0" />
+                    </Grid>
+                    <CheckBox Content="{l:Tr 'The winner plays against a team of the league above'}" IsChecked="{Binding IsPlayoffAgainstUpper}" IsVisible="{Binding HasLeagueAbove}" />
+                    <TextBlock Text="{l:Tr 'Downwards'}" Classes="Head" Margin="0,8,0,2" />
+                    <Grid ColumnDefinitions="*, 130" Margin="0,1">
+                        <TextBlock Text="{l:Tr 'Teams that go down directly'}" Classes="Cell" TextWrapping="Wrap" />
+                        <NumericUpDown Grid.Column="1" Value="{Binding RelegationSpots}" Minimum="0" Maximum="10" Increment="1" FormatString="0" />
+                    </Grid>
+                    <CheckBox Content="{l:Tr 'Up and down by region (whole country)'}" IsChecked="{Binding HasRegions}" IsVisible="{Binding HasParallel}"
+                              ToolTip.Tip="{l:Tr 'Teams join the division of their region. You choose it for every club on the page Clubs.'}" />
+                    <TextBlock Text="{l:Tr 'This is a regional division. How many teams go down follows from the teams that come from above.'}" Classes="Hint" TextWrapping="Wrap" IsVisible="{Binding IsRegional}" />
+                    <CheckBox Content="{l:Tr 'The team above them plays a relegation playoff'}" IsChecked="{Binding HasRelegationPlayoff}" />
+                    <TextBlock Text="{l:Tr 'Championship round'}" Classes="Head" Margin="0,8,0,2" />
+                    <CheckBox Content="{l:Tr 'Divide the league after the usual matches'}" IsChecked="{Binding IsDivided}" />
+                    <StackPanel IsVisible="{Binding IsDivided}">
+                    <Grid ColumnDefinitions="*, 130" Margin="0,1">
+                        <TextBlock Text="{l:Tr 'Teams in the championship round'}" Classes="Cell" TextWrapping="Wrap" />
+                        <NumericUpDown Grid.Column="1" Value="{Binding GroupSize}" Minimum="2" Maximum="30" Increment="1" FormatString="0" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*, 130" Margin="0,1">
+                        <TextBlock Text="{l:Tr 'Matches against every opponent of the group'}" Classes="Cell" TextWrapping="Wrap" />
+                        <NumericUpDown Grid.Column="1" Value="{Binding SplitRounds}" Minimum="1" Maximum="4" Increment="1" FormatString="0" />
+                    </Grid>
+                        <CheckBox Content="{l:Tr 'Points are halved'}" IsChecked="{Binding HalvePoints}" />
+                    </StackPanel>
+                    </StackPanel>
+                    <Border Background="#FDECEA" CornerRadius="6" Padding="12,8" Margin="0,10,0,0" IsVisible="{Binding HasProblems}">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{l:Tr 'This has to be changed before you can save:'}" Classes="Text" FontWeight="Bold" Foreground="#C0392B" />
+                            <ItemsControl ItemsSource="{Binding Problems}">
+                                <ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Classes="Text" TextWrapping="Wrap" Foreground="#C0392B" /></DataTemplate></ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Classes="Action" Content="{l:Tr 'Adjust promotion and relegation'}" Command="{Binding FixCommand}" Padding="12,5" Margin="0,4,0,0" IsVisible="{Binding HasRules}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

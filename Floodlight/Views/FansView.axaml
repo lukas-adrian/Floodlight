@@ -1,0 +1,125 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.FansView"
+             x:DataType="vm:FansViewModel">
+    <UserControl.Resources>
+        <!-- Same fields as in the finances -->
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Term">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+            <Setter Property="Padding" Value="10,5" />
+        </Style>
+        <Style Selector="Button.Term.active">
+            <Setter Property="Background" Value="#1E8449" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </UserControl.Styles>
+    <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto">
+        <Border  Classes="Box">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'The fans'}" Classes="Title" /></Border>
+                <StackPanel Margin="12,10" Spacing="8">
+                    <TextBlock Text="{Binding MoodText}" Classes="Text" FontWeight="Bold" />
+                    <ItemsControl ItemsSource="{Binding Facts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                    <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{l:Tr 'The mood is gone after some weeks, additional fans stay much longer. A sold out stadium holds no more, but then the tickets can be more expensive.'}" Classes="Hint" />
+                    <TextBlock Text="{l:Tr 'Meeting with the fan club'}" Classes="Text" FontWeight="Bold" />
+                    <Grid ColumnDefinitions="*, Auto">
+                        <TextBlock Text="{Binding MeetingText}" Classes="Cell" />
+                        <Panel Grid.Column="1" IsVisible="{Binding !HasMeeting}">
+                            <l:CalendarPopupButton DataContext="{Binding MeetingDates}" Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" Padding="16,6" />
+                        </Panel>
+                        <Button Grid.Column="1" Content="{l:Tr 'Cancel the appointment'}" Command="{Binding CancelMeetingCommand}" Classes="Action" Padding="16,6" IsVisible="{Binding HasMeeting}" />
+                    </Grid>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Classes="Box">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Free tickets for the next home match'}" Classes="Title" /></Border>
+                <StackPanel Margin="12,10" Spacing="8">
+                    <TextBlock Text="{Binding MatchText}" Classes="Text" FontWeight="Bold" />
+                    <StackPanel Spacing="8" IsVisible="{Binding HasMatch}">
+                    <Grid ColumnDefinitions="*, 180">
+                        <TextBlock Text="{l:Tr 'Free tickets'}" Classes="Cell" />
+                        <NumericUpDown Grid.Column="1" Value="{Binding FreeTickets}" Minimum="0" Maximum="{Binding MaxFreeTickets}" Increment="100" FormatString="N0" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding MatchFacts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                    <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    </StackPanel>
+                    <TextBlock Text="{l:Tr 'For schools, clubs and companies in the town. Some of them would have paid for a ticket. Only for this match.'}" Classes="Hint" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="1" Classes="Box">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Money for away matches'}" Classes="Title" /></Border>
+                <StackPanel Margin="12,10" Spacing="8">
+                    <Grid ColumnDefinitions="*, 180">
+                        <TextBlock Text="{l:Tr 'Euros per fan'}" Classes="Cell" />
+                        <NumericUpDown Grid.Column="1" Value="{Binding AwaySubsidy}" Minimum="0" Maximum="{Binding MaxSubsidy}" Increment="5" FormatString="N0" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding AwayFacts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                    <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{l:Tr 'Paid for every away match until you change it. With the highest amount the whole trip is free.'}" Classes="Hint" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="1" Grid.Column="1" Classes="Box">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Find new fans'}" Classes="Title" /></Border>
+                <StackPanel Margin="12,10" Spacing="8">
+                    <ItemsControl ItemsSource="{Binding RecruitingOptions}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TermOption">
+                                <Button Classes="Term" Classes.active="{Binding IsSelected}" Content="{Binding Text}"
+                                        Command="{Binding $parent[UserControl].((vm:FansViewModel)DataContext).SelectRecruitingCommand}" CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <ItemsControl ItemsSource="{Binding RecruitingFacts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                    <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{l:Tr 'On the first of the month. Every campaign makes the next one more expensive, after a break they get cheaper again.'}" Classes="Hint" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

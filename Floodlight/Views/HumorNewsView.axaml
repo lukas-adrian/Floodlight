@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:models="using:Floodlight.Core.Models"
+             x:Class="Floodlight.Views.HumorNewsView"
+             x:DataType="vm:HumorNewsViewModel">
+
+    <!-- Overlay, the dark area behind it blocks the screen below -->
+    <Border Background="#B0000000">
+        <Border Background="{DynamicResource StyleStar}" CornerRadius="12" Padding="26" Width="620" MaxHeight="700" HorizontalAlignment="Center" VerticalAlignment="Center"
+                TextElement.Foreground="{DynamicResource StyleText}">
+            <Grid RowDefinitions="Auto, *, Auto">
+                <TextBlock Text="{Binding Title}" FontSize="24" FontWeight="Bold" Margin="0,0,0,12" />
+                <ScrollViewer Grid.Row="1">
+                    <ItemsControl ItemsSource="{Binding News}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:HumorNews">
+                                <Border BorderBrush="#F59E0B" BorderThickness="4,0,0,0" Padding="14,4" Margin="0,0,0,16">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="{Binding Date, StringFormat={}{0:dddd\, dd.MM.yyyy}}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" />
+                                        <TextBlock Text="{Binding Text}" FontSize="16" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding EffectText}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource StyleWarn}" TextWrapping="Wrap"
+                                                   IsVisible="{Binding EffectText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+                <Button Grid.Row="2" Content="{l:Tr 'Continue'}" Command="{Binding CloseCommand}" Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}"
+                        Padding="24,10" FontWeight="Bold" HorizontalAlignment="Right" />
+            </Grid>
+        </Border>
+    </Border>
+</UserControl>

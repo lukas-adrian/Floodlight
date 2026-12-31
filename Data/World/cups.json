@@ -1,0 +1,1283 @@
+{
+ "cups": [
+  {
+   "id": "en_fa_cup",
+   "name": "FA Cup",
+   "country": "EN",
+   "rounds": [
+    {
+     "name": "First Round",
+     "dates": [
+      { "month": 11, "week": 1, "day": "Saturday" }
+     ],
+     "entries": [
+      { "tier": 3, "from": 1, "to": 99 },
+      { "tier": 4, "from": 1, "to": 99 },
+      { "tier": 5, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Second Round",
+     "dates": [
+      { "month": 12, "week": 1, "day": "Saturday" }
+     ]
+    },
+    {
+     "name": "Third Round",
+     "dates": [
+      { "month": 1, "week": 2, "day": "Saturday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 99 },
+      { "tier": 2, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Fourth Round",
+     "dates": [
+      { "month": 2, "week": 2, "day": "Saturday" }
+     ]
+    },
+    {
+     "name": "Fifth Round",
+     "dates": [
+      { "month": 3, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Quarter-final",
+     "dates": [
+      { "month": 4, "week": 1, "day": "Saturday" }
+     ]
+    },
+    {
+     "name": "Semi-final",
+     "dates": [
+      { "month": 4, "week": 4, "day": "Saturday" }
+     ],
+     "neutral": true
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 5, "week": 3, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "en_league_cup",
+   "name": "EFL Cup",
+   "country": "EN",
+   "extraTime": false,
+   "rounds": [
+    {
+     "name": "First Round",
+     "dates": [
+      { "month": 8, "week": 2, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 2, "from": 1, "to": 99 },
+      { "tier": 3, "from": 1, "to": 99 },
+      { "tier": 4, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Second Round",
+     "dates": [
+      { "month": 8, "week": 4, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 8, "to": 99 }
+     ]
+    },
+    {
+     "name": "Third Round",
+     "dates": [
+      { "month": 9, "week": 4, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 7 }
+     ]
+    },
+    {
+     "name": "Fourth Round",
+     "dates": [
+      { "month": 10, "week": 3, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Quarter-final",
+     "dates": [
+      { "month": 12, "week": 3, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Semi-final",
+     "dates": [
+      { "month": 1, "week": 2, "day": "Wednesday" },
+      { "month": 1, "week": 3, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 3, "week": 3, "day": "Saturday" }
+     ],
+     "extraTime": true,
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "en_trophy",
+   "name": "EFL Trophy",
+   "country": "EN",
+   "extraTime": false,
+   "rounds": [
+    {
+     "name": "First Round",
+     "dates": [
+      { "month": 9, "week": 2, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 3, "from": 1, "to": 99 },
+      { "tier": 4, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Second Round",
+     "dates": [
+      { "month": 10, "week": 2, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Third Round",
+     "dates": [
+      { "month": 11, "week": 3, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Quarter-final",
+     "dates": [
+      { "month": 12, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Semi-final",
+     "dates": [
+      { "month": 2, "week": 2, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 4, "week": 1, "day": "Wednesday" }
+     ],
+     "extraTime": true,
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "de_cup",
+   "name": "DFB-Pokal",
+   "country": "DE",
+   "lowerTierHome": true,
+   "rounds": [
+    {
+     "name": "1. Runde",
+     "dates": [
+      { "month": 8, "week": 2, "day": "Saturday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 99 },
+      { "tier": 2, "from": 1, "to": 99 },
+      { "tier": 3, "from": 1, "to": 20 },
+      { "tier": 4, "from": 1, "to": 8 }
+     ],
+     "seeded": true
+    },
+    {
+     "name": "2. Runde",
+     "dates": [
+      { "month": 10, "week": 3, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Achtelfinale",
+     "dates": [
+      { "month": 12, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Viertelfinale",
+     "dates": [
+      { "month": 2, "week": 2, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Halbfinale",
+     "dates": [
+      { "month": 4, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Finale",
+     "dates": [
+      { "month": 5, "week": 4, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "nl_cup",
+   "name": "KNVB Beker",
+   "country": "NL",
+   "rounds": [
+    {
+     "name": "Eerste ronde",
+     "dates": [
+      { "month": 10, "week": 2, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 2, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Tweede ronde",
+     "dates": [
+      { "month": 12, "week": 3, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Achtste finale",
+     "dates": [
+      { "month": 1, "week": 2, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Kwartfinale",
+     "dates": [
+      { "month": 2, "week": 2, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Halve finale",
+     "dates": [
+      { "month": 3, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Finale",
+     "dates": [
+      { "month": 4, "week": 3, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "es_cup",
+   "name": "Copa del Rey",
+   "country": "ES",
+   "lowerTierHome": true,
+   "rounds": [
+    {
+     "name": "Primera ronda",
+     "dates": [
+      { "month": 10, "week": 3, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 5, "to": 99 },
+      { "tier": 2, "from": 1, "to": 99 },
+      { "tier": 3, "from": 1, "to": 99 }
+     ],
+     "seeded": true
+    },
+    {
+     "name": "Dieciseisavos",
+     "dates": [
+      { "month": 12, "week": 3, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 4 }
+     ]
+    },
+    {
+     "name": "Octavos",
+     "dates": [
+      { "month": 1, "week": 2, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Cuartos",
+     "dates": [
+      { "month": 2, "week": 2, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Semifinal",
+     "dates": [
+      { "month": 3, "week": 1, "day": "Wednesday" },
+      { "month": 4, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 4, "week": 4, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "it_cup",
+   "name": "Coppa Italia",
+   "country": "IT",
+   "extraTime": false,
+   "rounds": [
+    {
+     "name": "Turno preliminare",
+     "dates": [
+      { "month": 8, "week": 2, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 2, "from": 17, "to": 99 },
+      { "tier": 3, "from": 1, "to": 8 }
+     ]
+    },
+    {
+     "name": "Primo turno",
+     "dates": [
+      { "month": 8, "week": 4, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 9, "to": 99 },
+      { "tier": 2, "from": 1, "to": 16 }
+     ],
+     "seeded": true
+    },
+    {
+     "name": "Secondo turno",
+     "dates": [
+      { "month": 9, "week": 4, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Ottavi",
+     "dates": [
+      { "month": 12, "week": 1, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 8 }
+     ],
+     "seeded": true
+    },
+    {
+     "name": "Quarti",
+     "dates": [
+      { "month": 2, "week": 2, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Semifinale",
+     "dates": [
+      { "month": 3, "week": 1, "day": "Wednesday" },
+      { "month": 3, "week": 4, "day": "Wednesday" }
+     ],
+     "extraTime": true
+    },
+    {
+     "name": "Finale",
+     "dates": [
+      { "month": 5, "week": 2, "day": "Wednesday" }
+     ],
+     "extraTime": true,
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "fr_cup",
+   "name": "Coupe de France",
+   "country": "FR",
+   "extraTime": false,
+   "lowerTierHome": true,
+   "rounds": [
+    {
+     "name": "32es de finale",
+     "dates": [
+      { "month": 12, "week": 3, "day": "Saturday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 99 },
+      { "tier": 2, "from": 1, "to": 99 },
+      { "tier": 3, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "16es de finale",
+     "dates": [
+      { "month": 1, "week": 2, "day": "Saturday" }
+     ]
+    },
+    {
+     "name": "Huitièmes",
+     "dates": [
+      { "month": 2, "week": 2, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Quarts",
+     "dates": [
+      { "month": 3, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Demi-finale",
+     "dates": [
+      { "month": 4, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Finale",
+     "dates": [
+      { "month": 5, "week": 3, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "at_cup",
+   "name": "ÖFB-Cup",
+   "country": "AT",
+   "lowerTierHome": true,
+   "rounds": [
+    {
+     "name": "1. Runde",
+     "dates": [
+      { "month": 8, "week": 2, "day": "Saturday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 99 },
+      { "tier": 2, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Achtelfinale",
+     "dates": [
+      { "month": 9, "week": 4, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Viertelfinale",
+     "dates": [
+      { "month": 2, "week": 2, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Halbfinale",
+     "dates": [
+      { "month": 4, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Finale",
+     "dates": [
+      { "month": 5, "week": 4, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "ch_cup",
+   "name": "Schweizer Cup",
+   "country": "CH",
+   "lowerTierHome": true,
+   "rounds": [
+    {
+     "name": "1. Runde",
+     "dates": [
+      { "month": 8, "week": 2, "day": "Saturday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 99 },
+      { "tier": 2, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Achtelfinale",
+     "dates": [
+      { "month": 9, "week": 4, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Viertelfinale",
+     "dates": [
+      { "month": 12, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Halbfinale",
+     "dates": [
+      { "month": 4, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Finale",
+     "dates": [
+      { "month": 5, "week": 4, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "sco_cup",
+   "name": "Scottish Cup",
+   "country": "SCO",
+   "rounds": [
+    {
+     "name": "First Round",
+     "dates": [
+      { "month": 12, "week": 3, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 99 },
+      { "tier": 2, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Last 16",
+     "dates": [
+      { "month": 2, "week": 2, "day": "Saturday" }
+     ]
+    },
+    {
+     "name": "Quarter-final",
+     "dates": [
+      { "month": 3, "week": 2, "day": "Saturday" }
+     ]
+    },
+    {
+     "name": "Semi-final",
+     "dates": [
+      { "month": 4, "week": 3, "day": "Saturday" }
+     ],
+     "neutral": true
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 5, "week": 3, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "sco_league_cup",
+   "name": "Scottish League Cup",
+   "country": "SCO",
+   "rounds": [
+    {
+     "name": "First Round",
+     "dates": [
+      { "month": 8, "week": 2, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 99 },
+      { "tier": 2, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Last 16",
+     "dates": [
+      { "month": 8, "week": 4, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Quarter-final",
+     "dates": [
+      { "month": 9, "week": 4, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Semi-final",
+     "dates": [
+      { "month": 11, "week": 1, "day": "Saturday" }
+     ],
+     "neutral": true
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 12, "week": 2, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "pt_cup",
+   "name": "Taça de Portugal",
+   "country": "PT",
+   "lowerTierHome": true,
+   "rounds": [
+    {
+     "name": "Primeira eliminatória",
+     "dates": [
+      { "month": 10, "week": 2, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 2, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Segunda eliminatória",
+     "dates": [
+      { "month": 11, "week": 2, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Oitavos",
+     "dates": [
+      { "month": 12, "week": 3, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Quartos",
+     "dates": [
+      { "month": 2, "week": 2, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Meia-final",
+     "dates": [
+      { "month": 3, "week": 1, "day": "Wednesday" },
+      { "month": 4, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 5, "week": 4, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "pt_league_cup",
+   "name": "Taça da Liga",
+   "country": "PT",
+   "extraTime": false,
+   "rounds": [
+    {
+     "name": "Quartos",
+     "dates": [
+      { "month": 10, "week": 3, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 6 },
+      { "tier": 2, "from": 1, "to": 2 }
+     ],
+     "seeded": true
+    },
+    {
+     "name": "Meia-final",
+     "dates": [
+      { "month": 1, "week": 2, "day": "Wednesday" }
+     ],
+     "neutral": true
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 1, "week": 3, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "tr_cup",
+   "name": "Türkiye Kupası",
+   "country": "TR",
+   "rounds": [
+    {
+     "name": "First Round",
+     "dates": [
+      { "month": 10, "week": 2, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 2, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Second Round",
+     "dates": [
+      { "month": 12, "week": 3, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Last 16",
+     "dates": [
+      { "month": 1, "week": 2, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Quarter-final",
+     "dates": [
+      { "month": 2, "week": 2, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Semi-final",
+     "dates": [
+      { "month": 3, "week": 4, "day": "Wednesday" },
+      { "month": 4, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 5, "week": 4, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "br_cup",
+   "name": "Copa do Brasil",
+   "country": "BR",
+   "extraTime": false,
+   "rounds": [
+    {
+     "name": "Primeira fase",
+     "dates": [
+      { "month": 10, "week": 1, "day": "Wednesday" }
+     ],
+     "entries": [
+      { "tier": 1, "from": 1, "to": 99 },
+      { "tier": 2, "from": 1, "to": 99 }
+     ]
+    },
+    {
+     "name": "Segunda fase",
+     "dates": [
+      { "month": 11, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Oitavas",
+     "dates": [
+      { "month": 12, "week": 1, "day": "Wednesday" },
+      { "month": 12, "week": 3, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Quartas",
+     "dates": [
+      { "month": 2, "week": 1, "day": "Wednesday" },
+      { "month": 2, "week": 3, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Semifinal",
+     "dates": [
+      { "month": 3, "week": 2, "day": "Wednesday" },
+      { "month": 3, "week": 4, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 4, "week": 2, "day": "Wednesday" },
+      { "month": 4, "week": 4, "day": "Wednesday" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pl_cup",
+   "name": "Puchar Polski",
+   "country": "PL",
+   "lowerTierHome": true,
+   "rounds": [
+    { "name": "1/32 finału", "dates": [ { "month": 9, "week": 4, "day": "Wednesday" } ], "entries": [ { "tier": 1, "from": 1, "to": 99 }, { "tier": 2, "from": 1, "to": 99 }, { "tier": 3, "from": 1, "to": 99 } ] },
+    { "name": "1/16 finału", "dates": [ { "month": 10, "week": 2, "day": "Wednesday" } ] },
+    { "name": "1/8 finału", "dates": [ { "month": 12, "week": 1, "day": "Wednesday" } ] },
+    { "name": "Ćwierćfinał", "dates": [ { "month": 3, "week": 1, "day": "Wednesday" } ] },
+    { "name": "Półfinał", "dates": [ { "month": 4, "week": 1, "day": "Wednesday" } ] },
+    { "name": "Finał", "dates": [ { "month": 5, "week": 2, "day": "Wednesday" } ], "neutral": true }
+   ]
+  },
+  {
+   "id": "champions_league",
+   "name": "Champions League",
+   "leaguePhase": [
+    { "month": 9, "week": 3, "day": "Wednesday" },
+    { "month": 10, "week": 1, "day": "Wednesday" },
+    { "month": 10, "week": 4, "day": "Wednesday" },
+    { "month": 11, "week": 1, "day": "Wednesday" },
+    { "month": 11, "week": 4, "day": "Wednesday" },
+    { "month": 12, "week": 2, "day": "Wednesday" },
+    { "month": 1, "week": 4, "day": "Wednesday" },
+    { "month": 2, "week": 1, "day": "Wednesday" }
+   ],
+   "holders": [ "champions_league", "europa_league" ],
+   "qualifying": {
+    "dates": [
+     { "month": 8, "week": 1, "day": "Wednesday" },
+     { "month": 8, "week": 3, "day": "Wednesday" }
+    ],
+    "places": { "FR": 1, "PT": 2, "NL": 1, "TR": 1, "AT": 1, "CH": 1, "SCO": 1 },
+    "losersTo": "europa_league"
+   },
+   "places": {
+    "EN": 5,
+    "ES": 5,
+    "DE": 5,
+    "IT": 5,
+    "FR": 3,
+    "PT": 2,
+    "NL": 2,
+    "TR": 2,
+    "AT": 1,
+    "CH": 1,
+    "SCO": 1
+   },
+   "withSideLeagues": {
+    "places": { "EN": 5, "ES": 5, "DE": 4, "IT": 4, "FR": 3, "PT": 2, "NL": 2, "TR": 1 },
+    "sideTeams": 6,
+    "qualifyingPlaces": { "FR": 1, "AT": 1, "CH": 1, "SCO": 1 },
+    "qualifyingSideTeams": 4
+   },
+   "rounds": [
+    {
+     "name": "Playoff",
+     "playoff": true,
+     "dates": [
+      { "month": 2, "week": 3, "day": "Wednesday" },
+      { "month": 2, "week": 4, "day": "Wednesday" }
+     ],
+     "seeded": true
+    },
+    {
+     "name": "Last 16",
+     "dates": [
+      { "month": 3, "week": 2, "day": "Wednesday" },
+      { "month": 3, "week": 3, "day": "Wednesday" }
+     ],
+     "seeded": true
+    },
+    {
+     "name": "Quarter-final",
+     "dates": [
+      { "month": 4, "week": 2, "day": "Wednesday" },
+      { "month": 4, "week": 3, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Semi-final",
+     "dates": [
+      { "month": 4, "week": 4, "day": "Wednesday" },
+      { "month": 5, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 6, "week": 1, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "europa_league",
+   "name": "Europa League",
+   "leaguePhase": [
+    { "month": 9, "week": 3, "day": "Wednesday" },
+    { "month": 10, "week": 1, "day": "Wednesday" },
+    { "month": 10, "week": 4, "day": "Wednesday" },
+    { "month": 11, "week": 1, "day": "Wednesday" },
+    { "month": 11, "week": 4, "day": "Wednesday" },
+    { "month": 12, "week": 2, "day": "Wednesday" },
+    { "month": 1, "week": 4, "day": "Wednesday" },
+    { "month": 2, "week": 1, "day": "Wednesday" }
+   ],
+   "holders": [ "conference_league" ],
+   "qualifying": {
+    "dates": [
+     { "month": 8, "week": 1, "day": "Wednesday" },
+     { "month": 8, "week": 3, "day": "Wednesday" }
+    ],
+    "places": { "DE": 1, "IT": 1, "FR": 1, "PT": 1, "NL": 2, "TR": 2, "AT": 1, "CH": 1, "SCO": 2 },
+    "losersTo": "conference_league"
+   },
+   "places": {
+    "EN": 3,
+    "ES": 3,
+    "DE": 2,
+    "IT": 2,
+    "FR": 2,
+    "PT": 3,
+    "NL": 3,
+    "TR": 2,
+    "AT": 2,
+    "CH": 2,
+    "SCO": 2
+   },
+   "withSideLeagues": {
+    "places": { "EN": 2, "ES": 2, "DE": 2, "IT": 2, "FR": 2, "PT": 2, "NL": 1, "TR": 1, "AT": 1 },
+    "sideTeams": 11,
+    "qualifyingPlaces": { "NL": 1, "TR": 1, "CH": 1, "SCO": 1 },
+    "qualifyingSideTeams": 8
+   },
+   "rounds": [
+    {
+     "name": "Playoff",
+     "playoff": true,
+     "dates": [
+      { "month": 2, "week": 3, "day": "Wednesday" },
+      { "month": 2, "week": 4, "day": "Wednesday" }
+     ],
+     "seeded": true
+    },
+    {
+     "name": "Last 16",
+     "dates": [
+      { "month": 3, "week": 2, "day": "Wednesday" },
+      { "month": 3, "week": 3, "day": "Wednesday" }
+     ],
+     "seeded": true
+    },
+    {
+     "name": "Quarter-final",
+     "dates": [
+      { "month": 4, "week": 2, "day": "Wednesday" },
+      { "month": 4, "week": 3, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Semi-final",
+     "dates": [
+      { "month": 4, "week": 4, "day": "Wednesday" },
+      { "month": 5, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 5, "week": 3, "day": "Wednesday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "conference_league",
+   "name": "Conference League",
+   "leaguePhase": [
+    { "month": 9, "week": 3, "day": "Wednesday" },
+    { "month": 10, "week": 1, "day": "Wednesday" },
+    { "month": 10, "week": 4, "day": "Wednesday" },
+    { "month": 11, "week": 1, "day": "Wednesday" },
+    { "month": 11, "week": 4, "day": "Wednesday" },
+    { "month": 12, "week": 2, "day": "Wednesday" }
+   ],
+   "optional": [ "PL" ],
+   "places": {
+    "PL": 2,
+    "EN": 1,
+    "ES": 1,
+    "DE": 1,
+    "IT": 1,
+    "FR": 1,
+    "PT": 1,
+    "NL": 1,
+    "TR": 1,
+    "AT": 1,
+    "CH": 1
+   },
+   "withSideLeagues": {
+    "places": { "EN": 1, "ES": 1, "DE": 1, "IT": 1, "FR": 1, "PT": 1, "NL": 1, "TR": 1, "AT": 2, "CH": 2, "SCO": 2, "PL": 3 },
+    "sideTeams": 16,
+    "qualifyingPlaces": {},
+    "qualifyingSideTeams": 0,
+    "rounds": [
+     {
+      "name": "Playoff",
+      "playoff": true,
+      "dates": [
+       { "month": 2, "week": 3, "day": "Wednesday" },
+       { "month": 2, "week": 4, "day": "Wednesday" }
+      ],
+      "seeded": true
+     },
+     {
+      "name": "Last 16",
+      "dates": [
+       { "month": 3, "week": 2, "day": "Wednesday" },
+       { "month": 3, "week": 3, "day": "Wednesday" }
+      ],
+      "seeded": true
+     },
+     {
+      "name": "Quarter-final",
+      "dates": [
+       { "month": 4, "week": 2, "day": "Wednesday" },
+       { "month": 4, "week": 3, "day": "Wednesday" }
+      ]
+     },
+     {
+      "name": "Semi-final",
+      "dates": [
+       { "month": 4, "week": 4, "day": "Wednesday" },
+       { "month": 5, "week": 1, "day": "Wednesday" }
+      ]
+     },
+     {
+      "name": "Final",
+      "dates": [
+       { "month": 5, "week": 4, "day": "Wednesday" }
+      ],
+      "neutral": true
+     }
+    ]
+   },
+   "rounds": [
+    {
+     "name": "Quarter-final",
+     "dates": [
+      { "month": 4, "week": 2, "day": "Wednesday" },
+      { "month": 4, "week": 3, "day": "Wednesday" }
+     ],
+     "seeded": true
+    },
+    {
+     "name": "Semi-final",
+     "dates": [
+      { "month": 4, "week": 4, "day": "Wednesday" },
+      { "month": 5, "week": 1, "day": "Wednesday" }
+     ]
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 5, "week": 4, "day": "Wednesday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "en_supercup",
+   "name": "Community Shield",
+   "country": "EN",
+   "extraTime": false,
+   "supercup": [ "en_fa_cup" ],
+   "rounds": [
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 7, "week": 4, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "de_supercup",
+   "name": "Supercup",
+   "country": "DE",
+   "extraTime": false,
+   "supercup": [ "de_cup" ],
+   "rounds": [
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 8, "week": 1, "day": "Saturday" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nl_supercup",
+   "name": "Johan Cruijff Schaal",
+   "country": "NL",
+   "extraTime": false,
+   "supercup": [ "nl_cup" ],
+   "rounds": [
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 8, "week": 2, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "es_supercup",
+   "name": "Supercopa de España",
+   "country": "ES",
+   "extraTime": false,
+   "supercup": [ "es_cup" ],
+   "rounds": [
+    {
+     "name": "Semi-final",
+     "dates": [
+      { "month": 1, "week": 2, "day": "Saturday" }
+     ],
+     "neutral": true,
+     "seeded": true
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 1, "week": 3, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "it_supercup",
+   "name": "Supercoppa Italiana",
+   "country": "IT",
+   "extraTime": false,
+   "supercup": [ "it_cup" ],
+   "rounds": [
+    {
+     "name": "Semi-final",
+     "dates": [
+      { "month": 12, "week": 3, "day": "Wednesday" }
+     ],
+     "neutral": true,
+     "seeded": true
+    },
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 1, "week": 2, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "fr_supercup",
+   "name": "Trophée des Champions",
+   "country": "FR",
+   "extraTime": false,
+   "supercup": [ "fr_cup" ],
+   "rounds": [
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 7, "week": 4, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "pt_supercup",
+   "name": "Supertaça",
+   "country": "PT",
+   "extraTime": false,
+   "supercup": [ "pt_cup" ],
+   "rounds": [
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 8, "week": 2, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "tr_supercup",
+   "name": "Süper Kupa",
+   "country": "TR",
+   "extraTime": false,
+   "supercup": [ "tr_cup" ],
+   "rounds": [
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 8, "week": 2, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "br_supercup",
+   "name": "Supercopa do Brasil",
+   "country": "BR",
+   "extraTime": false,
+   "supercup": [ "br_cup" ],
+   "rounds": [
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 8, "week": 2, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "pl_supercup",
+   "name": "Superpuchar Polski",
+   "country": "PL",
+   "extraTime": false,
+   "supercup": [ "pl_cup" ],
+   "rounds": [
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 8, "week": 2, "day": "Saturday" }
+     ],
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "id": "european_supercup",
+   "name": "UEFA Super Cup",
+   "extraTime": false,
+   "supercup": [ "champions_league", "europa_league" ],
+   "rounds": [
+    {
+     "name": "Final",
+     "dates": [
+      { "month": 7, "week": 4, "day": "Wednesday" }
+     ],
+     "neutral": true
+    }
+   ]
+  }
+ ]
+}

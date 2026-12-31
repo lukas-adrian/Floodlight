@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+        <!-- Shown in the main menu together with the day of the build -->
+        <Version>0.9.0</Version>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::Now.ToString('dd.MM.yyyy'))" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <AvaloniaResource Include="Assets\**" />
+        <AvaloniaResource Remove="Resources\**" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" />
+        <PackageReference Include="Avalonia.Markup.Xaml.Loader" />
+        <PackageReference Include="Avalonia.Themes.Fluent" />
+        <PackageReference Include="Avalonia.Fonts.Inter" />
+        <PackageReference Include="Avalonia.Diagnostics" />
+        <PackageReference Include="CommunityToolkit.Mvvm" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Floodlight.Core\Floodlight.Core.csproj" />
+    </ItemGroup>
+
+    <!-- Exclude obsolete files -->
+    <ItemGroup>
+      <Compile Remove="ViewModels\SimulationViewModel.cs" />
+      <Compile Remove="ViewModels\LeagueTableViewModel.cs" />
+      <Compile Remove="Views\LeagueTableView.axaml.cs" />
+      <AvaloniaXaml Remove="Views\LeagueTableView.axaml" />
+      <Compile Remove="Views\SimulationView.axaml.cs" />
+      <AvaloniaXaml Remove="Views\SimulationView.axaml" />
+      
+      <!-- Brute-force remove duplicate file -->
+      <Compile Remove="Core\Models\TacticalZone.cs" />
+      <AvaloniaXaml Update="GameStyles.axaml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </AvaloniaXaml>
+      <AvaloniaXaml Remove="Resources\**" />
+      <Compile Remove="Resources\**" />
+    </ItemGroup>
+    <ItemGroup>
+      <EmbeddedResource Remove="Resources\**" />
+    </ItemGroup>
+    <ItemGroup>
+      <AdditionalFiles Remove="Resources\**" />
+    </ItemGroup>
+    <ItemGroup>
+      <None Remove="Resources\**" />
+    </ItemGroup>
+</Project>

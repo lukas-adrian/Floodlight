@@ -1,0 +1,427 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:views="using:Floodlight.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             xmlns:converters="clr-namespace:Floodlight.Converters"
+             xmlns:models="clr-namespace:Floodlight.Core.Models;assembly=Floodlight.Core"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Floodlight.Views.CalendarView"
+             x:DataType="vm:CalendarViewModel">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="Border.CalendarDay">
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleLine}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Border.CalendarDay.today">
+            <Setter Property="BorderBrush" Value="Orange" />
+            <Setter Property="BorderThickness" Value="3" />
+        </Style>
+        <!-- Something is dragged over the day -->
+        <Style Selector="Border.CalendarDay.canDrop">
+            <Setter Property="BorderBrush" Value="#2ECC71" />
+            <Setter Property="BorderThickness" Value="3" />
+        </Style>
+        <Style Selector="Border.CalendarDay.cannotDrop">
+            <Setter Property="BorderBrush" Value="#E74C3C" />
+            <Setter Property="BorderThickness" Value="3" />
+        </Style>
+        <Style Selector="Border.DayHeader">
+            <Setter Property="Background" Value="{DynamicResource StyleTitle}" />
+        </Style>
+        <Style Selector="Border.CalendarDay.today Border.DayHeader">
+            <Setter Property="Background" Value="{DynamicResource StyleStar}" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Root Grid: calendar layout + overlay on top -->
+    <Grid>
+
+        <!-- ── MAIN LAYOUT ── -->
+        <Grid ColumnDefinitions="120, *, 250" Margin="8">
+
+            <!-- Month list -->
+            <ListBox Grid.Column="0"
+                     ItemsSource="{Binding Months}"
+                     SelectedItem="{Binding SelectedMonth}"
+                     Background="{DynamicResource StylePanel}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CalendarMonthViewModel">
+                        <TextBlock Text="{Binding ShortName}"
+                                   HorizontalAlignment="Center"
+                                   Padding="5" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Calendar grid -->
+            <Grid Grid.Column="1" RowDefinitions="Auto, *">
+                <Grid ColumnDefinitions="*,*,*,*,*,*,*" Background="{DynamicResource StylePanel}">
+                    <TextBlock Grid.Column="0" Text="{l:Tr 'MON'}" FontSize="11" FontWeight="Bold"
+                               Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" Padding="5"/>
+                    <TextBlock Grid.Column="1" Text="{l:Tr 'TUE'}" FontSize="11" FontWeight="Bold"
+                               Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" Padding="5"/>
+                    <TextBlock Grid.Column="2" Text="{l:Tr 'WED'}" FontSize="11" FontWeight="Bold"
+                               Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" Padding="5"/>
+                    <TextBlock Grid.Column="3" Text="{l:Tr 'THU'}" FontSize="11" FontWeight="Bold"
+                               Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" Padding="5"/>
+                    <TextBlock Grid.Column="4" Text="{l:Tr 'FRI'}" FontSize="11" FontWeight="Bold"
+                               Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" Padding="5"/>
+                    <TextBlock Grid.Column="5" Text="{l:Tr 'SAT'}" FontSize="11" FontWeight="Bold"
+                               Foreground="{DynamicResource StyleBad}" HorizontalAlignment="Center" Padding="5"/>
+                    <TextBlock Grid.Column="6" Text="{l:Tr 'SUN'}" FontSize="11" FontWeight="Bold"
+                               Foreground="{DynamicResource StyleBad}" HorizontalAlignment="Center" Padding="5"/>
+                </Grid>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding SelectedMonth.Days}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="7"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CalendarDayViewModel">
+                                <Border Classes="CalendarDay"
+                                        Classes.today="{Binding IsToday}"
+                                        Classes.canDrop="{Binding CanDrop}"
+                                        Classes.cannotDrop="{Binding CannotDrop}"
+                                        views:PlayerMenu.Club="{Binding Opponent}"
+                                        Margin="1"
+                                        Background="{DynamicResource StylePanel}"
+                                        MinHeight="80"
+                                        IsVisible="{Binding !IsPlaceholder}"
+                                        Cursor="Hand"
+                                        Tapped="OnDayTapped">
+
+                                    <Grid RowDefinitions="22, *">
+                                        <Border Grid.Row="0"
+                                                Classes="DayHeader"
+                                                BorderBrush="{DynamicResource StyleLine}"
+                                                BorderThickness="0,0,0,1">
+                                            <TextBlock Text="{Binding DayNumber}"
+                                                       FontSize="11"
+                                                       FontWeight="Bold"
+                                                       VerticalAlignment="Center"
+                                                       HorizontalAlignment="Left"
+                                                       Margin="5,0"
+                                                       Foreground="{DynamicResource StyleText}"/>
+                                        </Border>
+
+                                        <Grid Grid.Row="1" Margin="2">
+                                            <!-- Existing match/event text -->
+                                            <StackPanel VerticalAlignment="Top">
+                                            <Border Background="{Binding EventColor}"
+                                                    IsVisible="{Binding HasEvent}"
+                                                    CornerRadius="0"
+                                                    BorderBrush="{DynamicResource StyleLine}"
+                                                    BorderThickness="1"
+                                                    Margin="2"
+                                                    VerticalAlignment="Top">
+                                                <TextBlock Text="{Binding EventText}"
+                                                           FontSize="10"
+                                                           Foreground="White"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           TextWrapping="Wrap"
+                                                           TextAlignment="Center"
+                                                           FontWeight="SemiBold"/>
+                                            </Border>
+
+                                            <!-- Final score, only after the match -->
+                                            <Border Background="{Binding ResultColor, Converter={StaticResource StringToColorConverter}}"
+                                                    IsVisible="{Binding HasResult}"
+                                                    CornerRadius="3" Margin="2" Padding="8,2"
+                                                    HorizontalAlignment="Center">
+                                                <TextBlock Text="{Binding ResultText}" FontSize="14"
+                                                           FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                            <Border Background="#B45309" Classes="Appointment" IsVisible="{Binding HasAppointment}" CornerRadius="3" Margin="2" Padding="4,2">
+                                                <TextBlock Text="{Binding AppointmentText}" FontSize="10" Foreground="White"
+                                                           TextWrapping="Wrap" TextAlignment="Center" FontWeight="SemiBold"/>
+                                            </Border>
+                                            </StackPanel>
+
+                                            <!-- Scheduled calendar events -->
+                                            <ItemsControl ItemsSource="{Binding ScheduledEvents}"
+                                                          VerticalAlignment="Bottom"
+                                                          Margin="2">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:CalendarEventViewModel">
+                                                        <Border Background="{Binding Color}"
+                                                                CornerRadius="2"
+                                                                Margin="0,1"
+                                                                Padding="2,1">
+                                                            <TextBlock Text="{Binding Title}"
+                                                                       FontSize="9"
+                                                                       Foreground="White"
+                                                                       TextTrimming="CharacterEllipsis"/>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- Right panel: dynamic event list -->
+            <Border Grid.Column="2" Background="{DynamicResource StylePanel}" Padding="15">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="{l:Tr 'EVENTS'}"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource StyleWarn}" />
+                    <TextBlock Text="{l:Tr 'Drag an event to a day or click on the day. Planned events and appointments can be moved in the same way.'}"
+                               FontSize="11" Foreground="{DynamicResource StyleSoftText}" TextWrapping="Wrap" Margin="0,0,0,6" />
+
+                    <ItemsControl ItemsSource="{Binding AvailableEventGroups}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:EventCategoryGroup">
+                                <StackPanel Spacing="1" Margin="0,0,0,5">
+                                    <TextBlock Text="{Binding CategoryName}"
+                                               FontSize="10"
+                                               Foreground="{DynamicResource StyleSoftText}"
+                                               FontWeight="Bold"
+                                               Margin="0,0,0,1"/>
+                                    <ItemsControl ItemsSource="{Binding Events}">
+                                        <ItemsControl.ItemTemplate>
+                                            <!-- RIGHT PANEL - just remove x:DataType -->
+                                            <DataTemplate>
+                                                <Border Padding="8,4"
+                                                        Background="{Binding Color}"
+                                                        CornerRadius="4"
+                                                        Margin="0,1">
+                                                    <TextBlock Text="{Binding Title}"
+                                                               FontWeight="Bold"
+                                                               Foreground="White"
+                                                               FontSize="12"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+
+        
+        <!-- ── OVERLAY POPUP ── -->
+        <Grid IsVisible="{Binding IsPickerOpen}"
+              Background="#88000000"
+              ZIndex="10">
+
+            <Border Background="{DynamicResource StylePanel}"
+                    CornerRadius="{DynamicResource StyleCorners}"
+                    Padding="20"
+                    Width="760"
+                    MinHeight="400"
+                    MaxHeight="760"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    BorderBrush="{DynamicResource StyleLine}"
+                    BorderThickness="1">
+
+                <StackPanel Spacing="12"
+                            DataContext="{Binding EventPicker}">
+
+                    <TextBlock Text="{Binding Title}"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource StyleWarn}"/>
+
+                    <TextBlock Text="{l:TrFormat 'Date: {0:dd.MM.yyyy}', Value={Binding StartDate}}"
+                               Foreground="{DynamicResource StyleSoftText}"
+                               FontSize="12"/>
+
+                    <!-- Event already planned on this day -->
+                    <StackPanel Spacing="10" IsVisible="{Binding HasExistingEvent}">
+                        <Border Padding="8" CornerRadius="4" Background="{Binding ExistingColor}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding ExistingTitle}" FontWeight="Bold"
+                                           Foreground="White" FontSize="14"/>
+                                <TextBlock Text="{Binding ExistingDates}" Foreground="White" FontSize="12"/>
+                            </StackPanel>
+                        </Border>
+                        <Button Content="{l:Tr 'Delete Event'}" Command="{Binding DeleteCommand}" IsVisible="{Binding CanDelete}"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Background="#c0392b" Foreground="White"/>
+                        <TextBlock Text="{l:Tr 'The event has already started and can no longer be deleted.'}"
+                                   IsVisible="{Binding HasStarted}" Foreground="{DynamicResource StyleSoftText}" FontSize="12" TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <!-- Event list -->
+                    <Panel IsVisible="{Binding IsListVisible}">
+                        <ItemsControl ItemsSource="{Binding GroupedEvents}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:EventCategoryGroup">
+                                    <StackPanel Spacing="4" Margin="0,0,0,8">
+                                        <TextBlock Text="{Binding CategoryName}"
+                                                   FontSize="10"
+                                                   Foreground="{DynamicResource StyleSoftText}"
+                                                   FontWeight="Bold"/>
+                                        <ItemsControl ItemsSource="{Binding Events}">
+                                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Padding="8"
+                                                            Background="{Binding Color}"
+                                                            CornerRadius="4"
+                                                            Margin="2"
+                                                            Cursor="Hand"
+                                                            Tapped="OnDefinitionTapped">
+                                                        <DockPanel>
+                                                            <TextBlock DockPanel.Dock="Right" Text="{Binding CostText}"
+                                                                       Foreground="White" FontSize="12"/>
+                                                            <TextBlock Text="{Binding Title}"
+                                                                       FontWeight="Bold"
+                                                                       Foreground="White"
+                                                                       FontSize="12"/>
+                                                        </DockPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Panel>
+
+                    <!-- Places for the training camp -->
+                    <StackPanel IsVisible="{Binding ShowLocationPicker}" Spacing="6">
+                        <Grid ColumnDefinitions="Auto, Auto, *, Auto">
+                            <TextBlock Text="{l:Tr 'What matters most?'}" Foreground="{DynamicResource StyleText}" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding Aims}" SelectedItem="{Binding Aim}" DisplayMemberBinding="{ReflectionBinding Text}" Width="160"/>
+                            <l:PagerView Grid.Column="3" DataContext="{Binding LocationPage}"/>
+                        </Grid>
+                        <!-- The same height on every page, so the buttons stay where they are -->
+                        <ItemsControl ItemsSource="{Binding LocationPage.Page}" Height="348">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2" Rows="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:TrainingLocationOption">
+                                    <ToggleButton IsChecked="{Binding IsSelected, Mode=OneWay}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                                  VerticalContentAlignment="Top" Padding="8,5" Margin="2"
+                                                  Command="{Binding $parent[ItemsControl].((vm:EventPickerViewModel)DataContext).ChooseLocationCommand}" CommandParameter="{Binding .}">
+                                        <StackPanel Spacing="2">
+                                            <Grid ColumnDefinitions="*, Auto">
+                                                <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="13" TextWrapping="Wrap"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding PriceText}" FontSize="12" Margin="8,0,0,0"/>
+                                            </Grid>
+                                            <TextBlock Text="{Binding Description}" FontSize="12" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding EffectsText}" FontSize="12" FontWeight="Bold" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </ToggleButton>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <!-- Clubs for a friendly -->
+                    <StackPanel IsVisible="{Binding ShowOpponentPicker}" Spacing="6">
+                        <TextBlock Text="{l:Tr 'These clubs would like to play on this day:'}" Foreground="{DynamicResource StyleText}" FontSize="12" TextWrapping="Wrap"/>
+                        <ItemsControl ItemsSource="{Binding Opponents}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OpponentRow">
+                                    <ToggleButton IsChecked="{Binding IsSelected, Mode=OneWay}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="8,3" Margin="0,1"
+                                                  Command="{Binding $parent[ItemsControl].((vm:EventPickerViewModel)DataContext).ToggleOpponentCommand}" CommandParameter="{Binding .}">
+                                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Place}" FontWeight="Bold" FontSize="13" Margin="8,0,0,0" HorizontalAlignment="Right"/>
+                                            <TextBlock Grid.Row="1" Text="{Binding Origin}" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{l:TrFormat 'Strength {0}', Value={Binding Strength}}" FontSize="12" Margin="8,0,0,0" HorizontalAlignment="Right"/>
+                                        </Grid>
+                                    </ToggleButton>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{Binding OpponentText}" Foreground="{DynamicResource StyleText}" FontWeight="Bold" FontSize="13" TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <!-- Duration picker (only for Training/Team events) -->
+                    <StackPanel IsVisible="{Binding ShowDurationPicker}" Spacing="6">
+                        <TextBlock Text="{l:Tr 'Duration (days):'}"
+                                   Foreground="{DynamicResource StyleText}"
+                                   FontSize="12"/>
+                        <Grid ColumnDefinitions="Auto, *, Auto">
+                            <Button Grid.Column="0"
+                                    Content="−"
+                                    Command="{Binding DecreaseDurationCommand}"
+                                    Width="30" Height="30"/>
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding DurationDays}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource StyleText}"
+                                       FontSize="14"
+                                       FontWeight="Bold"/>
+                            <Button Grid.Column="2"
+                                    Content="+"
+                                    Command="{Binding IncreaseDurationCommand}"
+                                    Width="30" Height="30"/>
+                        </Grid>
+                        <TextBlock Text="{l:TrFormat 'Until: {0:dd.MM.yyyy}', Value={Binding EndDate}}"
+                                   Foreground="{DynamicResource StyleSoftText}"
+                                   FontSize="11"/>
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding CostText}" IsVisible="{Binding NeedsConfirmation}"
+                               Foreground="{DynamicResource StyleText}" FontWeight="Bold" FontSize="14"/>
+
+                    <!-- Error message -->
+                    <Border IsVisible="{Binding HasError}"
+                            Background="{DynamicResource StyleBadField}"
+                            CornerRadius="4"
+                            Padding="8">
+                        <TextBlock Text="{Binding ErrorMessage}"
+                                   Foreground="{DynamicResource StyleBad}"
+                                   FontSize="11"
+                                   TextWrapping="Wrap"/>
+                    </Border>
+
+                    <!-- Buttons. One-day events are scheduled by the click itself, only a duration needs confirming -->
+                    <Grid ColumnDefinitions="*, 10, *">
+                        <Button Grid.Column="0"
+                                Content="{l:Tr 'Cancel'}"
+                                Command="{Binding CancelCommand}"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Background="#6B7280" Foreground="White"/>
+                        <Button Grid.Column="2"
+                                Content="{l:Tr 'Schedule'}"
+                                Command="{Binding ConfirmCommand}"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}"
+                                IsVisible="{Binding NeedsConfirmation}"
+                                IsEnabled="{Binding CanConfirm}"/>
+                    </Grid>
+
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- What is being dragged. The box is moved, not the canvas -->
+        <Canvas IsHitTestVisible="False" ZIndex="20">
+            <Border x:Name="Ghost" IsVisible="False" Background="#E61F2937" BorderBrush="#60A5FA" BorderThickness="1" CornerRadius="5" Padding="10,6" MaxWidth="280">
+                <StackPanel>
+                    <TextBlock x:Name="GhostTitle" Foreground="White" FontSize="13" FontWeight="Bold" />
+                    <TextBlock x:Name="GhostHint" Foreground="#FCA5A5" FontSize="12" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </Canvas>
+
+    </Grid>
+</UserControl>

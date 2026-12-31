@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.ManagerPictureView"
+             x:DataType="vm:ManagerPictureViewModel"
+             x:Name="Root">
+
+    <UserControl.Styles>
+        <Style Selector="Button.Face">
+            <Setter Property="Background" Value="#DCE6F0" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="3" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="3" />
+            <Setter Property="ClipToBounds" Value="True" />
+        </Style>
+        <Style Selector="Button.Face.selected">
+            <Setter Property="BorderBrush" Value="#F59E0B" />
+        </Style>
+    </UserControl.Styles>
+
+    <StackPanel Spacing="4">
+        <ItemsControl ItemsSource="{Binding Pictures.Page}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="6" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ManagerPictureRow">
+                    <Button Classes="Face" Classes.selected="{Binding IsSelected}"
+                            Command="{Binding #Root.((vm:ManagerPictureViewModel)DataContext)?.ChooseCommand}" CommandParameter="{Binding .}">
+                        <Image Source="{Binding Picture}" Width="72" Height="72" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <l:PagerView DataContext="{Binding Pictures}" />
+    </StackPanel>
+</UserControl>

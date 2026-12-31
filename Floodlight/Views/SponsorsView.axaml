@@ -1,0 +1,115 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.SponsorsView"
+             x:DataType="vm:SponsorsViewModel"
+             x:Name="Root">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Pick">
+            <Setter Property="Background" Value="{DynamicResource StylePanel}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleLine}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.Pick:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+        </Style>
+        <Style Selector="Button.Pick.selected">
+            <Setter Property="Background" Value="{DynamicResource StyleSelection}" />
+        </Style>
+        <Style Selector="Button.Pick.selected:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource StyleSelection}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid ColumnDefinitions="560, *">
+        <Border Classes="Box">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Sponsors'}" Classes="Title" /></Border>
+                <ItemsControl ItemsSource="{Binding Slots}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SponsorSlotRow">
+                            <Button Classes="Pick" Classes.selected="{Binding IsSelected}"
+                                    Command="{Binding #Root.((vm:SponsorsViewModel)DataContext).ShowPlaceCommand}" CommandParameter="{Binding .}">
+                                <Grid ColumnDefinitions="175, *, 110, 85">
+                                    <TextBlock Text="{Binding Title}" Classes="Cell" FontWeight="Bold" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Partner}" Classes="Cell" Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding AmountText}" Classes="Cell" HorizontalAlignment="Right" />
+                                    <TextBlock Grid.Column="3" Text="{Binding UntilText}" Classes="Cell" HorizontalAlignment="Right" />
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{Binding TotalText}" Classes="Title" Margin="12,12" />
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Classes="Box">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{Binding Title}" Classes="Title" /></Border>
+                <StackPanel Margin="12,10" Spacing="8">
+                    <TextBlock Text="{Binding Hint}" Classes="Text" />
+                    <TextBlock Text="{Binding StateText}" Classes="Text" IsVisible="{Binding StateText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <TextBlock Text="{Binding Message}" Classes="Text" FontWeight="Bold" Foreground="{DynamicResource StyleWarn}"
+                           IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                </StackPanel>
+                <ItemsControl ItemsSource="{Binding Contracts}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SponsorRow">
+                            <Border Classes="Row" Padding="12,5">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Spacing="12">
+                                            <TextBlock Text="{Binding Name}" Classes="Title" />
+                                            <TextBlock Text="{Binding UntilText}" Classes="Hint" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding TermsText}" Classes="Text" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <ItemsControl ItemsSource="{Binding Offers}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SponsorRow">
+                            <Border Classes="Row" Padding="12,5">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Spacing="12">
+                                            <TextBlock Text="{Binding Name}" Classes="Title" />
+                                            <TextBlock Text="{Binding UntilText}" Classes="Hint" VerticalAlignment="Center" />
+                                            <TextBlock Text="{Binding PatienceText}" Classes="Hint" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding TermsText}" Classes="Text" />
+                                        <TextBlock Text="{Binding DemandedText}" Classes="Text" FontStyle="Italic" IsVisible="{Binding DemandedText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                        <TextBlock Text="{Binding WorthText}" Classes="Hint" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="12,0,0,0">
+                                        <Button Content="{l:Tr 'Negotiate'}" Classes="Action" Padding="14,5" VerticalAlignment="Center"
+                                                Command="{Binding #Root.((vm:SponsorsViewModel)DataContext).NegotiateCommand}" CommandParameter="{Binding .}" />
+                                        <Button Content="{l:Tr 'Sign'}" Classes="Action" Padding="14,5" VerticalAlignment="Center" IsEnabled="{Binding CanSign}"
+                                                Command="{Binding #Root.((vm:SponsorsViewModel)DataContext).SignCommand}" CommandParameter="{Binding .}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

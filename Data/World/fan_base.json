@@ -1,0 +1,31 @@
+// Fans of the clubs. Made to be changed by hand.
+// The fan base of a club is the number of visitors it would have in the first division on a usual place.
+// loyalty:  part of the fans that still comes in the 1st, 2nd, 3rd ... division. The last value is also used for all lower ones.
+// visitors: usual visitors of an average club per division. Guide values, not official numbers. "default" = part of the German values for all other countries.
+// growUp / growDown: part of the way to the new fan base per season, up is faster than down. best / worst: first and last place of a division.
+// title / cup / europe: extra for a champion of the first division, a cup and a European cup in the target of this season.
+{
+  "loyalty": [ 1.0, 0.85, 0.6, 0.3, 0.13, 0.07, 0.05, 0.035, 0.025, 0.012 ],
+  "visitors": {
+    "DE": [ 38000, 30000, 9700, 1200, 280, 140, 110, 80, 60, 25 ],
+    "EN": [ 40500, 22000, 9500, 5500, 1900, 500, 250, 120 ],
+    "ES": [ 29900, 10500, 2500, 700, 250, 120 ],
+    "IT": [ 30800, 9000, 2700, 700, 250, 120 ],
+    "FR": [ 27800, 9000, 2700, 700, 250, 120 ],
+    "NL": [ 18000, 4000, 900 ],
+    "PT": [ 11000, 1500, 600 ],
+    "TR": [ 13000, 3500, 1200 ],
+    "SCO": [ 14000, 3000, 900 ],
+    "BR": [ 20000, 5500, 1800 ],
+    "CH": [ 10500, 2200, 600 ],
+    "AT": [ 6500, 1700, 500 ],
+    "default": [ 0.15, 0.1, 0.1 ]
+  },
+  "growUp": 0.04,
+  "growDown": 0.02,
+  "best": 1.7,
+  "worst": 0.6,
+  "title": 0.25,
+  "cup": 0.1,
+  "europe": 0.35
+}

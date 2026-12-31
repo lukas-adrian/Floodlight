@@ -1,0 +1,260 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.CareerView"
+             x:DataType="vm:CareerViewModel"
+             x:Name="CareerRoot">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <!-- Wide enough for six faces -->
+        <Style Selector="FlyoutPresenter.Faces">
+            <Setter Property="MaxWidth" Value="560" />
+        </Style>
+        <Style Selector="Button.Action">
+            <Setter Property="Padding" Value="12,6" />
+        </Style>
+    </UserControl.Styles>
+
+    <Panel>
+        <Grid RowDefinitions="Auto, *" Margin="12" IsVisible="{Binding IsMainPage}" TextElement.Foreground="{DynamicResource StyleText}">
+            <Border Classes="Box">
+                <Grid ColumnDefinitions="Auto, *, Auto" Margin="16,6">
+                    <StackPanel Orientation="Horizontal" Spacing="14">
+                        <!-- Face of the manager, a click changes it -->
+                        <Button Padding="0" Width="64" Height="64" CornerRadius="8" Background="#DCE6F0" ClipToBounds="True" Cursor="Hand" IsVisible="{Binding Face.HasPictures}"
+                                ToolTip.Tip="{l:Tr 'Choose another face or your birthday'}">
+                            <Panel>
+                                <TextBlock Text="?" FontSize="28" Foreground="#1F2937" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding HasNoPicture}" />
+                                <Image Source="{Binding Picture}" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                            </Panel>
+                            <Button.Flyout>
+                                <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="Faces">
+                                    <StackPanel Spacing="8">
+                                        <l:ManagerPictureView DataContext="{Binding Face}" />
+                                        <StackPanel Orientation="Horizontal" Spacing="12">
+                                            <TextBlock Text="{l:Tr 'Your birthday'}" VerticalAlignment="Center" />
+                                            <DatePicker SelectedDate="{Binding BirthDate}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                        <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding Message}" FontSize="15" FontWeight="Bold" Foreground="#1D4ED8" Margin="24,0,0,0"
+                               TextWrapping="Wrap" VerticalAlignment="Center" />
+                    <!-- Doubts of a small club -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" Margin="16,0,0,0" VerticalAlignment="Center" IsVisible="{Binding HasDoubt}">
+                        <Button Classes="Action" Content="{l:Tr 'I am serious'}" Command="{Binding AnswerDoubtCommand}" CommandParameter="yes" />
+                        <Button Classes="Action" Content="{l:Tr 'I will work for half the money'}" Command="{Binding AnswerDoubtCommand}" CommandParameter="waiver"
+                                ToolTip.Tip="{l:Tr 'Salary and bonuses are halved, but the club believes you sooner.'}" />
+                        <Button Classes="Action" Content="{l:Tr 'Forget it'}" Background="#6B7280" Command="{Binding AnswerDoubtCommand}" CommandParameter="no" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1" ColumnDefinitions="Auto, Auto, *">
+                <StackPanel Width="440" IsVisible="{Binding HasClub}">
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Trust of the board'}" Classes="Title" /></Border>
+                        <StackPanel Margin="12,10" Spacing="6">
+                            <TextBlock Text="{Binding TrustText}" FontSize="15" FontWeight="Bold" Foreground="{Binding TrustColor, Converter={StaticResource StringToColorConverter}}" />
+                            <ProgressBar Value="{Binding Trust}" Maximum="100" Height="12" MinWidth="0" Foreground="{Binding TrustColor, Converter={StaticResource StringToColorConverter}}" />
+                            <Panel Width="400" Height="90" HorizontalAlignment="Left" Background="{DynamicResource StyleField}" ToolTip.Tip="{l:Tr 'Trust in the last weeks. Below the red line you are dismissed.'}">
+                                <Rectangle Height="1" Fill="#C0392B" VerticalAlignment="Bottom" Margin="0,0,0,15" />
+                                <Polyline Points="{Binding Curve}" Stroke="#2563EB" StrokeThickness="2" />
+                            </Panel>
+                        </StackPanel>
+                        <ItemsControl ItemsSource="{Binding BoardFacts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DetailRow">
+                                    <Border Classes="Row">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <WrapPanel Margin="8,8">
+                            <Button Classes="Action" Margin="4" Content="{l:Tr 'Ask for a talk'}" Command="{Binding TalkCommand}"
+                                    ToolTip.Tip="{l:Tr 'Once a year. Helps in a crisis, but it can end in a quarrel.'}" />
+                            <Button Classes="Action" Margin="4" Content="{l:Tr 'Ask for a lower goal'}" Command="{Binding LowerGoalCommand}"
+                                    ToolTip.Tip="{l:Tr 'Only before the first matchday, up to three times. Every try costs trust.'}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Width="440" IsVisible="{Binding HasClub}">
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Your contract'}" Classes="Title" /></Border>
+                        <ItemsControl ItemsSource="{Binding ContractFacts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DetailRow">
+                                    <Border Classes="Row">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{Binding ExtensionText}" Classes="Text" Margin="12,10,12,4" />
+                        <Button Classes="Action" Margin="12,0" Content="{l:Tr 'Negotiate'}" Command="{Binding ExtendCommand}" IsVisible="{Binding CanExtend}" />
+                        <WrapPanel Margin="8,4,8,8">
+                            <Button Classes="Action" Margin="4" Background="#6B7280" Content="{l:Tr 'Resign ...'}" Command="{Binding StartResigningCommand}" IsVisible="{Binding !IsResigning}" />
+                            <Button Classes="Action" Margin="4" Background="#C0392B" Content="{l:Tr 'Really resign'}" Command="{Binding ResignCommand}" IsVisible="{Binding IsResigning}" />
+                            <Button Classes="Action" Margin="4" Background="#6B7280" Content="{l:Tr 'Stay'}" Command="{Binding StopResigningCommand}" IsVisible="{Binding IsResigning}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'You'}" Classes="Title" /></Border>
+                        <ItemsControl ItemsSource="{Binding CareerFacts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DetailRow">
+                                    <Border Classes="Row">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <WrapPanel Margin="8,4,8,8">
+                            <Button Classes="Action" Margin="4" Content="{l:Tr 'Private life ▶'}" Command="{Binding Private.OpenCommand}" IsVisible="{Binding Private.IsEnabled}" />
+                            <Button Classes="Action" Margin="4" Content="{l:Tr 'Skills ▶'}" Command="{Binding Skills.OpenCommand}" />
+                            <Button Classes="Action" Margin="4" Content="{l:Tr 'Popularity ▶'}" Command="{Binding Image.OpenCommand}" />
+                            <Button Classes="Action" Margin="4" Content="{l:Tr 'Income ▶'}" Command="{Binding Income.OpenCommand}" />
+                            <Button Classes="Action" Margin="4" Content="{l:Tr 'Invest and donate ▶'}" Command="{Binding Money.OpenCommand}" IsVisible="{Binding Money.IsEnabled}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                <Border Classes="Box" IsVisible="{Binding !HasClub}">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'You'}" Classes="Title" /></Border>
+                        <ItemsControl ItemsSource="{Binding CareerFacts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DetailRow">
+                                    <Border Classes="Row">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <WrapPanel Margin="8,4,8,8">
+                            <Button Classes="Action" Margin="4" Content="{l:Tr 'Private life ▶'}" Command="{Binding Private.OpenCommand}" IsVisible="{Binding Private.IsEnabled}" />
+                            <Button Classes="Action" Margin="4" Content="{l:Tr 'Skills ▶'}" Command="{Binding Skills.OpenCommand}" />
+                            <Button Classes="Action" Margin="4" Content="{l:Tr 'Popularity ▶'}" Command="{Binding Image.OpenCommand}" />
+                            <Button Classes="Action" Margin="4" Content="{l:Tr 'Income ▶'}" Command="{Binding Income.OpenCommand}" />
+                            <Button Classes="Action" Margin="4" Content="{l:Tr 'Invest and donate ▶'}" Command="{Binding Money.OpenCommand}" IsVisible="{Binding Money.IsEnabled}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Offers for you'}" Classes="Title" /></Border>
+                        <TextBlock Text="{l:Tr 'Nobody has asked for you.'}" Classes="Hint" Margin="12,8" IsVisible="{Binding HasNoOffers}" />
+                        <ItemsControl ItemsSource="{Binding Offers}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OfferCard">
+                                    <Border Classes="Row" Background="Transparent" l:PlayerMenu.Club="{Binding Team}">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Title}" Classes="Cell" FontWeight="Bold" />
+                                                <TextBlock Text="{Binding Text}" Classes="Hint" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                                <Button Classes="Action" Content="{l:Tr 'Sign'}" IsVisible="{Binding CanSign}" Background="#1E8449"
+                                                        Command="{Binding $parent[UserControl].((vm:CareerViewModel)DataContext).SignCommand}" CommandParameter="{Binding}" />
+                                                <Button Classes="Action" Content="{l:Tr 'Negotiate'}" IsVisible="{Binding CanTalk}"
+                                                        Command="{Binding $parent[UserControl].((vm:CareerViewModel)DataContext).NegotiateCommand}" CommandParameter="{Binding}" />
+                                                <Button Classes="Action" Content="{l:Tr 'Ask for release'}" IsVisible="{Binding NeedsRelease}"
+                                                        ToolTip.Tip="{l:Tr 'Your board has to let you go. It does not like the question.'}"
+                                                        Command="{Binding $parent[UserControl].((vm:CareerViewModel)DataContext).AskForReleaseCommand}" CommandParameter="{Binding}" />
+                                                <Button Classes="Action" Content="{l:Tr 'Decline'}" Background="#6B7280"
+                                                        Command="{Binding $parent[UserControl].((vm:CareerViewModel)DataContext).DeclineCommand}" CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><DockPanel><l:PagerView DockPanel.Dock="Right" DataContext="{Binding Jobs}" /><TextBlock Text="{l:Tr 'Clubs without a manager'}" Classes="Title" /></DockPanel></Border>
+                        <TextBlock Text="{l:Tr 'All posts are taken at the moment.'}" Classes="Hint" Margin="12,8" IsVisible="{Binding HasNoJobs}" />
+                        <ItemsControl ItemsSource="{Binding Jobs.Page}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:JobRow">
+                                    <Border Classes="Row" Padding="12,3" Background="Transparent" l:PlayerMenu.Club="{Binding Team}">
+                                        <Grid ColumnDefinitions="*, *, 40, 50, 110">
+                                            <TextBlock Text="{Binding Team.Name}" Classes="Cell" FontWeight="Bold" />
+                                            <TextBlock Grid.Column="1" Text="{Binding League}" Classes="Cell" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Place}" Classes="Cell" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Strength}" Classes="Cell" ToolTip.Tip="{l:Tr 'Strength'}" />
+                                            <Panel Grid.Column="4">
+                                                <Button Classes="Action" Padding="10,3" Content="{l:Tr 'Apply'}" IsVisible="{Binding CanApply}" HorizontalAlignment="Right"
+                                                        Command="{Binding $parent[UserControl].((vm:CareerViewModel)DataContext).ApplyCommand}" CommandParameter="{Binding}" />
+                                                <TextBlock Text="{Binding Obstacle}" Classes="Hint" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                            </Panel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><DockPanel><l:PagerView DockPanel.Dock="Right" DataContext="{Binding Stations}" /><TextBlock Text="{l:Tr 'Career'}" Classes="Title" /></DockPanel></Border>
+                        <ItemsControl ItemsSource="{Binding Stations.Page}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:StationRow">
+                                    <Border Classes="Row" Padding="12,4">
+                                        <Grid ColumnDefinitions="130, *, 90, *, 110">
+                                            <TextBlock Text="{Binding Time}" Classes="Cell" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Club}" Classes="Cell" FontWeight="Bold" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Matches}" Classes="Cell" ToolTip.Tip="{l:Tr 'Won / drawn / lost'}" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Success}" Classes="Cell" />
+                                            <TextBlock Grid.Column="4" Text="{Binding End}" Classes="Cell" HorizontalAlignment="Right" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                </StackPanel>
+            </Grid>
+        </Grid>
+        <l:PrivateLifeView DataContext="{Binding Private}" IsVisible="{Binding IsOpen}" />
+        <l:IncomeView DataContext="{Binding Income}" IsVisible="{Binding IsOpen}" />
+        <l:ManagerSkillsView DataContext="{Binding Skills}" IsVisible="{Binding IsOpen}" />
+        <l:ImageView DataContext="{Binding Image}" IsVisible="{Binding IsOpen}" />
+        <l:PrivateMoneyView DataContext="{Binding Money}" IsVisible="{Binding IsOpen}" />
+        <l:ContractTalkView DataContext="{Binding ContractTalk}" IsVisible="{Binding #CareerRoot.((vm:CareerViewModel)DataContext).HasContractTalk}" />
+    </Panel>
+</UserControl>

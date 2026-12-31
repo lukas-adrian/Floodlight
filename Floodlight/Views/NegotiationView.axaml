@@ -1,0 +1,149 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.NegotiationView"
+             x:DataType="vm:NegotiationViewModel">
+
+    <UserControl.Resources>
+        <!-- Otherwise an empty check box is white on white -->
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <Grid RowDefinitions="Auto, *" ColumnDefinitions="3*, 2*" MaxWidth="1300" Margin="20" TextElement.Foreground="{DynamicResource StyleText}">
+        <Border Grid.ColumnSpan="2" Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Padding="20,12" Margin="0,0,0,14">
+            <Grid ColumnDefinitions="*, Auto, Auto, Auto">
+                <Button Grid.Column="1" Content="{l:Tr 'Player information'}" Command="{Binding ShowPlayerCommand}" Background="{DynamicResource StyleAccent}"
+                        Foreground="{DynamicResource StyleAccentText}" Padding="16,8" Margin="0,0,30,0" VerticalAlignment="Center" />
+                <StackPanel>
+                    <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="Bold" />
+                    <TextBlock Text="{Binding Subtitle}" FontSize="14" Foreground="{DynamicResource StyleSoftText}" />
+                    <TextBlock Text="{Binding RivalText}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource StyleWarn}"
+                               IsVisible="{Binding RivalText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                </StackPanel>
+                <!-- Placeholder for the face -->
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,24,0">
+                    <TextBlock Text="{Binding MoodFace}" FontSize="34" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding MoodText}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                    <TextBlock Text="{l:Tr 'Patience'}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding PatienceText}" FontSize="22" Foreground="{DynamicResource StyleAccent}" HorizontalAlignment="Center"
+                               Background="Transparent" ToolTip.Tip="{l:Tr 'An offer costs one to three points. The further away from their idea and the more touchy they are, the more.'}" />
+                    <TextBlock Text="{Binding TemperText}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- The talk -->
+        <Border Grid.Row="1" Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Padding="16" Margin="0,0,14,0" VerticalAlignment="Top">
+            <ScrollViewer MinHeight="380" MaxHeight="640">
+                <ItemsControl ItemsSource="{Binding Lines}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:NegotiationLine">
+                            <Border Background="{Binding Color, Converter={StaticResource StringToColorConverter}}" CornerRadius="10"
+                                    Padding="12,7" Margin="0,4" MaxWidth="560" HorizontalAlignment="{Binding Alignment}">
+                                <TextBlock Text="{Binding Text}" FontSize="14" TextWrapping="Wrap" />
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Padding="16" VerticalAlignment="Top">
+            <StackPanel Spacing="12">
+                <StackPanel>
+                        <ItemsControl ItemsSource="{Binding Facts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DetailRow">
+                                    <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                        <TextBlock Text="{Binding Name}" FontSize="14" Foreground="{DynamicResource StyleSoftText}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="14" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                </StackPanel>
+
+                <StackPanel IsVisible="{Binding IsRunning}">
+                    <TextBlock Text="{Binding DemandTitle}" FontSize="15" FontWeight="Bold" Margin="0,0,0,4" />
+                        <ItemsControl ItemsSource="{Binding Demand}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DetailRow">
+                                    <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                        <TextBlock Text="{Binding Name}" FontSize="14" Foreground="{DynamicResource StyleSoftText}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="14" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                </StackPanel>
+
+                <StackPanel IsVisible="{Binding IsRunning}">
+                    <TextBlock Text="{l:Tr 'Your offer in euros'}" FontSize="15" FontWeight="Bold" Margin="0,0,0,4" />
+                    <StackPanel IsVisible="{Binding IsClubStage}">
+                            <Grid ColumnDefinitions="*, 190" Margin="0,3">
+                                <TextBlock Text="{l:Tr 'Fee'}" FontSize="14" VerticalAlignment="Center" />
+                                <NumericUpDown Grid.Column="1" Value="{Binding Fee}" Minimum="0" Increment="100000" FormatString="N0" />
+                            </Grid>
+                        <StackPanel IsVisible="{Binding IsLoanStage}">
+                            <Grid ColumnDefinitions="*, 190" Margin="0,3">
+                                <TextBlock Text="{l:Tr 'Own share of the wage in %'}" FontSize="14" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" ItemsSource="{Binding WageShares}" SelectedItem="{Binding WageShare}" HorizontalAlignment="Stretch" />
+                            </Grid>
+                            <CheckBox IsChecked="{Binding HasOption}"><TextBlock Text="{l:Tr 'With buy option'}" Foreground="{DynamicResource StyleText}" /></CheckBox>
+                            <Grid ColumnDefinitions="*, 190" Margin="0,3" IsVisible="{Binding HasOption}">
+                                <TextBlock Text="{l:Tr 'Buy option'}" FontSize="14" VerticalAlignment="Center" />
+                                <NumericUpDown Grid.Column="1" Value="{Binding Option}" Minimum="0" Increment="100000" FormatString="N0" />
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel IsVisible="{Binding IsPlayerStage}">
+                            <Grid ColumnDefinitions="*, 190" Margin="0,3">
+                                <TextBlock Text="{l:Tr 'Wage per season'}" FontSize="14" VerticalAlignment="Center" />
+                                <NumericUpDown Grid.Column="1" Value="{Binding Wage}" Minimum="0" Increment="10000" FormatString="N0" />
+                            </Grid>
+                        <Grid ColumnDefinitions="*, Auto, 80" Margin="0,3">
+                            <TextBlock Text="{l:Tr 'Seasons'}" FontSize="14" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{Binding UntilText}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <ComboBox Grid.Column="2" ItemsSource="{Binding YearChoices}" SelectedItem="{Binding Years}" HorizontalAlignment="Stretch" />
+                        </Grid>
+                            <Grid ColumnDefinitions="*, 190" Margin="0,3">
+                                <TextBlock Text="{l:Tr 'Per match'}" FontSize="14" VerticalAlignment="Center" />
+                                <NumericUpDown Grid.Column="1" Value="{Binding AppearanceBonus}" Minimum="0" Increment="500" FormatString="N0" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*, 190" Margin="0,3" IsVisible="{Binding IsFieldPlayer}">
+                                <TextBlock Text="{l:Tr 'Per goal'}" FontSize="14" VerticalAlignment="Center" />
+                                <NumericUpDown Grid.Column="1" Value="{Binding GoalBonus}" Minimum="0" Increment="500" FormatString="N0" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*, 190" Margin="0,3" IsVisible="{Binding IsKeeper}">
+                                <TextBlock Text="{l:Tr 'Per clean sheet'}" FontSize="14" VerticalAlignment="Center" />
+                                <NumericUpDown Grid.Column="1" Value="{Binding CleanSheetBonus}" Minimum="0" Increment="500" FormatString="N0" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*, 190" Margin="0,3">
+                                <TextBlock Text="{l:Tr 'Title or promotion'}" FontSize="14" VerticalAlignment="Center" />
+                                <NumericUpDown Grid.Column="1" Value="{Binding SuccessBonus}" Minimum="0" Increment="10000" FormatString="N0" />
+                            </Grid>
+                        <CheckBox IsChecked="{Binding HasReleaseClause}"><TextBlock Text="{l:Tr 'With release clause'}" Foreground="{DynamicResource StyleText}" /></CheckBox>
+                            <Grid ColumnDefinitions="*, 190" Margin="0,3" IsVisible="{Binding HasReleaseClause}">
+                                <TextBlock Text="{l:Tr 'Release clause'}" FontSize="14" VerticalAlignment="Center" />
+                                <NumericUpDown Grid.Column="1" Value="{Binding ReleaseClause}" Minimum="0" Increment="100000" FormatString="N0" />
+                            </Grid>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,10,0,0" HorizontalAlignment="Right">
+                        <Button Content="{l:Tr 'Leave'}" Command="{Binding BreakOffCommand}" Background="#6B7280" Foreground="White" Padding="16,8" />
+                        <Button Content="{l:Tr 'Accept demand'}" Command="{Binding AcceptCommand}" Background="#1E8449" Foreground="White" Padding="16,8" />
+                        <Button Content="{l:Tr 'Offer'}" Command="{Binding OfferCommand}" Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" Padding="22,8" FontWeight="Bold" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Button Content="{l:Tr 'Continue'}" Command="{Binding ContinueCommand}" IsVisible="{Binding IsOver}" HorizontalAlignment="Right"
+                        Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" Padding="24,10" FontWeight="Bold" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

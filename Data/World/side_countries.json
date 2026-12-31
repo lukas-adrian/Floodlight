@@ -1,0 +1,32 @@
+// Countries that only play in the European cups. They have no matches and no table of their own, see SideLeagueService.
+// A country that has real leagues in a database is left out there.
+// places:   so many clubs can play in the European cups every season
+// strength: average of the players if the clubs are invented
+// waf:      number of the league in a We Are Football database, the best clubs come from there
+// teams:    so many clubs the import takes
+// clubs:    invented names for the databases without real ones
+{
+  "countries": [
+    {"countryId": 24, "code": "GR", "places": 5, "strength": 7.6, "waf": 1022000, "teams": 8, "clubs": ["AO Thalassia", "Ethnikos Kalamos", "PAS Drymonas", "Aetos Lithari", "AE Pelagia", "Doxa Argyros", "GS Petrana", "Asteras Myrtias"]},
+    {"countryId": 7, "code": "BE", "places": 5, "strength": 7.6, "waf": 1007000, "teams": 8, "clubs": ["KV Oosterbeke", "Racing Valmont", "SK Zandvoorde", "RFC Montreve", "KFC Eikenberg", "Royal Clairfont", "KSV Meerdonk", "Union Haldenrode"]},
+    {"countryId": 66, "code": "CZ", "places": 4, "strength": 7.2, "waf": 1012000, "teams": 8, "clubs": ["SK Hradovice", "FK Borovnik", "Sokol Lipnany", "FC Kamenov", "SK Jestrabi", "Slovan Dubina", "FK Vltavin", "TJ Modrany Dul"]},
+    {"countryId": 14, "code": "DK", "places": 4, "strength": 6.7, "waf": 1013000, "teams": 8, "clubs": ["Skovhavn BK", "FC Nordklit", "Birkelund IF", "Vestmark FF", "Tranevig BK", "Bogense Aa IF", "FC Lindkaer", "Lyngdal BK"]},
+    {"countryId": 47, "code": "NO", "places": 3, "strength": 6.3, "waf": 1036000, "teams": 7, "clubs": ["Fjellvik IL", "Nordhamn FK", "Granelv IF", "SK Isfjell", "Tindvik FK", "Storelva BK", "Havoy IL"]},
+    {"countryId": 51, "code": "PL", "places": 4, "strength": 6.1, "waf": 1037000, "teams": 8, "clubs": ["KS Brzezin", "Gornik Kamieniec Dolny", "MKS Sosnowa", "Stal Wierzbor", "GKS Jaworek", "Pogon Dabrowka", "Orzel Lipowa", "Warta Zielonka"]},
+    {"countryId": 35, "code": "HR", "places": 3, "strength": 6.4, "waf": 1010000, "teams": 6, "clubs": ["NK Jadrovo", "HNK Kamenica", "NK Zlatar Polje", "Hrast Lugovac", "NK Morska Zvijezda", "NK Vrbovik"]},
+    {"countryId": 78, "code": "RS", "places": 3, "strength": 6.0, "waf": 1051000, "teams": 6, "clubs": ["FK Beli Orao", "FK Sumarak", "Radnik Dunavac", "FK Moravica Grad", "FK Kosutnik", "Sloga Ravnica"]},
+    {"countryId": 69, "code": "UA", "places": 3, "strength": 6.5, "waf": 1049000, "teams": 6, "clubs": ["FC Stepove", "Kolos Zoryane", "FC Dnipryanka", "Metalurh Rudnyk", "Nyva Sadove", "FC Kalynivka Lis"]},
+    {"countryId": 59, "code": "SE", "places": 3, "strength": 6.0, "waf": 1046000, "teams": 7, "clubs": ["Björkhamn IF", "IFK Älvdala", "Granvik FF", "Norrsund BK", "Ekeryd IS", "Stenmo FF", "Sjöhult AIS"]},
+    {"countryId": 70, "code": "HU", "places": 2, "strength": 5.8, "waf": 1023000, "teams": 6, "clubs": ["Tiszafalva SE", "Kertvar FC", "Arany Sas SC", "Dunahegy TK", "Vasutas Erdokert", "Szolnad FC"]},
+    {"countryId": 54, "code": "RO", "places": 2, "strength": 5.9, "waf": 1039000, "teams": 6, "clubs": ["FC Valea Alba", "CS Codrisor", "Minerul Piatrani", "FC Brazii", "CSM Lunca Mare", "Viitorul Stejaru"]},
+    {"countryId": 76, "code": "CY", "places": 3, "strength": 5.8, "waf": 1011000, "teams": 6, "clubs": ["AC Kedros", "Ermis Pyrga Sea", "Olympia Mersini", "Thyella Akrotiri Bay", "AS Lefkara Sun", "Digenis Vouni"]},
+    {"countryId": 10, "code": "BG", "places": 2, "strength": 5.6, "waf": 1009000, "teams": 6, "clubs": ["Balkan Orlovo", "FC Rozova Dolina Grad", "Rila Borovets Star", "Sokol Vodenitsa", "Cherno Slantse", "Lokomotiv Zelenik"]},
+    {"countryId": 28, "code": "IL", "places": 2, "strength": 5.7, "waf": 1026000, "teams": 6, "clubs": ["Hapoel Gan Arazim", "Maccabi Har Zahav", "Ironi Nahal Dolev", "FC Ein Tamar", "Beitar Sde Rimon", "Hapoel Kfar Alonim"]},
+    {"countryId": 81, "code": "AZ", "places": 2, "strength": 5.6, "waf": 1005000, "teams": 5, "clubs": ["Neftgaz Khazri", "Daglar FK", "FK Odlu Yurd", "Xezer Bay PFK", "FK Narinqala"]},
+    {"countryId": 62, "code": "SK", "places": 2, "strength": 5.4, "waf": 1043000, "teams": 5, "clubs": ["FK Tatranec", "MFK Lipovany", "SK Javorina Dol", "FC Podhradok", "MSK Orlava"]},
+    {"countryId": 63, "code": "SI", "places": 2, "strength": 5.3, "waf": 1044000, "teams": 5, "clubs": ["NK Triglavec", "NK Smrekar", "ND Sotocje", "NK Lipovska Bistra", "NK Planinka"]},
+    {"countryId": 77, "code": "BA", "places": 1, "strength": 5.0, "waf": 1008000, "teams": 5, "clubs": ["FK Bosanac Vrelo", "NK Sedra", "FK Kameni Most", "Rudar Jezerka", "FK Javorak"]},
+    {"countryId": 26, "code": "IE", "places": 1, "strength": 4.4, "waf": 1025000, "teams": 5, "clubs": ["Glenmara Rovers", "Ballycarrick Town", "St Fintan United", "Dunkeel Athletic", "Kilbray Celtic"]},
+    {"countryId": 20, "code": "FI", "places": 1, "strength": 4.7, "waf": 1017000, "teams": 5, "clubs": ["Järvikylän PS", "FC Koivuranta", "Harmaasaaren Pallo", "Lumivaaran IF", "Kuusiniemi SC"]}
+  ]
+}

@@ -1,0 +1,40 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 
+    Example custom style that only overrides specific properties.
+    This style will be merged with the default style.
+    Only include the styles you want to override.
+    -->
+    
+    <Style Selector="Grid.MainLayout">
+        <Setter Property="Background" Value="#E8F4FD"/> <!-- Lighter blue background -->
+    </Style>
+
+    
+    <!-- 
+    Add more style overrides here as needed.
+    Any style not defined here will use the default style.
+    -->
+    
+    <!-- Tooltips have their own colors, whatever they belong to. The last rules win over those of the lists -->
+    <Style Selector="ToolTip">
+        <Setter Property="Background" Value="#1F2937"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderBrush" Value="#60A5FA"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <!-- The rules for the rows of the bench reach the border inside the tooltip too. Only a rule with a state is stronger than them -->
+    <Style Selector="ToolTip:open /template/ Border">
+        <Setter Property="Background" Value="#1F2937"/>
+        <Setter Property="BorderBrush" Value="#60A5FA"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="ToolTip TextBlock">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+
+</Styles>

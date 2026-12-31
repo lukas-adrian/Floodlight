@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:views="using:Floodlight.Views"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.CupDrawView"
+             x:DataType="vm:CupDrawViewModel"
+             x:Name="Root">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto" MaxWidth="900" Margin="20" TextElement.Foreground="{DynamicResource StyleText}">
+        <Border Grid.Row="0" Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Padding="20,12" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="{Binding Title}" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" />
+                <TextBlock Text="{Binding Subtitle}" FontSize="15" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <!-- The drawn ball -->
+        <Border Grid.Row="1" Background="#1B2838" CornerRadius="12" Padding="20" Margin="0,0,0,12">
+            <StackPanel Spacing="8">
+                <TextBlock Text="{Binding BallText}" FontSize="30" FontWeight="Bold" Foreground="White" MinHeight="40"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="{l:TrFormat '{}{0} teams left in the pot', Value={Binding TeamsLeft}}" FontSize="13" Foreground="#C5D3E0"
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" ClipToBounds="True" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="{Binding HintText}" FontSize="15" FontWeight="Bold" Margin="14,10" HorizontalAlignment="Center"
+                           TextWrapping="Wrap" Foreground="{Binding HintColor, Converter={StaticResource StringToColorConverter}}"
+                           IsVisible="{Binding HintText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <views:PagerView Margin="12,6,12,0" DataContext="{Binding Drawn}" />
+                <views:MatchListView DataContext="{Binding Drawn.Page}" Margin="0,6" />
+            </StackPanel>
+        </Border>
+
+        <Panel Grid.Row="3" Margin="0,12,0,0">
+            <Button Content="{l:Tr 'Skip'}" Command="{Binding SkipCommand}" IsVisible="{Binding !IsFinished}" HorizontalAlignment="Right"
+                    Background="#6B7280" Foreground="White" Padding="24,10" />
+            <Button Content="{l:Tr 'Continue'}" Command="{Binding ContinueCommand}" IsVisible="{Binding IsFinished}" HorizontalAlignment="Right"
+                    Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" Padding="24,10" FontWeight="Bold" />
+        </Panel>
+    </Grid>
+</UserControl>

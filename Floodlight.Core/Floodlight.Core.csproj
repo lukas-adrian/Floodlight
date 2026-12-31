@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Configurations>Release;Debug</Configurations>
+    <Platforms>x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <!-- FIX: Add CsvHelper to Core since CsvImporter is here now -->
+    <PackageReference Include="CsvHelper" />
+  </ItemGroup>
+
+  <!-- Exclude obsolete files that are incompatible with the new data models -->
+  <ItemGroup>
+    <Compile Remove="Services\Simulation\WorldGenerator.cs" />
+    <Compile Remove="Services\Simulation\SeasonSimulator.cs" />
+    <Compile Remove="Services\Simulation\WorldUpdater.cs" />
+    <Compile Remove="Services\Simulation\SimpleMatchEngine.cs" />
+    <Compile Remove="Services\LeagueRules\StandardLeagueRules.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Strings.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+
+    <EmbeddedResource Update="Resources\Strings.de.resx" />
+  </ItemGroup>
+</Project>
+  

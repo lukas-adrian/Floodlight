@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.ShirtNumbersView"
+             x:DataType="vm:ShirtNumbersViewModel"
+             x:Name="Root">
+
+    <UserControl.Styles>
+        <Style Selector="Button.Number">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+            <Setter Property="Padding" Value="6,3" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="Height" Value="50" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.Number.taken /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource StyleSelection}" />
+        </Style>
+        <Style Selector="Button.Number.chosen /template/ ContentPresenter">
+            <Setter Property="Background" Value="#1E8449" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Overlay, the dark area behind it blocks the screen below -->
+    <Border Background="#B0000000">
+        <Border Background="{DynamicResource StyleSolidPanel}" CornerRadius="12" Padding="22" Width="1260" HorizontalAlignment="Center" VerticalAlignment="Center"
+                TextElement.Foreground="{DynamicResource StyleText}">
+            <StackPanel Spacing="10">
+                <TextBlock Text="{l:Tr 'Shirt numbers'}" FontSize="24" FontWeight="Bold" />
+                <TextBlock Text="{Binding Hint}" FontSize="14" TextTrimming="CharacterEllipsis" />
+                <ItemsControl ItemsSource="{Binding Tiles}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="11" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ShirtNumberTile">
+                            <Button Classes="Number" Classes.taken="{Binding IsTaken}" Classes.chosen="{Binding IsChosen}" CommandParameter="{Binding .}"
+                                    Command="{Binding #Root.((vm:ShirtNumbersViewModel)DataContext).ChooseCommand}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Number}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" />
+                                    <TextBlock Text="{Binding Name}" FontSize="12" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Name}" />
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{Binding Message}" FontSize="14" FontWeight="Bold" MinHeight="40" TextWrapping="Wrap" />
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="{l:Tr 'Done'}" Command="{Binding CloseCommand}" Background="#1E8449" Foreground="White" Padding="28,9" FontWeight="Bold" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="{l:Tr 'Distribute automatically'}" Command="{Binding DistributeCommand}" Background="#374151" Foreground="White" Padding="16,9"
+                                ToolTip.Tip="{l:Tr '1 to 11 for the lineup, by position'}" />
+                        <Button Content="{l:Tr 'Undo changes'}" Command="{Binding UndoCommand}" Background="#374151" Foreground="White" Padding="16,9" IsVisible="{Binding CanUndo}" />
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+    </Border>
+</UserControl>

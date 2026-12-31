@@ -1,0 +1,132 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.CalendarPopupView"
+             x:DataType="vm:CalendarPopupViewModel"
+             x:Name="Root">
+
+    <UserControl.Styles>
+        <Style Selector="Button.Day">
+            <Setter Property="Height" Value="42" />
+            <Setter Property="Margin" Value="1" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+        </Style>
+        <Style Selector="Button.Day.past">
+            <Setter Property="Opacity" Value="0.45" />
+        </Style>
+        <Style Selector="Button.Day.today">
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleAccent}" />
+        </Style>
+        <Style Selector="Button.Day.selected">
+            <Setter Property="BorderBrush" Value="#F59E0B" />
+        </Style>
+        <Style Selector="Button.Day:disabled">
+            <Setter Property="Opacity" Value="0.45" />
+        </Style>
+        <Style Selector="Button.Turn">
+            <Setter Property="Background" Value="{DynamicResource StyleAccent}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleAccentText}" />
+            <Setter Property="Padding" Value="10,4" />
+        </Style>
+        <Style Selector="Ellipse">
+            <Setter Property="Width" Value="7" />
+            <Setter Property="Height" Value="7" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Ellipse.Match">
+            <Setter Property="Fill" Value="#1E8449" />
+        </Style>
+        <Style Selector="Ellipse.Plan">
+            <Setter Property="Fill" Value="#D97706" />
+        </Style>
+        <Style Selector="Ellipse.Talk">
+            <Setter Property="Fill" Value="#7C3AED" />
+        </Style>
+        <Style Selector="TextBlock.Small">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleSoftText}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border Background="{DynamicResource StyleSolidPanel}" CornerRadius="8" Padding="12" Width="360" TextElement.Foreground="{DynamicResource StyleText}">
+        <StackPanel Spacing="6">
+            <DockPanel>
+                <Button DockPanel.Dock="Left" Classes="Turn" Content="◀" Command="{Binding PreviousCommand}" />
+                <Button DockPanel.Dock="Right" Classes="Turn" Content="▶" Command="{Binding NextCommand}" />
+                <TextBlock Text="{Binding MonthName}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </DockPanel>
+            <ItemsControl ItemsSource="{Binding WeekDays}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="7" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" Classes="Small" FontWeight="Bold" HorizontalAlignment="Center" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ItemsControl ItemsSource="{Binding Days}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="7" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PopupDay">
+                        <Panel>
+                            <Button Classes="Day" Classes.past="{Binding IsPast}" Classes.today="{Binding IsToday}" Classes.selected="{Binding IsSelected}"
+                                    IsVisible="{Binding IsShown}" IsEnabled="{Binding IsEnabled}" ToolTip.Tip="{Binding Tooltip}"
+                                    Command="{Binding #Root.((vm:CalendarPopupViewModel)DataContext)?.SelectCommand}" CommandParameter="{Binding .}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Number}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" />
+                                    <StackPanel Orientation="Horizontal" Spacing="3" Height="8" HorizontalAlignment="Center">
+                                        <Ellipse Classes="Match" IsVisible="{Binding HasMatch}" />
+                                        <Ellipse Classes="Plan" IsVisible="{Binding HasPlan}" />
+                                        <Ellipse Classes="Talk" IsVisible="{Binding HasAppointment}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Button>
+                        </Panel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center">
+                <Ellipse Classes="Match" />
+                <TextBlock Text="{l:Tr 'Match'}" Classes="Small" Margin="0,0,8,0" />
+                <Ellipse Classes="Plan" />
+                <TextBlock Text="{l:Tr 'Event'}" Classes="Small" Margin="0,0,8,0" />
+                <Ellipse Classes="Talk" />
+                <TextBlock Text="{l:Tr 'Appointment, stadium'}" Classes="Small" />
+            </StackPanel>
+
+            <StackPanel IsVisible="{Binding IsOverview}" Spacing="3">
+                <Border Height="1" Background="{DynamicResource StyleLine}" Margin="0,4" />
+                <TextBlock Text="{Binding DetailsTitle}" FontWeight="Bold" />
+                <ItemsControl ItemsSource="{Binding Details}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:DetailRow">
+                            <DockPanel Margin="0,1">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Value}" Classes="Small" Margin="8,0,0,0" />
+                                <TextBlock Text="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Name}" />
+                            </DockPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{l:Tr 'Nothing is planned.'}" Classes="Small" IsVisible="{Binding HasNoDetails}" />
+                <Button Classes="Turn" Content="{l:Tr 'Open the calendar'}" Command="{Binding OpenCalendarCommand}" IsVisible="{Binding HasCalendar}" HorizontalAlignment="Right" Margin="0,4,0,0" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

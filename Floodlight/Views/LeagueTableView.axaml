@@ -1,0 +1,52 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Floodlight.Views.LeagueTableView"
+             x:DataType="vm:LeagueTableViewModel">
+    
+    <StackPanel Spacing="10">
+        <TextBlock Text="{Binding LeagueName}" FontSize="24" FontWeight="Bold"/>
+
+        <!-- Manual Table Header -->
+        <Grid ColumnDefinitions="30, *, 50, 30, 30, 30, 30, 40, 40, 40, 40" Margin="5,0">
+            <TextBlock Grid.Column="0" Text="#" FontWeight="Bold"/>
+            <TextBlock Grid.Column="1" Text="{l:Tr 'Team'}" FontWeight="Bold"/>
+            <TextBlock Grid.Column="2" Text="Str" FontWeight="Bold"/>
+            <TextBlock Grid.Column="3" Text="{l:Tr 'P'}" FontWeight="Bold"/>
+            <TextBlock Grid.Column="4" Text="{l:Tr 'W'}" FontWeight="Bold"/>
+            <TextBlock Grid.Column="5" Text="{l:Tr 'D'}" FontWeight="Bold"/>
+            <TextBlock Grid.Column="6" Text="{l:Tr 'L'}" FontWeight="Bold"/>
+            <TextBlock Grid.Column="7" Text="{l:Tr 'GF'}" FontWeight="Bold"/>
+            <TextBlock Grid.Column="8" Text="{l:Tr 'GA'}" FontWeight="Bold"/>
+            <TextBlock Grid.Column="9" Text="{l:Tr 'GD'}" FontWeight="Bold"/>
+            <TextBlock Grid.Column="10" Text="{l:Tr 'Pts'}" FontWeight="Bold"/>
+        </Grid>
+        <Separator/>
+
+        <!-- Manual Table Body -->
+        <ItemsControl ItemsSource="{Binding Entries}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="30, *, 50, 30, 30, 30, 30, 40, 40, 40, 40" Margin="5,2">
+                        <TextBlock Grid.Column="0" Text="{Binding Rank}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding TeamName}"/>
+                        <TextBlock Grid.Column="2" Text="{Binding BaseStrength, StringFormat={}{0:F0}}"/>
+                        <TextBlock Grid.Column="3" Text="{Binding Played}"/>
+                        <TextBlock Grid.Column="4" Text="{Binding Won}"/>
+                        <TextBlock Grid.Column="5" Text="{Binding Drawn}"/>
+                        <TextBlock Grid.Column="6" Text="{Binding Lost}"/>
+                        <TextBlock Grid.Column="7" Text="{Binding GoalsFor}"/>
+                        <TextBlock Grid.Column="8" Text="{Binding GoalsAgainst}"/>
+                        <TextBlock Grid.Column="9" Text="{Binding GoalDifference}"/>
+                        <TextBlock Grid.Column="10" Text="{Binding Points}" FontWeight="Bold"/>
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+
+</UserControl>

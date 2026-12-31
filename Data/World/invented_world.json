@@ -1,0 +1,213 @@
+// The world with invented names. Made to be changed by hand, afterwards build it with "Floodlight.CLI invented".
+// nations:    leagues from the top in the order of world_setup.json. strength = average of the teams, spread = how different they are,
+//             foreigners = share of the players. The names come on top of those in names.json.
+//             The name of a town is a start and an end. Patterns make clubs out of towns.
+// avoidTowns: towns that would come up by chance, but have a real club
+// foreigners: players from countries without leagues. The leagues of the others have the weight 5
+// cups:       names by the id in cups.json
+{
+  "nations": {
+    "EN": {
+      "leagues": [
+        {"name": "First League", "strength": 8.7, "spread": 0.95, "foreigners": 0.67},
+        {"name": "Second League", "strength": 6.4, "spread": 0.47, "foreigners": 0.49},
+        {"name": "Third League", "strength": 4.7, "spread": 0.39, "foreigners": 0.31},
+        {"name": "Fourth League", "strength": 4.0, "spread": 0.39, "foreigners": 0.25},
+        {"name": "Fifth League", "strength": 2.9, "spread": 0.38, "foreigners": 0.04}
+      ],
+      "firstNames": ["Adrian", "Archie", "Arthur", "Ashley", "Bradley", "Brandon", "Carl", "Dean", "Declan", "Dominic", "Dylan", "Edward", "Elliot", "Ethan", "Finley", "Frank", "Freddie", "Gareth", "Gary", "Henry", "Isaac", "Jake", "Jamie", "Jason", "Jay", "Kieran", "Leo", "Lloyd", "Louis", "Marcus", "Mason", "Max", "Oscar", "Owen", "Reece", "Rory", "Samuel", "Stephen", "Toby", "Zach"],
+      "lastNames": ["Abbott", "Atkinson", "Barker", "Barnes", "Bell", "Booth", "Bradshaw", "Brooks", "Burton", "Butler", "Chapman", "Coleman", "Collins", "Cook", "Cox", "Curtis", "Dixon", "Ellis", "Fisher", "Ford", "Foster", "Fox", "Gibson", "Grant", "Gray", "Hart", "Hayes", "Holmes", "Howard", "Hudson", "Hughes", "Hunt", "James", "Kelly", "Knight", "Lawrence", "Lloyd", "Mason", "Matthews", "Mills", "Newton", "Osborne", "Pearce", "Perry", "Phillips", "Porter", "Powell", "Price", "Reynolds", "Richards", "Rogers", "Russell", "Saunders", "Simpson", "Spencer", "Stevens", "Stone", "Webb", "Wells", "West"],
+      "townStarts": ["Alder", "Ash", "Black", "Bram", "Cole", "Crow", "East", "Fern", "Gold", "Haw", "King", "Lang", "Merri", "North", "Oak", "Raven", "Stone", "Thorn", "West", "Win"],
+      "townEnds": ["bridge", "bury", "combe", "dale", "field", "ford", "gate", "ham", "hurst", "ley", "mere", "mouth", "wick", "worth"],
+      "clubPatterns": ["{0} Town", "{0} United", "{0} Athletic", "{0} City", "{0} Rovers", "{0} Wanderers", "{0} Albion", "AFC {0}"]
+    },
+    "DE": {
+      "leagues": [
+        {"name": "1. Liga", "strength": 7.8, "spread": 0.96, "foreigners": 0.5},
+        {"name": "2. Liga", "strength": 6.2, "spread": 0.3, "foreigners": 0.33},
+        {"name": "3. Liga Nord", "strength": 4.9, "spread": 0.27, "foreigners": 0.22},
+        {"name": "3. Liga Süd", "strength": 4.6, "spread": 0.4, "foreigners": 0.19},
+        {"name": "4. Liga West", "strength": 3.5, "spread": 0.92, "foreigners": 0.18},
+        {"name": "4. Liga Ost", "strength": 3.7, "spread": 0.75, "foreigners": 0.15}
+      ],
+      "firstNames": ["Anton", "Arne", "Bastian", "Christoph", "Daniel", "Emil", "Erik", "Frederik", "Gregor", "Hannes", "Henrik", "Jakob", "Jannik", "Johannes", "Jonathan", "Karl", "Konstantin", "Lennard", "Linus", "Malte", "Matthias", "Mika", "Nils", "Ole", "Oskar", "Pascal", "Patrick", "Rafael", "Sören", "Steffen", "Thorsten", "Till", "Torben", "Valentin", "Vincent"],
+      "lastNames": ["Albrecht", "Arnold", "Bach", "Beckmann", "Behrens", "Berg", "Böhm", "Brandt", "Busch", "Dietrich", "Engel", "Ernst", "Franke", "Friedrich", "Geiger", "Graf", "Groß", "Haas", "Heinrich", "Herrmann", "Horn", "Jahn", "Kaiser", "Kraus", "Kuhn", "Lindner", "Lorenz", "Ludwig", "Marx", "Nowak", "Otto", "Pohl", "Reuter", "Roth", "Sauer", "Schubert", "Schuster", "Seidel", "Simon", "Sommer", "Stein", "Thiel", "Vogt", "Voigt", "Wendt", "Winter", "Ziegler"],
+      "townStarts": ["Hohen", "Alten", "Neu", "Birken", "Eichen", "Grün", "Silber", "Linden", "Mühl", "Stein", "Wald", "Ober", "Nieder", "Kirsch", "Falken", "Hirsch", "Winter", "Königs"],
+      "townEnds": ["brück", "wieda", "horst", "reuth", "moor", "felde", "grund", "hausen", "tal", "rode", "büttel", "kamp"],
+      "clubPatterns": ["SV {0}", "FC {0}", "TSV {0}", "VfB {0}", "SC {0}", "{0}er SV", "SV {0} 09", "FC {0} 1904", "TuS {0}", "Eintracht {0}", "Viktoria {0}", "Fortuna {0}"]
+    },
+    "NL": {
+      "leagues": [
+        {"name": "Eerste Liga", "strength": 6.4, "spread": 0.72, "foreigners": 0.33},
+        {"name": "Tweede Liga", "strength": 4.7, "spread": 0.31, "foreigners": 0.09}
+      ],
+      "firstNames": ["Dirk", "Floris", "Gijs", "Hugo", "Jasper", "Jeffrey", "Jordy", "Kevin", "Martijn", "Mats", "Mike", "Milan", "Pim", "Roy", "Sander", "Siem", "Teun", "Thomas", "Wesley"],
+      "lastNames": ["Blom", "Bosman", "van Beek", "van Dam", "van den Bosch", "van der Linden", "van der Heijden", "Evers", "Gerritsen", "Kuiper", "Koster", "Maas", "Molenaar", "Postma", "Prins", "van Rijn", "Scholten", "Timmermans", "Veenstra", "Verhoeven", "de Haan", "Wolters"],
+      "townStarts": ["Noorder", "Zuider", "Ooster", "Wester", "Hazen", "Zwanen", "Molen", "Winter", "Groen", "Raven"],
+      "townEnds": ["dam", "wijk", "veen", "horst", "dijk", "hoven", "broek", "meer"],
+      "clubPatterns": ["FC {0}", "SV {0}", "VV {0}", "{0} Vooruit", "Sparta {0}"]
+    },
+    "ES": {
+      "leagues": [
+        {"name": "Liga Primera", "strength": 8.1, "spread": 1.05, "foreigners": 0.41},
+        {"name": "Liga Segunda", "strength": 6.4, "spread": 0.42, "foreigners": 0.15},
+        {"name": "Liga Tercera", "strength": 4.9, "spread": 0.44, "foreigners": 0.07}
+      ],
+      "firstNames": ["Aitor", "Andrés", "Ángel", "Asier", "Borja", "César", "Cristian", "Emilio", "Enrique", "Ernesto", "Fernando", "Francisco", "Gonzalo", "Guillermo", "Héctor", "Ignacio", "Ismael", "Jaime", "Jesús", "Joaquín", "José", "Juan", "Julio", "Mateo", "Nicolás", "Pablo", "Pedro", "Rafael", "Ricardo", "Roberto", "Samuel", "Santiago", "Tomás", "Unai"],
+      "lastNames": ["Aguilar", "Arias", "Benítez", "Bravo", "Cabrera", "Calvo", "Campos", "Cano", "Carmona", "Carrasco", "Castillo", "Cortés", "Crespo", "Cruz", "Esteban", "Ferrer", "Flores", "Fuentes", "Gallardo", "Garrido", "Guerrero", "Herrera", "Herrero", "Ibáñez", "Iglesias", "León", "Lorenzo", "Márquez", "Medina", "Méndez", "Montero", "Mora", "Nieto", "Núñez", "Pascual", "Peña", "Prieto", "Rey", "Reyes", "Rivera", "Rojas", "Rubio", "Santana", "Santiago", "Sanz", "Soler", "Soto", "Vega", "Vicente", "Vidal"],
+      "townStarts": ["Alma", "Bella", "Campo", "Fuente", "Monte", "Peña", "Río", "Sierra", "Torre", "Valle", "Villa", "Puerto"],
+      "townEnds": ["clara", "dorada", "fría", "hermosa", "luna", "mayor", "negra", "real", "seca", "verde"],
+      "clubPatterns": ["CD {0}", "UD {0}", "{0} CF", "Deportivo {0}", "Racing {0}", "SD {0}"]
+    },
+    "IT": {
+      "leagues": [
+        {"name": "Prima Lega", "strength": 8.1, "spread": 0.82, "foreigners": 0.57},
+        {"name": "Seconda Lega", "strength": 6.0, "spread": 0.58, "foreigners": 0.25},
+        {"name": "Terza Lega", "strength": 4.6, "spread": 0.73, "foreigners": 0.05}
+      ],
+      "firstNames": ["Alberto", "Aldo", "Alessio", "Angelo", "Carlo", "Christian", "Claudio", "Cristian", "Dario", "Diego", "Domenico", "Edoardo", "Elia", "Enrico", "Gianluca", "Gianmarco", "Giorgio", "Giovanni", "Giulio", "Ivan", "Leonardo", "Luigi", "Manuel", "Massimo", "Mirko", "Pietro", "Roberto", "Samuele", "Sergio", "Tommaso", "Umberto", "Vincenzo"],
+      "lastNames": ["Amato", "Barone", "Basile", "Battaglia", "Bellini", "Benedetti", "Bernardi", "Bianco", "Carbone", "Cattaneo", "Coppola", "Donati", "Fabbri", "Farina", "Ferraro", "Ferri", "Fiore", "Franco", "Gatti", "Grassi", "Grasso", "Guerra", "Marchetti", "Marini", "Martino", "Messina", "Monti", "Montanari", "Negri", "Neri", "Orlando", "Pagano", "Palmieri", "Parisi", "Pellegrini", "Piras", "Riva", "Rossetti", "Ruggiero", "Sala", "Sanna", "Serra", "Silvestri", "Testa", "Valentini", "Villa"],
+      "townStarts": ["Acqua", "Bel", "Bosco", "Campo", "Castel", "Col", "Fiume", "Mon", "Ponte", "Rocca", "Terra", "Val"],
+      "townEnds": ["alba", "bruno", "chiaro", "dolce", "ferro", "lago", "mare", "nero", "sole", "vento"],
+      "clubPatterns": ["AC {0}", "US {0}", "{0} Calcio", "AS {0}", "Virtus {0}", "Pro {0}"]
+    },
+    "FR": {
+      "leagues": [
+        {"name": "Première Ligue", "strength": 7.2, "spread": 0.79, "foreigners": 0.45},
+        {"name": "Deuxième Ligue", "strength": 5.7, "spread": 0.43, "foreigners": 0.34},
+        {"name": "Troisième Ligue", "strength": 4.3, "spread": 0.48, "foreigners": 0.09}
+      ],
+      "firstNames": ["Alexis", "Arnaud", "Aurélien", "Axel", "Bastien", "Cédric", "Christophe", "Corentin", "Damien", "David", "Denis", "Dylan", "Émile", "Étienne", "Fabien", "Franck", "Gaël", "Gaëtan", "Guillaume", "Jonathan", "Jordan", "Kylian", "Laurent", "Léo", "Loïc", "Marc", "Mickaël", "Olivier", "Raphaël", "Rémi", "Robin", "Samuel", "Sébastien", "Simon", "Sylvain", "Tristan", "Valentin", "Victor", "Vincent"],
+      "lastNames": ["Aubert", "Barbier", "Baron", "Benoît", "Berger", "Bourgeois", "Boyer", "Brun", "Brunet", "Carpentier", "Charpentier", "Chevalier", "Clément", "Collet", "Colin", "Denis", "Dufour", "Dumas", "Dumont", "Dupuis", "Fabre", "Fontaine", "Gauthier", "Gautier", "Gérard", "Giraud", "Guérin", "Guillaume", "Henry", "Hubert", "Jacquet", "Lacroix", "Lemaire", "Leroux", "Lucas", "Marchand", "Masson", "Mathieu", "Meunier", "Meyer", "Moulin", "Nicolas", "Noël", "Olivier", "Perrin", "Philippe", "Picard", "Renard", "Renaud", "Rey", "Rivière", "Robin", "Roche", "Roger", "Roy", "Schmitt", "Vidal"],
+      "townStarts": ["Beau", "Belle", "Champ", "Clair", "Font", "Haute", "Mont", "Pont", "Roche", "Rose", "Val", "Ville"],
+      "townEnds": ["aube", "bois", "brume", "fleur", "lune", "mare", "neige", "pierre", "rive", "vent"],
+      "clubPatterns": ["FC {0}", "AS {0}", "US {0}", "Stade {0}", "Olympique {0}", "RC {0}"]
+    },
+    "AT": {
+      "leagues": [
+        {"name": "1. Liga", "strength": 6.0, "spread": 0.65, "foreigners": 0.25},
+        {"name": "2. Liga", "strength": 4.7, "spread": 0.48, "foreigners": 0.15}
+      ],
+      "firstNames": ["Alexander", "Benedikt", "Clemens", "Emanuel", "Gernot", "Johannes", "Julian", "Kevin", "Matthias", "Mario", "Moritz", "Paul", "Peter", "René", "Sebastian", "Simon", "Stefan", "Tobias", "Valentin", "Wolfgang"],
+      "lastNames": ["Aigner", "Binder", "Böck", "Ebner", "Fink", "Haas", "Haider", "Hofbauer", "Holzer", "Kaiser", "Karner", "Koller", "Lackner", "Lechner", "Lehner", "Pfeiffer", "Pirker", "Riegler", "Riedl", "Schuster", "Strasser", "Stadler", "Wallner", "Winter", "Wieser", "Ziegler"],
+      "townStarts": ["Alpen", "Enzian", "Gams", "Hoch", "Kaiser", "Schnee"],
+      "townEnds": ["brunn", "egg", "kogel", "ried", "stetten", "zell"],
+      "clubPatterns": ["SC {0}", "FC {0}", "SV {0}", "SK {0}", "Union {0}"]
+    },
+    "CH": {
+      "leagues": [
+        {"name": "Erste Liga", "strength": 5.8, "spread": 1.0, "foreigners": 0.46},
+        {"name": "Zweite Liga", "strength": 3.6, "spread": 0.45, "foreigners": 0.16}
+      ],
+      "firstNames": ["Alain", "Andrin", "Cédric", "Christian", "Dario", "Elia", "Flavio", "Gian", "Jérôme", "Joël", "Lars", "Lukas", "Marc", "Mario", "Matteo", "Nils", "Patrick", "Raphael", "Roman", "Stefan", "Tim", "Yves"],
+      "lastNames": ["Aebi", "Ammann", "Arnold", "Bieri", "Blaser", "Burri", "Egli", "Fässler", "Favre", "Flückiger", "Furrer", "Gasser", "Gut", "Hess", "Hug", "Imhof", "Küng", "Lüthi", "Marti", "Odermatt", "Portmann", "Rochat", "Schär", "Sutter", "Tanner", "Vogt", "Wenger", "Zbinden"],
+      "townStarts": ["Arven", "Berg", "Edel", "Föhn", "Glocken", "Ur"],
+      "townEnds": ["matt", "ried", "wil", "büel", "see", "tal"],
+      "clubPatterns": ["FC {0}", "SC {0}", "{0} FC", "Concordia {0}"]
+    },
+    "SCO": {
+      "leagues": [
+        {"name": "First League", "strength": 5.0, "spread": 0.74, "foreigners": 0.43},
+        {"name": "Second League", "strength": 4.3, "spread": 0.24, "foreigners": 0.2}
+      ],
+      "firstNames": ["Adam", "Aidan", "Alan", "Angus", "Calum", "Colin", "Connor", "David", "Douglas", "Duncan", "Fergus", "Finlay", "Gavin", "Gordon", "Hamish", "Kenneth", "Kevin", "Malcolm", "Murray", "Neil", "Paul", "Robbie", "Rory", "Steven"],
+      "lastNames": ["Allan", "Bain", "Black", "Boyd", "Bruce", "Burns", "Cameron", "Craig", "Crawford", "Cunningham", "Davidson", "Dickson", "Docherty", "Donaldson", "Douglas", "Drummond", "Ewing", "Findlay", "Forbes", "Galloway", "Gibson", "Grant", "Hay", "Henderson", "Hunter", "Innes", "Irvine", "Kennedy", "Lamont", "Laing", "MacKay", "MacLeod", "Marshall", "McIntosh", "Millar", "Muir", "Munro", "Nicol", "Rae", "Rennie", "Ritchie", "Sinclair", "Sutherland", "Wallace"],
+      "townStarts": ["Aber", "Bal", "Dun", "Glen", "Inver", "Kil"],
+      "townEnds": ["brae", "craig", "loch", "moor", "rannoch", "tay"],
+      "clubPatterns": ["{0} FC", "{0} Athletic", "{0} Rovers", "{0} Thistle"]
+    },
+    "PT": {
+      "leagues": [
+        {"name": "Liga Primeira", "strength": 6.7, "spread": 0.97, "foreigners": 0.53},
+        {"name": "Liga Segunda", "strength": 3.9, "spread": 0.49, "foreigners": 0.13}
+      ],
+      "firstNames": ["Afonso", "Alexandre", "António", "Artur", "César", "David", "Duarte", "Eduardo", "Fernando", "Francisco", "Gabriel", "Gil", "Henrique", "Hélder", "Ivo", "Joaquim", "Jorge", "Manuel", "Marco", "Mário", "Nélson", "Pedro", "Renato", "Samuel", "Sérgio", "Simão", "Telmo", "Tomás", "Vasco", "Vítor"],
+      "lastNames": ["Abreu", "Amaral", "Antunes", "Araújo", "Azevedo", "Baptista", "Barbosa", "Barros", "Borges", "Branco", "Brito", "Campos", "Castro", "Coelho", "Cruz", "Cunha", "Dias", "Domingues", "Esteves", "Faria", "Figueiredo", "Fonseca", "Freitas", "Garcia", "Guerreiro", "Henriques", "Leal", "Leite", "Lourenço", "Machado", "Magalhães", "Matos", "Melo", "Miranda", "Morais", "Nogueira", "Pacheco", "Pinheiro", "Pires", "Ramos", "Reis", "Simões", "Tavares", "Torres", "Valente"],
+      "townStarts": ["Agua", "Alto", "Casal", "Monte", "Pedra", "Ribeira", "Serra", "Vale"],
+      "townEnds": ["bela", "branca", "clara", "fria", "longa", "nova", "verde", "velha"],
+      "clubPatterns": ["SC {0}", "CD {0}", "{0} FC", "União {0}", "Académico {0}"]
+    },
+    "TR": {
+      "leagues": [
+        {"name": "Birinci Lig", "strength": 7.5, "spread": 0.65, "foreigners": 0.45},
+        {"name": "İkinci Lig", "strength": 5.7, "spread": 0.43, "foreigners": 0.1}
+      ],
+      "firstNames": ["Alper", "Atakan", "Baran", "Batuhan", "Berk", "Bora", "Caner", "Çağlar", "Efe", "Emir", "Engin", "Erkan", "Eren", "Fatih", "Furkan", "Halil", "İbrahim", "İlker", "İsmail", "Kaan", "Kadir", "Levent", "Mert", "Metin", "Oğuz", "Orhan", "Ömer", "Salih", "Semih", "Sinan", "Soner", "Taner", "Taylan", "Uğur", "Yasin"],
+      "lastNames": ["Akın", "Aktaş", "Altun", "Ateş", "Avcı", "Aydoğan", "Bayram", "Bozkurt", "Can", "Ceylan", "Coşkun", "Çiftçi", "Dağ", "Duman", "Durmaz", "Ekinci", "Eren", "Ergin", "Güler", "Gündüz", "Işık", "Kaplan", "Karaca", "Karataş", "Keskin", "Kocaman", "Köse", "Özcan", "Özer", "Sarı", "Sezer", "Şen", "Tunç", "Turan", "Türk", "Uçar", "Uysal", "Uzun", "Ünal", "Yavuz", "Yüksel", "Yalçın"],
+      "townStarts": ["Ak", "Altın", "Boz", "Deniz", "Gök", "Kara", "Kızıl", "Yeşil"],
+      "townEnds": ["dere", "göl", "kaya", "köprü", "ova", "pınar", "su", "tepe"],
+      "clubPatterns": ["{0}spor", "{0} Gençlik", "Yeni {0}spor", "{0} SK"]
+    },
+    "BR": {
+      "leagues": [
+        {"name": "Liga A", "strength": 7.3, "spread": 0.58, "foreigners": 0.08},
+        {"name": "Liga B", "strength": 5.7, "spread": 0.37, "foreigners": 0.04}
+      ],
+      "firstNames": ["Adriano", "Alan", "Alexandre", "André", "Arthur", "Breno", "Bruno", "Carlos", "César", "Daniel", "Davi", "Douglas", "Eduardo", "Elias", "Fábio", "Fabrício", "Francisco", "Guilherme", "Henrique", "Hugo", "Jefferson", "Jonas", "José", "Júlio", "Júnior", "Kaique", "Lázaro", "Leonardo", "Márcio", "Marcos", "Maurício", "Murilo", "Otávio", "Paulo", "Ramon", "Ricardo", "Robson", "Rômulo", "Samuel", "Tiago", "Victor", "William", "Yuri"],
+      "lastNames": ["Aguiar", "Amaral", "Andrade", "Antunes", "Assis", "Azevedo", "Batista", "Bezerra", "Borges", "Braga", "Brito", "Campos", "Castro", "Chagas", "Coelho", "Cunha", "Duarte", "Farias", "Fernandes", "Figueiredo", "Fonseca", "França", "Franco", "Freire", "Garcia", "Guimarães", "Leite", "Lopes", "Macedo", "Machado", "Marques", "Mendes", "Menezes", "Miranda", "Moraes", "Moura", "Neves", "Nunes", "Pacheco", "Paiva", "Peixoto", "Pinheiro", "Pinto", "Pires", "Prado", "Queiroz", "Ramos", "Reis", "Sales", "Sampaio", "Siqueira", "Soares", "Tavares", "Viana", "Vieira", "Xavier"],
+      "townStarts": ["Alegre", "Areia", "Barra", "Boa", "Mata", "Porto", "Rio", "Serra", "Terra", "Vila"],
+      "townEnds": [" Azul", " Bonita", " Clara", " Dourada", " Grande", " Nova", " Vermelha", " Verde"],
+      "clubPatterns": ["EC {0}", "{0} FC", "Atlético {0}", "SC {0}", "Esporte Clube {0}"]
+    }
+  },
+  "avoidTowns": ["Vila Nova", "Rio Verde", "Rio Grande", "Porto Grande", "Serra Azul", "Terra Nova", "Boa Nova", "Ashford", "Ashbury", "Westfield", "Westbury", "Kingsbury", "Kingsbridge", "Kingsley", "Langley", "Langford", "Eastfield", "Eastbury", "Stoneleigh", "Stonebridge", "Oakham", "Oakley", "Westerbroek", "Noorderwijk", "Noordermeer", "Villaverde", "Monteverde", "Torreclara", "Montenero", "Rocheville", "Montbois", "Königstal", "Hohenreuth", "Falkenhorst", "Steinhausen", "Oberhausen", "Neuhausen", "Waldhausen", "Altenkamp", "Mühlhausen", "Hochstetten", "Bergsee", "Karaköprü", "Yeşilova", "Akpınar", "Karatepe"],
+  "foreigners": [
+    {"countryId": 26, "weight": 4, "firstNames": ["Aidan", "Brendan", "Cian", "Colm", "Conor", "Darragh", "Eoin", "Fergal", "Killian", "Niall", "Padraig", "Shane", "Ronan", "Tadhg"], "lastNames": ["Brennan", "Byrne", "Burke", "Connolly", "Daly", "Doyle", "Dunne", "Flynn", "Gallagher", "Kavanagh", "Keane", "Kelleher", "Lynch", "Maguire", "Nolan", "Quinn", "Ryan", "Sheehan", "Walsh", "Whelan"]},
+    {"countryId": 5, "weight": 4, "firstNames": ["Agustín", "Bautista", "Ezequiel", "Facundo", "Federico", "Franco", "Joaquín", "Lautaro", "Leandro", "Maximiliano", "Nahuel", "Ramiro", "Santiago", "Tomás"], "lastNames": ["Acosta", "Aguirre", "Benítez", "Cabral", "Cáceres", "Correa", "Figueroa", "Godoy", "Ledesma", "Leiva", "Lucero", "Luna", "Maldonado", "Miranda", "Ojeda", "Páez", "Peralta", "Quiroga", "Sosa", "Villalba"]},
+    {"countryId": 7, "weight": 3, "firstNames": ["Arno", "Bart", "Brecht", "Dries", "Jonas", "Kobe", "Lander", "Maarten", "Matthias", "Robbe", "Sander", "Senne", "Seppe", "Wout"], "lastNames": ["Claes", "Claessens", "Coppens", "Cools", "Declercq", "Goossens", "Hermans", "Lemmens", "Maes", "Mertens", "Michiels", "Pauwels", "Peeters", "Segers", "Stevens", "Verbeke", "Wauters", "Wouters"]},
+    {"countryId": 35, "weight": 3, "firstNames": ["Ante", "Borna", "Dario", "Domagoj", "Filip", "Ivan", "Josip", "Lovro", "Luka", "Marin", "Mario", "Mate", "Nikola", "Tomislav"], "lastNames": ["Babić", "Barić", "Blažević", "Božić", "Grgić", "Horvat", "Jurić", "Knežević", "Kovač", "Lončar", "Marić", "Matić", "Novak", "Pavić", "Perić", "Šarić", "Tomić", "Vidović", "Vuković"]},
+    {"countryId": 78, "weight": 3, "firstNames": ["Aleksandar", "Bojan", "Branislav", "Dejan", "Dušan", "Filip", "Igor", "Lazar", "Marko", "Miloš", "Nemanja", "Nikola", "Stefan", "Vladimir"], "lastNames": ["Antić", "Đorđević", "Filipović", "Ilić", "Janković", "Jovanović", "Kostić", "Lazić", "Marković", "Milošević", "Nikolić", "Pantić", "Petrović", "Popović", "Radović", "Savić", "Stanković", "Stojanović", "Todorović"]},
+    {"countryId": 61, "weight": 3, "firstNames": ["Abdoulaye", "Alioune", "Amadou", "Assane", "Babacar", "Cheikh", "Ibrahima", "Lamine", "Mamadou", "Modou", "Moussa", "Ousmane", "Pape", "Saliou"], "lastNames": ["Ba", "Badji", "Camara", "Cissé", "Diagne", "Diallo", "Diatta", "Dieng", "Diop", "Diouf", "Fall", "Faye", "Gueye", "Mbaye", "Ndiaye", "Ndour", "Sarr", "Seck", "Sow", "Sy", "Thiam"]},
+    {"countryId": 23, "weight": 2, "firstNames": ["Abdul", "Bernard", "Daniel", "Ebenezer", "Emmanuel", "Ernest", "Felix", "Isaac", "Joseph", "Kwabena", "Kwame", "Mohammed", "Patrick", "Samuel"], "lastNames": ["Acheampong", "Addo", "Agyemang", "Amoah", "Ansah", "Asante", "Boakye", "Boateng", "Donkor", "Frimpong", "Mensah", "Nkansah", "Ofori", "Opoku", "Osei", "Owusu", "Quaye", "Tetteh", "Yeboah"]},
+    {"countryId": 32, "weight": 2, "firstNames": ["Alain", "Bertrand", "Christian", "Fabrice", "Georges", "Jean", "Joël", "Landry", "Martin", "Olivier", "Patrice", "Serge", "Thierry", "Yannick"], "lastNames": ["Atangana", "Ayuk", "Biyong", "Ebongue", "Ekambi", "Essomba", "Etoundi", "Fotso", "Kameni", "Mbarga", "Mbida", "Moukandjo", "Ndongo", "Ngassa", "Ngono", "Nkoulou", "Tchoupo", "Zambo"]},
+    {"countryId": 51, "weight": 3, "firstNames": ["Adrian", "Bartosz", "Damian", "Dawid", "Grzegorz", "Jakub", "Kamil", "Krzysztof", "Maciej", "Mateusz", "Michał", "Paweł", "Piotr", "Tomasz"], "lastNames": ["Adamczyk", "Dąbrowski", "Górski", "Jankowski", "Kaczmarek", "Kamiński", "Kowalczyk", "Kowalski", "Kozłowski", "Krawczyk", "Mazur", "Nowicki", "Pawlak", "Piotrowski", "Szymański", "Wieczorek", "Wiśniewski", "Wójcik", "Zieliński"]}
+  ],
+  "cups": {
+    "en_fa_cup": "English Cup",
+    "en_league_cup": "English League Trophy",
+    "en_trophy": "Lower Leagues Trophy",
+    "de_cup": "Deutscher Pokal",
+    "nl_cup": "Nederlandse Beker",
+    "es_cup": "Copa Nacional",
+    "it_cup": "Coppa Nazionale",
+    "fr_cup": "Coupe Nationale",
+    "at_cup": "Österreichischer Pokal",
+    "ch_cup": "Nationaler Pokal",
+    "sco_cup": "National Cup",
+    "sco_league_cup": "Scottish League Trophy",
+    "pt_cup": "Taça Nacional",
+    "pt_league_cup": "Taça das Ligas",
+    "tr_cup": "Ulusal Kupa",
+    "br_cup": "Copa Nacional",
+    "champions_league": "European Champions Trophy",
+    "europa_league": "European Cup of Clubs",
+    "conference_league": "European Challenge Cup",
+    "en_supercup": "English Supercup",
+    "de_supercup": "Deutscher Supercup",
+    "nl_supercup": "Nederlandse Supercup",
+    "es_supercup": "Supercopa Nacional",
+    "it_supercup": "Supercoppa Nazionale",
+    "fr_supercup": "Supercoupe Nationale",
+    "pt_supercup": "Supertaça Nacional",
+    "tr_supercup": "Ulusal Süper Kupa",
+    "br_supercup": "Supercopa Nacional",
+    "european_supercup": "European Supercup"
+  },
+  "countries": {
+    "1": "Sonstige", "2": "Ägypten", "3": "Albanien", "4": "Algerien", "5": "Argentinien", "6": "Australien", "7": "Belgien", "8": "Bolivien",
+    "9": "Brasilien", "10": "Bulgarien", "11": "Chile", "12": "China", "13": "Costa Rica", "14": "Dänemark", "15": "Deutschland", "16": "Ecuador",
+    "17": "England", "18": "Estland", "19": "Montenegro", "20": "Finnland", "21": "Frankreich", "22": "Georgien", "23": "Ghana", "24": "Griechenland",
+    "25": "Niederlande", "26": "Irland", "27": "Island", "28": "Israel", "29": "Italien", "30": "Jamaika", "31": "Japan", "32": "Kamerun",
+    "33": "Kanada", "34": "Kolumbien", "35": "Kroatien", "36": "Lettland", "37": "Liberia", "38": "Litauen", "39": "Luxemburg", "40": "Malta",
+    "41": "Marokko", "42": "Mexiko", "43": "Moldawien", "44": "Neuseeland", "45": "Nigeria", "46": "Nordirland", "47": "Norwegen", "48": "Österreich",
+    "49": "Paraguay", "50": "Peru", "51": "Polen", "52": "Portugal", "53": "Puerto Rico", "54": "Rumänien", "55": "Russland", "56": "San Marino",
+    "57": "Saudi-Arabien", "58": "Schottland", "59": "Schweden", "60": "Schweiz", "61": "Senegal", "62": "Slowakei", "63": "Slowenien", "64": "Spanien",
+    "65": "Südkorea", "66": "Tschechien", "67": "Tunesien", "68": "Türkei", "69": "Ukraine", "70": "Ungarn", "71": "Uruguay", "72": "USA",
+    "73": "Venezuela", "74": "Wales", "75": "DR Kongo", "76": "Zypern", "77": "Bosnien-Herz.", "78": "Serbien", "79": "Angola", "80": "Armenien",
+    "81": "Aserbaidschan", "82": "Äthiopien", "83": "El Salvador", "84": "Elfenbeinküste", "85": "Gambia", "86": "Guinea", "87": "Guyana", "88": "Honduras",
+    "89": "Indien", "90": "Indonesien", "91": "Irak", "92": "Iran", "93": "Kambodscha", "94": "Kasachstan", "95": "Katar", "96": "Kenia",
+    "97": "Kirgisistan", "98": "Kuwait", "99": "Libanon", "100": "Liechtenstein", "101": "Libyen", "102": "Malaysia", "103": "Malediven", "104": "Mali",
+    "105": "Mauritius", "106": "Mazedonien", "107": "Pakistan", "108": "Sierra Leone", "109": "Südafrika", "110": "Sudan", "111": "Surinam", "112": "Syrien",
+    "113": "Tadschikistan", "114": "Thailand", "115": "Togo", "116": "Trinidad & Tob.", "117": "Weißrussland", "118": "Weißrussland"
+  }
+}

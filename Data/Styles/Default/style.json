@@ -1,0 +1,13 @@
+{
+  "name": "Default",
+  "backgroundSeconds": 1,
+  "pitch": { "left": 0.124, "top": 0.094, "right": 0.118, "bottom": 0.086 },
+  "panel": "#FFFFFF",
+  "panelOpacity": 1,
+  "panelTitle": "#E5F1FB",
+  "panelBorderThickness": 0,
+  "panelCorners": 12,
+  "glassOpacity": 0.75,
+  "accent": "#007AFF",
+  "menu": "#1A252F"
+}

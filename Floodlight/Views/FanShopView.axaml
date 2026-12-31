@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.FanShopView"
+             x:DataType="vm:FansViewModel">
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Term">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+            <Setter Property="Padding" Value="10,5" />
+        </Style>
+        <Style Selector="Button.Term.active">
+            <Setter Property="Background" Value="#1E8449" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </UserControl.Styles>
+    <Border VerticalAlignment="Top" Classes="Box">
+        <StackPanel>
+            <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Articles for the fans'}" Classes="Title" /></Border>
+            <Grid ColumnDefinitions="5*, 30, 3*, 30, 5*" Margin="12,8">
+                <StackPanel>
+                    <Grid ColumnDefinitions="*, 110, 140">
+                        <TextBlock Text="{l:Tr 'This season'}" Classes="Cell" FontWeight="Bold" />
+                        <TextBlock Grid.Column="1" Text="{l:Tr 'Pieces'}" Classes="Cell" HorizontalAlignment="Right" Foreground="{DynamicResource StyleSoftText}" />
+                        <TextBlock Grid.Column="2" Text="{l:Tr 'Turnover'}" Classes="Cell" HorizontalAlignment="Right" Foreground="{DynamicResource StyleSoftText}" />
+                    </Grid>
+                    <TextBlock Text="{l:Tr 'Nothing sold yet, it starts with the first home match.'}" Classes="Hint" IsVisible="{Binding HasNoArticles}" />
+                    <ItemsControl ItemsSource="{Binding Articles}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ArticleRow">
+                                <Grid ColumnDefinitions="*, 110, 140" Margin="0,2">
+                                    <TextBlock Text="{Binding Name}" Classes="Cell" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Count}" Classes="Cell" HorizontalAlignment="Right" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Turnover}" Classes="Cell" HorizontalAlignment="Right" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="{l:Tr 'Most popular shirts'}" Classes="Cell" FontWeight="Bold" />
+                    <ItemsControl ItemsSource="{Binding Shirts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Grid ColumnDefinitions="*, Auto" Margin="0,3">
+                                    <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <StackPanel Grid.Column="4" Spacing="8">
+                    <ItemsControl ItemsSource="{Binding ShopFacts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Grid ColumnDefinitions="Auto, 12, *" Margin="0,3">
+                                    <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" TextAlignment="Right" TextWrapping="Wrap" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{l:Tr 'Price level'}" Classes="Cell" Margin="0,0,6,0" />
+                        <ItemsControl ItemsSource="{Binding PriceOptions}">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:TermOption">
+                                    <Button Classes="Term" Classes.active="{Binding IsSelected}" Content="{Binding Text}"
+                                            Command="{Binding $parent[UserControl].((vm:FansViewModel)DataContext).SelectPricesCommand}" CommandParameter="{Binding}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <TextBlock Text="{l:Tr 'The office orders and sells everything on its own. Cheap articles bring less money but make the fans happier, expensive ones the other way round.'}" Classes="Hint" />
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Border>
+</UserControl>

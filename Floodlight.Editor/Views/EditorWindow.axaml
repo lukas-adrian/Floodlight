@@ -1,0 +1,22 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Floodlight.Editor.ViewModels"
+        x:Class="Floodlight.Editor.Views.EditorWindow"
+        x:DataType="vm:EditorViewModel"
+        Width="1600" Height="900" MinWidth="1300" MinHeight="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#EEF2F7" Foreground="#1C1C1E"
+        Title="Floodlight Editor">
+    <Panel>
+        <ContentControl Content="{Binding CurrentView}"/>
+        <!-- Nothing can be clicked while the editor reads -->
+        <Border Background="#80000000" IsVisible="{Binding IsBusy}">
+            <Border Background="White" CornerRadius="12" Padding="32,24" Width="460" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="{Binding BusyText}" FontSize="18" FontWeight="Bold" Foreground="#1C1C1E" TextAlignment="Center" />
+                    <ProgressBar IsIndeterminate="True" Height="10" />
+                </StackPanel>
+            </Border>
+        </Border>
+    </Panel>
+</Window>

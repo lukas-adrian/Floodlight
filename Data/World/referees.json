@@ -1,0 +1,28 @@
+// Referees and the video referee. Made to be changed by hand. Only the matches of the own club have a referee.
+// perCountry:  so many referees in every country
+// rejections:  so often a club can reject a referee in one season
+// strictness:  how often a referee has the strictness 1 to 5, and the cards compared to the usual number
+// quality:     how often a referee has 1 to 5 stars
+// errors:      chance of a mistake at a goal, for 1 to 5 stars. cancelledErrors, penaltyErrors and redErrors: times as many there
+// cancelled:   percent of the shots without a goal that were in the net, but do not count
+// videoMisses: so many percent of the mistakes also slip through with the video referee
+// homeLean:    percent more cards for the guests and fewer for the home team, one of these numbers per referee
+// anger:       percent more cards for a club that has rejected this referee, during the next season
+// videoLeagues: country and the lowest division with a video referee. videoCupTeams: national cups from this many teams on
+{
+  "perCountry": 14,
+  "rejections": 2,
+  "strictnessChances": [ 10, 22, 36, 22, 10 ],
+  "strictness": [ 0.7, 0.85, 1.0, 1.2, 1.45 ],
+  "qualityChances": [ 8, 22, 40, 22, 8 ],
+  "errors": [ 0.12, 0.08, 0.055, 0.035, 0.02 ],
+  "cancelledErrors": 4,
+  "penaltyErrors": 4,
+  "redErrors": 3,
+  "cancelled": 4,
+  "videoMisses": 10,
+  "homeLean": [ 0, 0, 5, 5, 10, 20 ],
+  "anger": 25,
+  "videoLeagues": { "DE": 2, "EN": 1, "ES": 2, "IT": 2, "FR": 1, "NL": 1, "PT": 1, "TR": 1, "AT": 1, "CH": 1, "SCO": 1, "BR": 1 },
+  "videoCupTeams": 16
+}

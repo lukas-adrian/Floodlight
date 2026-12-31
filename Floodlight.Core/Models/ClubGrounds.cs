@@ -1,0 +1,130 @@
+using System.Text.Json;
+using Floodlight.Core.Resources;
+
+namespace Floodlight.Core.Models;
+
+public class GroundsLevel
+{
+    // Only this step, everything else is the total of the level
+    public long Cost { get; set; }
+    public int Weeks { get; set; }
+    public long Income { get; set; }
+    public long Upkeep { get; set; }
+    public int Spaces { get; set; }
+    public double Value { get; set; }
+}
+
+public class GroundsSales
+{
+    public double PerVisitor { get; set; }
+    public int Guests { get; set; }
+}
+
+/// <summary>Kind of building on the club grounds.</summary>
+public class GroundsType
+{
+    public string Id { get; set; } = "";
+    public Dictionary<string, string> Names { get; set; } = new();
+    // One or two sentences for the player
+    public Dictionary<string, string> About { get; set; } = new();
+    public string Symbol { get; set; } = "";
+    public string Color { get; set; } = "#9CA3AF";
+    // Kind of drawing on the map, floors = height
+    public string Look { get; set; } = "hall";
+    public int Floors { get; set; } = 1;
+    public int Width { get; set; } = 1;
+    public int Height { get; set; } = 1;
+    public int Max { get; set; }
+    public bool Loud { get; set; }
+    public bool Quiet { get; set; }
+    public bool Improves { get; set; }
+    public GroundsSales? Sales { get; set; }
+    public string Effect { get; set; } = "";
+    public List<GroundsLevel> Levels { get; set; } = new();
+
+    public string Description => About.TryGetValue(Strings.Culture?.TwoLetterISOLanguageName ?? "en", out var text)
+        ? text : About.GetValueOrDefault("en", "");
+    public string Name => Names.TryGetValue(Strings.Culture?.TwoLetterISOLanguageName ?? "en", out var name)
+        ? name : Names.GetValueOrDefault("en", Id);
+    public bool IsParking => Levels.Any(l => l.Spaces > 0);
+}
+
+/// <summary>All buildings, read from club_grounds.json. Made to be changed by hand.</summary>
+public class GroundsCatalog
+{
+    private static readonly JsonSerializerOptions Options = new()
+    {
+        PropertyNameCaseInsensitive = true, AllowTrailingCommas = true, ReadCommentHandling = JsonCommentHandling.Skip
+    };
+
+    public long LandPerTile { get; set; } = 6_700;
+    // To cut down one tile of trees
+    public long Clearing { get; set; } = 4_000;
+    // City land compared to a meadow, with the demolition of the houses, and how long that takes
+    public double CityFactor { get; set; } = 4;
+    public int CityWeeks { get; set; } = 12;
+    // One letter for every parcel, see GroundsManager.GetTerrain
+    public List<string> Map { get; set; } = new();
+    public List<GroundsType> Buildings { get; set; } = new();
+
+    // Reason why the file could not be read, otherwise empty
+    public string Error { get; private set; } = "";
+
+    /// <summary>A mistake in the file must not stop the game, nothing can be built then.</summary>
+    public static GroundsCatalog Load(string path)
+    {
+        try
+        {
+            var catalog = JsonSerializer.Deserialize<GroundsCatalog>(File.ReadAllText(path), Options) ?? new();
+            catalog.Buildings.RemoveAll(b => b.Id == "" || b.Levels.Count == 0 || b.Width < 1 || b.Height < 1);
+            return catalog;
+        }
+        catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
+        {
+            return new GroundsCatalog { Error = $"{Path.GetFileName(path)}: {ex.Message}" };
+        }
+    }
+}
+
+public class GroundsBuilding
+{
+    public string Type { get; set; } = "";
+    // Tile of the upper left corner
+    public int X { get; set; }
+    public int Y { get; set; }
+    // 0 = the first level is still being built
+    public int Level { get; set; }
+    // The next level is ready on this day, the old one can be used meanwhile
+    public DateTime? BuildUntil { get; set; }
+}
+
+/// <summary>Land around the stadium of the managed team, part of ClubStadium.</summary>
+public class ClubGrounds
+{
+    // Tiles per side. 0 = from the time of the small map, see GroundsManager.MoveToNewMap
+    public int Map { get; set; }
+    // Numbers of the parcels, row by row
+    public List<int> Parcels { get; set; } = new();
+    public List<GroundsBuilding> Buildings { get; set; } = new();
+    // Tiles whose trees were cut down, y * tiles per side + x
+    public List<int> Cleared { get; set; } = new();
+    // City parcels whose old houses are being pulled down, with the last day of it
+    public Dictionary<int, DateTime> Demolitions { get; set; } = new();
+    // Euros per car
+    public int ParkingFee { get; set; }
+}
+
+/// <summary>Budget of a season: what the player wants to spend and what he expected for every category.</summary>
+public class FinancePlan
+{
+    public int Year { get; set; }
+    public int LeagueId { get; set; }
+    public int Place { get; set; }
+    // Last planned round of the first national cup, -1 = none
+    public int CupRound { get; set; } = -1;
+    // For the whole season, always positive
+    public long Purchases { get; set; }
+    public long Sales { get; set; }
+    public long Construction { get; set; }
+    public Dictionary<FinanceCategory, long> Amounts { get; set; } = new();
+}

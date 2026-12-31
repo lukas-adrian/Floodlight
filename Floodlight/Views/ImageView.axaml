@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.ImageView"
+             x:DataType="vm:ImageViewModel"
+             x:Name="PageRoot">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Action"><Setter Property="Padding" Value="12,6" /></Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto, *" Margin="12" TextElement.Foreground="{DynamicResource StyleText}">
+        <Border Classes="Box">
+            <Grid ColumnDefinitions="Auto, *, Auto, Auto" Margin="16,10">
+                <TextBlock Text="{l:Tr 'Popularity and image'}" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
+                <Button Grid.Column="3" Classes="Action" Content="{l:Tr '◀ Back'}" Command="{Binding CloseCommand}" />
+            </Grid>
+        </Border>
+        <Grid Grid.Row="1" ColumnDefinitions="*, *">
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'How popular are you?'}" Classes="Title" /></Border>
+                    <ItemsControl ItemsSource="{Binding Popularity}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ImageRow">
+                                <Border Classes="Row">
+                                    <StackPanel Spacing="4" Margin="0,5">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Bold" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Text}" FontSize="14" FontWeight="Bold" Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
+                                        </Grid>
+                                        <ProgressBar Value="{Binding Value, Mode=OneWay}" Maximum="100" Height="10" MinWidth="0" Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
+                                        <TextBlock Text="{Binding Info}" Classes="Hint" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{l:Tr 'All of this slowly goes back to normal. You do not have to look after it, it comes from your work.'}" Classes="Hint" Margin="12,10" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'What do people say about you?'}" Classes="Title" /></Border>
+                    <ItemsControl ItemsSource="{Binding Traits}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ImageRow">
+                                <Border Classes="Row">
+                                    <StackPanel Spacing="4" Margin="0,5">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Bold" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Text}" FontSize="14" FontWeight="Bold" Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
+                                        </Grid>
+                                        <ProgressBar Value="{Binding Value, Mode=OneWay}" Maximum="100" Height="10" MinWidth="0" Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
+                                        <TextBlock Text="{Binding Info}" Classes="Hint" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{l:Tr 'Above about 60 % the papers use the name. If you change your ways, it is forgotten again.'}" Classes="Hint" Margin="12,10" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

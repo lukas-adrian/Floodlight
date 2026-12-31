@@ -1,0 +1,83 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.SeasonSimulationView"
+             x:DataType="vm:SeasonSimulationViewModel">
+
+    <Grid RowDefinitions="Auto, *, Auto" Margin="20">
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Spacing="10">
+            <TextBlock Text="{l:Tr 'Season Simulation'}" FontSize="24" FontWeight="Bold" />
+            <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource StyleSoftText}" />
+        </StackPanel>
+
+        <!-- League Table and Top Scorers -->
+        <ScrollViewer Grid.Row="1" Margin="0,20">
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="20">
+
+                <!-- League Table -->
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="{l:Tr 'League Table'}" FontWeight="Bold" FontSize="18" Margin="0,0,0,10" />
+                    <ItemsControl ItemsSource="{Binding LeagueTable}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="30, 200, 40, 40, 40, 40, 50, 50, 40">
+                                    <TextBlock Grid.Column="0" Text="{Binding Position}" FontWeight="Bold" />
+                                    <TextBlock Grid.Column="1" Text="{Binding TeamName}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Played}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Won}" />
+                                    <TextBlock Grid.Column="4" Text="{Binding Drawn}" />
+                                    <TextBlock Grid.Column="5" Text="{Binding Lost}" />
+                                    <TextBlock Grid.Column="6" Text="{Binding GoalsFor}" />
+                                    <TextBlock Grid.Column="7" Text="{Binding GoalsAgainst}" />
+                                    <TextBlock Grid.Column="8" Text="{Binding Points}" FontWeight="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- Top Scorers -->
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="{l:Tr 'Top Scorers'}" FontWeight="Bold" FontSize="18" Margin="0,0,0,10" />
+                    <ItemsControl ItemsSource="{Binding TopScorers}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="30, 150, 150, 40">
+                                    <TextBlock Grid.Column="0" Text="{Binding Position}" FontWeight="Bold" />
+                                    <TextBlock Grid.Column="1" Text="{Binding PlayerName}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding TeamName}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Goals}" FontWeight="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Bottom buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+            <Button Content="{l:Tr 'Simulate Season'}" Command="{Binding SimulateCommand}"
+                    IsEnabled="{Binding !IsSimulating}" />
+
+            <StackPanel Orientation="Horizontal" Spacing="5">
+                <TextBlock Text="{l:Tr 'Season:'}" VerticalAlignment="Center" />
+                <ComboBox ItemsSource="{Binding AvailableSeasons}"
+                          SelectedItem="{Binding SelectedSeason}"
+                          DisplayMemberBinding="{Binding Year}"
+                          Width="80" />
+                <Button Content="{l:Tr 'Load'}" Command="{Binding LoadSeasonCommand}" />
+            </StackPanel>
+
+            <Button Content="{l:Tr 'Close'}" Command="{Binding CloseCommand}" />
+        </StackPanel>
+
+    </Grid>
+</UserControl>

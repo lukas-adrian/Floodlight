@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.StandingsView">
+
+    <!-- League table, the data context is the list of LeagueTableEntryRow -->
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <StackPanel>
+        <Grid ColumnDefinitions="28,*,36,36,36,36,60,46,46" Margin="10,6">
+            <TextBlock Grid.Column="0" Text="#" Foreground="{DynamicResource StyleSoftText}" FontSize="13" FontWeight="Bold" />
+            <TextBlock Grid.Column="1" Text="{l:Tr 'Team'}" Foreground="{DynamicResource StyleSoftText}" FontSize="13" FontWeight="Bold" />
+            <TextBlock Grid.Column="2" Text="{l:Tr 'P'}" Foreground="{DynamicResource StyleSoftText}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" />
+            <TextBlock Grid.Column="3" Text="{l:Tr 'W'}" Foreground="{DynamicResource StyleSoftText}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" />
+            <TextBlock Grid.Column="4" Text="{l:Tr 'D'}" Foreground="{DynamicResource StyleSoftText}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" />
+            <TextBlock Grid.Column="5" Text="{l:Tr 'L'}" Foreground="{DynamicResource StyleSoftText}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" />
+            <TextBlock Grid.Column="6" Text="{l:Tr 'Goals'}" Foreground="{DynamicResource StyleSoftText}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" />
+            <TextBlock Grid.Column="7" Text="{l:Tr 'GD'}" Foreground="{DynamicResource StyleSoftText}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" />
+            <TextBlock Grid.Column="8" Text="{l:Tr 'Pts'}" Foreground="{DynamicResource StyleSoftText}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" />
+        </Grid>
+        <ItemsControl ItemsSource="{ReflectionBinding}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:LeagueTableEntryRow">
+                    <Border Background="{Binding RowColor, Converter={StaticResource StringToColorConverter}}" BorderBrush="{DynamicResource StyleAccentText}" BorderThickness="{Binding Separator}" l:PlayerMenu.Club="{Binding Team}">
+                        <Grid ColumnDefinitions="28,*,36,36,36,36,60,46,46" Margin="10,4">
+                            <TextBlock Grid.Column="0" Text="{Binding Position}" FontSize="13" />
+                            <c:ClubCrest Grid.Column="1" Team="{Binding Team}" Width="20" Height="20" HorizontalAlignment="Left" Margin="0,-2" />
+                            <TextBlock Grid.Column="1" Text="{Binding TeamName}" FontSize="13" Margin="27,0,0,0" />
+                            <TextBlock Grid.Column="2" Text="{Binding Played}" FontSize="13" HorizontalAlignment="Center" />
+                            <TextBlock Grid.Column="3" Text="{Binding Wins}" FontSize="13" HorizontalAlignment="Center" />
+                            <TextBlock Grid.Column="4" Text="{Binding Draws}" FontSize="13" HorizontalAlignment="Center" />
+                            <TextBlock Grid.Column="5" Text="{Binding Losses}" FontSize="13" HorizontalAlignment="Center" />
+                            <TextBlock Grid.Column="6" Text="{Binding GoalsText}" FontSize="13" HorizontalAlignment="Center" />
+                            <TextBlock Grid.Column="7" Text="{Binding GoalDifferenceText}" FontSize="13" HorizontalAlignment="Center" />
+                            <TextBlock Grid.Column="8" Text="{Binding Points}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

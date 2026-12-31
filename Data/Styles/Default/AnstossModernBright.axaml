@@ -1,0 +1,288 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Every button keeps its own colors under the mouse and only becomes a little lighter. Own rules below win -->
+    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{TemplateBinding Background}"/>
+        <Setter Property="Foreground" Value="{TemplateBinding Foreground}"/>
+        <Setter Property="BorderBrush" Value="{TemplateBinding BorderBrush}"/>
+        <Setter Property="Opacity" Value="{DynamicResource StyleHoverOpacity}"/>
+    </Style>
+    <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{TemplateBinding Background}"/>
+        <Setter Property="Foreground" Value="{TemplateBinding Foreground}"/>
+        <Setter Property="BorderBrush" Value="{TemplateBinding BorderBrush}"/>
+        <Setter Property="Opacity" Value="{DynamicResource StylePressedOpacity}"/>
+    </Style>
+
+    <Style Selector="Grid.MainLayout">
+        <Setter Property="Background" Value="{DynamicResource StyleField}"/> 
+    </Style>
+
+    <Style Selector="ContentControl.BottomBar">
+        <Setter Property="Background" Value="#CCFFFFFF"/> 
+        <Setter Property="BorderBrush" Value="{DynamicResource StyleLine}"/>
+        <Setter Property="BorderThickness" Value="0,1,0,0"/>
+    </Style>
+
+    <Style Selector="ContentControl.BottomBar Button.MenuBtn">
+        <Setter Property="Margin" Value="2,4"/>
+        <Setter Property="CornerRadius" Value="4"/>
+    </Style>
+    
+    <Style Selector="Border.MainBackground">
+        <Setter Property="Background" Value="{DynamicResource StyleField}"/>
+    </Style>
+
+    <Style Selector="Border.ManagementArea">
+        <Setter Property="Background" Value="{DynamicResource StyleGlass}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StyleAccent}"/>
+        <Setter Property="BoxShadow" Value="4 4 10 0 #40000000"/>
+        <Setter Property="Margin" Value="10"/>
+        <Setter Property="CornerRadius" Value="{DynamicResource StyleCorners}"/>
+    </Style>
+    
+    <Style Selector="CheckBox.MenuCheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource StyleText}"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Margin" Value="5,2"/>
+        <Setter Property="Padding" Value="8,0,0,0"/>
+    </Style>
+
+    <Style Selector="CheckBox.MenuCheckBox /template/ Border#NormalRectangle">
+        <Setter Property="BorderBrush" Value="{DynamicResource StyleSoftText}"/>
+    </Style>
+
+    <Style Selector="CheckBox.MenuCheckBox:checked /template/ Border#NormalRectangle">
+        <Setter Property="Background" Value="{DynamicResource StyleAccent}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StyleAccent}"/>
+    </Style>
+    
+    <Style Selector="CheckBox.MenuCheckBox:pointerover /template/ ContentPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource StyleText}"/>
+    </Style>
+
+    <Style Selector="CheckBox.MenuCheckBox:pointerover /template/ Border#NormalRectangle">
+        <Setter Property="BorderBrush" Value="{DynamicResource StyleAccent}"/>
+    </Style>
+    
+    <Style Selector="CheckBox.MenuCheckBox:pointerover TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource StyleText}"/>
+    </Style>
+
+    <Style Selector="Button.MenuBtn">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="8"/>
+    </Style>
+
+    <Style Selector="Button.MenuBtn:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#34495e"/> 
+        <Setter Property="BorderBrush" Value="{DynamicResource StyleAccent}"/>
+    </Style>
+
+    <Style Selector="Button.MenuBtn.active /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource StyleAccent}"/>
+        <Setter Property="BorderBrush" Value="White"/>
+    </Style>
+
+    <Style Selector="Button.MenuBtn TextBlock, 
+                Button.MenuBtn:pointerover TextBlock, 
+                Button.MenuBtn.active TextBlock">
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    
+    <Style Selector="Button.BenchBtn">
+        <Setter Property="Background" Value="{DynamicResource StyleField}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StyleLine}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="4"/>
+    
+        <Setter Property="Foreground" Value="{DynamicResource StyleText}"/>
+    
+        <Setter Property="Padding" Value="10,5"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="Button.BenchBtn TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource StyleText}"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+    </Style>
+
+    <Style Selector="Button.BenchBtn:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#D1D1D6"/>
+        <Setter Property="BorderBrush" Value="#8E8E93"/>
+    </Style>
+
+    <Style Selector="Button.BenchBtn.active /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource StyleAccent}"/>
+    </Style>
+    <Style Selector="Button.BenchBtn.active TextBlock">
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style Selector="Border.PlayerRow">
+        <Setter Property="Background" Value="{DynamicResource StylePanel}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StyleLine}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/> 
+        <Setter Property="Padding" Value="2"/>
+    </Style>
+
+    <Style Selector="Border.PlayerRow:pointerover">
+        <Setter Property="Background" Value="{DynamicResource StyleField}"/>
+    </Style>
+    
+    <Style Selector="TextBlock.HeaderContainer">
+        <Setter Property="Background" Value="Transparent"/> 
+        <Setter Property="Foreground" Value="{DynamicResource StyleText}"/>
+        <Setter Property="FontWeight" Value="Heavy"/>
+        <Setter Property="Margin" Value="10,20,0,10"/>
+    </Style>
+
+    <Style Selector="TextBlock.ListHeader">
+        <Setter Property="Background" Value="{DynamicResource StyleTitle}"/> 
+        <Setter Property="Foreground" Value="{DynamicResource StyleText}"/>
+        <Setter Property="Padding" Value="10,5"/>
+        <Setter Property="Margin" Value="0,10,0,5"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+
+    <Style Selector="Border.List">
+        <Setter Property="Background" Value="{DynamicResource StylePanel}"/> 
+    
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="CornerRadius" Value="12"/>
+    
+        <Setter Property="BoxShadow" Value="0 4 12 0 #15000000"/> 
+        <Setter Property="Margin" Value="10"/>
+    </Style>
+    
+    <Style Selector="Border.PlayerListAreaList ItemsControl Border">
+        <Setter Property="Padding" Value="8"/> <Setter Property="Background" Value="{DynamicResource StylePanel}"/> 
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="CornerRadius" Value="5"/>
+    </Style>
+
+    <Style Selector="Border.PlayerListAreaList ItemsControl Border[Tag=True]">
+        <Setter Property="Background" Value="#80007AFF"/>
+    </Style>
+    
+    <Style Selector="Border.BenchAreaList">
+        <Setter Property="Background" Value="{DynamicResource StylePanel}"/> 
+        <Setter Property="CornerRadius" Value="15"/>
+        <Setter Property="BoxShadow" Value="0 8 20 0 #20000000"/>
+        <Setter Property="Margin" Value="10"/>
+    </Style>
+    
+    <Style Selector="Border.BenchAreaList ItemsControl Border">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="#E5F1FB"/> 
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    </Style>
+
+    <Style Selector="Border.BenchAreaList ItemsControl Border[Tag=True]">
+        <Setter Property="Background" Value="#80007AFF"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StyleAccent}"/>
+    </Style>
+
+    <Style Selector="Border.BenchAreaList ItemsControl Border:pointerover">
+        <Setter Property="Background" Value="#1A007AFF"/>
+    </Style>
+
+    <Style Selector="Border.PlayerListAreaList">
+        <Setter Property="BorderBrush" Value="{DynamicResource StyleAccent}"/> <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+
+    <Style Selector="TextBlock.PlayerName">
+        <Setter Property="Foreground" Value="{DynamicResource StyleText}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="TextBlock.StatText">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="{DynamicResource StyleText}"/>
+    </Style>
+
+    <Style Selector="TextBlock.StatText.Position">
+        <Setter Property="Foreground" Value="{DynamicResource StyleAccent}"/>
+        <Setter Property="FontWeight" Value="Bold"/> 
+    </Style>
+    
+    <Style Selector="TextBlock.MainSkill">
+        <Setter Property="Foreground" Value="#248A3D"/>
+    </Style>
+    <Style Selector="TextBlock.Form">
+        <Setter Property="Foreground" Value="#FF9500"/>
+    </Style>
+    <Style Selector="TextBlock.SkillBadgeText">
+        <Setter Property="FontSize" Value="8"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style Selector="Border.TrainingSlot">
+        <Setter Property="CornerRadius" Value="2"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StyleLine}"/>
+        <Setter Property="Background" Value="{DynamicResource StylePanel}"/>
+    </Style>
+
+    <Style Selector="TextBlock.SlotText">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource StyleText}"/>
+    </Style>
+
+    <Style Selector="TextBox">
+        <Setter Property="Foreground" Value="{DynamicResource StyleText}"/>
+        <Setter Property="Background" Value="{DynamicResource StylePanel}"/>
+        <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+
+    <!-- Menus of a row. The bench makes all borders inside it transparent, without these rules the menu too -->
+    <Style Selector="ContextMenu.RowMenu /template/ Border">
+        <Setter Property="Background" Value="{DynamicResource StyleSolidPanel}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StyleBorder}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="ContextMenu.RowMenu MenuItem /template/ Border">
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="ContextMenu.RowMenu MenuItem /template/ Popup Border">
+        <Setter Property="Background" Value="{DynamicResource StyleSolidPanel}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource StyleBorder}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- Tooltips have their own colors, whatever they belong to. The last rules win over those of the lists -->
+    <Style Selector="ToolTip">
+        <Setter Property="Background" Value="#1F2937"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderBrush" Value="#60A5FA"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <!-- The rules for the rows of the bench reach the border inside the tooltip too. Only a rule with a state is stronger than them -->
+    <Style Selector="ToolTip:open /template/ Border">
+        <Setter Property="Background" Value="#1F2937"/>
+        <Setter Property="BorderBrush" Value="#60A5FA"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <!-- The same for the text, otherwise it gets the dark color of the button -->
+    <Style Selector="ToolTip:open TextBlock">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+
+</Styles>

@@ -1,0 +1,538 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             xmlns:ctrl="clr-namespace:Floodlight.Controls"
+             xmlns:views="clr-namespace:Floodlight.Views"
+             xmlns:converters="clr-namespace:Floodlight.Converters"
+             xmlns:coremodel="clr-namespace:Floodlight.Core.Models;assembly=Floodlight.Core"
+             mc:Ignorable="d"
+             d:DesignWidth="1600" d:DesignHeight="900"
+             x:Class="Floodlight.Views.FormationView"
+             x:DataType="vm:FormationViewModel"
+             x:Name="FormationViewRoot"
+             Classes="MainBackground">
+
+
+    <UserControl.Styles>
+        <!-- Late, so that no tooltip lies in the way of a click -->
+        <Style Selector=":is(Control)">
+            <Setter Property="ToolTip.ShowDelay" Value="1200" />
+            <Setter Property="ToolTip.BetweenShowDelay" Value="-1" />
+        </Style>
+        <Style Selector="Border.PlayerCard:pressed Panel">
+            <Setter Property="RenderTransform" Value="none" />
+        </Style>
+        <Style Selector="Border.PlayerCard:pressed Grid">
+            <Setter Property="RenderTransform" Value="none" />
+        </Style>
+        <Style Selector="TextBlock.StatText.status">
+            <Setter Property="Foreground" Value="{DynamicResource StyleBad}" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <!-- Not enough condition or freshness -->
+        <Style Selector="TextBlock.StatText.unfit">
+            <Setter Property="Foreground" Value="{DynamicResource StyleWarn}" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="TextBlock.StatText.wrong">
+            <Setter Property="Foreground" Value="{DynamicResource StyleBad}" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="Border.ListPart">
+            <Setter Property="Background" Value="{DynamicResource StyleTitle}" />
+            <Setter Property="Padding" Value="6,0" />
+        </Style>
+        <Style Selector="Border.ListPart TextBlock">
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleText}" />
+        </Style>
+        <Style Selector="Border.PlayerRow.highlighted">
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+        </Style>
+    </UserControl.Styles>
+
+    <UserControl.Resources>
+        <converters:PositionConverter x:Key="PositionConverter" />
+        <converters:ObjectToColorConverter x:Key="ObjectToColorConverter" />
+        <converters:PlayerAgeConverter x:Key="PlayerAgeConverter" />
+        <converters:ObjectEqualityConverter x:Key="ObjectEqualityConverter" />
+        <converters:ZoneAbbreviationConverter x:Key="ZoneAbbreviationConverter" />
+        <converters:DraggedPlayerHighlightConverter x:Key="DraggedPlayerHighlightConverter" />
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+
+        <DataTemplate x:Key="PlayerCardTemplate" x:DataType="vm:PlayerCardViewModel">
+
+            <Border Classes="PlayerCard"
+                    Width="{x:Static coremodel:PitchConstants.CardWidth}"
+                    Height="{x:Static coremodel:PitchConstants.CardHeight}" CornerRadius="3"
+                    BorderThickness="2"
+                    views:PlayerMenu.Player="{Binding Player}"
+                    PointerPressed="PlayerBox_PointerPressed">
+
+                <Border.BorderBrush>
+                    <MultiBinding Converter="{StaticResource ObjectEqualityConverter}">
+                        <Binding Path="." />
+                        <Binding Path="((vm:FormationViewModel)DataContext).DropTarget" ElementName="FormationViewRoot" />
+                    </MultiBinding>
+                </Border.BorderBrush>
+
+                <Panel RenderTransform="none" RenderTransformOrigin="0,0">
+                    <Image Source="{Binding CardBackgroundImage}" Stretch="Fill" />
+
+                    <Grid Margin="4">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="5" Background="DarkGray" ClipToBounds="True">
+                            <Border Background="#B45309" CornerRadius="2" Padding="3,0" IsVisible="{Binding IsCaptain}" ToolTip.Tip="{l:Tr 'Captain'}">
+                                <TextBlock Text="C" Foreground="White" FontWeight="Bold" FontSize="{x:Static coremodel:PitchConstants.FontRatingSize}" />
+                            </Border>
+                            <TextBlock x:Name="CardShortName"
+                                       Text="{Binding ShortNameDisplay, FallbackValue='-'}"
+                                       FontWeight="Bold" FontSize="{x:Static coremodel:PitchConstants.FontNameSize}"
+                                       Foreground="{DynamicResource StyleText}" FontFamily=""
+                                       TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+
+                        <!-- Match pause: note of the player so far -->
+                        <Border Grid.Row="0" HorizontalAlignment="Right" CornerRadius="2" Padding="4,0"
+                                Background="{Binding NoteColor, Converter={StaticResource StringToColorConverter}}"
+                                IsVisible="{Binding HasMatchInfo}">
+                            <TextBlock Text="{Binding NoteText}" Foreground="White" FontWeight="Bold"
+                                       FontSize="{x:Static coremodel:PitchConstants.FontRatingSize}" />
+                        </Border>
+
+                        <!-- Injured, banned or booked -->
+                        <Border Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Top" CornerRadius="2" Padding="4,0"
+                                Background="{Binding StatusColor, Converter={StaticResource StringToColorConverter}}"
+                                ToolTip.Tip="{Binding StatusTooltip}" IsVisible="{Binding HasStatus}">
+                            <TextBlock Text="{Binding StatusText}" FontWeight="Bold" Foreground="White"
+                                       FontSize="{x:Static coremodel:PitchConstants.FontRatingSize}" />
+                        </Border>
+
+                        <!-- Match pause: remaining energy -->
+                        <Border Grid.Row="1" Height="4" CornerRadius="2" Margin="0,2,0,0"
+                                HorizontalAlignment="Left" VerticalAlignment="Top"
+                                Width="{Binding EnergyWidth}"
+                                Background="{Binding EnergyColor, Converter={StaticResource StringToColorConverter}}"
+                                IsVisible="{Binding HasMatchInfo}" />
+
+                        <DockPanel Grid.Row="1" VerticalAlignment="Bottom">
+
+                            <TextBlock x:Name="CardPitchMatchRating"
+                                       DockPanel.Dock="Right"
+                                       Text="{Binding PitchMatchRatingText, FallbackValue='-'}"
+                                       FontSize="{x:Static coremodel:PitchConstants.FontRatingSize}"
+                                       Foreground="DarkRed" FontWeight="Black"
+                                       VerticalAlignment="Center" Margin="5,0,0,0"
+                                       IsVisible="{Binding ShowInfoStrength}" />
+
+                            <TextBlock x:Name="CardGhostStrength"
+                                       DockPanel.Dock="Right"
+                                       Text="{Binding GhostStrength, StringFormat='{}{0:F1}', FallbackValue='-'}"
+                                       FontSize="{x:Static coremodel:PitchConstants.FontRatingSize}"
+                                       Foreground="DarkRed"
+                                       VerticalAlignment="Center" Margin="5,0,0,0"
+                                       IsVisible="{Binding ShowGhostInfo}" />
+
+                            <!-- Green: his own position, yellow: he can do it, red: he does not belong here -->
+                            <Border DockPanel.Dock="Right" CornerRadius="2" Padding="3,0" Margin="5,0,0,0" VerticalAlignment="Center"
+                                    Background="{Binding FitColor, Converter={StaticResource StringToColorConverter}}"
+                                    ToolTip.Tip="{Binding FitTooltip}" IsVisible="{Binding ShowZone}">
+                                <TextBlock x:Name="CardZone"
+                                           Text="{Binding Zone, Converter={StaticResource ZoneAbbreviationConverter}}"
+                                           FontSize="{x:Static coremodel:PitchConstants.FontRatingSize}"
+                                           FontWeight="Bold" Foreground="White" />
+                            </Border>
+
+                            <Border DockPanel.Dock="Right" CornerRadius="2" Padding="3,0" Margin="5,0,0,0" VerticalAlignment="Center"
+                                    Background="{Binding GhostFitColor, Converter={StaticResource StringToColorConverter}}"
+                                    IsVisible="{Binding ShowGhostInfo}">
+                                <TextBlock x:Name="CardGhostZone"
+                                           Text="{Binding GhostZone, Converter={StaticResource ZoneAbbreviationConverter}}"
+                                           FontSize="{x:Static coremodel:PitchConstants.FontZoneSize}"
+                                           FontWeight="Bold" Foreground="White" />
+                            </Border>
+
+                            <ItemsControl x:Name="CardItemCtrlSkills" ItemsSource="{Binding ActiveSkillsDisplay}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Width="{x:Static coremodel:PitchConstants.SkillBadgeWidth}"
+                                                Height="{x:Static coremodel:PitchConstants.SkillBadgeHeight}"
+                                                CornerRadius="2"
+                                                Background="{Binding Color, Converter={StaticResource StringToColorConverter}}"
+                                                ToolTip.Tip="{Binding Name}">
+                                            <TextBlock x:Name="CardSkill"
+                                                       Text="{Binding Abbreviation}"
+                                                       FontSize="{x:Static coremodel:PitchConstants.FontSkillSize}"
+                                                       Foreground="White"
+                                                       FontWeight="Bold"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </DockPanel>
+                    </Grid>
+
+                    <TextBlock Text="{Binding EmptyText}" IsVisible="{Binding IsEmpty}" Foreground="#C0392B" FontWeight="Bold" FontSize="13"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+
+                    <!-- The mouse is over the player in the list -->
+                    <Border BorderBrush="#F59E0B" BorderThickness="4" CornerRadius="3" IsHitTestVisible="False" IsVisible="{Binding IsHighlighted}" />
+                </Panel>
+            </Border>
+
+        </DataTemplate>
+
+        <!-- Row of a player, the same for eleven, bench and the rest -->
+        <DataTemplate x:Key="PlayerRowTemplate" x:DataType="vm:PlayerCardViewModel">
+            <Panel>
+                <Grid ColumnDefinitions="1.85*, 1.15*, 0.5*, 0.75*, 0.8*, 0.6*, 0.5*, 0.5*, 0.6*, 0.5*" IsVisible="{Binding !IsEmpty}">
+                    <TextBlock Text="{Binding Player?.ShortName, FallbackValue='-'}" Classes="PlayerName" FontSize="13" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="1" Text="{Binding PositionText}" Classes="StatText" FontWeight="Bold" IsVisible="{Binding !IsOnPitch}" />
+                    <!-- The same colors as on the card -->
+                    <Panel Grid.Column="1" IsVisible="{Binding IsOnPitch}" ToolTip.Tip="{Binding FitTooltip}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Rectangle Fill="{Binding FitColor, Converter={StaticResource StringToColorConverter}}" RadiusX="2" RadiusY="2" />
+                        <TextBlock Text="{Binding PositionText}" FontSize="10" FontWeight="Bold" Foreground="White" Margin="3,1" />
+                    </Panel>
+                    <!-- Instead of the other positions and skills, otherwise there is no room for the name -->
+                    <TextBlock Grid.Column="3" Grid.ColumnSpan="2" Text="{Binding StatusText}" ToolTip.Tip="{Binding StatusTooltip}" IsVisible="{Binding HasStatus}"
+                               Classes="StatText status" />
+                    <TextBlock Grid.Column="2" Classes="StatText">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{StaticResource PlayerAgeConverter}">
+                                <Binding Path="Player" />
+                                <Binding Path="((vm:FormationViewModel)DataContext).Today" ElementName="FormationViewRoot" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock Grid.Column="3"
+                               Text="{Binding SideText}" ToolTip.Tip="{Binding SideTooltip}"
+                               Classes="StatText" IsVisible="{Binding !HasStatus}" />
+                    <ItemsControl Grid.Column="4" ItemsSource="{Binding Player?.ActiveSkills}" IsVisible="{Binding !HasStatus}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="1" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Width="10" Height="10" ToolTip.Tip="{Binding Name}" ToolTip.ShowDelay="200"
+                                        Background="{Binding Color, Converter={StaticResource StringToColorConverter}}">
+                                    <TextBlock Text="{Binding Abbreviation}" Classes="SkillBadgeText" Foreground="White" />
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Grid.Column="5" Text="{Binding Player?.MainSkill, StringFormat='{}{0:F1}'}" Classes="StatText MainSkill" />
+                    <TextBlock Grid.Column="6" Text="{Binding FormText}" Classes="StatText Form" />
+                    <TextBlock Grid.Column="7" Text="{Binding MotivationText}" Classes="StatText" />
+                    <TextBlock Grid.Column="8" Text="{Binding RatingText}" Classes="StatText" Classes.unfit="{Binding IsUnfit}" ToolTip.Tip="{Binding RatingTooltip}" />
+                    <TextBlock Grid.Column="9" Text="{Binding Player?.ClubJerseyNumber}" Classes="StatText" Foreground="{DynamicResource StyleSoftText}" />
+                </Grid>
+                <TextBlock Text="{Binding EmptyText}" Classes="StatText EmptyPlace" Classes.wrong="{Binding IsOnPitch}" IsVisible="{Binding IsEmpty}" />
+            </Panel>
+        </DataTemplate>
+
+    </UserControl.Resources>
+
+
+    <Grid>
+
+        <Grid ColumnDefinitions="0.30*, 0.45*, 0.25*" x:Name="MainGrid">
+            <!-- Left Panel -->
+            <Border Grid.Column="0" Classes="ManagementArea" Padding="15">
+                <Panel>
+                <ScrollViewer IsVisible="{Binding IsMatchMode}">
+                    <views:MatchTeamView DataContext="{Binding MatchPanel}" />
+                </ScrollViewer>
+                <Grid RowDefinitions="Auto, *" IsVisible="{Binding !IsMatchMode}">
+                <StackPanel Spacing="10">
+                    <Border Padding="10,8" CornerRadius="{DynamicResource StyleCorners}" Background="{DynamicResource StylePanel}">
+                        <views:CalendarPopupButton DataContext="{Binding Dates}" Foreground="{DynamicResource StyleText}" FontSize="18" FontWeight="Bold"
+                                                   HorizontalAlignment="Center" />
+                    </Border>
+
+                    <!-- Injured and banned players of the lineup, the substitute can be chosen before the match -->
+                    <Border Padding="10" CornerRadius="8" Background="{DynamicResource StyleBadField}" BorderBrush="#C0392B" BorderThickness="1"
+                            IsVisible="{Binding HasUnavailable}">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="{l:Tr 'Cannot play in the next match'}" Foreground="{DynamicResource StyleBad}" FontSize="14" FontWeight="Bold" />
+                            <TextBlock Text="{Binding UnavailableText}" Foreground="{DynamicResource StyleText}" FontSize="13" TextWrapping="Wrap" />
+                            <TextBlock Text="{l:Tr 'Drag a substitute onto the player or let the assistant coach choose. Nobody is replaced automatically.'}"
+                                       Foreground="{DynamicResource StyleSoftText}" FontSize="12" TextWrapping="Wrap" />
+                            <Button Content="{l:Tr 'Replace now'}" Command="{Binding AutoFillCommand}" Classes="BenchBtn"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Padding="10" CornerRadius="8" Background="{DynamicResource StyleBadField}" BorderBrush="#C0392B" BorderThickness="1"
+                            IsVisible="{Binding HasLineupWarning}">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="{l:Tr 'The assistant coach warns'}" Foreground="{DynamicResource StyleBad}" FontSize="14" FontWeight="Bold" />
+                            <TextBlock Text="{Binding LineupWarning}" Foreground="{DynamicResource StyleText}" FontSize="13" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="{l:Tr 'TEAM OVERVIEW'}" Classes="HeaderContainer" FontSize="15" />
+
+                    <Border Classes="StatBox" Padding="10" CornerRadius="{DynamicResource StyleCorners}" Background="{DynamicResource StylePanel}">
+                        <StackPanel Spacing="8">
+                            <Grid ColumnDefinitions="*, *">
+                                <TextBlock Grid.Column="0" Text="{l:Tr 'Formation:'}" Classes="StatLabel" />
+                                <TextBlock Grid.Column="1" Text="{Binding CurrentFormationName}"
+                                           Classes="StatValue" HorizontalAlignment="Right" />
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*, *">
+                                <TextBlock Grid.Column="0" Text="{l:Tr 'Team Strength:'}" Classes="StatLabel" />
+                                <TextBlock Grid.Column="1" Text="{Binding TeamStrength, StringFormat='{}{0:F1}'}"
+                                           Classes="StatValue" HorizontalAlignment="Right" />
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*, *">
+                                <TextBlock Grid.Column="0" Text="{l:Tr 'Players on Pitch:'}" Classes="StatLabel" />
+                                <TextBlock Grid.Column="1" Text="{Binding TotalPlayersOnPitch}"
+                                           Classes="StatValue" HorizontalAlignment="Right" />
+                            </Grid>
+
+                            <Separator Background="{DynamicResource StyleLine}" Margin="0,5" />
+
+                            <Grid ColumnDefinitions="*, *">
+                                <TextBlock Grid.Column="0" Text="{l:Tr 'Avg Condition:'}" Classes="StatLabel" />
+                                <TextBlock Grid.Column="1" Text="{Binding AverageCondition, StringFormat='{}{0:F1}'}"
+                                           Classes="StatValue" HorizontalAlignment="Right" />
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*, *">
+                                <TextBlock Grid.Column="0" Text="{l:Tr 'Avg Freshness:'}" Classes="StatLabel" />
+                                <TextBlock Grid.Column="1" Text="{Binding AverageFreshness, StringFormat='{}{0:F1}'}"
+                                           Classes="StatValue" HorizontalAlignment="Right" />
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*, *">
+                                <TextBlock Grid.Column="0" Text="{l:Tr 'Avg Form:'}" Classes="StatLabel" />
+                                <TextBlock Grid.Column="1" Text="{Binding AverageForm, StringFormat='{}{0:F1}'}"
+                                           Classes="StatValue" HorizontalAlignment="Right" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="{l:Tr 'NEXT MATCH'}" Classes="HeaderContainer" FontSize="15" />
+
+                    <Border Classes="StatBox" Padding="10" CornerRadius="{DynamicResource StyleCorners}" Background="{DynamicResource StylePanel}">
+                        <StackPanel Spacing="8">
+                            <Grid ColumnDefinitions="Auto, *">
+                                <TextBlock Grid.Column="0" Text="{l:Tr 'Opponent:'}" Classes="StatLabel" />
+                                <Button Grid.Column="1" Command="{Binding ShowOpponentCommand}" views:PlayerMenu.Club="{Binding NextOpponent}"
+                                        IsEnabled="{Binding NextOpponent, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                        Background="Transparent" BorderThickness="0" Padding="0" Cursor="Hand" HorizontalAlignment="Right"
+                                        ToolTip.Tip="{l:Tr 'Club information'}">
+                                    <TextBlock Text="{Binding NextOpponentText}" Classes="StatValue" TextDecorations="Underline" />
+                                </Button>
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto, *">
+                                <TextBlock Grid.Column="0" Text="{l:Tr 'Date:'}" Classes="StatLabel" />
+                                <TextBlock Grid.Column="1" Text="{Binding NextDateText}"
+                                           Classes="StatValue" HorizontalAlignment="Right" />
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto, *">
+                                <TextBlock Grid.Column="0" Text="{l:Tr 'Venue:'}" Classes="StatLabel" />
+                                <TextBlock Grid.Column="1" Text="{Binding NextVenueText}"
+                                           Classes="StatValue" HorizontalAlignment="Right" />
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto, *">
+                                <TextBlock Grid.Column="0" Text="{l:Tr 'Table Position:'}" Classes="StatLabel" />
+                                <TextBlock Grid.Column="1" Text="{Binding NextOpponentPlaceText}"
+                                           Classes="StatValue" HorizontalAlignment="Right" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Only as many as fit, the last ones first -->
+                <DockPanel Grid.Row="1" ClipToBounds="True">
+                    <TextBlock DockPanel.Dock="Top" Text="{l:Tr 'NEWS'}" Classes="HeaderContainer" FontSize="15" />
+                    <Panel ClipToBounds="True">
+                        <TextBlock Text="{l:Tr 'Nothing new'}" Foreground="{DynamicResource StyleSoftText}" Margin="10,0" IsVisible="{Binding !News.Count}" />
+                        <ItemsControl ItemsSource="{Binding News}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ctrl:FittingPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:NewsRow">
+                                    <Button Command="{Binding OpenCommand}" Background="{DynamicResource StylePanel}" BorderThickness="0" Padding="0" Margin="0,0,0,3"
+                                            CornerRadius="4" Cursor="Hand" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                        <Border BorderBrush="{Binding Color, Converter={StaticResource StringToColorConverter}}" BorderThickness="4,0,0,0" Padding="8,4">
+                                            <Grid ColumnDefinitions="*, Auto">
+                                                <TextBlock Text="{Binding Text}" FontSize="13" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"
+                                                           Foreground="{DynamicResource StyleText}" ToolTip.Tip="{Binding Text}" />
+                                                <TextBlock Grid.Column="1" Text="{Binding DateText}" FontSize="12" Margin="8,0,0,0" Foreground="{DynamicResource StyleSoftText}" />
+                                            </Grid>
+                                        </Border>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Panel>
+                </DockPanel>
+                </Grid>
+                </Panel>
+            </Border>
+
+            <!-- Middle Panel -->
+            <Grid Grid.Column="1" RowDefinitions="8*, 1*">
+                <!-- <Border Grid.Row="0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"> -->
+                <!-- <Viewbox Stretch="Uniform" VerticalAlignment="Top"> -->
+                <ctrl:PitchCanvas Name="PitchArea"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Stretch"
+                                  ItemsSource="{Binding PitchSlots}"
+                                  ItemTemplate="{StaticResource PlayerCardTemplate}"
+                                  ShowFormationSlots="{Binding ShowFormationSlots}"
+                                  HoverZone="{Binding HoverZone}" />
+                <!-- </Viewbox> -->
+                <!-- </Border> -->
+
+                <!-- Formation, helpers and set pieces. On a match day also back to the opponents or on to the talk -->
+                <Border Grid.Row="1" Classes="ManagementArea" Margin="10" Padding="8,4" IsVisible="{Binding !IsMatchMode}">
+                    <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Button Content="◀" Command="{Binding BackToMatchCommand}" ToolTip.Tip="{l:Tr 'Back to the match preview'}" Background="#6B7280" Foreground="White"
+                                Padding="12,8" FontSize="18" CornerRadius="5" Margin="0,0,5,0" IsVisible="{Binding IsMatchDay}" />
+                        <Button x:Name="FormationButton" Grid.Column="1" Classes="BenchBtn" Padding="8,9" MaxWidth="170" ToolTip.Tip="{Binding FormationText}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text=" ▾" />
+                                <TextBlock Text="{Binding FormationText}" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
+                            <Button.Flyout>
+                                <Flyout Placement="Top" Opened="Picker_Opened">
+                                    <views:FormationPickerView DataContext="{Binding Picker}" />
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                        <Button Grid.Column="2" Content="{l:Tr 'Auto Fill'}" Classes="BenchBtn" Padding="8,9" Margin="5,0,0,0"
+                                ToolTip.Tip="{l:Tr 'Fills the empty places and replaces everybody who cannot play'}" Command="{Binding AutoFillCommand}" />
+                        <Button Grid.Column="3" Content="{l:Tr 'More ▾'}" Classes="BenchBtn" Padding="8,9" Margin="5,0,0,0" Click="Lineups_Click"
+                                ToolTip.Tip="{l:Tr 'Best and regular eleven, freshest, young or rarely used players'}" />
+                        <Button Grid.Column="4" Classes="BenchBtn" Padding="8,9" Margin="5,0,0,0" Command="{Binding ShowRolesCommand}"
+                                ToolTip.Tip="{l:Tr 'Captain, penalties, free kicks and corners'}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⚠ " Foreground="{DynamicResource StyleBad}" IsVisible="{Binding HasMissingRole}" />
+                                <TextBlock Text="{l:Tr 'Captain &amp; set pieces'}" />
+                            </StackPanel>
+                        </Button>
+                        <Button Grid.Column="5" Content="{l:Tr 'Tactics'}" Classes="BenchBtn" Padding="8,9" Margin="5,0,0,0" Command="{Binding ShowTacticsCommand}" IsVisible="{Binding IsMatchDay}"
+                                ToolTip.Tip="{l:Tr 'Play style, pressing and passes only for this match'}" ToolTip.Placement="Top" />
+                        <Button x:Name="ContinueButton" Grid.Column="6" Content="▶▶" Command="{Binding ContinueToMatchCommand}" ToolTip.Tip="{l:Tr 'To the talk before the match'}" ToolTip.Placement="Top"
+                                Background="#1E8449" Foreground="White" Padding="14,8" FontSize="18" FontWeight="Bold" CornerRadius="5" Margin="5,0,0,0" IsVisible="{Binding IsMatchDay}" />
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Right Panel -->
+            <Border Grid.Column="2" Classes="ManagementArea" Padding="8">
+                <Grid RowDefinitions="Auto, *">
+                    <!-- One list for the whole team with one row of titles -->
+                    <Grid ColumnDefinitions="1.85*, 1.15*, 0.5*, 0.75*, 0.8*, 0.6*, 0.5*, 0.5*, 0.6*, 0.5*" Margin="5,0">
+                        <TextBlock Grid.Column="0" FontSize="11" Padding="0,3" Margin="0" Text="{l:Tr 'Name'}" Classes="ListHeader" />
+                        <TextBlock Grid.Column="1" FontSize="11" Padding="0,3" Margin="0" Text="{l:Tr 'Pos'}" ToolTip.Tip="{l:Tr 'Position. Green: his own one, yellow: he can play it, red: he does not belong there'}" Classes="ListHeader" />
+                        <TextBlock Grid.Column="2" FontSize="11" Padding="0,3" Margin="0" Text="{l:Tr 'Ag'}" ToolTip.Tip="{l:Tr 'Age'}" Classes="ListHeader" />
+                        <TextBlock Grid.Column="3" FontSize="11" Padding="0,3" Margin="0" Text="{l:Tr 'SP'}" ToolTip.Tip="{l:Tr 'Other positions the player can play'}" Classes="ListHeader" />
+                        <TextBlock Grid.Column="4" FontSize="11" Padding="0,3" Margin="0" Text="{l:Tr 'Sk'}" ToolTip.Tip="{l:Tr 'Special skills'}" Classes="ListHeader" />
+                        <TextBlock Grid.Column="5" FontSize="11" Padding="0,3" Margin="0" Text="{l:Tr 'St'}" ToolTip.Tip="{l:Tr 'Strength'}" Classes="ListHeader" />
+                        <TextBlock Grid.Column="6" FontSize="11" Padding="0,3" Margin="0" Text="{l:Tr 'Fo'}" ToolTip.Tip="{l:Tr 'Form (0 to 20, 10 is normal)'}" Classes="ListHeader" />
+                        <TextBlock Grid.Column="7" FontSize="11" Padding="0,3" Margin="0" Text="{l:Tr 'Mo'}" ToolTip.Tip="{l:Tr 'Motivation (0 to 100)'}" Classes="ListHeader" />
+                        <TextBlock Grid.Column="8" FontSize="11" Padding="0,3" Margin="0" Text="{l:Tr 'MR'}" ToolTip.Tip="{l:Tr 'Match rating: strength today with form, condition, freshness and motivation'}" Classes="ListHeader" />
+                        <TextBlock Grid.Column="9" FontSize="11" Padding="0,3" Margin="0" Text="{l:Tr 'No'}" ToolTip.Tip="{l:Tr 'Shirt number'}" Classes="ListHeader" />
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1" x:Name="RightPanelScrollViewer">
+                        <StackPanel>
+                            <!-- Only to look at, the players are moved on the pitch -->
+                            <ItemsControl x:Name="ElevenList" ItemsSource="{Binding PitchSlots}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:PlayerCardViewModel">
+                                        <Border Classes="PlayerRow" Classes.highlighted="{Binding IsHighlighted}" Padding="5,1" views:PlayerMenu.Player="{Binding Player}"
+                                                PointerEntered="ElevenRow_PointerEntered" PointerExited="ElevenRow_PointerExited">
+                                            <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource PlayerRowTemplate}" MinHeight="19" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <Border Classes="ListPart"><TextBlock Text="{l:Tr 'Bank'}" /></Border>
+
+                            <Border x:Name="BenchArea" Background="{DynamicResource StylePanel}">
+                                <ItemsControl ItemsSource="{Binding BenchSlots}">
+                                    <ItemsControl.DataTemplates>
+                                        <DataTemplate DataType="vm:PlayerCardViewModel">
+                                            <Border Classes="PlayerRow" Padding="5,1"
+                                                    views:PlayerMenu.Player="{Binding Player}"
+                                                    PointerPressed="PlayerBox_PointerPressed">
+                                                <Panel>
+                                                    <!-- Marks the place under the dragged player -->
+                                                    <Rectangle Margin="-5,-1" IsHitTestVisible="False">
+                                                        <Rectangle.Fill>
+                                                            <MultiBinding Converter="{StaticResource ObjectEqualityConverter}">
+                                                                <Binding Path="." />
+                                                                <Binding Path="((vm:FormationViewModel)DataContext).DropTarget" ElementName="FormationViewRoot" />
+                                                            </MultiBinding>
+                                                        </Rectangle.Fill>
+                                                    </Rectangle>
+                                                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource PlayerRowTemplate}" MinHeight="19" />
+                                                </Panel>
+                                            </Border>
+                                        </DataTemplate>
+                                        <DataTemplate DataType="vm:SeparatorViewModel">
+                                            <Border Classes="ListPart" Background="{DynamicResource StyleTitle}"><TextBlock Text="{l:Tr 'Reserve, not on the bench'}" /></Border>
+                                        </DataTemplate>
+                                    </ItemsControl.DataTemplates>
+                                </ItemsControl>
+                            </Border>
+
+                            <Border Classes="ListPart"><TextBlock Text="{Binding ReserveTitle}" /></Border>
+
+                            <Border x:Name="PlayerListArea" Classes="List" Margin="0" CornerRadius="0" BoxShadow="none" MinHeight="40">
+                                <ItemsControl ItemsSource="{Binding ReservePlayers}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:PlayerCardViewModel">
+                                            <Border Classes="PlayerRow" Padding="5,1" PointerPressed="PlayerBox_PointerPressed"
+                                                    views:PlayerMenu.Player="{Binding Player}">
+                                                <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource PlayerRowTemplate}" MinHeight="19" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+        </Grid>
+
+        <Canvas IsHitTestVisible="False" Name="DragAdornerViewbox">
+            <ContentControl Name="DragAdorner" Opacity="0.7"
+                            Width="{x:Static coremodel:PitchConstants.CardWidth}"
+                            Height="{x:Static coremodel:PitchConstants.CardHeight}"
+                            ContentTemplate="{StaticResource PlayerCardTemplate}" />
+        </Canvas>
+    </Grid>
+
+
+</UserControl>

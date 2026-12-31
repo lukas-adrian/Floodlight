@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:c="using:Floodlight.Controls"
+             x:Class="Floodlight.Views.DealView"
+             x:DataType="vm:DealViewModel">
+
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+    </UserControl.Styles>
+
+    <!-- Overlay, the dark area behind it blocks the screen below -->
+    <Border Background="#B0000000">
+        <Border Classes="Box" Width="980" HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.Foreground="{DynamicResource StyleText}">
+            <StackPanel>
+                <Border Classes="BoxTitle">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="Bold" />
+                        <TextBlock Grid.Column="1" Text="{Binding PatienceText}" Classes="Title" />
+                    </Grid>
+                </Border>
+                <TextBlock Text="{Binding Info}" Classes="Title" Margin="16,10,16,4" />
+                <Border Classes="Row" Padding="16,6">
+                    <Grid ColumnDefinitions="*, 160, 160, 190">
+                        <TextBlock Grid.Column="1" Text="{l:Tr 'Present offer'}" Classes="Head" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="2" Text="{l:Tr 'Your last demand'}" Classes="Head" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="3" Text="{l:Tr 'New demand in €'}" Classes="Head" HorizontalAlignment="Right" />
+                    </Grid>
+                </Border>
+                <ItemsControl ItemsSource="{Binding Rows}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:DealRow">
+                            <Border Classes="Row" Padding="16,5">
+                                <Grid ColumnDefinitions="*, 160, 160, 190">
+                                    <TextBlock Text="{Binding Name}" Classes="Cell" />
+                                    <TextBlock Grid.Column="1" Text="{Binding OfferText}" Classes="Cell" FontWeight="Bold" HorizontalAlignment="Right" />
+                                    <TextBlock Grid.Column="2" Text="{Binding DemandedText}" Classes="Cell" HorizontalAlignment="Right" />
+                                    <c:MoneyBox Grid.Column="3" Amount="{Binding Amount}" Width="165" HorizontalAlignment="Right" HorizontalContentAlignment="Right" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Border Classes="Row" Padding="16,5">
+                    <Grid ColumnDefinitions="*, 160, 160, 190">
+                        <TextBlock Text="{l:Tr 'Length of the contract'}" Classes="Cell" />
+                        <TextBlock Grid.Column="1" Text="{Binding OfferYears}" Classes="Cell" FontWeight="Bold" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="2" Text="{Binding DemandedYears}" Classes="Cell" HorizontalAlignment="Right" />
+                        <ComboBox Grid.Column="3" ItemsSource="{Binding YearOptions}" SelectedIndex="{Binding YearIndex}" Width="165" HorizontalAlignment="Right" />
+                    </Grid>
+                </Border>
+                <Border Classes="Row" Padding="16,9">
+                    <Grid ColumnDefinitions="*, 160, 160, 190">
+                        <TextBlock Text="{l:Tr 'Probably per season'}" Classes="Cell total" />
+                        <TextBlock Grid.Column="1" Text="{Binding OfferWorth}" Classes="Cell total" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="2" Text="{Binding DemandedWorth}" Classes="Cell total" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="3" Text="{Binding DemandWorth}" Classes="Cell total" HorizontalAlignment="Right" />
+                    </Grid>
+                </Border>
+                <StackPanel Margin="16,12" Spacing="10">
+                    <TextBlock Text="{Binding Message}" Classes="Text" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource StyleWarn}" MinHeight="22" />
+                    <TextBlock Classes="Hint" Text="{l:Tr 'Every demand costs patience, a much too high one costs more. Nothing is signed by a demand: you can close this window, talk with the others and come back later.'}" />
+                    <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+                        <Button Content="{l:Tr 'Demand this'}" Classes="Action" Padding="20,8" FontSize="14" Command="{Binding DemandCommand}" />
+                        <Button Content="{l:Tr 'Sign the offer'}" Classes="Action" Padding="20,8" FontSize="14" Command="{Binding SignCommand}" />
+                        <Button Content="{l:Tr 'Close'}" Classes="Action" Padding="20,8" FontSize="14" Command="{Binding CloseCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Border>
+</UserControl>

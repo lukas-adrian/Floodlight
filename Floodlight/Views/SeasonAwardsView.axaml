@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.SeasonAwardsView"
+             x:DataType="vm:SeasonAwardsViewModel">
+
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+        <StreamGeometry x:Key="Trophy">M10,2 L30,2 L30,6 L38,6 L38,12 C38,18 34,21 29,22 C27,25 25,27 22,28 L22,33 L28,33 L28,38 L12,38 L12,33 L18,33 L18,28 C15,27 13,25 11,22 C6,21 2,18 2,12 L2,6 L10,6 Z M10,10 L6,10 L6,12 C6,15 8,17 10,17 Z M30,10 L30,17 C32,17 34,15 34,12 L34,10 Z</StreamGeometry>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="Border.Card">
+            <Setter Property="Background" Value="{DynamicResource StylePanel}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="3" />
+        </Style>
+        <Style Selector="Border.Card.own">
+            <Setter Property="Background" Value="{DynamicResource StyleStar}" />
+            <Setter Property="BorderBrush" Value="#E0A800" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <StackPanel TextElement.Foreground="{DynamicResource StyleText}">
+            <Border Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Margin="10" Padding="16,10">
+                <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="Bold" />
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding Banners}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AwardBanner">
+                        <Border Background="{Binding Color, Converter={StaticResource StringToColorConverter}}"
+                                CornerRadius="12" Margin="10,5" Padding="24,14">
+                            <Grid ColumnDefinitions="Auto, *">
+                                <Path Data="{StaticResource Trophy}" Fill="White" Stretch="Uniform" Width="48" Height="48" Margin="0,0,20,0" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Title}" FontSize="30" FontWeight="Bold" Foreground="White" />
+                                    <TextBlock Text="{Binding Text}" FontSize="17" Foreground="White" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <ItemsControl ItemsSource="{Binding Cards}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="3" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AwardCard">
+                        <Border Classes="Card" Classes.own="{Binding IsOwn}" CornerRadius="12" Margin="10" Padding="14,10">
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="Bold" Foreground="#B7791F" />
+                                <TextBlock Text="{Binding Winner}" Background="Transparent" views:PlayerMenu.Club="{Binding Team}" FontSize="20" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding TeamName}" Background="Transparent" views:PlayerMenu.Club="{Binding Team}" FontSize="13"
+                                           IsVisible="{Binding TeamName, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                <TextBlock Text="{Binding Value}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource StyleGood}" Margin="0,0,0,6" />
+                                <ItemsControl ItemsSource="{Binding Others}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ReviewRow">
+                                            <Grid ColumnDefinitions="*, Auto" Margin="0,2">
+                                                <TextBlock Text="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="13" Margin="8,0,0,0" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Text="{Binding Hint}" FontSize="11" Foreground="{DynamicResource StyleSoftText}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                           IsVisible="{Binding Hint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

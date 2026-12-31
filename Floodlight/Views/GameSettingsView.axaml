@@ -1,0 +1,78 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Floodlight.Views.GameSettingsView"
+             x:DataType="vm:GameSettingsViewModel">
+    
+    <Border Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" BorderBrush="{DynamicResource StyleBorder}" BorderThickness="{DynamicResource StyleBorderThickness}" Padding="32,24"
+            HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="16" HorizontalAlignment="Center" VerticalAlignment="Center" Width="380">
+            <TextBlock Text="{l:Tr 'Game Settings'}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource StyleText}" HorizontalAlignment="Center"/>
+            
+            <Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto">
+                <TextBlock Grid.Column="0" Text="{l:Tr 'Language:'}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox Grid.Column="1" ItemsSource="{Binding AvailableLanguages}" 
+                          SelectedItem="{Binding SelectedLanguage}" 
+                          HorizontalAlignment="Stretch"/>
+            </Grid>
+            
+            <TextBlock Text="{l:Tr 'Note: Language changes may require a restart or screen refresh to fully apply.'}" 
+                       Foreground="{DynamicResource StyleSoftText}" FontSize="10" TextWrapping="Wrap" HorizontalAlignment="Center"/>
+            
+            <Grid ColumnDefinitions="Auto, *">
+                <TextBlock Text="{l:Tr 'Display:'}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="20">
+                    <RadioButton GroupName="Display" Content="{l:Tr 'Full screen'}" IsChecked="{Binding IsFullScreen}" Foreground="{DynamicResource StyleText}" />
+                    <RadioButton GroupName="Display" Content="{l:Tr 'Window'}" IsChecked="{Binding IsWindowed}" Foreground="{DynamicResource StyleText}" />
+                </StackPanel>
+            </Grid>
+
+            <Grid ColumnDefinitions="Auto, *, 50" RowDefinitions="32, 32">
+                <CheckBox Content="{l:Tr 'Sounds in the match'}" IsChecked="{Binding IsSoundOn}" Margin="0,0,12,0" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" />
+                <Slider Grid.Column="1" VerticalAlignment="Center" Value="{Binding SoundVolume}" IsEnabled="{Binding IsSoundOn}" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Margin="0,-8" />
+                <TextBlock Grid.Column="2" Text="{Binding SoundText}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                <CheckBox Grid.Row="1" Content="{l:Tr 'Music in the menus'}" IsChecked="{Binding IsMusicOn}" Margin="0,0,12,0" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" />
+                <Slider Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Value="{Binding MusicVolume}" IsEnabled="{Binding IsMusicOn}" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Margin="0,-8" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding MusicText}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+            </Grid>
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="{l:Tr 'The week stops'}" Foreground="{DynamicResource StyleText}" FontWeight="Bold" />
+                <CheckBox Content="{l:Tr 'when a player gets injured'}" IsChecked="{Binding StopOnInjury}" Foreground="{DynamicResource StyleText}" />
+                <CheckBox Content="{l:Tr 'when an offer for a player comes in'}" IsChecked="{Binding StopOnOffer}" Foreground="{DynamicResource StyleText}" />
+                <CheckBox Content="{l:Tr 'when somebody wants to rent the stadium'}" IsChecked="{Binding StopOnStadiumRequest}" Foreground="{DynamicResource StyleText}" />
+                <CheckBox Content="{l:Tr 'after every day'}" IsChecked="{Binding StopEveryDay}" Foreground="{DynamicResource StyleText}" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+                <CheckBox Content="{l:Tr 'Match notes as school grades'}" IsChecked="{Binding HasSchoolGrades}" Foreground="{DynamicResource StyleText}"
+                          ToolTip.Tip="{l:Tr 'On: 1 is the best grade, 6 the worst. Off: 10 is the best, 1 the worst.'}" />
+                <StackPanel Orientation="Horizontal" Spacing="20">
+                    <CheckBox Content="{l:Tr 'Mascot in the menu bar'}" IsChecked="{Binding ShowMascot}" Foreground="{DynamicResource StyleText}" />
+                    <CheckBox Content="{l:Tr 'Private life'}" IsChecked="{Binding HasPrivateLife}" Foreground="{DynamicResource StyleText}"
+                              ToolTip.Tip="{l:Tr 'Home and family of the manager under Board. No influence on football.'}" />
+                </StackPanel>
+            </StackPanel>
+
+            <Grid ColumnDefinitions="Auto, *" IsVisible="{Binding HasSeveralStyles}">
+                <TextBlock Text="{l:Tr 'Style:'}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox Grid.Column="1" ItemsSource="{Binding Styles}" SelectedItem="{Binding SelectedStyle}" HorizontalAlignment="Stretch"
+                          ToolTip.Tip="{l:Tr 'Pictures and colors can also depend on the league you play in.'}"/>
+            </Grid>
+
+            <Button Content="{l:Tr 'Quit game'}" Command="{Binding AskQuitCommand}" IsVisible="{Binding !IsAskingQuit}"
+                    Background="#C0392B" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+            <StackPanel Spacing="8" IsVisible="{Binding IsAskingQuit}">
+                <TextBlock Text="{l:Tr 'Everything since the last save will be lost. Quit?'}" Foreground="{DynamicResource StyleText}" FontWeight="Bold" TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button Content="{l:Tr 'Yes, quit'}" Command="{Binding QuitCommand}" Background="#C0392B" Foreground="White" />
+                    <Button Content="{l:Tr 'Cancel'}" Command="{Binding AskQuitCommand}" Background="#6B7280" Foreground="White" />
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

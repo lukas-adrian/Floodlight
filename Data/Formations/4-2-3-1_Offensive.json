@@ -1,0 +1,17 @@
+﻿{
+  "Name": "4-2-3-1 (Offensive)",
+  "Remark": "High Wingers",
+  "Slots": [
+    { "Zone": "Goalkeeper", "X": 0.5, "Y": 0.95 },
+    { "Zone": "LeftFullback", "X": 0.1, "Y": 0.80 },
+    { "Zone": "LeftCenterBack", "X": 0.35, "Y": 0.80 },
+    { "Zone": "RightCenterBack", "X": 0.65, "Y": 0.80 },
+    { "Zone": "RightFullback", "X": 0.9, "Y": 0.80 },
+    { "Zone": "DefensiveMidfielder", "X": 0.3, "Y": 0.60 },
+    { "Zone": "DefensiveMidfielder", "X": 0.7, "Y": 0.60 },
+    { "Zone": "LeftWinger", "X": 0.1, "Y": 0.25 },
+    { "Zone": "AttackingMidfielder", "X": 0.5, "Y": 0.35 },
+    { "Zone": "RightWinger", "X": 0.9, "Y": 0.25 },
+    { "Zone": "Striker", "X": 0.5, "Y": 0.15 }
+  ]
+}

@@ -1,0 +1,89 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:s="clr-namespace:Floodlight.Services"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Floodlight.Views.MainMenuView"
+             x:DataType="vm:MainMenuViewModel">
+    
+    <UserControl.Styles>
+        <!-- With a picture behind it the menu needs an area of its own -->
+        <Style Selector="Border.Framed">
+            <Setter Property="Background" Value="#E8F5F7FA" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="36,24" />
+            <Setter Property="TextElement.Foreground" Value="#1F2937" />
+        </Style>
+    </UserControl.Styles>
+
+    <Panel>
+    <Image Source="{Binding Picture}" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" />
+    <l:NextSongButton HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,16,12" />
+    <Border HorizontalAlignment="Center" VerticalAlignment="Center" Classes.Framed="{Binding Picture, Converter={x:Static ObjectConverters.IsNotNull}}">
+    <StackPanel Orientation="Horizontal" Spacing="60">
+    <l:MascotView DataContext="{Binding Mascot}" Height="300" VerticalAlignment="Center" />
+    <StackPanel VerticalAlignment="Center" Spacing="20">
+        <TextBlock Text="Floodlight" FontSize="48" FontWeight="Bold"/>
+        <Button Command="{Binding ContinueCommand}" HorizontalAlignment="Stretch" IsVisible="{Binding CanContinue}">
+            <StackPanel>
+                <TextBlock Text="{l:Tr 'Continue game'}" FontWeight="Bold"/>
+                <TextBlock Text="{Binding ContinueHint}" FontSize="12"/>
+            </StackPanel>
+        </Button>
+        <Button Content="{l:Tr 'New Game'}" Command="{Binding NewGameCommand}" HorizontalAlignment="Stretch"/>
+        <Button Content="{l:Tr 'Load Game'}" Command="{Binding LoadGameCommand}" HorizontalAlignment="Stretch"/>
+        <Grid ColumnDefinitions="*, 8, *" IsVisible="{Binding HasEditors}">
+            <Button Content="{l:Tr 'Database editor'}" Command="{Binding OpenEditorCommand}" CommandParameter="{x:Static s:EditorPrograms.Database}"
+                    IsVisible="{Binding HasDatabaseEditor}" HorizontalAlignment="Stretch" />
+            <Button Grid.Column="2" Content="{l:Tr 'Style editor'}" Command="{Binding OpenEditorCommand}" CommandParameter="{x:Static s:EditorPrograms.Style}"
+                    IsVisible="{Binding HasStyleEditor}" HorizontalAlignment="Stretch" />
+        </Grid>
+        <TextBlock Text="{Binding EditorError}" Foreground="#C0392B" IsVisible="{Binding EditorError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <Button Content="{Binding ScreenText}" Command="{Binding ToggleFullScreenCommand}" HorizontalAlignment="Stretch"/>
+        <Button Content="{l:Tr 'Credits'}" Command="{Binding ToggleCreditsCommand}" HorizontalAlignment="Stretch"/>
+        <Button Content="{l:Tr 'Quit game'}" Command="{Binding QuitCommand}" HorizontalAlignment="Stretch"/>
+        <TextBlock Text="{Binding Version}" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
+    </StackPanel>
+    </StackPanel>
+    </Border>
+    <!-- Credits lie over the menu -->
+    <Border Background="#F5F7FA" BorderBrush="#9CA3AF" BorderThickness="1" CornerRadius="8" Padding="28,20" Width="1300" Margin="20"
+            HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.Foreground="#1F2937"
+            IsVisible="{Binding Credits, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <DockPanel>
+            <!-- At the top, so a long list cannot push the button out of the window -->
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+                <TextBlock Text="{l:Tr 'Credits'}" FontSize="26" FontWeight="Bold" />
+                <Button Grid.Column="1" Content="{l:Tr 'Close'}" Command="{Binding ToggleCreditsCommand}" />
+            </Grid>
+            <ScrollViewer>
+            <ItemsControl ItemsSource="{Binding Credits.Groups}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CreditGroup">
+                        <StackPanel Margin="0,0,0,12">
+                            <TextBlock Text="{Binding TitleText}" FontSize="16" FontWeight="Bold" Margin="0,0,0,6" />
+                            <ItemsControl ItemsSource="{Binding Entries}">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:CreditEntry">
+                                        <StackPanel Margin="0,0,16,6">
+                                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Text}" FontSize="12" Foreground="#4B5563" />
+                                            <TextBlock Text="{Binding Link}" FontSize="12" Foreground="#4B5563" IsVisible="{Binding Link, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+    </Panel>
+
+</UserControl>

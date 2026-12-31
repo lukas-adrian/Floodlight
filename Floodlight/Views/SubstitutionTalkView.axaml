@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.SubstitutionTalkView"
+             x:DataType="vm:SubstitutionTalkViewModel">
+
+    <!-- Overlay, the dark area behind it blocks the screen below -->
+    <Border Background="#B0000000">
+        <Border Background="{DynamicResource StyleSolidPanel}" CornerRadius="12" Padding="26" Width="620" HorizontalAlignment="Center" VerticalAlignment="Center"
+                TextElement.Foreground="{DynamicResource StyleText}">
+            <StackPanel Spacing="12">
+                <StackPanel>
+                    <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="Bold" />
+                    <TextBlock Text="{Binding Facts}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" />
+                </StackPanel>
+                <TextBlock Text="{Binding Question}" FontSize="17" TextWrapping="Wrap" Margin="0,4" />
+                <ItemsControl ItemsSource="{Binding Choices}" IsVisible="{Binding IsOpen}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SubstitutionChoice">
+                            <Button Command="{Binding Command}" Background="{DynamicResource StyleField}" Foreground="{DynamicResource StyleText}" Padding="14,9" Margin="0,3"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
+                                <TextBlock Text="{Binding Text}" FontSize="15" TextWrapping="Wrap" />
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <StackPanel Spacing="8" IsVisible="{Binding IsAnswered}">
+                    <TextBlock Text="{Binding Reply}" FontSize="17" FontWeight="Bold" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Effect}" FontSize="14" Foreground="{DynamicResource StyleSoftText}" />
+                    <Button Content="{l:Tr 'Continue'}" Command="{Binding CloseCommand}" Background="#1E8449" Foreground="White" Padding="24,9" FontWeight="Bold" HorizontalAlignment="Right" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Border>
+</UserControl>

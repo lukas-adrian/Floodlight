@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:models="using:Floodlight.Core.Models"
+             x:Class="Floodlight.Views.JoblessView"
+             x:DataType="vm:JoblessViewModel"
+             x:Name="JoblessRoot">
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+    </UserControl.Styles>
+    <Grid RowDefinitions="Auto, *, Auto" Background="{DynamicResource StyleMenu}">
+        <TextBlock Text="{Binding News}" Foreground="{DynamicResource StyleText}" FontSize="15" Margin="24,14,24,0" TextWrapping="Wrap" MaxHeight="130" />
+        <Grid Grid.Row="1">
+            <l:CareerView DataContext="{Binding Market}" IsVisible="{Binding ((vm:JoblessViewModel)DataContext).IsMarketActive, ElementName=JoblessRoot}" />
+            <l:SaveLoadView DataContext="{Binding SaveLoad}" IsVisible="{Binding ((vm:JoblessViewModel)DataContext).IsSaveActive, ElementName=JoblessRoot}" />
+            <l:GameSettingsView DataContext="{Binding Settings}" IsVisible="{Binding ((vm:JoblessViewModel)DataContext).IsSettingsActive, ElementName=JoblessRoot}" />
+            <Border Classes="Box" Width="640" Margin="16" IsVisible="{Binding IsTablesActive}">
+                <Panel>
+                <StackPanel TextElement.Foreground="{DynamicResource StyleText}">
+                    <ComboBox ItemsSource="{Binding Leagues}" SelectedItem="{Binding League}" Margin="12,8" HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:League"><TextBlock Text="{Binding Name}" /></DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <ItemsControl ItemsSource="{Binding Table}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TableRow">
+                                <Border Classes="Row" Padding="12,2">
+                                    <Grid ColumnDefinitions="40, *, 50, 80, 50">
+                                        <TextBlock Text="{Binding Place}" Classes="Cell" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Team.Name}" Classes="Cell" FontWeight="Bold" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Played}" Classes="Cell" />
+                                        <TextBlock Grid.Column="3" Text="{Binding Goals}" Classes="Cell" />
+                                        <TextBlock Grid.Column="4" Text="{Binding Points}" Classes="Cell" FontWeight="Bold" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                </Panel>
+            </Border>
+        </Grid>
+        <Grid Grid.Row="2" ColumnDefinitions="*, Auto, Auto" Background="#17212B">
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="12">
+                <Button Classes="Tab" Classes.active="{Binding IsMarketActive}" Content="{l:Tr 'Job market'}" Command="{Binding ShowCommand}" CommandParameter="MARKET" />
+                <Button Classes="Tab" Classes.active="{Binding IsTablesActive}" Content="{l:Tr 'Tables'}" Command="{Binding ShowCommand}" CommandParameter="TABLES" />
+                <Button Classes="Tab" Classes.active="{Binding IsSaveActive}" Content="{l:Tr 'Save'}" Command="{Binding ShowCommand}" CommandParameter="SAVE" />
+                <Button Classes="Tab" Classes.active="{Binding IsSettingsActive}" Content="{l:Tr 'Settings'}" Command="{Binding ShowCommand}" CommandParameter="SETTINGS" />
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="{Binding DateText}" Foreground="White" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Margin="16,0" />
+            <Button Grid.Column="2" Content="{l:Tr 'Next week ▶'}" Command="{Binding NextWeekCommand}" Background="#1E8449" Foreground="White" FontWeight="Bold"
+                    Padding="24,14" Margin="8" />
+        </Grid>
+    </Grid>
+</UserControl>

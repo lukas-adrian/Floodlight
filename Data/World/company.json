@@ -1,0 +1,43 @@
+// Legal form of the club and its investors. Made to be changed by hand.
+// valueFactor:  value of the club, as a multiple of the usual wages of its squad
+// maxShare:     percent that all others together can own, the club keeps the majority
+// votes:        trust of the board needed to ask the members, costs and yearly costs as percent of the usual wages, loss of mood of the fans in percent
+// waitDays:     after a lost vote. weeksToVote: from the request to the vote
+// investors:    price = 1 is the real value, dividend = percent of the paid money per year, ambition = places better than the board wants,
+//               patience = 0.5 forgives a lot, 1.5 nothing. fans = percent mood for 25 % of the club
+{
+  "valueFactor": 2.0,
+  "maxShare": 49,
+  "shares": [ 10, 25, 49 ],
+  "maxInvestors": 3,
+  "offerDays": 28,
+  "searchDays": 60,
+  "buyBackFee": 15,
+  "waitDays": 180,
+  "weeksToVote": 4,
+  "limited": { "trust": 60, "costs": 2, "yearly": 0.5, "fans": 3 },
+  "stock": { "trust": 65, "costs": 4, "yearly": 1.5, "fans": 4 },
+  "stockTradeDays": 90,
+  "stockFee": 5,
+  "payouts": [ 0, 25, 50 ],
+  "investors": [
+    { "id": "builder", "price": 0.9, "dividend": 2, "ambition": 0, "patience": 0.6, "fans": 1,
+      "names": { "en": "Gravel King Ltd.", "de": "Kieskönig Bau" },
+      "about": { "en": "From the town, has been standing on the terraces for forty years.", "de": "Aus der Stadt, steht seit vierzig Jahren in der Kurve." } },
+    { "id": "bakery", "price": 0.95, "dividend": 3, "ambition": 0, "patience": 0.8, "fans": 0,
+      "names": { "en": "Golden Crust Bakeries", "de": "Bäckerei Goldkruste" },
+      "about": { "en": "Wants bread rolls with the crest of the club. That is all.", "de": "Will Brötchen mit Vereinswappen. Mehr nicht." } },
+    { "id": "insurance", "price": 1.0, "dividend": 5, "ambition": 0, "patience": 0.8, "fans": -2,
+      "names": { "en": "Umbrella Insurance", "de": "Regenschirm Versicherung" },
+      "about": { "en": "Reads every line, also the small ones. Pays on time.", "de": "Liest jede Zeile, auch die kleinen. Zahlt pünktlich." } },
+    { "id": "fund", "price": 1.12, "dividend": 8, "ambition": 1, "patience": 1.3, "fans": -5,
+      "names": { "en": "Shark Bay Capital", "de": "Haifischbucht Kapital" },
+      "about": { "en": "Cannot tell a corner from a throw-in, but knows every percent.", "de": "Kann Ecke und Einwurf nicht unterscheiden, kennt aber jedes Prozent." } },
+    { "id": "software", "price": 1.15, "dividend": 4, "ambition": 2, "patience": 1.0, "fans": -3,
+      "names": { "en": "Blue Screen Software", "de": "Bluescreen Software" },
+      "about": { "en": "Would like to restart the team after every defeat.", "de": "Würde die Mannschaft nach jeder Niederlage gern neu starten." } },
+    { "id": "oil", "price": 1.35, "dividend": 0, "ambition": 4, "patience": 1.5, "fans": -8,
+      "names": { "en": "Deep Well Holding", "de": "Bohrloch Holding" },
+      "about": { "en": "Money does not matter, titles do. Preferably by Tuesday.", "de": "Geld spielt keine Rolle, Titel schon. Am liebsten bis Dienstag." } }
+  ]
+}

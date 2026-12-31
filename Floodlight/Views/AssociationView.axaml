@@ -1,0 +1,90 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.AssociationView"
+             x:DataType="vm:AssociationViewModel">
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+    </UserControl.Styles>
+    <Grid ColumnDefinitions="3*, 2*">
+        <StackPanel>
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Conditions of the association'}" Classes="Title" /></Border>
+                    <TextBlock Text="{Binding Status}" Classes="Text" FontWeight="Bold" Margin="12,10" Foreground="{Binding StatusColor, Converter={StaticResource StringToColorConverter}}" />
+                    <ItemsControl ItemsSource="{Binding Facts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Border Classes="Row" Padding="12,8">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <TextBlock Text="{Binding Name}" Classes="Cell" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Classes="Hint" Margin="12,8" Text="{l:Tr 'Clubs in debt on 30 June get a condition for the next season. Small debts have to be gone after a year, big ones have to be halved. In February the association visits the club and warns you.'}" />
+                    <TextBlock Classes="Hint" Margin="12,0,12,10" Text="{l:Tr 'A broken condition costs a fine and 3, 6 or 9 points at the start of the next season, depending on the missing amount. A second time within 5 years is punished harder.'}" />
+                </StackPanel>
+            </Border>
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Last checks'}" Classes="Title" /></Border>
+                    <TextBlock Text="{l:Tr 'There has been no condition yet.'}" Classes="Hint" Margin="12,8" IsVisible="{Binding HasNoChecks}" />
+                    <Grid ColumnDefinitions="90, *, *, 1.4*" Margin="12,8,12,2" IsVisible="{Binding !HasNoChecks}">
+                        <TextBlock Text="{l:Tr 'Season'}" Classes="Head" />
+                        <TextBlock Grid.Column="1" Text="{l:Tr 'Required'}" Classes="Head" />
+                        <TextBlock Grid.Column="2" Text="{l:Tr 'Reached'}" Classes="Head" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Checks}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:LicenceRow">
+                                <Border Classes="Row">
+                                    <Grid ColumnDefinitions="90, *, *, 1.4*">
+                                        <TextBlock Text="{Binding Season}" Classes="Cell" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Required}" Classes="Cell" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Balance}" Classes="Cell" />
+                                        <TextBlock Grid.Column="3" Text="{Binding Result}" Classes="Cell" FontWeight="Bold" HorizontalAlignment="Right" Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+        <Border Grid.Column="1" Classes="Box">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Donations'}" Classes="Title" /></Border>
+                <ItemsControl ItemsSource="{Binding DonationFacts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Border Classes="Row" Padding="12,8">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <TextBlock Text="{Binding Name}" Classes="Cell" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                <Grid ColumnDefinitions="*, 180, 24, Auto" Margin="12,10,12,4">
+                    <TextBlock Text="{l:Tr 'For a good cause'}" Classes="Cell" />
+                    <c:MoneyBox Grid.Column="1" Amount="{Binding Donation}" HorizontalContentAlignment="Right" />
+                    <TextBlock Grid.Column="2" Text="€" Classes="Cell" Margin="8,0,0,0" />
+                    <Button Grid.Column="3" Content="{l:Tr 'Donate'}" Classes="Action" Command="{Binding DonateCommand}" Padding="16,6" Margin="8,0,0,0" />
+                </Grid>
+                <TextBlock Text="{Binding DonationHint}" Classes="Text" Margin="12,0" Height="20" />
+                <TextBlock Text="{Binding Message}" Classes="Text" FontWeight="Bold" Margin="12,0" Height="20" />
+                <TextBlock Classes="Hint" Margin="12,8" Text="{l:Tr 'A donation brings more visitors for some weeks and helps the reputation of the club a little. More money helps less and less within a season.'}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

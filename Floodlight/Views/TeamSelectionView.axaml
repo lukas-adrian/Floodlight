@@ -1,0 +1,110 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+             x:Class="Floodlight.Views.TeamSelectionView"
+             x:DataType="vm:TeamSelectionViewModel">
+    
+    <Grid RowDefinitions="Auto, *, Auto, Auto" Margin="40">
+        
+        <!-- Header -->
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="{l:Tr 'SELECT YOUR TEAM'}" FontSize="24" FontWeight="Bold" 
+                       HorizontalAlignment="Center" Margin="0,20"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" IsVisible="{Binding HasSeveralWorlds}">
+                <TextBlock Text="{l:Tr 'Database:'}" VerticalAlignment="Center" FontWeight="Bold" />
+                <ComboBox ItemsSource="{Binding Worlds}" SelectedItem="{Binding SelectedWorld}" MinWidth="320">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock>
+                                <Run Text="{Binding Name}" /><Run Text="{Binding Season, StringFormat='  ({0})'}" />
+                            </TextBlock>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+            <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsReading}" Height="8" Width="300" HorizontalAlignment="Center" Margin="0,8,0,0" />
+            <TextBlock Text="{Binding WorldError}" Foreground="{DynamicResource StyleBad}" HorizontalAlignment="Center" Margin="0,8,0,0"
+                       IsVisible="{Binding WorldError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        </StackPanel>
+        
+        <!-- Selection Area -->
+        <Grid Grid.Row="1" ColumnDefinitions="*, *, *" RowDefinitions="Auto, *" Margin="0,20">
+            
+            <!-- Country -->
+            <StackPanel Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" Margin="10">
+                <TextBlock Text="{l:Tr 'Country'}" FontWeight="Bold" Margin="0,0,0,10"/>
+                <ListBox ItemsSource="{Binding Countries}" 
+                         SelectedItem="{Binding SelectedCountry}"
+                         Height="300">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+            
+            <!-- League -->
+            <StackPanel Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" Margin="10">
+                <TextBlock Text="{l:Tr 'League'}" FontWeight="Bold" Margin="0,0,0,10"/>
+                <ListBox ItemsSource="{Binding Leagues}" 
+                         SelectedItem="{Binding SelectedLeague}"
+                         IsEnabled="{Binding SelectedCountry, Converter={x:Static ObjectConverters.IsNotNull}}"
+                         Height="300">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+            
+            <!-- Team -->
+            <StackPanel Grid.Column="2" Grid.Row="0" Grid.RowSpan="2" Margin="10">
+                <TextBlock Text="{l:Tr 'Team'}" FontWeight="Bold" Margin="0,0,0,10"/>
+                <ListBox ItemsSource="{Binding Teams}" 
+                         SelectedItem="{Binding SelectedTeam}"
+                         IsEnabled="{Binding SelectedLeague, Converter={x:Static ObjectConverters.IsNotNull}}"
+                         Height="300">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+            
+        </Grid>
+        
+        <!-- Options of the new game, further ones go into the left part -->
+        <Border Grid.Row="2" Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" BorderBrush="{DynamicResource StyleBorder}"
+                BorderThickness="{DynamicResource StyleBorderThickness}" Padding="20,14" Margin="10,0,10,20" TextElement.Foreground="{DynamicResource StyleText}">
+            <Grid ColumnDefinitions="*, Auto, Auto">
+                <StackPanel Spacing="10" HorizontalAlignment="Left" Width="460">
+                    <TextBlock Text="{l:Tr 'Options'}" FontSize="16" FontWeight="Bold" />
+                    <Grid ColumnDefinitions="110, *">
+                        <TextBlock Text="{l:Tr 'Style:'}" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Settings.Styles}" SelectedItem="{Binding Settings.SelectedStyle}" HorizontalAlignment="Stretch" />
+                    </Grid>
+                    <TextBlock Text="{l:Tr 'Pictures and colors can also depend on the league you play in.'}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" TextWrapping="Wrap" />
+                    <TextBlock Text="{l:Tr 'You can change this at any time in the settings.'}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" TextWrapping="Wrap" />
+                </StackPanel>
+                <Image Grid.Column="1" Source="{Binding PreviewBackground}" Height="130" Margin="0,0,12,0" />
+                <Image Grid.Column="2" Source="{Binding PreviewPitch}" Height="130" />
+            </Grid>
+        </Border>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+            <Button Content="{l:Tr 'Back'}" Command="{Binding GoBackCommand}" Padding="30,10"/>
+            <Button Content="{l:Tr 'Start Game'}" Command="{Binding StartGameCommand}" 
+                    IsEnabled="{Binding CanStart}"
+                    Background="#4CAF50" Foreground="White" Padding="30,10"/>
+        </StackPanel>
+        
+    </Grid>
+</UserControl>

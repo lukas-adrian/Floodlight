@@ -1,0 +1,29 @@
+// Second teams. Everywhere: never in the same division as the first team.
+// highestTier: best division for a second team, 2 = second division, 0 = no second teams in the leagues.
+//              "default" is for all countries that are not in the list.
+// maxOlderPlayers: so many players above maxAge may be moved down to the second team
+// teams:       second teams of the database and their first team
+{
+  "highestTier": { "default": 2, "DE": 3, "EN": 0 },
+  "maxAge": 23,
+  "maxOlderPlayers": 3,
+  "teams": [
+    { "second": "TSV 1860 München II", "first": "TSV 1860 München" },
+    { "second": "Bayern München II", "first": "FC Bayern München" },
+    { "second": "1.FC K'lautern II", "first": "1.FC Kaiserslautern" },
+    { "second": "VfL Wolfsburg II", "first": "VfL Wolfsburg" },
+    { "second": "Bor. M'gladbach II", "first": "Borussia M'gladbach" },
+    { "second": "Bor. Dortmund II", "first": "Borussia Dortmund" },
+    { "second": "1.FC Nürnberg II", "first": "1.FC Nürnberg" },
+    { "second": "VfB Stuttgart II", "first": "VfB Stuttgart" },
+    { "second": "Hamburger SV II", "first": "Hamburger SV" },
+    { "second": "1.FC Köln II", "first": "1.FC Köln" },
+    { "second": "SV Werder Bremen II", "first": "SV Werder Bremen" },
+    { "second": "Hertha BSC II", "first": "Hertha BSC" },
+    { "second": "FC Schalke 04 II", "first": "FC Schalke 04" },
+    { "second": "1.FSV Mainz 05 II", "first": "1.FSV Mainz 05" },
+    { "second": "Real Madrid B", "first": "Real Madrid" },
+    { "second": "Athletic Bilbao B", "first": "Athletic Bilbao" },
+    { "second": "FC Barcelona B", "first": "FC Barcelona" }
+  ]
+}

@@ -1,0 +1,47 @@
+// The trainers and helpers of the club. Made to be changed by hand.
+// wage:    of a person with three stars, percent of the usual wages of the squad. One star more costs 1.5 times as much
+// effect:  with five stars. Three stars change nothing, one star or nobody has the opposite effect
+//   Assistant: percent more learning. Keeper: percent more learning of the goalkeepers. Fitness: percent more condition
+//   Doctor: percent faster healing. Physio: points of freshness per night. Youth: points of strength per year. Scout: strength of new juniors
+// injuries: only for the fitness coach, percent fewer injuries in the training
+// formerChance: percent, how often an own player asks for a post after the career. formerChancePerYear: added for every year at the club, at most 90
+// promiseAge, promiseYears: from this age and after so many years at the club you can promise a post
+// formerDiscount: percent less wage. formerMonths: how long the offer lasts
+// chances:  how often a candidate has 1 to 5 stars
+{
+  "chances": [ 10, 25, 35, 22, 8 ],
+  "candidates": 3,
+  "courseWeeks": 12,
+  "courseCosts": 50,
+  "courseChance": 70,
+  "retirement": 67,
+  "formerChance": 5,
+  "formerChancePerYear": 8,
+  "promiseAge": 31,
+  "promiseYears": 5,
+  "formerDiscount": 15,
+  "formerMonths": 4,
+  "posts": [
+    { "post": "Assistant", "wage": 1.0, "effect": 15 },
+    { "post": "Keeper", "wage": 0.4, "effect": 20 },
+    { "post": "Fitness", "wage": 0.5, "effect": 10, "injuries": 25 },
+    { "post": "Doctor", "wage": 0.6, "effect": 20 },
+    { "post": "Physio", "wage": 0.4, "effect": 0.5 },
+    { "post": "Youth", "wage": 0.5, "effect": 0.06 },
+    { "post": "Scout", "wage": 0.4, "effect": 0.2 }
+  ],
+  "quirks": [
+    { "en": "Whistles even at home.", "de": "Pfeift sogar zu Hause." },
+    { "en": "Has a drawing for everything.", "de": "Hat für alles eine Zeichnung." },
+    { "en": "Never seen without a tracksuit.", "de": "Wurde noch nie ohne Trainingsanzug gesehen." },
+    { "en": "Claims to have nearly become a professional.", "de": "Wäre angeblich fast Profi geworden." },
+    { "en": "Drinks coffee from the corner flag to the penalty spot.", "de": "Trinkt Kaffee von der Eckfahne bis zum Elfmeterpunkt." },
+    { "en": "Knows a proverb for every defeat.", "de": "Kennt für jede Niederlage ein Sprichwort." },
+    { "en": "Loses every bet and still bets.", "de": "Verliert jede Wette und wettet trotzdem." },
+    { "en": "Always the first one there, because the alarm clock is broken.", "de": "Immer als Erster da, weil der Wecker kaputt ist." },
+    { "en": "Speaks quietly. Everybody listens.", "de": "Spricht leise. Alle hören zu." },
+    { "en": "Counts the balls every evening. One is always missing.", "de": "Zählt jeden Abend die Bälle. Einer fehlt immer." },
+    { "en": "Has the best cake recipe in the league.", "de": "Hat das beste Kuchenrezept der Liga." },
+    { "en": "Reads the rule book for fun.", "de": "Liest zum Spaß das Regelheft." }
+  ]
+}

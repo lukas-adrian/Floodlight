@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.Editor.ViewModels"
+             x:Class="Floodlight.Editor.Views.SoundsView"
+             x:DataType="vm:SoundEditViewModel">
+    <StackPanel>
+        <ItemsControl ItemsSource="{Binding Kinds}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SoundKindRow">
+                    <Button Classes="Tab" Classes.active="{Binding IsSelected}" Content="{Binding Text}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="10,5" Margin="0,0,6,6"
+                            Command="{Binding $parent[ItemsControl].((vm:SoundEditViewModel)DataContext).SelectCommand}" CommandParameter="{Binding}" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Text="{Binding Selected.Name}" Classes="Head" Margin="0,8,0,2" />
+        <TextBlock Text="{Binding Hint}" Classes="Hint" TextWrapping="Wrap" />
+        <ScrollViewer MaxHeight="190" Margin="0,6">
+            <ItemsControl ItemsSource="{Binding Files}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SoundFileRow">
+                        <Grid ColumnDefinitions="*, Auto, Auto" Margin="0,2,12,2">
+                            <TextBlock Text="{Binding Name}" Classes="Cell" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Name}" />
+                            <Panel Grid.Column="1" Margin="8,0,0,0">
+                                <Button Classes="Action" Content="{l:Tr 'Listen'}" IsVisible="{Binding !IsPlaying}" Padding="10,4"
+                                        Command="{Binding $parent[ItemsControl].((vm:SoundEditViewModel)DataContext).ListenCommand}" CommandParameter="{Binding}" />
+                                <Button Classes="Action" Content="{l:Tr 'Stop'}" IsVisible="{Binding IsPlaying}" Padding="10,4"
+                                        Command="{Binding $parent[ItemsControl].((vm:SoundEditViewModel)DataContext).ListenCommand}" CommandParameter="{Binding}" />
+                            </Panel>
+                            <Button Grid.Column="2" Classes="Action" Background="#6B7280" Content="{l:Tr 'Remove'}" Padding="10,4" Margin="6,0,0,0"
+                                    Command="{Binding $parent[ItemsControl].((vm:SoundEditViewModel)DataContext).RemoveCommand}" CommandParameter="{Binding}" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+        <TextBlock Text="{Binding Message}" Classes="Text" Foreground="#C0392B" TextWrapping="Wrap" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <Button Classes="Action" Content="{l:Tr 'Add sounds (MP3, WAV, M4A)'}" Click="OnAdd" Padding="12,5" Margin="0,4,0,0" />
+    </StackPanel>
+</UserControl>

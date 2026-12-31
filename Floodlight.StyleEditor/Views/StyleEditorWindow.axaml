@@ -1,0 +1,270 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Floodlight.Views"
+        xmlns:c="using:Floodlight.StyleEditor.Controls"
+        xmlns:vm="using:Floodlight.StyleEditor.ViewModels"
+        x:Class="Floodlight.StyleEditor.Views.StyleEditorWindow"
+        x:DataType="vm:StyleEditorViewModel"
+        Width="1600" Height="900" MinWidth="1400" MinHeight="850"
+        WindowStartupLocation="CenterScreen"
+        Background="#EEF2F7" Foreground="#1C1C1E"
+        Title="Floodlight Style Editor">
+    <Grid ColumnDefinitions="270, 520, *" Margin="8">
+
+        <!-- Styles and league tiers -->
+        <StackPanel Grid.Column="0">
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Styles'}" Classes="Title" /></Border>
+                    <ListBox ItemsSource="{Binding Styles}" SelectedItem="{Binding SelectedStyle}" IsEnabled="{Binding CanSwitch}" MaxHeight="200">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:StyleRow"><TextBlock Text="{Binding Name}" Classes="Cell" /></DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Margin="12,8" Spacing="6" IsEnabled="{Binding CanSwitch}">
+                        <TextBox Text="{Binding NewName}" PlaceholderText="{l:Tr 'Name of the new style'}" MaxLength="40" />
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Button Classes="Action" Content="{l:Tr 'New'}" Command="{Binding CreateStyleCommand}" />
+                            <Button Classes="Action" Content="{l:Tr 'Copy'}" Command="{Binding CopyStyleCommand}" />
+                            <Button Classes="Action" Background="#6B7280" Content="{Binding DeleteStyleText}" Command="{Binding DeleteStyleCommand}" IsVisible="{Binding CanDeleteStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Leagues'}" Classes="Title" /></Border>
+                    <ListBox ItemsSource="{Binding Tiers}" SelectedItem="{Binding SelectedTier}" IsEnabled="{Binding CanSwitch}" MaxHeight="230">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TierRow"><TextBlock Text="{Binding Name}" Classes="Cell" /></DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Margin="12,8" Spacing="6" IsEnabled="{Binding CanSwitch}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="{l:Tr 'From league'}" Classes="Cell" />
+                            <NumericUpDown Value="{Binding NewTier}" Minimum="1" Maximum="99" Increment="1" FormatString="0" Width="110" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Button Classes="Action" Content="{l:Tr 'Add'}" Command="{Binding AddTierCommand}" />
+                            <Button Classes="Action" Background="#6B7280" Content="{Binding DeleteTierText}" Command="{Binding DeleteTierCommand}" IsVisible="{Binding CanDeleteTier}" />
+                        </StackPanel>
+                        <TextBlock Text="{l:Tr 'What a league does not have comes from the next higher one, then from the basis and at last from the default style.'}" Classes="Hint" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Pictures, pitch and colors -->
+        <DockPanel Grid.Column="1">
+            <Border DockPanel.Dock="Bottom" Classes="Box">
+                <StackPanel Margin="12,8" Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Classes="Action" Content="{l:Tr 'Save'}" Command="{Binding SaveCommand}" IsEnabled="{Binding HasChanges}" />
+                        <Button Classes="Action" Background="#6B7280" Content="{l:Tr 'Discard'}" Command="{Binding DiscardCommand}" IsEnabled="{Binding HasChanges}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding Message}" Classes="Text" FontWeight="Bold" Foreground="#1E8449" IsVisible="{Binding !IsError}" MinHeight="34" />
+                    <TextBlock Text="{Binding Message}" Classes="Text" FontWeight="Bold" Foreground="#C0392B" IsVisible="{Binding IsError}" MinHeight="34" />
+                    <TextBlock Text="{Binding FolderText}" Classes="Hint" />
+                </StackPanel>
+            </Border>
+            <TabControl SelectedIndex="{Binding SelectedPage}" Padding="0">
+                <TabItem Header="{l:Tr 'Pictures'}" FontSize="16">
+                    <Border Classes="Box">
+                        <StackPanel>
+                            <ItemsControl ItemsSource="{Binding Pictures.Page}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:PictureRow">
+                                        <Border Classes="Row">
+                                            <Grid ColumnDefinitions="90, *, Auto" Height="58">
+                                                <Border Background="#8A94A3" CornerRadius="4" ClipToBounds="True"><Image Source="{Binding Picture}" Stretch="Uniform" /></Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0">
+                                                    <TextBlock Classes="Cell"><Run Text="{Binding Title, Mode=OneWay}" FontWeight="Bold" /><Run Text="{Binding Origin, Mode=OneWay, StringFormat='  {0}'}" Foreground="#6B7280" FontSize="12" /></TextBlock>
+                                                    <TextBlock Text="{Binding SizeText}" Classes="Hint" />
+                                                    <TextBlock Text="{Binding Warning}" Classes="Hint" Foreground="#C0392B" IsVisible="{Binding Warning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                                    <Button Classes="Action" Content="{l:Tr 'Choose...'}" Click="OnChoosePicture" />
+                                                    <Button Classes="Action" Background="#6B7280" Content="{Binding RemoveText}" IsVisible="{Binding CanRemove}"
+                                                            Command="{Binding $parent[Window].((vm:StyleEditorViewModel)DataContext).RemovePictureCommand}" CommandParameter="{Binding}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Grid ColumnDefinitions="*, Auto" Margin="12,8">
+                                <Button Classes="Action" Content="{l:Tr 'Add a background...'}" Click="OnAddBackground" />
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" IsVisible="{Binding Pictures.HasPages}">
+                                    <Button Classes="Action" Content="◀" Command="{Binding Pictures.PreviousCommand}" />
+                                    <TextBlock Text="{Binding Pictures.PageText}" Classes="Cell" />
+                                    <Button Classes="Action" Content="▶" Command="{Binding Pictures.NextCommand}" />
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock Text="{l:Tr 'Pictures are saved at once. Several backgrounds take turns.'}" Classes="Hint" Margin="12,0,12,10" />
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+                <TabItem Header="{l:Tr 'Frame of the pitch'}" FontSize="16">
+                    <Border Classes="Box">
+                        <StackPanel Margin="12" Spacing="8">
+                            <TextBlock Text="{l:Tr 'Drag the frame onto the outer lines of the pitch, the game then puts the players in the right places.'}" Classes="Text" IsVisible="{Binding HasOwnPitch}" />
+                            <TextBlock Text="{l:Tr 'There is no own picture of the pitch here. Choose one under Pictures to set the frame.'}" Classes="Text" IsVisible="{Binding !HasOwnPitch}" />
+                            <c:PitchAreaEditor Height="430" Picture="{Binding PitchPicture}" Area="{Binding PitchArea}" CanEdit="{Binding HasOwnPitch}" />
+                            <Grid ColumnDefinitions="*, *, *, *" IsEnabled="{Binding HasOwnPitch}">
+                                <StackPanel><TextBlock Text="{l:Tr 'Left in %'}" Classes="Hint" /><NumericUpDown Value="{Binding PitchLeft}" Minimum="0" Maximum="80" Increment="0.1" FormatString="0.0" MinWidth="0" Margin="0,0,6,0" /></StackPanel>
+                                <StackPanel Grid.Column="1"><TextBlock Text="{l:Tr 'Top in %'}" Classes="Hint" /><NumericUpDown Value="{Binding PitchTop}" Minimum="0" Maximum="80" Increment="0.1" FormatString="0.0" MinWidth="0" Margin="0,0,6,0" /></StackPanel>
+                                <StackPanel Grid.Column="2"><TextBlock Text="{l:Tr 'Right in %'}" Classes="Hint" /><NumericUpDown Value="{Binding PitchRight}" Minimum="0" Maximum="80" Increment="0.1" FormatString="0.0" MinWidth="0" Margin="0,0,6,0" /></StackPanel>
+                                <StackPanel Grid.Column="3"><TextBlock Text="{l:Tr 'Bottom in %'}" Classes="Hint" /><NumericUpDown Value="{Binding PitchBottom}" Minimum="0" Maximum="80" Increment="0.1" FormatString="0.0" MinWidth="0" /></StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+                <TabItem Header="{l:Tr 'Colors'}" FontSize="16">
+                    <Border Classes="Box">
+                        <StackPanel Margin="0,4">
+                            <Grid ColumnDefinitions="Auto, *" Margin="12,4" IsVisible="{Binding !CanDeleteTier}">
+                                <TextBlock Text="{l:Tr 'Name'}" Classes="Cell" Width="110" />
+                                <TextBox Grid.Column="1" Text="{Binding StyleName}" MaxLength="40" />
+                            </Grid>
+                            <ListBox ItemsSource="{Binding Colors}" SelectedItem="{Binding SelectedColor}">
+                                <ListBox.Styles>
+                                    <Style Selector="ListBoxItem"><Setter Property="Padding" Value="12,2" /><Setter Property="MinHeight" Value="28" /></Style>
+                                </ListBox.Styles>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ColorValue">
+                                        <Grid ColumnDefinitions="36, *, 80, 110" Height="24" Background="Transparent" ToolTip.Tip="{Binding Tip}">
+                                            <Border Background="{Binding Brush}" BorderBrush="#6B7280" BorderThickness="1" CornerRadius="3" Width="26" Height="18" HorizontalAlignment="Left" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Title}" Classes="Cell" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Hex}" Classes="Cell" />
+                                            <Button Grid.Column="3" Classes="Action" Background="#6B7280" Content="{l:Tr 'Automatic'}" Command="{Binding ResetCommand}" ToolTip.Tip="{l:Tr 'Removes your own value. The style takes the usual one again.'}" IsVisible="{Binding IsOwn}" HorizontalAlignment="Right" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <Border Background="#F3F4F6" Margin="12,6" Padding="10,6" CornerRadius="6">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <TextBlock Text="{l:Tr 'Change color:'}" Classes="Cell" />
+                                        <TextBlock Text="{Binding SelectedColor.Title}" Classes="Cell" FontWeight="Bold" />
+                                        <TextBox Text="{Binding SelectedColor.Hex, UpdateSourceTrigger=LostFocus}" Width="110" MaxLength="7" />
+                                    </StackPanel>
+                                    <Grid ColumnDefinitions="50, *" RowDefinitions="32, 32, 32">
+                                        <TextBlock Text="{l:Tr 'Red'}" Classes="Cell" />
+                                        <Slider Grid.Column="1" Minimum="0" Maximum="255" Value="{Binding Red}" Margin="0,-6" />
+                                        <TextBlock Grid.Row="1" Text="{l:Tr 'Green'}" Classes="Cell" />
+                                        <Slider Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="255" Value="{Binding Green}" Margin="0,-6" />
+                                        <TextBlock Grid.Row="2" Text="{l:Tr 'Blue'}" Classes="Cell" />
+                                        <Slider Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="255" Value="{Binding Blue}" Margin="0,-6" />
+                                    </Grid>
+                                    <ItemsControl ItemsSource="{x:Static vm:StyleEditorViewModel.Palette}">
+                                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="IBrush">
+                                                <Button Padding="0" Margin="1,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                                        Command="{Binding $parent[Window].((vm:StyleEditorViewModel)DataContext).TakeColorCommand}" CommandParameter="{Binding}">
+                                                    <Border Background="{Binding}" Height="20" BorderBrush="#6B7280" BorderThickness="1" CornerRadius="3" />
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+                <!-- Not in the tab with the colors: these values belong to all panels, not to the selected color -->
+                <TabItem Header="{l:Tr 'Boxes and background'}" FontSize="16">
+                    <Border Classes="Box">
+                        <StackPanel Margin="0,8">
+                            <TextBlock Text="{l:Tr 'For all boxes and buttons together, not for a single color.'}" Classes="Hint" Margin="12,0,12,8" />
+                            <ItemsControl ItemsSource="{Binding Numbers}" Margin="12,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:NumberValue">
+                                        <Grid ColumnDefinitions="235, *, 45, 90" Height="32" Background="Transparent" ToolTip.Tip="{Binding Tip}">
+                                            <TextBlock Text="{Binding Title}" Classes="Cell" />
+                                            <Slider Grid.Column="1" Minimum="{Binding Min}" Maximum="{Binding Max}" TickFrequency="{Binding Step}" IsSnapToTickEnabled="True" Value="{Binding Value}" Margin="6,0" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Text}" Classes="Cell" />
+                                            <Button Grid.Column="3" Classes="Action" Background="#6B7280" Content="{l:Tr 'Automatic'}" Command="{Binding ResetCommand}" ToolTip.Tip="{l:Tr 'Removes your own value. The style takes the usual one again.'}" IsVisible="{Binding IsOwn}" HorizontalAlignment="Right" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+            </TabControl>
+        </DockPanel>
+
+        <!-- Preview -->
+        <DockPanel Grid.Column="2" Margin="8">
+            <TextBlock DockPanel.Dock="Top" Text="{l:Tr 'Preview'}" Classes="Title" Margin="0,2,0,8" />
+            <Border ClipToBounds="True" CornerRadius="6" BorderBrush="#6B7280" BorderThickness="1">
+                <ThemeVariantScope x:Name="Preview" RequestedThemeVariant="{Binding PreviewVariant}">
+                    <!-- The same as in the style file of the game -->
+                    <ThemeVariantScope.Styles>
+                        <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                            <Setter Property="Background" Value="{TemplateBinding Background}" />
+                            <Setter Property="Foreground" Value="{TemplateBinding Foreground}" />
+                            <Setter Property="Opacity" Value="{DynamicResource StyleHoverOpacity}" />
+                        </Style>
+                        <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                            <Setter Property="Opacity" Value="{DynamicResource StylePressedOpacity}" />
+                        </Style>
+                    </ThemeVariantScope.Styles>
+                    <Grid RowDefinitions="*, 74" TextElement.Foreground="{DynamicResource StyleText}">
+                        <Image Grid.RowSpan="2" Source="{Binding Background}" Stretch="UniformToFill" />
+                        <Grid RowDefinitions="1.25*, *" ColumnDefinitions="1.5*, *" Margin="8">
+                            <c:PitchPreview Picture="{Binding PitchPicture}" Card="{Binding CardPicture}" Area="{Binding PitchArea}" Margin="4" />
+                            <Border Grid.Column="1" Background="{DynamicResource StyleGlass}" CornerRadius="{DynamicResource StyleCorners}" BorderBrush="{DynamicResource StyleBorder}" BorderThickness="{DynamicResource StyleBorderThickness}" Margin="4" Padding="10">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="{l:Tr 'Translucent areas'}" FontWeight="Bold" />
+                                    <Border Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" Padding="10,8">
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Text="4-4-2" Classes="Cell" />
+                                            <TextBlock Text="67,6" Classes="Cell" FontWeight="Bold" Foreground="{DynamicResource StyleGood}" />
+                                        </StackPanel>
+                                    </Border>
+                                    <CheckBox Content="{l:Tr 'Automatic'}" IsChecked="True" />
+                                    <Slider Minimum="0" Maximum="10" Value="6" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="1" Classes="Box">
+                                <StackPanel>
+                                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Table'}" Classes="Title" /></Border>
+                                    <Border Classes="Row"><Grid ColumnDefinitions="*, Auto"><TextBlock Text="1  FC Altenhorst" Classes="Cell" /><TextBlock Grid.Column="1" Text="34" Classes="Cell" /></Grid></Border>
+                                    <Border Classes="Row" Background="{DynamicResource StyleSelection}"><Grid ColumnDefinitions="*, Auto"><TextBlock Text="2  SC Winterbrück" Classes="Cell" FontWeight="Bold" /><TextBlock Grid.Column="1" Text="31" Classes="Cell" /></Grid></Border>
+                                    <Border Classes="Row"><Grid ColumnDefinitions="*, Auto"><TextBlock Text="3  TuS Birkenbrück" Classes="Cell" /><TextBlock Grid.Column="1" Text="28" Classes="Cell" /></Grid></Border>
+                                    <TextBlock Text="{l:Tr 'Soft text'}" Classes="Hint" Margin="12,8" />
+                                </StackPanel>
+                            </Border>
+                            <StackPanel Grid.Row="1" Grid.Column="1">
+                                <StackPanel Orientation="Horizontal" Spacing="4" Margin="8,8,8,0">
+                                    <Button Classes="Tab active" Content="{l:Tr 'Overview'}" />
+                                    <Button Classes="Tab" Content="{l:Tr 'Fans'}" />
+                                </StackPanel>
+                                <Border Classes="Box">
+                                    <StackPanel>
+                                        <Border Classes="Row"><TextBlock Text="+ 51.000 €" Classes="Cell" Foreground="{DynamicResource StyleGood}" /></Border>
+                                        <Border Classes="Row"><TextBlock Text="- 12.000 €" Classes="Cell" Foreground="{DynamicResource StyleBad}" /></Border>
+                                        <Button Classes="Action" Content="{l:Tr 'Buttons and selection'}" Margin="12,8" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                        <Border Grid.Row="1" Background="{DynamicResource StyleMenu}">
+                            <Grid ColumnDefinitions="Auto, *" Margin="6,4">
+                                <ItemsControl ItemsSource="{Binding MenuPictures}">
+                                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="Bitmap"><Image Source="{Binding}" Width="40" Height="40" /></DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Grid.Column="1" Text="{l:Tr 'Menu bar'}" Foreground="{DynamicResource StyleMenuText}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </ThemeVariantScope>
+            </Border>
+        </DockPanel>
+    </Grid>
+</Window>

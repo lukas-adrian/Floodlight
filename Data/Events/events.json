@@ -1,0 +1,907 @@
+[
+  {
+    "id": "trainingslager",
+    "names": {
+      "en": "Training Camp",
+      "de": "Trainingslager"
+    },
+    "descriptions": {
+      "en": "An intensive training session to improve condition and form.",
+      "de": "Ein intensives Trainingslager zur Verbesserung von Kondition und Form."
+    },
+    "category": "Training",
+    "minDays": 3,
+    "maxDays": 14,
+    "cost": 50000,
+    "resultGroupId": "trainingslager_group",
+    "hasLocationPicker": true,
+    "color": "#e67e22",
+    "dailyEffects": [
+      { "field": "Condition", "delta": 2.0 },
+      { "field": "Form", "delta": 0.5 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_trainingslager_normal",
+        "texts": {
+          "en": "Hard work, good food, early nights. Exactly as planned.",
+          "de": "Hart gearbeitet, gut gegessen, früh im Bett. Genau nach Plan."
+        },
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_trainingslager_tired",
+        "texts": {
+          "en": "The second camp of the season. The legs are heavy.",
+          "de": "Schon das zweite Lager der Saison. Die Beine sind schwer."
+        },
+        "bonusEffects": [
+          { "field": "Freshness", "delta": -5.0 }
+        ]
+      },
+      {
+        "textKey": "event_result_trainingslager_overtrained",
+        "texts": {
+          "en": "Too much of a good thing. The fitness coach recommends sleep.",
+          "de": "Zu viel des Guten. Der Fitnesstrainer empfiehlt Schlaf."
+        },
+        "bonusEffects": [
+          { "field": "Freshness", "delta": -10.0 },
+          { "field": "Condition", "delta": -5.0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "freundschaftsspiel",
+    "names": {
+      "en": "Friendly",
+      "de": "Freundschaftsspiel"
+    },
+    "descriptions": {
+      "en": "A friendly without points.",
+      "de": "Ein Testspiel ohne Punkte."
+    },
+    "category": "Match",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 5000,
+    "resultGroupId": "freundschaftsspiel_group",
+    "opponentCount": 1,
+    "color": "#3498db",
+    "dailyEffects": [
+      { "field": "Form", "delta": 1.0 },
+      { "field": "Freshness", "delta": -3.0 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_freundschaftsspiel_normal",
+        "texts": {
+          "en": "A useful test, nobody got hurt.",
+          "de": "Ein brauchbarer Test, niemand hat sich verletzt."
+        },
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_freundschaftsspiel_tired",
+        "texts": {
+          "en": "Yet another test. The players only jogged.",
+          "de": "Noch ein Test. Die Spieler sind nur noch getrabt."
+        },
+        "bonusEffects": [
+          { "field": "Freshness", "delta": -3.0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "turnier",
+    "names": {
+      "en": "Tournament",
+      "de": "Turnier"
+    },
+    "descriptions": {
+      "en": "A small tournament against multiple opponents.",
+      "de": "Ein kleines Turnier gegen mehrere Gegner."
+    },
+    "category": "Match",
+    "minDays": 2,
+    "maxDays": 2,
+    "cost": 15000,
+    "resultGroupId": "turnier_group",
+    "opponentCount": 3,
+    "color": "#9b59b6",
+    "dailyEffects": [
+      { "field": "Form", "delta": 1.5 },
+      { "field": "Freshness", "delta": -5.0 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_turnier_normal",
+        "texts": {
+          "en": "A nice little tournament. The cup is made of plastic.",
+          "de": "Ein nettes kleines Turnier. Der Pokal ist aus Plastik."
+        },
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_turnier_exhausted",
+        "texts": {
+          "en": "Several matches in two days, that costs strength.",
+          "de": "Mehrere Spiele in zwei Tagen, das kostet Kraft."
+        },
+        "bonusEffects": [
+          { "field": "Freshness", "delta": -5.0 },
+          { "field": "Condition", "delta": -3.0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "saufabend",
+    "names": {
+      "en": "Drinking Session",
+      "de": "Saufabend"
+    },
+    "descriptions": {
+      "en": "A wild night out with the team.",
+      "de": "Ein wilder Abend mit der Mannschaft."
+    },
+    "category": "Social",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 2000,
+    "resultGroupId": "saufabend_group",
+    "color": "#c0392b",
+    "dailyEffects": [
+      { "field": "Motivation", "delta": 5.0 },
+      { "field": "Freshness", "delta": -8.0 },
+      { "field": "Condition", "delta": -3.0 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_saufabend_tired",
+        "texts": {
+          "en": "A great evening. Training starts a little later today.",
+          "de": "Ein großartiger Abend. Das Training beginnt heute etwas später."
+        },
+        "extra": {
+          "chance": 0.15,
+          "fanHappinessDelta": -2,
+          "bonusEffects": [
+            { "field": "Motivation", "delta": -3.0 }
+          ],
+          "texts": {
+            "en": "Somebody took photos, and now they are in the newspaper. The headline: Full glasses, empty legs.",
+            "de": "Jemand hat Fotos gemacht, und die stehen jetzt in der Zeitung. Die Schlagzeile: Volle Gläser, leere Beine."
+          }
+        },
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_saufabend_hungover",
+        "texts": {
+          "en": "The headaches are bigger than the thirst was.",
+          "de": "Der Kater ist größer, als der Durst war."
+        },
+        "extra": {
+          "chance": 0.35,
+          "fanHappinessDelta": -3,
+          "bonusEffects": [
+            { "field": "Motivation", "delta": -3.0 }
+          ],
+          "texts": {
+            "en": "Somebody took photos, and now they are in the newspaper. The headline: Full glasses, empty legs.",
+            "de": "Jemand hat Fotos gemacht, und die stehen jetzt in der Zeitung. Die Schlagzeile: Volle Gläser, leere Beine."
+          }
+        },
+        "bonusEffects": [
+          { "field": "Freshness", "delta": -5.0 }
+        ]
+      },
+      {
+        "textKey": "event_result_saufabend_alcoholic",
+        "texts": {
+          "en": "The landlord already knows all orders by heart. This is getting out of hand.",
+          "de": "Der Wirt kennt schon alle Bestellungen auswendig. Das nimmt überhand."
+        },
+        "extra": {
+          "chance": 0.6,
+          "fanHappinessDelta": -4,
+          "bonusEffects": [
+            { "field": "Motivation", "delta": -3.0 }
+          ],
+          "texts": {
+            "en": "Somebody took photos, and now they are in the newspaper. The headline: Full glasses, empty legs.",
+            "de": "Jemand hat Fotos gemacht, und die stehen jetzt in der Zeitung. Die Schlagzeile: Volle Gläser, leere Beine."
+          }
+        },
+        "bonusEffects": [
+          { "field": "Freshness", "delta": -10.0 },
+          { "field": "Motivation", "delta": -5.0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "essen_gehen",
+    "names": {
+      "en": "Team Dinner",
+      "de": "Essen gehen"
+    },
+    "descriptions": {
+      "en": "The team goes to a nice restaurant.",
+      "de": "Die Mannschaft geht in ein schönes Restaurant essen."
+    },
+    "category": "Social",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 3000,
+    "resultGroupId": "essen_group",
+    "color": "#e74c3c",
+    "dailyEffects": [
+      { "field": "Motivation", "delta": 4.0 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_essen_good",
+        "texts": {
+          "en": "Good food and good conversations.",
+          "de": "Gutes Essen und gute Gespräche."
+        },
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_essen_boring",
+        "texts": {
+          "en": "The same restaurant again. Three players looked at their phones all evening.",
+          "de": "Wieder dasselbe Lokal. Drei Spieler haben den ganzen Abend aufs Handy geschaut."
+        },
+        "bonusEffects": [
+          { "field": "Motivation", "delta": -2.0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grillparty",
+    "names": {
+      "en": "BBQ Party",
+      "de": "Grillparty"
+    },
+    "descriptions": {
+      "en": "A relaxed barbecue in the evening.",
+      "de": "Ein entspannter Grillabend."
+    },
+    "category": "Social",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 2500,
+    "resultGroupId": "essen_group",
+    "color": "#e74c3c",
+    "dailyEffects": [
+      { "field": "Motivation", "delta": 5.0 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_grillparty_good",
+        "texts": {
+          "en": "The goalkeeper was at the grill and let nothing burn.",
+          "de": "Der Torwart stand am Grill und hat nichts anbrennen lassen."
+        },
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_grillparty_rain",
+        "texts": {
+          "en": "It rained. The sausages were rather boiled than grilled.",
+          "de": "Es hat geregnet. Die Würstchen waren eher gekocht als gegrillt."
+        },
+        "bonusEffects": [
+          { "field": "Motivation", "delta": -1.0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chinesisch_essen",
+    "names": {
+      "en": "Chinese Food",
+      "de": "Chinesisch essen"
+    },
+    "descriptions": {
+      "en": "Enjoying some Asian cuisine together.",
+      "de": "Gemeinsames Essen beim Chinesen."
+    },
+    "category": "Social",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 2800,
+    "resultGroupId": "essen_group",
+    "color": "#e74c3c",
+    "dailyEffects": [
+      { "field": "Motivation", "delta": 3.0 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_chinesisch_good",
+        "texts": {
+          "en": "The assistant coach insisted on chopsticks and went home hungry.",
+          "de": "Der Co-Trainer bestand auf Stäbchen und ging hungrig nach Hause."
+        },
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_chinesisch_sick",
+        "texts": {
+          "en": "The all-you-can-eat buffet has found its masters. Some have a stomach ache.",
+          "de": "Das Büfett ohne Ende hat seine Meister gefunden. Einige haben Bauchschmerzen."
+        },
+        "bonusEffects": [
+          { "field": "Condition", "delta": -3.0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fanclubtreffen",
+    "names": {
+      "en": "Fan Club Meeting",
+      "de": "Fanclubtreffen"
+    },
+    "descriptions": {
+      "en": "Meet and greet with the official fan club.",
+      "de": "Treffen mit dem offiziellen Fanclub."
+    },
+    "category": "Team",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 1000,
+    "resultGroupId": "fanclubtreffen_group",
+    "color": "#1abc9c",
+    "dailyEffects": [
+      { "field": "Motivation", "delta": 3.0 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_fanclubtreffen_good",
+        "texts": {
+          "en": "Autographs, photos and a lot of beer mats. The fans are delighted.",
+          "de": "Autogramme, Fotos und viele Bierdeckel. Die Fans sind begeistert."
+        },
+        "fanHappinessDelta": 3,
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_fanclubtreffen_boring",
+        "texts": {
+          "en": "The same faces and the same questions as last time.",
+          "de": "Dieselben Gesichter und dieselben Fragen wie beim letzten Mal."
+        },
+        "fanHappinessDelta": 1,
+        "bonusEffects": [
+          { "field": "Motivation", "delta": -1.0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "krisensitzung",
+    "names": {
+      "en": "Crisis Meeting",
+      "de": "Krisensitzung"
+    },
+    "descriptions": {
+      "en": "A serious talk to resolve internal issues.",
+      "de": "Ein ernstes Gespräch zur Klärung interner Probleme."
+    },
+    "category": "Team",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 0,
+    "resultGroupId": "krisensitzung_group",
+    "color": "#e67e22",
+    "dailyEffects": [
+      { "field": "Motivation", "delta": 5.0 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_krisensitzung_resolved",
+        "texts": {
+          "en": "Everybody said what was on his mind. The air is clear again.",
+          "de": "Jeder hat gesagt, was ihn stört. Die Luft ist wieder rein."
+        },
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_krisensitzung_worse",
+        "texts": {
+          "en": "Another crisis meeting? Now the team believes that there really is a crisis.",
+          "de": "Schon wieder eine Krisensitzung? Jetzt glaubt die Mannschaft wirklich an eine Krise."
+        },
+        "bonusEffects": [
+          { "field": "Motivation", "delta": -8.0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jugendtag",
+    "names": {
+      "en": "Youth Day",
+      "de": "Jugendtag"
+    },
+    "descriptions": {
+      "en": "A day dedicated to the youth teams.",
+      "de": "Ein Tag gewidmet der Jugendmannschaft."
+    },
+    "category": "Team",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 3000,
+    "resultGroupId": "jugendtag_group",
+    "color": "#2ecc71",
+    "dailyEffects": [
+      { "field": "Motivation", "delta": 2.0 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_jugendtag_good",
+        "texts": {
+          "en": "Two hundred children, forty balls and one exhausted youth coach.",
+          "de": "Zweihundert Kinder, vierzig Bälle und ein erschöpfter Jugendtrainer."
+        },
+        "fanHappinessDelta": 1,
+        "extra": {
+          "chance": 0.4,
+          "findsTalent": true,
+          "texts": {
+            "en": "One boy stood out from all the others: {player} joins the youth team.",
+            "de": "Ein Junge ragte aus allen heraus: {player} kommt in die Jugendmannschaft."
+          }
+        },
+        "bonusEffects": []
+      }
+    ]
+  },
+  {
+    "id": "familientag",
+    "names": {
+      "en": "Family Day",
+      "de": "Familientag"
+    },
+    "descriptions": {
+      "en": "Players spend the day with their families.",
+      "de": "Spieler verbringen den Tag mit ihren Familien."
+    },
+    "category": "Team",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 5000,
+    "resultGroupId": "familientag_group",
+    "color": "#f39c12",
+    "dailyEffects": [
+      { "field": "Motivation", "delta": 6.0 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_familientag_good",
+        "texts": {
+          "en": "The children have beaten the professionals on the bouncy castle.",
+          "de": "Die Kinder haben die Profis auf der Hüpfburg besiegt."
+        },
+        "fanHappinessDelta": 1,
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_familientag_chaos",
+        "texts": {
+          "en": "Two mothers-in-law have argued about the seats. The mood suffered.",
+          "de": "Zwei Schwiegermütter haben sich um die Plätze gestritten. Die Stimmung hat gelitten."
+        },
+        "bonusEffects": [
+          { "field": "Motivation", "delta": -3.0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "verbandsfest",
+    "names": {
+      "en": "Association Party",
+      "de": "Verbandsfest"
+    },
+    "descriptions": {
+      "en": "An official event organized by the association.",
+      "de": "Eine offizielle Veranstaltung des Verbandes."
+    },
+    "category": "Team",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 0,
+    "resultGroupId": "verbandsfest_group",
+    "color": "#7f8c8d",
+    "dailyEffects": [
+      { "field": "Motivation", "delta": 1.0 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_verbandsfest_normal",
+        "texts": {
+          "en": "Long speeches, small sandwiches. But everybody was there.",
+          "de": "Lange Reden, kleine Häppchen. Aber man hat sich gezeigt."
+        },
+        "bonusEffects": []
+      }
+    ]
+  },
+  {
+    "id": "tag_der_offenen_tuer",
+    "names": {
+      "en": "Open Day",
+      "de": "Tag der offenen Tür"
+    },
+    "descriptions": {
+      "en": "The stadium opens its doors for the fans.",
+      "de": "Das Stadion öffnet seine Tore für die Fans."
+    },
+    "category": "Fans",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 8000,
+    "resultGroupId": "tag_offene_tuer_group",
+    "color": "#3498db",
+    "dailyEffects": [
+      { "field": "Motivation", "delta": 2.0 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_tag_offene_tuer_great",
+        "texts": {
+          "en": "A long queue in front of the dressing room. The fans loved it.",
+          "de": "Lange Schlange vor der Kabine. Die Fans waren begeistert."
+        },
+        "fanHappinessDelta": 4,
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_tag_offene_tuer_low_turnout",
+        "texts": {
+          "en": "Hardly anybody came, everybody had seen everything already.",
+          "de": "Kaum jemand kam, alle hatten schon alles gesehen."
+        },
+        "fanHappinessDelta": 1,
+        "bonusEffects": [
+          { "field": "Motivation", "delta": -2.0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meisterfeier_liga",
+    "names": {
+      "en": "League Title Celebration",
+      "de": "Meisterfeier Liga"
+    },
+    "descriptions": {
+      "en": "Big party for winning the league title.",
+      "de": "Große Feier zum Gewinn der Meisterschaft."
+    },
+    "category": "Fans",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 20000,
+    "resultGroupId": "meisterfeier_group",
+    "prerequisite": "WonLeague",
+    "color": "#f1c40f",
+    "dailyEffects": [
+      { "field": "Motivation", "delta": 15.0 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_meisterfeier_liga_epic",
+        "texts": {
+          "en": "The whole town was on its feet. The trophy has a small dent now.",
+          "de": "Die ganze Stadt war auf den Beinen. Die Trophäe hat jetzt eine kleine Beule."
+        },
+        "fanHappinessDelta": 6,
+        "bonusEffects": []
+      }
+    ]
+  },
+  {
+    "id": "meisterfeier_pokal",
+    "names": {
+      "en": "Cup Winner Celebration",
+      "de": "Meisterfeier Pokal"
+    },
+    "descriptions": {
+      "en": "Big party for winning the cup.",
+      "de": "Große Feier zum Gewinn des Pokals."
+    },
+    "category": "Fans",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 20000,
+    "resultGroupId": "meisterfeier_group",
+    "prerequisite": "WonCup",
+    "color": "#f1c40f",
+    "dailyEffects": [
+      { "field": "Motivation", "delta": 15.0 }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_meisterfeier_pokal_epic",
+        "texts": {
+          "en": "The cup was found again in the morning, in the fridge of the kit man.",
+          "de": "Der Pokal wurde am Morgen wiedergefunden, im Kühlschrank des Zeugwarts."
+        },
+        "fanHappinessDelta": 6,
+        "bonusEffects": []
+      }
+    ]
+  },
+  {
+    "id": "bowling",
+    "names": {
+      "en": "Bowling Evening",
+      "de": "Kegelabend"
+    },
+    "descriptions": {
+      "en": "Nine pins and eleven friends.",
+      "de": "Neun Kegel und elf Freunde."
+    },
+    "category": "Social",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 1200,
+    "resultGroupId": "essen_group",
+    "color": "#e74c3c",
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 3.0
+      }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_bowling_1",
+        "texts": {
+          "en": "The goalkeeper threw most of the pins. Of all people.",
+          "de": "Der Torwart hat die meisten Kegel umgeworfen. Ausgerechnet."
+        },
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_bowling_2",
+        "texts": {
+          "en": "The lane was booked twice. In the end the pensioners won.",
+          "de": "Die Bahn war doppelt vergeben. Am Ende haben die Rentner gewonnen."
+        },
+        "bonusEffects": [
+          {
+            "field": "Motivation",
+            "delta": -1.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "climbing_park",
+    "names": {
+      "en": "Climbing Park",
+      "de": "Kletterpark"
+    },
+    "descriptions": {
+      "en": "Trust exercises at a height of ten metres.",
+      "de": "Vertrauensübungen in zehn Metern Höhe."
+    },
+    "category": "Team",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 4000,
+    "resultGroupId": "climbing_group",
+    "color": "#2ecc71",
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 5.0
+      },
+      {
+        "field": "Freshness",
+        "delta": -2.0
+      }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_climbing_park_1",
+        "texts": {
+          "en": "Everybody secured everybody. That will help on the pitch as well.",
+          "de": "Jeder hat jeden gesichert. Das hilft auch auf dem Platz."
+        },
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_climbing_park_2",
+        "texts": {
+          "en": "The same trees as last time. The defenders no longer looked down, but at the clock.",
+          "de": "Dieselben Bäume wie beim letzten Mal. Die Verteidiger schauten nicht mehr nach unten, sondern auf die Uhr."
+        },
+        "bonusEffects": [
+          {
+            "field": "Motivation",
+            "delta": -3.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wellness_day",
+    "names": {
+      "en": "Wellness Day",
+      "de": "Wellnesstag"
+    },
+    "descriptions": {
+      "en": "Sauna, massage and nobody runs.",
+      "de": "Sauna, Massage und keiner läuft."
+    },
+    "category": "Team",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 6000,
+    "resultGroupId": "wellness_group",
+    "color": "#1abc9c",
+    "dailyEffects": [
+      {
+        "field": "Freshness",
+        "delta": 8.0
+      },
+      {
+        "field": "Condition",
+        "delta": -1.0
+      }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_wellness_day_1",
+        "texts": {
+          "en": "Everybody slept for an hour in the relaxation room. The snoring was in rhythm.",
+          "de": "Alle haben eine Stunde im Ruheraum geschlafen. Geschnarcht wurde im Takt."
+        },
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_wellness_day_2",
+        "texts": {
+          "en": "Again in the sauna. The fitness coach finds that a run would do no harm either.",
+          "de": "Schon wieder in der Sauna. Der Fitnesstrainer findet, ein Waldlauf täte es auch."
+        },
+        "bonusEffects": [
+          {
+            "field": "Freshness",
+            "delta": -3.0
+          },
+          {
+            "field": "Condition",
+            "delta": -1.0
+          }
+        ]
+      },
+      {
+        "textKey": "event_result_wellness_day_3",
+        "texts": {
+          "en": "The players know the masseurs by their first names. The legs are fresh, but soft.",
+          "de": "Die Spieler duzen die Masseure. Die Beine sind frisch, aber weich."
+        },
+        "bonusEffects": [
+          {
+            "field": "Freshness",
+            "delta": -5.0
+          },
+          {
+            "field": "Condition",
+            "delta": -2.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "autograph_hour",
+    "names": {
+      "en": "Autograph Hour",
+      "de": "Autogrammstunde"
+    },
+    "descriptions": {
+      "en": "The players write their names until the pen is empty.",
+      "de": "Die Spieler schreiben, bis der Stift leer ist."
+    },
+    "category": "Fans",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 500,
+    "resultGroupId": "autograph_group",
+    "color": "#3498db",
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 1.0
+      }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_autograph_hour_1",
+        "texts": {
+          "en": "The queue reached around the stadium. Everybody got a signature.",
+          "de": "Die Schlange reichte einmal ums Stadion. Jeder hat eine Unterschrift bekommen."
+        },
+        "fanHappinessDelta": 2,
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_autograph_hour_2",
+        "texts": {
+          "en": "Fewer people than last time. Many already have everything.",
+          "de": "Weniger Leute als beim letzten Mal. Viele haben schon alles."
+        },
+        "fanHappinessDelta": 0.5,
+        "bonusEffects": [
+          {
+            "field": "Motivation",
+            "delta": -1.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "charity_day",
+    "names": {
+      "en": "Charity Day",
+      "de": "Benefiztag"
+    },
+    "descriptions": {
+      "en": "The team collects money for a good cause.",
+      "de": "Die Mannschaft sammelt Geld für einen guten Zweck."
+    },
+    "category": "Fans",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 10000,
+    "resultGroupId": "charity_group",
+    "color": "#3498db",
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 3.0
+      }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_charity_day_1",
+        "texts": {
+          "en": "A lot of money was raised for the children's home. Everybody went home proud.",
+          "de": "Für das Kinderheim ist viel Geld zusammengekommen. Alle gingen stolz nach Hause."
+        },
+        "fanHappinessDelta": 3,
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_charity_day_2",
+        "texts": {
+          "en": "Again a good cause and again a good result, but it is no longer a sensation.",
+          "de": "Wieder ein guter Zweck und ein gutes Ergebnis, aber keine Sensation mehr."
+        },
+        "fanHappinessDelta": 1,
+        "bonusEffects": [
+          {
+            "field": "Motivation",
+            "delta": -1.0
+          }
+        ]
+      }
+    ]
+  }
+]

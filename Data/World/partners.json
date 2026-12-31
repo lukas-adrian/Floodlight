@@ -1,0 +1,25 @@
+// Cooperation with other clubs. Made to be changed by hand.
+// maxPartners:  so many contracts at the same time
+// years:        length of a contract in seasons
+// costs:        per season, percent of the usual wages of the own squad. A bigger partner costs up to twice as much, a small one half
+// loanFee:      percent of the usual fee for a loan from the partner
+// loanStronger: the partner also lends players who are this much better than those it usually gives away
+// wageShare:    percent of the wages the partner pays for our players
+// matchTime:    our players at the partner play at least this percent of the matches when their development is judged
+// price:        percent of the usual price for a player of the partner
+// waitingDays:  nobody talks about it again so soon after a refusal
+// severance:    percent of the remaining costs if we end the contract early
+{
+  "maxPartners": 2,
+  "years": 2,
+  "loanCosts": 0.4,
+  "priceCosts": 0.6,
+  "youthCosts": 0.4,
+  "loanFee": 50,
+  "loanStronger": 1.0,
+  "wageShare": 50,
+  "matchTime": 80,
+  "price": 90,
+  "waitingDays": 120,
+  "severance": 50
+}

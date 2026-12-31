@@ -1,0 +1,243 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:views="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             xmlns:c="using:Floodlight.Controls"
+             x:Class="Floodlight.Views.FinanceView"
+             x:DataType="vm:FinanceViewModel"
+             x:Name="Root">
+
+    <UserControl.Resources>
+        <!-- Fields on a white box, the colours of the dark theme can hardly be seen there -->
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+        <converters:StringEqualsConverter x:Key="StringEqualsConverter" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+    </UserControl.Styles>
+
+    <!-- Everything fits into the smallest window, the scroll bar is only for big fonts -->
+    <Panel>
+    <ScrollViewer>
+        <StackPanel MaxWidth="1600" Margin="10,8" TextElement.Foreground="{DynamicResource StyleText}">
+            <Border Classes="Box" Padding="14,10" IsVisible="{Binding IsSeasonStart}">
+            <Grid ColumnDefinitions="*, Auto">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="{l:Tr 'Budget for the new season'}" FontSize="22" FontWeight="Bold" />
+                    <TextBlock Text="{l:Tr 'Set your goals, the tickets, sponsors and television. Everything is kept at once and can be changed later under Finances.'}" FontSize="13" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding OpenText}" FontSize="13" FontWeight="Bold" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="{l:Tr 'Continue ▶'}" Command="{Binding ContinueCommand}" Classes="Action" Padding="28,10" FontSize="16" FontWeight="Bold" />
+            </Grid>
+            </Border>
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="8,4">
+                <TextBlock Text="{l:Tr 'Finances'}" Classes="PageTitle" IsVisible="{Binding !IsSeasonStart}" />
+                <Button Content="{l:Tr 'Overview'}" Command="{Binding ShowTabCommand}" CommandParameter="Overview" Classes="Tab" IsVisible="{Binding !IsSeasonStart}"
+                        Classes.active="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Overview}" />
+                <Button Content="{l:Tr 'Budget'}" Command="{Binding ShowTabCommand}" CommandParameter="Budget" Classes="Tab"
+                        Classes.active="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Budget}" />
+                <Button Content="{l:Tr 'Tickets'}" Command="{Binding ShowTabCommand}" CommandParameter="Tickets" Classes="Tab"
+                        Classes.active="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Tickets}" />
+                <Button Content="{l:Tr 'Sponsors'}" Command="{Binding ShowTabCommand}" CommandParameter="Sponsors" Classes="Tab"
+                        Classes.active="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Sponsors}" />
+                <Button Content="{l:Tr 'Television and prizes'}" Command="{Binding ShowTabCommand}" CommandParameter="Television" Classes="Tab"
+                        Classes.active="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Television}" />
+                <Button Content="{l:Tr 'Loans and investments'}" Command="{Binding ShowTabCommand}" CommandParameter="Bank" Classes="Tab"
+                        Classes.active="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Bank}" />
+                <Button Content="{l:Tr 'Legal form and investors'}" Command="{Binding ShowTabCommand}" CommandParameter="Company" Classes="Tab" IsVisible="{Binding !IsSeasonStart}"
+                        Classes.active="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Company}" />
+                <Button Content="{l:Tr 'Association and donations'}" Command="{Binding ShowTabCommand}" CommandParameter="Association" Classes="Tab" IsVisible="{Binding !IsSeasonStart}"
+                        Classes.active="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Association}" />
+            </StackPanel>
+
+            <!-- Overview -->
+            <Grid ColumnDefinitions="3*, 2*" IsVisible="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Overview}">
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="{l:Tr 'Season account'}" Classes="Title" />
+                                <CheckBox Grid.Column="1" Content="{l:Tr 'Compare with the last season'}" IsChecked="{Binding IsLastSeasonCompared}" IsVisible="{Binding HasLastSeason}"
+                                          MinHeight="0" Height="20" Foreground="{DynamicResource StyleText}" />
+                            </Grid>
+                        </Border>
+                        <Grid ColumnDefinitions="1.7*,*,1.1*,*,*" Margin="12,8,12,4">
+                            <TextBlock Grid.Column="1" Text="{l:Tr 'So far'}" Classes="Head" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Column="2" Text="{l:Tr 'Forecast end of season'}" Classes="Head" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Column="3" Text="{Binding CompareText}" Classes="Head" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Column="4" Text="{l:Tr 'Difference'}" Classes="Head" HorizontalAlignment="Right" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding Accounts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:FinanceRow">
+                                    <Border Classes="Row" Padding="12,8">
+                                        <Grid ColumnDefinitions="1.7*,*,1.1*,*,*">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" Classes.total="{Binding IsTotal}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding AmountText}" Classes="Cell" Classes.total="{Binding IsTotal}" HorizontalAlignment="Right" />
+                                        <TextBlock Grid.Column="2" Text="{Binding ForecastText}" Classes="Cell" Classes.total="{Binding IsTotal}" HorizontalAlignment="Right" />
+                                        <TextBlock Grid.Column="3" Text="{Binding BudgetText}" Classes="Cell" Classes.total="{Binding IsTotal}" HorizontalAlignment="Right" />
+                                        <TextBlock Grid.Column="4" Text="{Binding DifferenceText}" Classes="Cell" Classes.total="{Binding IsTotal}" HorizontalAlignment="Right" Foreground="{Binding DifferenceColor, Converter={StaticResource StringToColorConverter}}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Classes="Hint" Margin="12,8" Text="{l:Tr 'Forecast: what is booked and what will probably still come, with the present squad, prices and sponsors and without cup rounds that are not drawn yet. Budget: your target from the tab Budget.'}" />
+                    </StackPanel>
+                </Border>
+                <StackPanel Grid.Column="1">
+                    <Border Classes="Box">
+                        <StackPanel>
+                            <Border Classes="BoxTitle">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <TextBlock Text="{l:Tr 'Balance'}" Classes="Title" />
+                                    <TextBlock Grid.Column="1" Text="{Binding BalanceText}" Classes="Title" Foreground="{Binding BalanceColor, Converter={StaticResource StringToColorConverter}}" />
+                                </Grid>
+                            </Border>
+                            <StackPanel Margin="12,10" Spacing="8">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <TextBlock Text="{l:Tr 'Balance at the end of the season'}" Classes="Cell" />
+                                    <TextBlock Grid.Column="1" Text="{Binding PlanText}" Classes="Title" Foreground="{Binding PlanColor, Converter={StaticResource StringToColorConverter}}" />
+                                </Grid>
+                                <TextBlock Text="{Binding PlanHint}" Classes="Text" />
+                                <TextBlock Text="{Binding WagesText}" Classes="Text" />
+                                <TextBlock Text="{Binding NextWagesText}" Classes="Text" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Classes="Box">
+                        <StackPanel>
+                            <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Balance at the end of the month'}" Classes="Title" /></Border>
+                            <ItemsControl ItemsSource="{Binding Months}" Margin="12,10">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:MonthRow">
+                                        <Grid ColumnDefinitions="45, 310, *" Height="26">
+                                            <TextBlock Text="{Binding Month}" Classes="Cell" />
+                                            <Border Grid.Column="1" Width="{Binding Width}" Height="14" CornerRadius="3" HorizontalAlignment="Left"
+                                                    Background="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
+                                            <TextBlock Grid.Column="2" Text="{Binding AmountText}" Classes="Cell" HorizontalAlignment="Right" Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <!-- Budget: the answer follows shortly after the last key -->
+            <Grid ColumnDefinitions="520, *, *" IsVisible="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Budget}">
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'What do you plan for this season?'}" Classes="Title" /></Border>
+                        <Grid ColumnDefinitions="*, 180, 20, 110" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" Margin="12,8">
+                            <TextBlock Grid.Column="3" Text="{Binding LastSeasonText}" Classes="Head" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Row="1" Text="{l:Tr 'Place at the end'}" Classes="Cell" />
+                            <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding LastPlaceText}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Row="2" Text="{l:Tr 'National cup until'}" Classes="Cell" />
+                            <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding CupRounds}" SelectedIndex="{Binding PlannedCupRound}" IsEnabled="{Binding HasCup}" HorizontalAlignment="Stretch" Margin="0,3"
+                                      ToolTip.Tip="{l:Tr 'The prize money up to this round counts. Tickets for these matches come on top.'}" />
+                            <TextBlock Grid.Row="2" Grid.Column="3" Text="{Binding LastCupText}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Right" />
+                            <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding PlannedPlace}" Minimum="1" Maximum="{Binding PlaceCount}" Increment="1" FormatString="N0" Margin="0,3" ToolTip.Tip="{l:Tr 'The place changes television, sponsors and visitors'}" />
+                            <TextBlock Grid.Row="3" Text="{l:Tr 'Buy players'}" Classes="Cell" />
+                            <c:MoneyBox Grid.Row="3" Grid.Column="1" Amount="{Binding PlannedPurchases}" Margin="0,3" HorizontalContentAlignment="Right" ToolTip.Tip="{l:Tr 'For the whole season, transfers so far included'}" />
+                            <TextBlock Grid.Row="3" Grid.Column="2" Text="€" Classes="Cell" Margin="8,0,0,0" />
+                            <TextBlock Grid.Row="3" Grid.Column="3" Text="{Binding LastPurchasesText}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Row="4" Text="{l:Tr 'Sell players'}" Classes="Cell" />
+                            <c:MoneyBox Grid.Row="4" Grid.Column="1" Amount="{Binding PlannedSales}" Margin="0,3" HorizontalContentAlignment="Right" ToolTip.Tip="{l:Tr 'For the whole season, transfers so far included'}" />
+                            <TextBlock Grid.Row="4" Grid.Column="2" Text="€" Classes="Cell" Margin="8,0,0,0" />
+                            <TextBlock Grid.Row="4" Grid.Column="3" Text="{Binding LastSalesText}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Row="5" Text="{l:Tr 'Construction'}" Classes="Cell" />
+                            <c:MoneyBox Grid.Row="5" Grid.Column="1" Amount="{Binding PlannedConstruction}" Margin="0,3" HorizontalContentAlignment="Right" ToolTip.Tip="{l:Tr 'Stadium and club grounds, everything built so far included'}" />
+                            <TextBlock Grid.Row="5" Grid.Column="2" Text="€" Classes="Cell" Margin="8,0,0,0" />
+                            <TextBlock Grid.Row="5" Grid.Column="3" Text="{Binding LastConstructionText}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Row="6" Text="{l:Tr 'More wages per season'}" Classes="Cell" />
+                            <c:MoneyBox Grid.Row="6" Grid.Column="1" Amount="{Binding PlannedWages}" AllowsNegative="True" Margin="0,3" HorizontalContentAlignment="Right" ToolTip.Tip="{l:Tr 'New players from today on, or savings with a minus'}" />
+                            <TextBlock Grid.Row="6" Grid.Column="2" Text="€" Classes="Cell" Margin="8,0,0,0" />
+                        </Grid>
+                        <StackPanel Margin="12,4,12,12" Spacing="10">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="{l:Tr 'Result of the season'}" Classes="Title" />
+                                <TextBlock Grid.Column="1" Text="{Binding ResultText}" Classes="Title" Foreground="{Binding ResultColor, Converter={StaticResource StringToColorConverter}}" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="{l:Tr 'Balance at the end of the season'}" Classes="Title" />
+                                <TextBlock Grid.Column="1" Text="{Binding PlanText}" Classes="Title" Foreground="{Binding PlanColor, Converter={StaticResource StringToColorConverter}}" />
+                            </Grid>
+                            <TextBlock Text="{Binding FreeText}" Classes="Text" FontWeight="Bold" Height="36" Foreground="{Binding FreeColor, Converter={StaticResource StringToColorConverter}}" />
+                            <TextBlock Text="{Binding NextWagesText}" Classes="Text" />
+                            <TextBlock Text="{Binding LastWagesText}" Classes="Text" IsVisible="{Binding HasLastSeason}" />
+                            <Button Content="{l:Tr 'Like last season'}" Classes="Action" Background="#6B7280" Command="{Binding CopyLastSeasonCommand}" IsVisible="{Binding HasLastSeason}" Padding="16,6"
+                                    ToolTip.Tip="{l:Tr 'Place, cup, transfers and construction as they were in the season before'}" />
+                            <TextBlock Classes="Hint" Text="{l:Tr 'The budget is your target, no money is moved. During the season the overview shows how far you are away from it. Tickets, sponsors and television have their own tabs.'}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Panel Grid.Column="1">
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="{l:Tr 'Income'}" Classes="Title" />
+                                <TextBlock Grid.Column="1" Text="{Binding LastSeasonText}" Classes="Head" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <ItemsControl ItemsSource="{Binding BudgetIncome}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:BudgetRow">
+                                    <Border Classes="Row" Padding="12,8">
+                                        <Grid ColumnDefinitions="*, Auto, Auto">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" Classes.total="{Binding IsTotal}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding AmountText}" Classes="Cell" Classes.total="{Binding IsTotal}" />
+                                            <TextBlock Grid.Column="2" Text="{Binding LastText}" Classes="Cell" Classes.total="{Binding IsTotal}" Foreground="{DynamicResource StyleSoftText}" Width="105" TextAlignment="Right"
+                                                       IsVisible="{Binding LastText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                </Panel>
+                <Panel Grid.Column="2">
+                <Border Classes="Box">
+                    <StackPanel>
+                        <Border Classes="BoxTitle">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="{l:Tr 'Costs'}" Classes="Title" />
+                                <TextBlock Grid.Column="1" Text="{Binding LastSeasonText}" Classes="Head" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <ItemsControl ItemsSource="{Binding BudgetCosts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:BudgetRow">
+                                    <Border Classes="Row" Padding="12,8">
+                                        <Grid ColumnDefinitions="*, Auto, Auto">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" Classes.total="{Binding IsTotal}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding AmountText}" Classes="Cell" Classes.total="{Binding IsTotal}" />
+                                            <TextBlock Grid.Column="2" Text="{Binding LastText}" Classes="Cell" Classes.total="{Binding IsTotal}" Foreground="{DynamicResource StyleSoftText}" Width="105" TextAlignment="Right"
+                                                       IsVisible="{Binding LastText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                </Panel>
+            </Grid>
+
+            <views:TicketsView DataContext="{Binding Tickets}" IsVisible="{Binding #Root.((vm:FinanceViewModel)DataContext).Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Tickets}" />
+            <views:TelevisionView DataContext="{Binding Television}" IsVisible="{Binding #Root.((vm:FinanceViewModel)DataContext).Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Television}" />
+            <views:BankView DataContext="{Binding Bank}" IsVisible="{Binding #Root.((vm:FinanceViewModel)DataContext).Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Bank}" />
+            <views:CompanyView DataContext="{Binding Company}" IsVisible="{Binding #Root.((vm:FinanceViewModel)DataContext).Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Company}" />
+            <views:AssociationView DataContext="{Binding Association}" IsVisible="{Binding #Root.((vm:FinanceViewModel)DataContext).Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Association}" />
+            <views:SponsorsView DataContext="{Binding Sponsors}" IsVisible="{Binding #Root.((vm:FinanceViewModel)DataContext).Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Sponsors}" />
+        </StackPanel>
+    </ScrollViewer>
+    <views:DealView DataContext="{Binding Deal}" IsVisible="{Binding #Root.((vm:FinanceViewModel)DataContext).Deal.IsOpen}" />
+    </Panel>
+</UserControl>

@@ -1,0 +1,26 @@
+// What own players say when their career ends. Made to be changed by hand.
+// stays:    true = would like to work for the club and applies for a post, false = leaves football or at least this club
+// minYears: only for players who have been at the club for so many years, may be missing
+// maxYears: only for those who have not been here for longer, may be missing
+// {name} = player, {club} = own club, {years} = years at the club (only use it together with minYears 2 or more)
+[
+  { "stays": true, "minYears": 6, "en": "{name} cannot hold back the tears. \"{years} years {club}. I cannot just hand in my key and go.\"", "de": "{name} kann die Tränen nicht zurückhalten. „{years} Jahre {club}. Ich kann doch nicht einfach den Schlüssel abgeben und gehen.“" },
+  { "stays": true, "minYears": 6, "en": "The whole team stands in line, everybody gets a hug. \"This is my home\", says {name}. \"If you need me, I will stay.\"", "de": "Die ganze Mannschaft steht Spalier, jeder wird umarmt. „Das hier ist mein Zuhause“, sagt {name}. „Wenn ihr mich braucht, bleibe ich.“" },
+  { "stays": true, "minYears": 3, "en": "{name} hangs up his boots, but not very far away. \"I would love to go on working for {club}.\"", "de": "{name} hängt die Schuhe an den Nagel, aber nicht weit weg. „Ich würde sehr gerne weiter für {club} arbeiten.“" },
+  { "stays": true, "minYears": 3, "en": "\"My knees say no, my heart says yes\", says {name}. \"Let me pass on what I have learned here.\"", "de": "„Die Knie sagen nein, das Herz sagt ja“, meint {name}. „Lasst mich weitergeben, was ich hier gelernt habe.“" },
+  { "stays": true, "en": "{name} ends his career and asks for a talk. \"I am not finished with football yet. Do you have something for me?\"", "de": "{name} beendet die Karriere und bittet um ein Gespräch. „Mit dem Fußball bin ich noch nicht fertig. Habt ihr etwas für mich?“" },
+  { "stays": true, "en": "A last lap around the pitch, then {name} stands in your office. \"I can start tomorrow.\"", "de": "Eine letzte Runde um den Platz, dann steht {name} bei dir im Büro. „Ich könnte morgen anfangen.“" },
+  { "stays": true, "en": "\"My wife says I have to get out of the house\", admits {name}. \"And I know the way here.\"", "de": "„Meine Frau sagt, ich muss aus dem Haus“, gibt {name} zu. „Und den Weg hierher kenne ich.“" },
+
+  { "stays": false, "minYears": 6, "en": "{name} cannot hold back the tears. {years} years, one last wave to the stand, then the light in the tunnel goes out.", "de": "{name} kann die Tränen nicht zurückhalten. {years} Jahre, ein letzter Gruß an die Kurve, dann geht im Tunnel das Licht aus." },
+  { "stays": false, "minYears": 6, "en": "The fans sing his name for ten minutes. \"{club} will always be my club\", says {name}. \"But now my family has its turn.\"", "de": "Die Fans singen zehn Minuten lang seinen Namen. „{club} bleibt immer mein Verein“, sagt {name}. „Aber jetzt ist meine Familie dran.“" },
+  { "stays": false, "minYears": 3, "en": "{name} thanks everybody one by one, from the captain to the groundsman. A farewell with style.", "de": "{name} bedankt sich bei jedem einzeln, vom Kapitän bis zum Platzwart. Ein Abschied mit Stil." },
+  { "stays": false, "minYears": 3, "en": "\"It was a great time\", says {name} and leaves his shirt in the changing room. Nobody wants to take it down.", "de": "„Es war eine großartige Zeit“, sagt {name} und lässt sein Trikot in der Kabine hängen. Niemand möchte es abnehmen." },
+  { "stays": false, "en": "{name} does not want to have anything to do with football any more. \"I have not had a free weekend since I was eight.\"", "de": "{name} will mit Fußball nichts mehr zu tun haben. „Seit ich acht bin, hatte ich kein freies Wochenende.“" },
+  { "stays": false, "en": "\"The body does not want to any more\", says {name}. A handshake, a last look at the pitch, that was it.", "de": "„Der Körper will nicht mehr“, sagt {name}. Ein Händedruck, ein letzter Blick auf den Platz, das war es." },
+  { "stays": false, "en": "{name} ends his career and wants to travel first. Nobody knows when he will be back, not even he himself.", "de": "{name} beendet die Karriere und will erst einmal reisen. Wann er zurückkommt, weiß niemand, er selbst auch nicht." },
+  { "stays": false, "en": "{name} says goodbye and starts to study. \"I have to learn a proper job at some point.\"", "de": "{name} verabschiedet sich und fängt ein Studium an. „Irgendwann muss ich ja etwas Richtiges lernen.“" },
+  { "stays": false, "maxYears": 2, "en": "He was not here for long, so the farewell is short: {name} ends his career. A few words, some flowers, all the best.", "de": "Lange war er nicht da, entsprechend kurz fällt der Abschied aus: {name} beendet die Karriere. Ein paar Worte, Blumen, alles Gute." },
+  { "stays": false, "maxYears": 2, "en": "{name} ends his career. In the changing room two people ask who that was.", "de": "{name} beendet die Karriere. In der Kabine fragen zwei Leute, wer das war." },
+  { "stays": false, "en": "{name} opens a snack bar. The first sausage is free for {club}, the second one costs double.", "de": "{name} eröffnet eine Imbissbude. Die erste Wurst ist für {club} umsonst, die zweite kostet doppelt." }
+]

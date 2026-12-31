@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Floodlight.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" 
+        d:DesignWidth="1600" d:DesignHeight="900"
+        MinWidth="1600"
+        MinHeight="900"
+        x:Class="Floodlight.Views.MainWindow"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Floodlight"
+        x:DataType="vm:MainViewModel">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Panel>
+        <ContentControl Content="{Binding CurrentView}"/>
+        <!-- Nothing can be clicked while the game reads -->
+        <Border Background="#80000000" IsVisible="{Binding IsBusy}">
+            <Border Background="White" CornerRadius="12" Padding="32,24" Width="460" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="{Binding BusyText}" FontSize="18" FontWeight="Bold" Foreground="#1C1C1E" TextAlignment="Center" />
+                    <ProgressBar IsIndeterminate="True" Height="10" />
+                </StackPanel>
+            </Border>
+        </Border>
+    </Panel>
+
+</Window>

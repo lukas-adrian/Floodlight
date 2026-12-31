@@ -1,0 +1,60 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.3.32811.315
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Floodlight", "Floodlight\Floodlight.csproj", "{EBFA8512-1EA5-4D8C-B4AC-AB5B48A6D568}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Floodlight.Desktop", "Floodlight.Desktop\Floodlight.Desktop.csproj", "{ABC31E74-02FF-46EB-B3B2-4E6AE43B456C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{3DA99C4E-89E3-4049-9C22-0A7EC60D83D8}"
+	ProjectSection(SolutionItems) = preProject
+		Directory.Packages.props = Directory.Packages.props
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Floodlight.CLI", "Floodlight.CLI\Floodlight.CLI.csproj", "{5A9BE0EA-C513-4364-A5C8-92EDAC9490BF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Floodlight.Core", "Floodlight.Core\Floodlight.Core.csproj", "{DDE293DD-2C88-470F-A257-42FDD14564B9}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Floodlight.Editor", "Floodlight.Editor\Floodlight.Editor.csproj", "{7C1B6E52-3E0B-4B0D-9C55-0C6B8B6D2F41}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Floodlight.StyleEditor", "Floodlight.StyleEditor\Floodlight.StyleEditor.csproj", "{B1F0A6D4-52C7-4E1C-8D0B-3A9E57C4F812}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Release|x64 = Release|x64
+		Debug|x64 = Debug|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EBFA8512-1EA5-4D8C-B4AC-AB5B48A6D568}.Release|x64.ActiveCfg = Release|x64
+		{EBFA8512-1EA5-4D8C-B4AC-AB5B48A6D568}.Release|x64.Build.0 = Release|x64
+		{EBFA8512-1EA5-4D8C-B4AC-AB5B48A6D568}.Debug|x64.ActiveCfg = Debug|x64
+		{EBFA8512-1EA5-4D8C-B4AC-AB5B48A6D568}.Debug|x64.Build.0 = Debug|x64
+		{5A9BE0EA-C513-4364-A5C8-92EDAC9490BF}.Release|x64.ActiveCfg = Release|x64
+		{5A9BE0EA-C513-4364-A5C8-92EDAC9490BF}.Release|x64.Build.0 = Release|x64
+		{5A9BE0EA-C513-4364-A5C8-92EDAC9490BF}.Debug|x64.ActiveCfg = Debug|x64
+		{5A9BE0EA-C513-4364-A5C8-92EDAC9490BF}.Debug|x64.Build.0 = Debug|x64
+		{DDE293DD-2C88-470F-A257-42FDD14564B9}.Release|x64.ActiveCfg = Release|x64
+		{DDE293DD-2C88-470F-A257-42FDD14564B9}.Release|x64.Build.0 = Release|x64
+		{DDE293DD-2C88-470F-A257-42FDD14564B9}.Debug|x64.ActiveCfg = Debug|x64
+		{DDE293DD-2C88-470F-A257-42FDD14564B9}.Debug|x64.Build.0 = Debug|x64
+		{ABC31E74-02FF-46EB-B3B2-4E6AE43B456C}.Release|x64.ActiveCfg = Release|x64
+		{ABC31E74-02FF-46EB-B3B2-4E6AE43B456C}.Release|x64.Build.0 = Release|x64
+		{ABC31E74-02FF-46EB-B3B2-4E6AE43B456C}.Debug|x64.ActiveCfg = Debug|x64
+		{ABC31E74-02FF-46EB-B3B2-4E6AE43B456C}.Debug|x64.Build.0 = Debug|x64
+		{7C1B6E52-3E0B-4B0D-9C55-0C6B8B6D2F41}.Release|x64.ActiveCfg = Release|x64
+		{7C1B6E52-3E0B-4B0D-9C55-0C6B8B6D2F41}.Release|x64.Build.0 = Release|x64
+		{7C1B6E52-3E0B-4B0D-9C55-0C6B8B6D2F41}.Debug|x64.ActiveCfg = Debug|x64
+		{7C1B6E52-3E0B-4B0D-9C55-0C6B8B6D2F41}.Debug|x64.Build.0 = Debug|x64
+		{B1F0A6D4-52C7-4E1C-8D0B-3A9E57C4F812}.Release|x64.ActiveCfg = Release|x64
+		{B1F0A6D4-52C7-4E1C-8D0B-3A9E57C4F812}.Release|x64.Build.0 = Release|x64
+		{B1F0A6D4-52C7-4E1C-8D0B-3A9E57C4F812}.Debug|x64.ActiveCfg = Debug|x64
+		{B1F0A6D4-52C7-4E1C-8D0B-3A9E57C4F812}.Debug|x64.Build.0 = Debug|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {83CB65B8-011F-4ED7-BCD3-A6CFA935EF7E}
+	EndGlobalSection
+EndGlobal

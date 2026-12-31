@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.MatchListView">
+
+    <!-- Results of a matchday or a cup round, the data context is the list of MatchdayRow -->
+    <UserControl.Resources>
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <ItemsControl ItemsSource="{ReflectionBinding}">
+        <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:MatchdayRow">
+                <Border Background="{Binding RowColor, Converter={StaticResource StringToColorConverter}}">
+                    <Grid ColumnDefinitions="*, 130, *" Margin="10,4">
+                        <TextBlock Grid.Column="0" Text="{Binding HomeName}" FontSize="13" Background="Transparent" views:PlayerMenu.Club="{Binding HomeTeam}"
+                                   HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Column="1" Text="{Binding ResultText}" FontSize="13" MinWidth="60" IsVisible="{Binding OpenCommand, Converter={x:Static ObjectConverters.IsNull}}"
+                                   FontWeight="Bold" TextAlignment="Center" Margin="6,0" />
+                        <Button Grid.Column="1" Content="{Binding ResultText}" Command="{Binding OpenCommand}" IsVisible="{Binding OpenCommand, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                Background="Transparent" Foreground="{DynamicResource StyleAccent}" FontSize="13" FontWeight="Bold" Padding="6,0" Margin="6,-2" MinHeight="0" HorizontalAlignment="Center"
+                                Cursor="Hand" ToolTip.Tip="{views:Tr 'Show the match report'}" />
+                        <TextBlock Grid.Column="2" Text="{Binding AwayName}" FontSize="13" Background="Transparent" views:PlayerMenu.Club="{Binding AwayTeam}"
+                                   TextTrimming="CharacterEllipsis" />
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</UserControl>

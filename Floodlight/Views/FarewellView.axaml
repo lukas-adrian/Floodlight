@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.FarewellView"
+             x:DataType="vm:FarewellViewModel">
+
+    <!-- Overlay, the dark area behind it blocks the screen below -->
+    <Border Background="#B0000000">
+        <Border Background="{DynamicResource StyleSolidPanel}" CornerRadius="12" Padding="26" Width="640" HorizontalAlignment="Center" VerticalAlignment="Center"
+                TextElement.Foreground="{DynamicResource StyleText}">
+            <StackPanel Spacing="12">
+                <Grid ColumnDefinitions="*, Auto">
+                    <TextBlock Text="{Binding Title}" FontSize="24" FontWeight="Bold" />
+                    <TextBlock Grid.Column="1" Text="{Binding PageText}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" VerticalAlignment="Center" />
+                </Grid>
+                <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding Name}" FontSize="19" FontWeight="Bold" />
+                    <TextBlock Text="{Binding Details}" FontSize="13" Foreground="{DynamicResource StyleSoftText}" TextWrapping="Wrap" />
+                </StackPanel>
+                <Border BorderBrush="{DynamicResource StyleAccent}" BorderThickness="4,0,0,0" Padding="14,4">
+                    <TextBlock Text="{Binding Text}" FontSize="16" TextWrapping="Wrap" />
+                </Border>
+                <Border Background="{DynamicResource StyleField}" CornerRadius="8" Padding="14,10" IsVisible="{Binding CanHire}">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{Binding Stars}" FontSize="18" Foreground="{DynamicResource StyleWarn}" />
+                        <TextBlock Text="{Binding OfferText}" FontSize="14" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="{Binding Message}" FontSize="14" FontWeight="Bold" TextWrapping="Wrap" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+                    <Button Content="{Binding CloseText}" Command="{Binding ContinueCommand}" Background="#6B7280" Foreground="White" Padding="24,10" FontWeight="Bold" />
+                    <Button Content="{Binding HireText}" Command="{Binding HireCommand}" IsVisible="{Binding CanHire}" Background="{DynamicResource StyleAccent}"
+                            Foreground="{DynamicResource StyleAccentText}" Padding="24,10" FontWeight="Bold" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Border>
+</UserControl>

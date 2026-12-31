@@ -1,0 +1,310 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:converters="using:Floodlight.Converters"
+             x:Class="Floodlight.Views.StadiumView"
+             x:DataType="vm:StadiumViewModel"
+             x:Name="Root">
+
+    <UserControl.Resources>
+        <!-- Otherwise an empty check box is white on white -->
+        <converters:StringEqualsConverter x:Key="StringEqualsConverter" />
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Stand">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Padding" Value="2" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Everything fits into the smallest window, the scroll bar is only for big fonts -->
+    <ScrollViewer>
+        <StackPanel MaxWidth="1600" Margin="10,8" TextElement.Foreground="{DynamicResource StyleText}">
+            <Border Classes="Box" Padding="14,8">
+                <Grid ColumnDefinitions="*, Auto, Auto">
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Bold" />
+                        <TextBlock Text="{Binding Overview}" FontSize="13" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding Message}" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource StyleWarn}" TextWrapping="Wrap"
+                                   IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,4,0,0">
+                            <TextBlock Text="{Binding TicketsText}" Classes="Cell" />
+                            <Button Content="{l:Tr 'Change'}" Command="{Binding ShowTicketsCommand}" Classes="Action" />
+                            <TextBlock Text="{Binding SponsorText}" Classes="Cell" Margin="16,0,0,0" />
+                            <Button Content="{l:Tr 'Sponsors'}" Command="{Binding ShowSponsorsCommand}" Classes="Action" />
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{l:TrFormat 'Balance: {0}', Value={Binding BalanceText}}" Classes="Title" Margin="0,0,16,0" />
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                        <Button Content="{l:Tr '3D view'}" Command="{Binding ShowViewerCommand}" IsVisible="{Binding HasViewer}" Classes="Action" Padding="14,6" />
+                        <Button Content="{l:Tr 'Club grounds'}" Command="{Binding ShowGroundsCommand}" Classes="Action" Padding="14,6" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="8,2">
+                <TextBlock Text="{l:Tr 'Stadium'}" Classes="PageTitle" />
+                <Button Content="{l:Tr 'Stands'}" Command="{Binding ShowTabCommand}" CommandParameter="Stands" Classes="Tab"
+                        Classes.active="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Stands}" />
+                <Button Content="{l:Tr 'Equipment'}" Command="{Binding ShowTabCommand}" CommandParameter="Equipment" Classes="Tab"
+                        Classes.active="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Equipment}" />
+                <Button Content="{l:Tr 'Fans'}" Command="{Binding ShowTabCommand}" CommandParameter="Fans" Classes="Tab"
+                        Classes.active="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Fans}" />
+                <Button Content="{l:Tr 'Articles for the fans'}" Command="{Binding ShowTabCommand}" CommandParameter="Shop" Classes="Tab"
+                        Classes.active="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Shop}" />
+                <Button Content="{Binding EventsTitle}" Command="{Binding ShowTabCommand}" CommandParameter="Events" Classes="Tab"
+                        Classes.active="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Events}" />
+            </StackPanel>
+
+            <l:FanShopView DataContext="{Binding Fans}" IsVisible="{Binding #Root.((vm:StadiumViewModel)DataContext).Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Shop}" />
+            <l:FansView DataContext="{Binding Fans}" IsVisible="{Binding #Root.((vm:StadiumViewModel)DataContext).Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Fans}" />
+
+            <Grid ColumnDefinitions="*, 480" IsVisible="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Stands}">
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Background="{DynamicResource StyleTitle}" Padding="10,4">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <TextBlock Text="{l:Tr 'Stands'}" Classes="Title" />
+                            <CheckBox Grid.Column="1" Content="{l:Tr 'Plan'}" IsChecked="{Binding IsPlan}" Foreground="{DynamicResource StyleText}" />
+                        </Grid>
+                    </Border>
+                    <StackPanel Margin="10,8" Spacing="6">
+                        <c:IsoStadium Height="580" Stadium="{Binding Stadium}" Team="{Binding Team}" Version="{Binding Version}"
+                                      Selected="{Binding SelectedLocation}" SelectCommand="{Binding SelectLocationCommand}" IsVisible="{Binding !IsPlan}" />
+                        <Grid RowDefinitions="70, 170, 70" ColumnDefinitions="120, *, 120" IsVisible="{Binding IsPlan}">
+                            <Border Grid.Row="1" Grid.Column="1" Background="#3C8D40" BorderBrush="White" BorderThickness="3" Margin="8">
+                                <Grid>
+                                    <Rectangle Width="2" Fill="White" HorizontalAlignment="Center" />
+                                    <Ellipse Width="60" Height="60" Stroke="White" StrokeThickness="2" />
+                                    <Border BorderBrush="White" BorderThickness="0,2,2,2" Width="45" Height="80" HorizontalAlignment="Left" />
+                                    <Border BorderBrush="White" BorderThickness="2,2,0,2" Width="45" Height="80" HorizontalAlignment="Right" />
+                                </Grid>
+                            </Border>
+                            <ItemsControl Grid.RowSpan="3" Grid.ColumnSpan="3" ItemsSource="{Binding Stands}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <Grid RowDefinitions="70, 170, 70" ColumnDefinitions="120, *, 120" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.Styles>
+                                    <Style Selector="ItemsControl > ContentPresenter" x:DataType="vm:StandRow">
+                                        <Setter Property="Grid.Row" Value="{Binding Row}" />
+                                        <Setter Property="Grid.Column" Value="{Binding Column}" />
+                                    </Style>
+                                </ItemsControl.Styles>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:StandRow">
+                                        <Button Classes="Stand" Margin="2" Background="{Binding Color, Converter={StaticResource StringToColorConverter}}"
+                                                Command="{Binding #Root.((vm:StadiumViewModel)DataContext).SelectCommand}" CommandParameter="{Binding .}">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Stand.Location, Converter={x:Static l:EnumNameConverter.Instance}}" FontSize="12" Foreground="{DynamicResource StyleText}" HorizontalAlignment="Center" />
+                                                <TextBlock Text="{Binding Text}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource StyleText}" HorizontalAlignment="Center" />
+                                                <TextBlock Text="{Binding Extras}" FontSize="11" Foreground="{DynamicResource StyleText}" HorizontalAlignment="Center" />
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                        <TextBlock Text="{l:Tr 'Blue: covered, light blue: open, orange: building site (half of the stand is closed). Click on a stand to build.'}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" TextWrapping="Wrap" IsVisible="{Binding IsPlan}" />
+                        <TextBlock Text="{l:Tr 'Orange: building site (half of the stand is closed). Grey rows: standing. Light blue: VIP. Click on a stand to build.'}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" TextWrapping="Wrap" IsVisible="{Binding !IsPlan}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <StackPanel Grid.Column="1">
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Background="{DynamicResource StyleTitle}" Padding="10,8">
+                        <TextBlock Text="{l:Tr 'Build'}" Classes="Title" />
+                    </Border>
+                    <StackPanel Margin="10,8" Spacing="8">
+                        <TextBlock Text="{Binding StandTitle}" FontSize="16" FontWeight="Bold" />
+                        <TextBlock Text="{Binding StandText}" FontSize="13" TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <StackPanel>
+                                <TextBlock Text="{l:Tr 'Standing'}" Classes="Head" />
+                                <NumericUpDown Value="{Binding NewStanding}" Minimum="0" Increment="500" FormatString="N0" Width="125" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{l:Tr 'Seats'}" Classes="Head" />
+                                <NumericUpDown Value="{Binding NewSeats}" Minimum="0" Increment="500" FormatString="N0" Width="125" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{l:Tr 'VIP'}" Classes="Head" />
+                                <NumericUpDown Value="{Binding NewVip}" Minimum="0" Increment="50" FormatString="N0" Width="125" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Button Content="{l:Tr 'Build'}" Command="{Binding BuildPlacesCommand}" Classes="Action" Padding="18,5" />
+                            <TextBlock Text="{Binding PlacesText}" Classes="Cell" />
+                        </StackPanel>
+                        <WrapPanel>
+                            <Button Content="{Binding SeatingText}" Command="{Binding ConvertCommand}" IsVisible="{Binding CanConvert}" Classes="Action" HorizontalAlignment="Left" Margin="0,0,8,6" Padding="12,5" />
+                            <Button Content="{Binding RoofText}" Command="{Binding BuildRoofCommand}" IsVisible="{Binding CanCover}" Classes="Action" HorizontalAlignment="Left" Margin="0,0,8,6" Padding="12,5" />
+                            <Button Content="{Binding HeatersText}" Command="{Binding BuildHeatersCommand}" IsVisible="{Binding CanHeat}" Classes="Action" HorizontalAlignment="Left" Margin="0,0,8,6" Padding="12,5" />
+                        </WrapPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="Box" IsVisible="{Binding HasProjects}">
+                <StackPanel>
+                    <Border Background="{DynamicResource StyleTitle}" Padding="10,8">
+                        <TextBlock Text="{l:Tr 'Building sites'}" Classes="Title" />
+                    </Border>
+                    <StackPanel Margin="10,8" Spacing="6">
+                        <ItemsControl ItemsSource="{Binding Projects}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
+                                        <TextBlock Text="{Binding}" FontSize="13" TextWrapping="Wrap" />
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            </StackPanel>
+            </Grid>
+
+            <Panel IsVisible="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Equipment}">
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Background="{DynamicResource StyleTitle}" Padding="10,8">
+                        <TextBlock Text="{l:Tr 'Equipment'}" Classes="Title" />
+                    </Border>
+                    <StackPanel Margin="10,8" Spacing="6">
+                        <ItemsControl ItemsSource="{Binding Features}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:FeatureRow">
+                                    <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
+                                        <Grid ColumnDefinitions="1.2*, 2.2*, 150, 60">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Effect}" Classes="Cell" />
+                                            <TextBlock Grid.Column="2" Text="{Binding StatusText}" Classes="Cell" HorizontalAlignment="Right" Margin="0,0,10,0" />
+                                            <Panel Grid.Column="3"><Button Content="{l:Tr 'Build'}" Classes="Action" Command="{Binding #Root.((vm:StadiumViewModel)DataContext).BuildFeatureCommand}" CommandParameter="{Binding .}" IsVisible="{Binding CanBuild}" /></Panel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            </Panel>
+
+            <Grid ColumnDefinitions="*, *" IsVisible="{Binding Tab, Converter={StaticResource StringEqualsConverter}, ConverterParameter=Events}">
+            <StackPanel>
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Background="{DynamicResource StyleTitle}" Padding="10,8">
+                        <TextBlock Text="{l:Tr 'Last home matches'}" Classes="Title" />
+                    </Border>
+                    <StackPanel Margin="10,8" Spacing="6">
+                        <ItemsControl ItemsSource="{Binding Matches}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:StadiumMatchRow">
+                                    <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
+                                        <Grid ColumnDefinitions="85, *, 120, 85, 75">
+                                            <TextBlock Text="{Binding Date}" Classes="Cell" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Opponent}" Background="Transparent" l:PlayerMenu.Club="{Binding Team}" Classes="Cell" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Visitors}" Classes="Cell" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Weather}" Classes="Cell" />
+                                            <TextBlock Grid.Column="4" Text="{Binding Income}" Classes="Cell" HorizontalAlignment="Right" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Background="{DynamicResource StyleTitle}" Padding="10,8">
+                        <TextBlock Text="{l:Tr 'News'}" Classes="Title" />
+                    </Border>
+                    <StackPanel Margin="10,8" Spacing="6">
+                        <ItemsControl ItemsSource="{Binding News}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
+                                        <TextBlock Text="{Binding}" FontSize="13" TextWrapping="Wrap" />
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Background="{DynamicResource StyleTitle}" Padding="10,8">
+                        <TextBlock Text="{l:Tr 'Pitch and events'}" Classes="Title" />
+                    </Border>
+                    <StackPanel Margin="10,8" Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <TextBlock Text="{Binding PitchText}" Classes="Cell" />
+                            <Button Content="{Binding TurfText}" Command="{Binding RenewTurfCommand}" Classes="Action" />
+                        </StackPanel>
+                        <CheckBox IsChecked="{Binding AllowsConcerts}">
+                            <TextBlock Text="{l:Tr 'The office accepts one event a month'}" Classes="Cell" Foreground="{DynamicResource StyleText}" />
+                        </CheckBox>
+                        <TextBlock Text="{Binding CatalogError}" Foreground="{DynamicResource StyleBad}" FontSize="13" TextWrapping="Wrap"
+                                   IsVisible="{Binding CatalogError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        <ItemsControl ItemsSource="{Binding Events}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:EventRow">
+                                    <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
+                                        <StackPanel Spacing="3">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                            <TextBlock Text="{Binding Text}" FontSize="13" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="Box" IsVisible="{Binding HasRequests}">
+                <StackPanel>
+                    <Border Background="{DynamicResource StyleTitle}" Padding="10,8">
+                        <TextBlock Text="{l:Tr 'Requests for the stadium'}" Classes="Title" />
+                    </Border>
+                    <StackPanel Margin="10,8" Spacing="6">
+                        <ItemsControl ItemsSource="{Binding Requests}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:EventRow">
+                                    <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
+                                        <StackPanel Spacing="3">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                            <TextBlock Text="{Binding Text}" FontSize="13" TextWrapping="Wrap" />
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <Button Content="{l:Tr 'Accept'}" Classes="Action" Command="{Binding #Root.((vm:StadiumViewModel)DataContext).AcceptEventCommand}" CommandParameter="{Binding .}" />
+                                                <Button Content="{l:Tr 'Decline'}" Classes="Action" Command="{Binding #Root.((vm:StadiumViewModel)DataContext).DeclineEventCommand}" CommandParameter="{Binding .}" />
+                                                <TextBlock Text="{Binding AnswerText}" Classes="Cell" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

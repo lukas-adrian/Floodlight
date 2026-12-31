@@ -1,0 +1,52 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Floodlight.Views.EndOfSeasonView"
+             x:DataType="vm:EndOfSeasonViewModel">
+  
+  <Border Padding="20">
+    <StackPanel Spacing="15">
+      <TextBlock Text="{Binding LeagueName}" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"/>
+      
+      <!-- Promotions -->
+      <Border Padding="10" Background="#2C5F2D">
+        <StackPanel Spacing="5">
+          <TextBlock Text="{l:Tr 'Promoted'}" FontSize="20" FontWeight="SemiBold" Foreground="White"/>
+          <ItemsControl ItemsSource="{Binding PromotedTeams}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding Name}" FontSize="16" Foreground="White"/>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <!-- Relegations -->
+      <Border Padding="10" Background="#992525">
+        <StackPanel Spacing="5">
+          <TextBlock Text="{l:Tr 'Relegated'}" FontSize="20" FontWeight="SemiBold" Foreground="White"/>
+          <ItemsControl ItemsSource="{Binding RelegatedTeams}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding Name}" FontSize="16" Foreground="White"/>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+      
+      <Button Command="{Binding StartNewSeasonCommand}"
+              Content="{l:Tr 'Start New Season'}" 
+              HorizontalAlignment="Center" 
+              Margin="0,20,0,0"
+              Background="DodgerBlue"
+              Foreground="White"/>
+      
+    </StackPanel>
+  </Border>
+</UserControl>

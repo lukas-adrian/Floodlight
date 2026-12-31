@@ -1,0 +1,25 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1024" d:DesignHeight="768"
+             x:Class="Floodlight.Views.SimulationView"
+             x:DataType="vm:SimulationViewModel">
+  
+  <Grid RowDefinitions="Auto, *">
+      <!-- Top Bar -->
+      <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="10">
+          <ComboBox ItemsSource="{Binding AllLeagues}"
+                    SelectedItem="{Binding SelectedLeague}"
+                    DisplayMemberBinding="{Binding Name}"
+                    Width="250"/>
+          
+          <Button Command="{Binding SimulateFullSeasonCommand}" Content="Simulate Season"/>
+          <Button Command="{Binding ProcessEndOfSeasonCommand}" Content="End Season"/>
+      </StackPanel>
+
+      <!-- Main Content Area -->
+      <ContentControl Grid.Row="1" Content="{Binding CurrentView}" Margin="10"/>
+  </Grid>
+</UserControl>

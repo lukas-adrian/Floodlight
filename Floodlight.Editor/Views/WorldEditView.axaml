@@ -1,0 +1,368 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.Editor.ViewModels"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:v="using:Floodlight.Editor.Views"
+             x:Class="Floodlight.Editor.Views.WorldEditView"
+             x:DataType="vm:WorldEditViewModel">
+    <UserControl.Styles>
+        <Style Selector="ListBoxItem">
+            <Setter Property="Padding" Value="10,3" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+        <Style Selector="TextBlock.Message"><Setter Property="Foreground" Value="#1E8449" /></Style>
+        <Style Selector="TextBlock.Message.wrong"><Setter Property="Foreground" Value="#C0392B" /></Style>
+        <Style Selector="Button.Skill">
+            <Setter Property="Background" Value="#E5E7EB" />
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Margin" Value="0,0,6,6" />
+        </Style>
+        <Style Selector="Button.Skill.strong">
+            <Setter Property="Background" Value="#1E8449" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.Skill.weak">
+            <Setter Property="Background" Value="#C0392B" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </UserControl.Styles>
+    <Grid RowDefinitions="Auto, *" Margin="8">
+        <Grid ColumnDefinitions="Auto, Auto, *, 300, Auto, Auto" Margin="8,4">
+            <Button Classes="Tab" Content="{Binding CloseText}" Command="{Binding CloseCommand}" />
+            <TextBlock Grid.Column="1" Text="{Binding Title}" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" Margin="16,0" />
+            <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="6" Margin="12,0,0,0">
+                <Button Classes="Tab" Classes.active="{Binding IsLeagueView}" Content="{l:Tr 'Leagues'}" Command="{Binding ShowLeagueViewCommand}" />
+                <Button Classes="Tab" Classes.active="{Binding IsTeamView}" Content="{l:Tr 'Clubs'}" Command="{Binding ShowTeamsCommand}" />
+                <Button Classes="Tab" Classes.active="{Binding IsCupView}" Content="{l:Tr 'Cups'}" Command="{Binding ShowCupsCommand}" />
+                <Button Classes="Tab" Classes.active="{Binding IsSoundView}" Content="{l:Tr 'Sounds'}" Command="{Binding ShowSoundsCommand}" />
+            </StackPanel>
+            <TextBlock Grid.Column="2" Text="{Binding Message}" Classes="Cell Message" FontWeight="Bold" Classes.wrong="{Binding IsError}" />
+            <TextBox Grid.Column="3" Text="{Binding Search}" PlaceholderText="{l:Tr 'Search team or player'}" />
+            <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="8" Margin="12,0,0,0" IsVisible="{Binding HasChanges}">
+                <Button Classes="Tab active" Content="{l:Tr 'Save'}" Command="{Binding SaveCommand}" />
+                <Button Classes="Tab" Content="{l:Tr 'Undo changes'}" Command="{Binding DiscardCommand}" />
+            </StackPanel>
+        </Grid>
+        <v:CupEditView Grid.Row="1" DataContext="{Binding CupEdit}" IsVisible="{Binding $parent[UserControl].((vm:WorldEditViewModel)DataContext).IsCupView}" />
+        <v:LeaguesView Grid.Row="1" IsVisible="{Binding IsLeagueView}" />
+        <Border Grid.Row="1" Classes="Box" Width="640" HorizontalAlignment="Left" VerticalAlignment="Top" IsVisible="{Binding IsSoundView}">
+            <StackPanel>
+                <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Sounds for all clubs'}" Classes="Title" /></Border>
+                <StackPanel Margin="12">
+                    <TextBlock Text="{l:Tr 'They are used in every database and changed at once, without saving. A club gets its own ones under Clubs, Crest and sounds.'}" Classes="Hint" TextWrapping="Wrap" Margin="0,0,0,10" />
+                    <v:SoundsView DataContext="{Binding Sounds}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Grid Grid.Row="1" ColumnDefinitions="340, *, 480" IsVisible="{Binding IsTeamView}">
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'League'}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,8" Spacing="6">
+                        <ComboBox ItemsSource="{Binding Leagues}" SelectedItem="{Binding SelectedLeague}" HorizontalAlignment="Stretch" MaxDropDownHeight="500" />
+                    </StackPanel>
+                    <ListBox ItemsSource="{Binding Teams}" SelectedItem="{Binding SelectedTeam}" Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TeamRow"><TextBlock Text="{Binding Name}" Classes="Cell" /></DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="12,8">
+                        <Button Classes="Action" Content="{l:Tr 'New club'}" Command="{Binding AddTeamCommand}" Padding="12,5" />
+                        <Button Classes="Action" Background="#6B7280" Content="{Binding RemoveTeamText}" Command="{Binding RemoveTeamCommand}" Padding="12,5" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Team'}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,8" Spacing="4">
+                        <TextBox Text="{Binding TeamName}" MaxLength="40" />
+                        <TextBlock Text="{Binding SquadText}" Classes="Text" />
+                        <TextBlock Text="{Binding SquadWarning}" Classes="Text" Foreground="#C0392B" FontWeight="Bold"
+                                   IsVisible="{Binding SquadWarning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    </StackPanel>
+                    <ListBox ItemsSource="{Binding Players.Page}" SelectedItem="{Binding SelectedPlayer}" Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PlayerRow">
+                                <Grid ColumnDefinitions="44, *, 50, 50">
+                                    <TextBlock Text="{Binding Position}" Classes="Cell" FontWeight="Bold" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Name}" Classes="Cell" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Age}" Classes="Cell" TextAlignment="Right" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Strength}" Classes="Cell" TextAlignment="Right" FontWeight="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <Grid ColumnDefinitions="Auto, *" Margin="12,8">
+                        <Button Classes="Action" Content="{l:Tr 'New player'}" Command="{Binding AddPlayerCommand}" Padding="12,5" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" IsVisible="{Binding Players.HasPages}">
+                            <Button Classes="Action" Content="◀" Command="{Binding Players.PreviousCommand}" />
+                            <TextBlock Text="{Binding Players.PageText}" Classes="Cell" />
+                            <Button Classes="Action" Content="▶" Command="{Binding Players.NextCommand}" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <Grid Grid.Column="2" RowDefinitions="Auto, *">
+            <StackPanel Orientation="Horizontal" Spacing="4" Margin="8,4">
+                <Button Classes="Tab" Padding="11,8" Classes.active="{Binding IsPlayerPage}" Content="{l:Tr 'Player'}" Command="{Binding ShowPageCommand}" CommandParameter="Player"
+                        IsVisible="{Binding Player, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <Button Classes="Tab" Padding="11,8" Classes.active="{Binding IsTeamPage}" Content="{l:Tr 'Club'}" Command="{Binding ShowPageCommand}" CommandParameter="Team" />
+                <Button Classes="Tab" Padding="11,8" Classes.active="{Binding IsStadiumPage}" Content="{l:Tr 'Stadium'}" Command="{Binding ShowPageCommand}" CommandParameter="Stadium" />
+                <Button Classes="Tab" Padding="11,8" Classes.active="{Binding IsFilesPage}" Content="{l:Tr 'Crest and sounds'}" Command="{Binding ShowPageCommand}" CommandParameter="Files" />
+                <Button Classes="Tab" Padding="11,8" Classes.active="{Binding IsTiesPage}" Content="{l:Tr 'Rivals'}" Command="{Binding ShowPageCommand}" CommandParameter="Ties" />
+            </StackPanel>
+            <!-- Derbies, rivals and friends -->
+            <Border Grid.Row="1" Classes="Box" IsVisible="{Binding IsTiesPage}" VerticalAlignment="Top">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{Binding TeamName}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,8,12,12" Spacing="6" DataContext="{Binding Ties}" x:DataType="vm:TiesViewModel">
+                        <TextBlock Text="{l:Tr 'Derbies, rivals and big matches bring more visitors and allow higher prices. After a derby or a match against the rival the fans are happier or angrier than usual. Friends are named first for friendlies and cooperate more easily.'}" Classes="Hint" TextWrapping="Wrap" />
+                        <TextBlock Text="{l:Tr 'Nothing yet.'}" Classes="Text" IsVisible="{Binding !Rows.Count}" />
+                        <ItemsControl ItemsSource="{Binding Rows}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:TieRow">
+                                    <Grid ColumnDefinitions="*, 40" RowDefinitions="Auto, Auto" Margin="0,4">
+                                        <TextBlock Text="{Binding Club}" Classes="Cell" FontWeight="Bold" />
+                                        <Button Grid.Column="1" Classes="Action" Background="#C0392B" Content="✕" Padding="8,3" HorizontalAlignment="Right" ToolTip.Tip="{l:Tr 'Remove'}"
+                                                Command="{Binding $parent[ItemsControl].((vm:TiesViewModel)DataContext).RemoveCommand}" CommandParameter="{Binding}" />
+                                        <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="170, 8, *" Margin="0,3,0,0">
+                                            <ComboBox ItemsSource="{x:Static vm:TiesViewModel.Kinds}" SelectedItem="{Binding Kind}" HorizontalAlignment="Stretch" />
+                                            <TextBox Grid.Column="2" Text="{Binding Name}" MaxLength="40" PlaceholderText="{l:Tr 'Name of the match, may be empty'}" />
+                                        </Grid>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{l:Tr 'Add a club'}" Classes="Head" Margin="0,8,0,0" />
+                        <ComboBox ItemsSource="{Binding Leagues}" SelectedItem="{Binding League}" HorizontalAlignment="Stretch" MaxDropDownHeight="500" />
+                        <ComboBox ItemsSource="{Binding Teams}" SelectedItem="{Binding Team2}" HorizontalAlignment="Stretch" MaxDropDownHeight="500" PlaceholderText="{l:Tr 'Club'}">
+                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:TeamRow"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button Classes="Action" Content="{l:Tr 'Add'}" Command="{Binding AddCommand}" Padding="12,5" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <!-- Own files of the club -->
+            <Border Grid.Row="1" Classes="Box" IsVisible="{Binding IsFilesPage}" VerticalAlignment="Top">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{Binding TeamName}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,8,12,12" DataContext="{Binding TeamEdit}" x:DataType="vm:TeamEditViewModel">
+                        <Grid ColumnDefinitions="110, *" Margin="0,4,0,12">
+                            <c:ClubCrest Team="{Binding Preview}" Width="96" Height="96" HorizontalAlignment="Left" IsHitTestVisible="False" />
+                            <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
+                                <TextBlock Text="{l:Tr 'Best is a square PNG with a transparent background, at least 256 x 256.'}" Classes="Hint" TextWrapping="Wrap" />
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button Classes="Action" Content="{l:Tr 'Choose a crest'}" Click="OnChooseCrest" Padding="12,5" />
+                                    <Button Classes="Action" Background="#6B7280" Content="{l:Tr 'Drawn crest'}" Command="{Binding RemovePictureCommand}" Padding="12,5" IsVisible="{Binding HasPicture}" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding PictureError}" Classes="Text" Foreground="#C0392B" TextWrapping="Wrap" IsVisible="{Binding PictureError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            </StackPanel>
+                        </Grid>
+                        <v:SoundsView DataContext="{Binding Sounds}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <!-- Money, board and colours -->
+            <Border Grid.Row="1" Classes="Box" IsVisible="{Binding IsTeamPage}" VerticalAlignment="Top">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{Binding TeamName}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,0,12,8" DataContext="{Binding TeamEdit}" x:DataType="vm:TeamEditViewModel">
+                        <Grid ColumnDefinitions="*, 12, *">
+                            <StackPanel><TextBlock Text="{l:Tr 'Money at the start in €'}" Classes="Head" Margin="0,8,0,2" /><NumericUpDown Value="{Binding Money}" Minimum="-999000000" Maximum="9999000000" Increment="1000000" FormatString="N0" /></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="{l:Tr 'Board'}" Classes="Head" Margin="0,8,0,2" /><ComboBox ItemsSource="{x:Static vm:TeamEditViewModel.Boards}" SelectedItem="{Binding Board}" HorizontalAlignment="Stretch" /></StackPanel>
+                        </Grid>
+                        <TextBlock Text="{l:Tr '0 = the game takes it from the strength of the squad'}" Classes="Hint" IsVisible="{Binding IsMoneyAutomatic}" />
+                        <Grid ColumnDefinitions="*, 12, 96, 8, 96" IsVisible="{Binding HasRegion}">
+                            <StackPanel><TextBlock Text="{l:Tr 'Region'}" Classes="Head" Margin="0,8,0,2" /><ComboBox ItemsSource="{Binding Regions}" SelectedItem="{Binding Region}" HorizontalAlignment="Stretch"
+                                        ToolTip.Tip="{l:Tr 'Promoted and relegated clubs join this division or the one above it.'}" /></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="{l:Tr 'Latitude'}" Classes="Head" Margin="0,8,0,2" /><NumericUpDown Value="{Binding Latitude}" Minimum="-90" Maximum="90" Increment="0.1" FormatString="0.00" ShowButtonSpinner="False" MinWidth="0"
+                                        ToolTip.Tip="{l:Tr 'The game takes the nearest division if the own one is full. 0 and 0 = not known.'}" /></StackPanel>
+                            <StackPanel Grid.Column="4"><TextBlock Text="{l:Tr 'Longitude'}" Classes="Head" Margin="0,8,0,2" /><NumericUpDown Value="{Binding Longitude}" Minimum="-180" Maximum="180" Increment="0.1" FormatString="0.00" ShowButtonSpinner="False" MinWidth="0"
+                                        ToolTip.Tip="{l:Tr 'The game takes the nearest division if the own one is full. 0 and 0 = not known.'}" /></StackPanel>
+                        </Grid>
+                        <Grid ColumnDefinitions="*, *, *" Height="110" Margin="0,12,0,4" IsHitTestVisible="False">
+                            <c:ClubCrest Team="{Binding Preview}" />
+                            <c:ClubShirt Grid.Column="1" Team="{Binding Preview}" />
+                            <c:ClubShirt Grid.Column="2" Team="{Binding Preview}" IsAway="True" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding Colors}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ClubColor">
+                                    <Grid ColumnDefinitions="*, 110" Margin="0,2">
+                                        <Button Classes="Skill" Classes.strong="{Binding IsSelected}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="0,0,8,0"
+                                                Command="{Binding $parent[ItemsControl].((vm:TeamEditViewModel)DataContext).SelectColorCommand}" CommandParameter="{Binding}">
+                                            <Grid ColumnDefinitions="36, *">
+                                                <Border Background="{Binding Brush}" BorderBrush="#6B7280" BorderThickness="1" CornerRadius="3" Width="26" Height="18" HorizontalAlignment="Left" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Title}" VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                        <TextBox Grid.Column="1" Text="{Binding Hex, UpdateSourceTrigger=LostFocus}" MaxLength="7" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{l:Tr 'Choose a field above, then click a colour:'}" Classes="Hint" Margin="0,6,0,2" />
+                        <ItemsControl ItemsSource="{x:Static vm:TeamEditViewModel.Palette}">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="IBrush">
+                                    <Button Padding="0" Margin="1,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                            Command="{Binding $parent[ItemsControl].((vm:TeamEditViewModel)DataContext).TakeColorCommand}" CommandParameter="{Binding}">
+                                        <Border Background="{Binding}" Height="24" BorderBrush="#6B7280" BorderThickness="1" CornerRadius="3" />
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Grid ColumnDefinitions="*, 8, *, 8, 100">
+                            <StackPanel><TextBlock Text="{l:Tr 'Shirt'}" Classes="Head" Margin="0,8,0,2" /><ComboBox ItemsSource="{x:Static vm:TeamEditViewModel.Shirts}" SelectedItem="{Binding Shirt}" HorizontalAlignment="Stretch" /></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="{l:Tr 'Crest'}" Classes="Head" Margin="0,8,0,2" /><ComboBox ItemsSource="{x:Static vm:TeamEditViewModel.Crests}" SelectedItem="{Binding Crest}" HorizontalAlignment="Stretch" /></StackPanel>
+                            <StackPanel Grid.Column="4"><TextBlock Text="{l:Tr 'Letters'}" Classes="Head" Margin="0,8,0,2" /><TextBox Text="{Binding Letters, UpdateSourceTrigger=LostFocus}" MaxLength="4" /></StackPanel>
+                        </Grid>
+                        <Button Classes="Action" Background="#6B7280" Content="{l:Tr 'Everything back to standard, also crest and sounds'}" Command="{Binding ResetCommand}" Padding="12,5" Margin="0,12,0,0" />
+                    </StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Move to another league'}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,8" Spacing="6">
+                        <ComboBox ItemsSource="{Binding SwapLeagues}" SelectedItem="{Binding SwapLeague}" HorizontalAlignment="Stretch" MaxDropDownHeight="500" PlaceholderText="{l:Tr 'League of the same country'}" />
+                        <ComboBox ItemsSource="{Binding SwapTeams}" SelectedItem="{Binding SwapTeam}" HorizontalAlignment="Stretch" MaxDropDownHeight="500" PlaceholderText="{l:Tr 'Swap with this team'}"
+                                  IsVisible="{Binding SwapLeague, Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:TeamRow"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding SwapLeague, Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <Button Classes="Action" Content="{l:Tr 'Swap teams'}" Command="{Binding SwapWithTeamCommand}" Padding="12,5" IsVisible="{Binding SwapTeam, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                            <Button Classes="Action" Background="#6B7280" Content="{l:Tr 'Only move, the leagues change their size'}" Command="{Binding MoveTeamCommand}" Padding="12,5" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <!-- Stadium -->
+            <Border Grid.Row="1" Classes="Box" IsVisible="{Binding IsStadiumPage}" VerticalAlignment="Top">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{Binding TeamName}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,0,12,12" DataContext="{Binding TeamEdit}" x:DataType="vm:TeamEditViewModel">
+                        <TextBlock Text="{l:Tr 'Name of the stadium'}" Classes="Head" Margin="0,8,0,2" />
+                        <TextBox Text="{Binding StadiumName}" MaxLength="50" PlaceholderText="{l:Tr 'Empty = named after the club'}" />
+                        <Grid ColumnDefinitions="*, 160" Margin="0,12,0,0">
+                            <TextBlock Text="{l:Tr 'Fan base'}" Classes="Cell" FontWeight="Bold" />
+                            <NumericUpDown Grid.Column="1" Value="{Binding Fans}" Minimum="0" Maximum="110000" Increment="500" FormatString="N0"
+                                           ToolTip.Tip="{l:Tr 'Visitors this club would have in the first division. In lower divisions a part of them comes. 0 = estimated again.'}" />
+                        </Grid>
+                        <TextBlock Text="{Binding FansText}" Classes="Hint" Margin="0,2,0,0" />
+                        <TextBlock Text="{Binding CapacityText}" Classes="Text" FontWeight="Bold" Margin="0,12,0,6" TextWrapping="Wrap" />
+                        <Grid ColumnDefinitions="*, 78, 78, 78, 38, 38">
+                            <TextBlock Grid.Column="1" Text="{l:Tr 'Standing'}" Classes="Head" />
+                            <TextBlock Grid.Column="2" Text="{l:Tr 'Seats'}" Classes="Head" />
+                            <TextBlock Grid.Column="3" Text="{l:Tr 'VIP'}" Classes="Head" />
+                            <TextBlock Grid.Column="4" Text="{l:Tr 'Roof'}" Classes="Head" />
+                            <TextBlock Grid.Column="5" Text="{l:Tr 'Warm'}" Classes="Head" ToolTip.Tip="{l:Tr 'Heaters for the visitors'}" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding Stands}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:StandRow">
+                                    <Grid ColumnDefinitions="*, 78, 78, 78, 38, 38" Margin="0,3">
+                                        <TextBlock Text="{Binding Title}" Classes="Cell" />
+                                        <NumericUpDown Grid.Column="1" Value="{Binding Standing}" Minimum="0" Maximum="{Binding Maximum}" Increment="100" FormatString="N0" ShowButtonSpinner="False" MinWidth="0" Padding="6,2" VerticalContentAlignment="Center" Margin="0,0,6,0" />
+                                        <NumericUpDown Grid.Column="2" Value="{Binding Seats}" Minimum="0" Maximum="{Binding Maximum}" Increment="100" FormatString="N0" ShowButtonSpinner="False" MinWidth="0" Padding="6,2" VerticalContentAlignment="Center" Margin="0,0,6,0" />
+                                        <NumericUpDown Grid.Column="3" Value="{Binding Vip}" Minimum="0" Maximum="{Binding Maximum}" Increment="100" FormatString="N0" ShowButtonSpinner="False" MinWidth="0" Padding="6,2" VerticalContentAlignment="Center" Margin="0,0,6,0" />
+                                        <CheckBox Grid.Column="4" IsChecked="{Binding HasRoof}" MinWidth="0" />
+                                        <CheckBox Grid.Column="5" IsChecked="{Binding HasHeaters}" MinWidth="0" ToolTip.Tip="{l:Tr 'Heaters for the visitors'}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{l:Tr 'Equipment'}" Classes="Head" Margin="0,8,0,0" />
+                        <ItemsControl ItemsSource="{Binding Features}">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:FeatureRow">
+                                    <CheckBox Content="{Binding Text}" IsChecked="{Binding IsBuilt}" MinHeight="0" Padding="6,2" FontSize="12" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{l:Tr 'At most 25,000 places on a side and 7,000 in a corner. If there are too few VIP places, the game takes some seats of the main stand for them.'}" Classes="Hint" TextWrapping="Wrap" Margin="0,8,0,0" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Grid.Row="1" Classes="Box" IsVisible="{Binding IsPlayerPage}" VerticalAlignment="Top">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Player'}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,0,12,8" DataContext="{Binding Player}" x:DataType="vm:PlayerEditViewModel">
+                        <Grid ColumnDefinitions="*, 12, *">
+                            <StackPanel><TextBlock Text="{l:Tr 'Name'}" Classes="Head" Margin="0,8,0,2" /><TextBox Text="{Binding FullName}" MaxLength="60" /></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="{l:Tr 'Short name'}" Classes="Head" Margin="0,8,0,2" /><TextBox Text="{Binding ShortName}" MaxLength="30" /></StackPanel>
+                        </Grid>
+                        <Grid ColumnDefinitions="*, 12, *">
+                            <StackPanel><TextBlock Text="{l:Tr 'Birthday'}" Classes="Head" Margin="0,8,0,2" /><TextBox Text="{Binding DateText}" MaxLength="10" /></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="{l:Tr 'Nationality'}" Classes="Head" Margin="0,8,0,2" /><ComboBox ItemsSource="{Binding Countries}" SelectedItem="{Binding Country}" HorizontalAlignment="Stretch"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox></StackPanel>
+                        </Grid>
+                        <TextBlock Text="{l:Tr 'Please write the birthday like 24.12.2001.'}" Classes="Text" Foreground="#C0392B" IsVisible="{Binding IsDateWrong}" />
+                        <Grid ColumnDefinitions="*, 12, *">
+                            <StackPanel><TextBlock Text="{l:Tr 'Position'}" Classes="Head" Margin="0,8,0,2" /><ComboBox ItemsSource="{Binding Positions}" SelectedItem="{Binding Position}" HorizontalAlignment="Stretch" /></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="{l:Tr 'Strong foot'}" Classes="Head" Margin="0,8,0,2" /><ComboBox ItemsSource="{Binding Feet}" SelectedItem="{Binding Foot}" HorizontalAlignment="Stretch" /></StackPanel>
+                        </Grid>
+                        <Grid ColumnDefinitions="*, 12, *">
+                            <StackPanel><TextBlock Text="{l:Tr 'Strength'}" Classes="Head" Margin="0,8,0,2" /><NumericUpDown Value="{Binding Strength}" Minimum="1" Maximum="13" Increment="0.5" FormatString="0.0" /></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="{l:Tr 'Talent (0 to 4)'}" Classes="Head" Margin="0,8,0,2" /><NumericUpDown Value="{Binding Talent}" Minimum="0" Maximum="4" Increment="1" FormatString="0" /></StackPanel>
+                        </Grid>
+                        <Grid ColumnDefinitions="*, 12, *">
+                            <StackPanel><TextBlock Text="{l:Tr 'Shirt number'}" Classes="Head" Margin="0,8,0,2" /><NumericUpDown Value="{Binding Number}" Minimum="1" Maximum="199" Increment="1" FormatString="0" /></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="{l:Tr 'Character 1'}" Classes="Head" Margin="0,8,0,2" /><ComboBox ItemsSource="{Binding Characters}" SelectedItem="{Binding Character1}" HorizontalAlignment="Stretch" /></StackPanel>
+                        </Grid>
+                        <Grid ColumnDefinitions="*, 12, *">
+                            <StackPanel><TextBlock Text="{l:Tr 'Character 2'}" Classes="Head" Margin="0,8,0,2" /><ComboBox ItemsSource="{Binding Characters}" SelectedItem="{Binding Character2}" HorizontalAlignment="Stretch" /></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="{l:Tr 'Property 1'}" Classes="Head" Margin="0,8,0,2" /><ComboBox ItemsSource="{Binding Properties}" SelectedItem="{Binding Property1}" HorizontalAlignment="Stretch" /></StackPanel>
+                        </Grid>
+                        <TextBlock Text="{l:Tr 'Property 2'}" Classes="Head" Margin="0,8,0,2" />
+                        <ComboBox ItemsSource="{Binding Properties}" SelectedItem="{Binding Property2}" HorizontalAlignment="Stretch" />
+                        <TextBlock Text="{l:Tr 'Skills (click: strong, weak, neither)'}" Classes="Head" Margin="0,10,0,4" />
+                        <ItemsControl ItemsSource="{Binding Skills}">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SkillRow">
+                                    <Button Classes="Skill" Classes.strong="{Binding IsStrong}" Classes.weak="{Binding IsWeak}" Content="{Binding Text}"
+                                            Command="{Binding $parent[ItemsControl].((vm:PlayerEditViewModel)DataContext).SwitchSkillCommand}" CommandParameter="{Binding}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Move to another team'}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,8" Spacing="6">
+                        <ComboBox ItemsSource="{Binding Leagues}" SelectedItem="{Binding TargetLeague}" HorizontalAlignment="Stretch" MaxDropDownHeight="500" />
+                        <ComboBox ItemsSource="{Binding TargetTeams}" SelectedItem="{Binding TargetTeam}" HorizontalAlignment="Stretch" MaxDropDownHeight="500">
+                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:TeamRow"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Classes="Action" Content="{l:Tr 'Move player'}" Command="{Binding MovePlayerCommand}" Padding="12,5"
+                                    IsVisible="{Binding TargetTeam, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                            <Button Classes="Action" Background="#6B7280" Content="{Binding RemoveText}" Command="{Binding RemovePlayerCommand}" Padding="12,5" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            </Grid>
+        </Grid>
+        <!-- Results lie over the lists -->
+        <Border Grid.Row="1" Background="White" BorderBrush="#9CA3AF" BorderThickness="1" CornerRadius="8" Width="420" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,8,0"
+                IsVisible="{Binding Found.Count}">
+            <ItemsControl ItemsSource="{Binding Found}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:FoundRow">
+                        <Button Background="Transparent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="12,5"
+                                Command="{Binding $parent[UserControl].((vm:WorldEditViewModel)DataContext).ShowFoundCommand}" CommandParameter="{Binding}">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                <TextBlock Grid.Column="1" Text="{Binding Details}" Classes="Hint" />
+                            </Grid>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+        <Border Grid.Row="1" Background="White" BorderBrush="#9CA3AF" BorderThickness="1" CornerRadius="8" Width="420" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,8,0"
+                Padding="12,8" IsVisible="{Binding HasNothingFound}">
+            <TextBlock Text="{l:Tr 'Nothing found.'}" Classes="Text" />
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,131 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:w="using:Floodlight.Core.Services.World"
+             xmlns:vm="using:Floodlight.Editor.ViewModels"
+             x:Class="Floodlight.Editor.Views.DatabasesView"
+             x:DataType="vm:DatabasesViewModel">
+    <Grid RowDefinitions="Auto, *" Margin="40">
+        <TextBlock Text="{l:Tr 'DATABASES AND IMPORT'}" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,20" />
+        <Grid Grid.Row="1" ColumnDefinitions="*, *">
+            <Border Grid.Column="1" Classes="Box" IsVisible="{Binding IsPackOpen}">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{Binding PackTitle}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,10" Spacing="8">
+                        <TextBlock Text="{l:Tr 'Pictures and sounds of the clubs'}" Classes="Text" FontWeight="Bold" />
+                        <ItemsControl ItemsSource="{Binding PackCounts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding}" Classes="Text" Margin="0,1" /></DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{l:Tr 'Each file is named like its club, for example Badges/FC Example.png. Shirts have _1 for home and _2 for away. Clubs without a file have a drawn crest.'}"
+                                   Classes="Hint" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding PackFolder}" Classes="Hint" TextWrapping="Wrap" />
+                        <CheckBox IsChecked="{Binding WithStadiums}" Content="{l:Tr 'Also take pictures of the stadiums, they need the most space'}" Foreground="#1F2937" IsEnabled="{Binding !IsImporting}" />
+                        <WrapPanel IsEnabled="{Binding !IsImporting}">
+                            <Button Classes="Action" Content="{l:Tr 'Take pictures from We Are Football...'}" Click="OnTakePictures" Margin="0,0,8,6" />
+                            <Button Classes="Action" Content="{l:Tr 'Open folder'}" Click="OnOpenPackFolder" Margin="0,0,8,6" />
+                        </WrapPanel>
+                        <TextBlock Text="{l:Tr 'Start of the game'}" Classes="Text" FontWeight="Bold" />
+                        <StackPanel Orientation="Horizontal" Spacing="12" IsEnabled="{Binding !IsImporting}">
+                            <NumericUpDown Value="{Binding StartYear}" Minimum="{Binding FirstYear}" Maximum="{Binding LastYear}" Increment="1" FormatString="0" Width="130" />
+                            <CheckBox IsChecked="{Binding KeepsAge}" Content="{l:Tr 'Players keep their age'}" Foreground="#1F2937"
+                                      ToolTip.Tip="{l:Tr 'On: the dates of birth move with the year. Off: they stay as they are, right for old data that was imported with a wrong year.'}" />
+                            <Button Classes="Action" Content="{l:Tr 'Set year'}" Command="{Binding MoveStartCommand}" IsVisible="{Binding CanMove}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding StartText}" Classes="Hint" TextWrapping="Wrap" />
+                        <TextBlock Text="{l:Tr 'Database'}" Classes="Text" FontWeight="Bold" />
+                        <WrapPanel IsEnabled="{Binding !IsImporting}">
+                            <Button Classes="Action" Content="{l:Tr 'Check for mistakes'}" Command="{Binding CheckWorldCommand}" Margin="0,0,8,6" />
+                            <Button Classes="Action" Content="{l:Tr 'Repair'}" Command="{Binding RepairWorldCommand}" IsVisible="{Binding CanRepair}" Margin="0,0,8,6" />
+                        </WrapPanel>
+                        <TextBlock Text="{l:Tr 'Pass on'}" Classes="Text" FontWeight="Bold" />
+                        <WrapPanel IsEnabled="{Binding !IsImporting}">
+                            <Button Classes="Action" Content="{l:Tr 'Save as one file...'}" Click="OnExport" Margin="0,0,8,6" />
+                            <Button Classes="Action" Background="#6B7280" Content="{l:Tr 'Close'}" Command="{Binding ClosePackCommand}" Margin="0,0,8,6" />
+                        </WrapPanel>
+                        <TextBlock Text="{l:Tr 'Names, crests and shirts of real clubs belong to the clubs. Such a file is only meant for private tests, not for publishing.'}" Classes="Hint" TextWrapping="Wrap" />
+                        <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsImporting}" Height="8" />
+                        <TextBlock Text="{Binding Message}" Classes="Text" FontWeight="Bold" TextWrapping="Wrap" Foreground="#1E8449" IsVisible="{Binding !IsError}" />
+                        <TextBlock Text="{Binding Message}" Classes="Text" FontWeight="Bold" TextWrapping="Wrap" Foreground="#C0392B" IsVisible="{Binding IsError}" />
+                        <ItemsControl ItemsSource="{Binding Notes}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding}" Classes="Text" TextWrapping="Wrap" Margin="0,2" /></DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Classes="Box" IsVisible="{Binding !IsPackOpen}">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Import from Anstoss 3 or We Are Football'}" Classes="Title" /></Border>
+                    <StackPanel Margin="12,10" Spacing="8">
+                        <TextBlock Text="{l:Tr 'Folder of the game'}" Classes="Text" FontWeight="Bold" />
+                        <Grid ColumnDefinitions="*, Auto">
+                            <TextBox Text="{Binding Folder}" IsReadOnly="{Binding IsImporting}" />
+                            <Button Grid.Column="1" Classes="Action" Content="{l:Tr 'Choose...'}" Click="OnChooseFolder" Margin="8,0,0,0"
+                                    IsVisible="{Binding !IsImporting}" />
+                        </Grid>
+                        <TextBlock Text="{Binding FolderText}" Classes="Text" TextWrapping="Wrap" />
+                        <ComboBox ItemsSource="{Binding Sources}" SelectedItem="{Binding SelectedSource}" IsVisible="{Binding HasSeveralSources}" IsEnabled="{Binding !IsImporting}" HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate><DataTemplate x:DataType="w:ImportSource"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Text="{l:Tr 'Name of the new database'}" Classes="Text" FontWeight="Bold" Margin="0,6,0,0" />
+                        <TextBox Text="{Binding Name}" MaxLength="60" PlaceholderText="{l:Tr 'Please choose a name'}" IsReadOnly="{Binding IsImporting}" />
+                        <Button Classes="Action" Content="{Binding ImportText}" Command="{Binding ImportCommand}" IsVisible="{Binding CanImport}" />
+                        <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsImporting}" Height="8" />
+                        <TextBlock Text="{Binding Message}" Classes="Text" FontWeight="Bold" TextWrapping="Wrap" Foreground="#1E8449" IsVisible="{Binding !IsError}" />
+                        <TextBlock Text="{Binding Message}" Classes="Text" FontWeight="Bold" TextWrapping="Wrap" Foreground="#C0392B" IsVisible="{Binding IsError}" />
+                        <ItemsControl ItemsSource="{Binding Notes}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding}" Classes="Text" TextWrapping="Wrap" Margin="0,2" /></DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{l:Tr 'Teams and players are taken over. The files of the other game are only read. Clubs that the game knows also get their stadium and their colours.'}"
+                                   Classes="Hint" TextWrapping="Wrap" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="Box">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Databases'}" Classes="Title" /></Border>
+                    <ItemsControl ItemsSource="{Binding Worlds.Page}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:WorldRow">
+                                <Border Classes="Row" Background="Transparent">
+                                    <Grid ColumnDefinitions="*, Auto" Margin="12,6" MinHeight="44">
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" Classes="Text" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Details}" Classes="Hint" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                                            <Button Classes="Action" Content="{l:Tr 'Edit'}" Command="{Binding $parent[UserControl].((vm:DatabasesViewModel)DataContext).OpenCommand}" CommandParameter="{Binding}" />
+                                            <Button Classes="Action" Content="{l:Tr 'Copy'}" Command="{Binding $parent[UserControl].((vm:DatabasesViewModel)DataContext).CopyCommand}" CommandParameter="{Binding}" />
+                                            <Button Classes="Action" Content="{l:Tr 'Data set'}" Command="{Binding $parent[UserControl].((vm:DatabasesViewModel)DataContext).OpenPackCommand}" CommandParameter="{Binding}" />
+                                            <Button Classes="Action" Background="#6B7280" Content="{Binding DeleteText}" Command="{Binding $parent[UserControl].((vm:DatabasesViewModel)DataContext).DeleteCommand}" CommandParameter="{Binding}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="0,8" IsVisible="{Binding Worlds.HasPages}">
+                        <Button Classes="Action" Content="◀" Command="{Binding Worlds.PreviousCommand}" />
+                        <TextBlock Text="{Binding Worlds.PageText}" Classes="Cell" />
+                        <Button Classes="Action" Content="▶" Command="{Binding Worlds.NextCommand}" />
+                    </StackPanel>
+                    <StackPanel Margin="12,8" Spacing="6" IsVisible="{Binding IsCopying}">
+                        <TextBlock Text="{Binding CopyTitle}" Classes="Text" FontWeight="Bold" />
+                        <Grid ColumnDefinitions="*, Auto, Auto">
+                            <TextBox Text="{Binding CopyName}" MaxLength="60" PlaceholderText="{l:Tr 'Please choose a name'}" />
+                            <Button Grid.Column="1" Classes="Action" Content="{l:Tr 'Copy'}" Command="{Binding ConfirmCopyCommand}" Margin="8,0,0,0" />
+                            <Button Grid.Column="2" Classes="Action" Background="#6B7280" Content="{l:Tr 'Cancel'}" Command="{Binding CancelCopyCommand}" Margin="8,0,0,0" />
+                        </Grid>
+                    </StackPanel>
+                    <Button Classes="Action" Content="{l:Tr 'Read a data set (zip)...'}" Click="OnReadPack" IsEnabled="{Binding !IsImporting}" Margin="12,8,12,0" />
+                    <TextBlock Text="{l:Tr 'You choose the database when you start a new game. A running game has its own copy.'}" Classes="Hint" TextWrapping="Wrap" Margin="12,8,12,12" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

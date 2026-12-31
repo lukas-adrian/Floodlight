@@ -1,0 +1,97 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <Design.PreviewWith>
+
+        <Border Padding="20" Background="#1a252f" Width="600">
+            <StackPanel Spacing="5">
+                <Grid ColumnDefinitions="130, 40, 40, 60, 40, 40, 40, 40, 40" Margin="5,0,5,5">
+                    <TextBlock Grid.Column="0" Text="Name" Classes="ListHeader" />
+                    <TextBlock Grid.Column="1" Text="Pos" Classes="ListHeader" HorizontalAlignment="Center" />
+                    <TextBlock Grid.Column="4" Text="Sk" Classes="ListHeader" HorizontalAlignment="Center" />
+                </Grid>
+
+                <Border Classes="PlayerRow">
+                    <Grid ColumnDefinitions="130, 40, 40, 60, 40, 40, 40, 40, 40">
+                        <TextBlock Grid.Column="0" Text="Robert Lewandowski" Classes="PlayerName" />
+                        <TextBlock Grid.Column="1" Text="ST" Classes="StatText Position" />
+
+                        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="2" HorizontalAlignment="Center">
+                            <Border Width="14" Height="14" CornerRadius="2" Background="Goldenrod">
+                                <TextBlock Text="PO" Classes="SkillBadgeText" />
+                            </Border>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="4" Text="9.5" Classes="StatText MainSkill" />
+                    </Grid>
+                </Border>
+
+                <Border Classes="PlayerRow">
+                    <Grid ColumnDefinitions="130, 40, 40, 60, 40, 40, 40, 40, 40">
+                        <TextBlock Grid.Column="0" Text="Lamine Yamal" Classes="PlayerName" />
+                        <TextBlock Grid.Column="1" Text="RW" Classes="StatText Position" />
+
+                        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="2" HorizontalAlignment="Center">
+                            <Border Width="14" Height="14" CornerRadius="2" Background="IndianRed">
+                                <TextBlock Text="DR" Classes="SkillBadgeText" />
+                            </Border>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="4" Text="8.2" Classes="StatText MainSkill" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Border>
+
+    </Design.PreviewWith>
+
+    <Style Selector="Border.PlayerRow">
+        <Setter Property="BorderBrush" Value="#34495e"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        <Setter Property="Padding" Value="5"/>
+        <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    
+    <Style Selector="Border.PlayerRow:pointerover">
+        <Setter Property="Background" Value="#3d4e5f"/>
+    </Style>
+
+    <Style Selector="TextBlock.StatText">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+
+    <Style Selector="TextBlock.ListHeader">
+        <Setter Property="Foreground" Value="Gray"/>
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="Margin" Value="0,0,0,5"/>
+    </Style>
+
+    <Style Selector="TextBlock.PlayerName">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+		<Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="TextBlock.Position">
+        <Setter Property="Foreground" Value="LightBlue"/>
+    </Style>
+
+    <Style Selector="TextBlock.MainSkill">
+        <Setter Property="Foreground" Value="LawnGreen"/>
+    </Style>
+
+    <Style Selector="TextBlock.Form">
+        <Setter Property="Foreground" Value="Orange"/>
+    </Style>
+    
+    <Style Selector="TextBlock.SkillBadgeText">
+        <Setter Property="FontSize" Value="8"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="Red"/> 
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+</Styles>

@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.PagerView"
+             x:DataType="vm:IPager">
+
+    <!-- The same for every list: at the top right, only there if one page is not enough -->
+    <UserControl.Styles>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="{DynamicResource StyleAccent}" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleAccentText}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="10,3" />
+        </Style>
+    </UserControl.Styles>
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Center" IsVisible="{Binding HasPages}">
+        <Button Content="{l:Tr '◀ Back'}" Command="{Binding PreviousCommand}" />
+        <TextBlock Text="{Binding RangeText}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" />
+        <Button Content="{l:Tr 'Next ▶'}" Command="{Binding NextCommand}" />
+    </StackPanel>
+</UserControl>
