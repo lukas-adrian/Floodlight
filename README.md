@@ -6,6 +6,10 @@ Ein Fußballmanager im Stil der Klassiker aus den 90ern und 2000ern, nur moderne
 
 **Stand:** Version 0.9.0, in Entwicklung. Fehler sind möglich, und Spielstände können mit einer neuen Version unbrauchbar werden.
 
+**Herunterladen:** [Releases](https://github.com/lukas-adrian/Floodlight/releases)
+
+![Live-Spiel, Tor zum 1:1](Screenshots/tor.jpg)
+
 ## Was es kann
 - Mehrere Länder und Ligen mit Auf- und Abstieg, nationale Pokale, Supercups und Europapokale
 - Aufstellung per Ziehen, eigene Formationen, Taktik und Ansprachen vor dem Spiel und in der Pause
@@ -19,6 +23,20 @@ Ein Fußballmanager im Stil der Klassiker aus den 90ern und 2000ern, nur moderne
 Die mitgelieferte Welt „floodlight_invented“ hat erfundene Vereine und Spieler. Wer Anstoss 3 oder We Are Football besitzt, kann im Datenbank-Editor die Daten aus seinem eigenen Spiel übernehmen.
 
 Floodlight ist ein Hobbyprojekt und steht in keiner Verbindung zu den genannten Spielen, ihren Herstellern oder zu Vereinen und Verbänden.
+
+## Bilder
+| | |
+|---|---|
+| ![Aufstellung](Screenshots/aufstellung.jpg) Aufstellung | ![Aufstellung im Stil Klassik](Screenshots/aufstellung-klassik.jpg) Dieselbe Aufstellung in einem anderen Stil |
+| ![Live-Spiel](Screenshots/live-spiel.jpg) Live-Spiel | ![Kader](Screenshots/kader.jpg) Kader |
+| ![Training](Screenshots/training.jpg) Training | ![Stadion](Screenshots/stadion.jpg) Stadion |
+| ![Vereinsgelände](Screenshots/vereinsgelaende.jpg) Vereinsgelände | ![Hauptmenü](Screenshots/hauptmenue.jpg) Hauptmenü |
+
+## Noch nicht fertig
+- Einige Icons fehlen noch.
+- Soundeffekte und Musik werden noch überarbeitet.
+- Nationalmannschaften sind für später geplant.
+- Unter Linux gibt es noch keinen Ton.
 
 ## Voraussetzungen
 - Windows 10 oder 11, 64 Bit (nur unter Windows 11 getestet)
