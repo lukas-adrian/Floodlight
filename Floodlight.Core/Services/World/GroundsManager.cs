@@ -16,6 +16,15 @@ public record FanWish(GroundsWish Wish, double Served)
     public bool IsDone => Served >= 1;
 }
 
+/// <summary>Squares of land that are bought together. Without squares there is nothing to buy in this area.</summary>
+public record LandPlan(List<int> Squares, int Columns, int Rows, long Cost, string Obstacle, bool IsSale = false);
+
+/// <summary>Everybody with the same job. Wages per season, they are a part of the upkeep.</summary>
+public record GroundsStaff(string Job, int Count, long Wages);
+
+/// <summary>Something that is being built or pulled down.</summary>
+public record GroundsWork(string Name, string Kind, DateTime End);
+
 /// <summary>A straight piece of road before it is built. Removes = it is already there and would be taken away.</summary>
 public record RoadPlan(List<(int X, int Y)> Tiles, long Cost, bool Removes, string Obstacle);
 
@@ -30,10 +39,22 @@ public class GroundsManager
     // The outer tiles of a parcel are half of a road
     private const int Inner = ParcelSize - 2;
     public const int StadiumParcel = 12;
+    // Land is sold in squares, the smallest buildings need one
+    public const int SquareSize = 3;
+    private const int SquaresPerParcel = Inner / SquareSize;
+    private const int SquaresPerRow = SquaresPerParcel * ParcelsPerRow;
+    // In the city only whole blocks of houses are sold
+    private const int CityBlock = 2;
     private const int SouthParcel = 17;
     private const int EastParcel = 13;
     private static readonly string[] DefaultMap = ["CCCCF", "FMMMF", "MMSMM", "FMMMC", "FFMCC"];
-    private const int StartParcels = 3;
+    // Without the one of the stadium
+    private const int StartParcels = 2;
+    // So much more expensive is the land after every further parcel
+    private const double LandGrowth = 0.25;
+    // What others pay, compared to the basic price
+    private const double LandSale = 0.5;
+    private const double BuildingSale = 0.5;
 
     // Visitors by car, fewer with a railway station
     private const double CarShare = 0.35;
@@ -64,6 +85,9 @@ public class GroundsManager
     private readonly WorldSeason _season;
     private readonly string[] _map;
     private readonly HashSet<int> _cleared;
+    private readonly HashSet<int> _land = new();
+    // Parcels where the club has at least one square, they get roads
+    private readonly HashSet<int> _landParcels = new();
 
     public GroundsCatalog Catalog { get; } = GroundsCatalog.Load(PathService.ClubGroundsPath);
     public ClubGrounds Data { get; }
@@ -81,11 +105,56 @@ public class GroundsManager
         {
             stadium.Stadium.Grounds = Data;
             if (Data.Map != MapSize) MoveToNewMap();
+            TakeOverParcels();
             // The first car parks and those of the old map
             foreach (var building in Data.Buildings) Clear(building.X, building.Y, GetSize(building).Width, GetSize(building).Height);
         }
         UpdateTeam();
     }
+
+    /// <summary>Whole parcels from the start or an old save become squares.</summary>
+    private void TakeOverParcels()
+    {
+        if (Data.Land.Count == 0)
+        {
+            foreach (int parcel in Data.Parcels) Data.Land.AddRange(GetSquares(parcel));
+            Data.Demolitions = Data.Demolitions.SelectMany(d => GetSquares(d.Key).Select(s => (Square: s, d.Value))).ToDictionary(d => d.Square, d => d.Value);
+            // It has become bigger since then
+            foreach (var centre in Data.Buildings.Where(b => b.Type == "shopping_centre")) (centre.Width, centre.Height) = (12, 9);
+        }
+        foreach (int square in Data.Land) AddLand(square);
+    }
+
+    private void AddLand(int square)
+    {
+        _land.Add(square);
+        var (x, y) = GetSquarePlace(square);
+        _landParcels.Add(GetParcel(x, y));
+    }
+
+    private static IEnumerable<int> GetSquares(int parcel) =>
+        from row in Enumerable.Range(0, SquaresPerParcel)
+        from column in Enumerable.Range(0, SquaresPerParcel)
+        select (parcel / ParcelsPerRow * SquaresPerParcel + row) * SquaresPerRow + parcel % ParcelsPerRow * SquaresPerParcel + column;
+
+    /// <summary>Square on this tile. The roads around a parcel belong to the nearest one.</summary>
+    public static int GetSquare(int x, int y)
+    {
+        static int Get(int tile) => tile / ParcelSize * SquaresPerParcel + Math.Clamp((tile % ParcelSize - 1) / SquareSize, 0, SquaresPerParcel - 1);
+        return Get(y) * SquaresPerRow + Get(x);
+    }
+
+    /// <summary>Upper left tile of a square.</summary>
+    public static (int X, int Y) GetSquarePlace(int square)
+    {
+        static int Get(int i) => i / SquaresPerParcel * ParcelSize + 1 + i % SquaresPerParcel * SquareSize;
+        return (Get(square % SquaresPerRow), Get(square / SquaresPerRow));
+    }
+
+    public bool OwnsSquare(int square) => _land.Contains(square);
+    public bool OwnsAll(int parcel) => GetSquares(parcel).All(_land.Contains);
+    public IEnumerable<int> GetOwnedSquares(int parcel) => GetSquares(parcel).Where(_land.Contains);
+    public int LandCount => _land.Count(s => GetSquarePlace(s) is var p && GetParcel(p.X, p.Y) != StadiumParcel);
 
     /// <summary>Every club starts with enough parking for its stadium, so nothing changes until it grows.</summary>
     private ClubGrounds Create()
@@ -113,6 +182,9 @@ public class GroundsManager
         Data.Parcels = Data.Parcels.Select(p => (p / oldRow + 1) * ParcelsPerRow + p % oldRow + 1).ToList();
         var old = Data.Buildings;
         Data.Buildings = new();
+        // Here they still have the old size
+        foreach (var centre in old.Where(b => b.Type == "shopping_centre")) (centre.Width, centre.Height) = (12, 9);
+        foreach (int square in Data.Parcels.SelectMany(GetSquares)) AddLand(square);
         var homeless = new List<GroundsBuilding>();
         foreach (var building in old)
         {
@@ -130,19 +202,22 @@ public class GroundsManager
             if (place == null && Enumerable.Range(0, ParcelCount).Where(p => IsForSale(p) && GetTerrain(p) != GroundsTerrain.City).OrderBy(GetDistance).Cast<int?>().FirstOrDefault() is { } gift)
             {
                 Data.Parcels.Add(gift);
+                foreach (int square in GetSquares(gift)) AddLand(square);
                 place = FindPlace(width, height);
             }
             if (place is { } free) (building.X, building.Y) = free;
             Data.Buildings.Add(building);
         }
         Data.Map = MapSize;
+        // TakeOverParcels writes it down together with the other saves
+        foreach (var building in Data.Buildings.Where(b => b.Type == "shopping_centre")) (building.Width, building.Height) = (12, 9);
     }
 
     private static int GetDistance(int parcel) => Math.Abs(parcel % ParcelsPerRow - StadiumParcel % ParcelsPerRow) + Math.Abs(parcel / ParcelsPerRow - StadiumParcel / ParcelsPerRow);
 
     private (int X, int Y)? FindPlace(int width, int height)
     {
-        foreach (int parcel in Data.Parcels.OrderBy(GetDistance))
+        foreach (int parcel in _landParcels.OrderBy(GetDistance))
             for (int y = 1; y + height <= ParcelSize - 1; y++)
                 for (int x = 1; x + width <= ParcelSize - 1; x++)
                     if ((parcel % ParcelsPerRow * ParcelSize + x, parcel / ParcelsPerRow * ParcelSize + y) is var place && IsFree(place.Item1, place.Item2, width, height))
@@ -176,7 +251,7 @@ public class GroundsManager
     }
 
     /// <summary>Roads run around the parcels of the club and the city. A country road passes the stadium.</summary>
-    private bool HasRoad(int parcel) => parcel >= 0 && (GetTerrain(parcel) is GroundsTerrain.City or GroundsTerrain.Stadium || Data.Parcels.Contains(parcel));
+    private bool HasRoad(int parcel) => parcel >= 0 && (GetTerrain(parcel) is GroundsTerrain.City or GroundsTerrain.Stadium || _landParcels.Contains(parcel));
 
     /// <summary>Road on the left side of a parcel, column = ParcelsPerRow: right side of the map.</summary>
     public bool HasVerticalRoad(int column, int row) => column is > 0 and < ParcelsPerRow
@@ -249,8 +324,8 @@ public class GroundsManager
     public double GetRentFactor(GroundsType type, int x, int y)
     {
         if (!type.Quiet) return 1;
-        bool IsNear(GroundsBuilding b, GroundsType t) => IsNextTo(x, y, type.Width, type.Height, b.X, b.Y, t.Width, t.Height);
-        var near = GetFinished().Where(b => (b.Building.X, b.Building.Y) != (x, y) && IsNear(b.Building, b.Type)).ToList();
+        bool IsNear(GroundsBuilding b) => IsNextTo(x, y, type.Width, type.Height, b.X, b.Y, GetSize(b).Width, GetSize(b).Height);
+        var near = GetFinished().Where(b => (b.Building.X, b.Building.Y) != (x, y) && IsNear(b.Building)).ToList();
         // The trees on the place itself have to go
         bool isGreen = near.Any(b => b.Type.Improves) || CountTrees(x - NearTiles, y - NearTiles, type.Width + 2 * NearTiles, type.Height + 2 * NearTiles)
             - CountTrees(x, y, type.Width, type.Height) >= ForestTiles;
@@ -259,7 +334,7 @@ public class GroundsManager
 
     /// <summary>Is a loud building or the stadium next to a house that needs quiet?</summary>
     private bool IsLoud(GroundsType type, int x, int y) => type.Quiet
-        && (GetFinished().Any(b => b.Type.Loud && (b.Building.X, b.Building.Y) != (x, y) && IsNextTo(x, y, type.Width, type.Height, b.Building.X, b.Building.Y, b.Type.Width, b.Type.Height))
+        && (GetFinished().Any(b => b.Type.Loud && (b.Building.X, b.Building.Y) != (x, y) && IsNextTo(x, y, type.Width, type.Height, b.Building.X, b.Building.Y, GetSize(b.Building).Width, GetSize(b.Building).Height))
             || IsNextTo(x, y, type.Width, type.Height, StadiumParcel % ParcelsPerRow * ParcelSize + 1, StadiumParcel / ParcelsPerRow * ParcelSize + 1, Inner, Inner));
 
     /// <summary>Income and upkeep per season without the matches.</summary>
@@ -403,11 +478,9 @@ public class GroundsManager
             _stadium.Stadium.AddNews(day, Tr.F($"Finished: {GetName(building)}"));
             UpdateTeam();
         }
-        foreach (int parcel in Data.Demolitions.Where(d => d.Value <= day).Select(d => d.Key).ToList())
-        {
-            Data.Demolitions.Remove(parcel);
-            _stadium.Stadium.AddNews(day, Tr.T("The old houses are gone, the club can build on the city land."));
-        }
+        var free = Data.Demolitions.Where(d => d.Value <= day).Select(d => d.Key).ToList();
+        foreach (int square in free) Data.Demolitions.Remove(square);
+        if (free.Count > 0) _stadium.Stadium.AddNews(day, Tr.T("The old houses are gone, the club can build on the city land."));
         double healing = GetEffect("healing");
         if (healing > 0)
             foreach (var player in _team.Players.Where(p => p.InjuryDaysRemaining > 1 && random.NextDouble() < healing))
@@ -454,29 +527,119 @@ public class GroundsManager
 
     public static int GetParcel(int x, int y) => y / ParcelSize * ParcelsPerRow + x / ParcelSize;
 
-    public bool IsForSale(int parcel) => !Data.Parcels.Contains(parcel) && parcel != StadiumParcel;
+    public bool IsForSale(int parcel) => parcel != StadiumParcel && !OwnsAll(parcel);
 
-    /// <summary>Day on which the old houses of a city parcel are gone, null if nothing is being pulled down.</summary>
-    public DateTime? GetDemolitionEnd(int parcel) => Data.Demolitions.TryGetValue(parcel, out var end) ? end : null;
+    /// <summary>Day on which the old houses of a city square are gone, null if nothing is being pulled down.</summary>
+    public DateTime? GetDemolitionEnd(int square) => Data.Demolitions.TryGetValue(square, out var end) ? end : null;
 
-    /// <summary>Parcels that belong to the club or can belong to it.</summary>
-    public int GetParcelLimit() => Enumerable.Range(0, ParcelCount).Count(p => Data.Parcels.Contains(p) || IsForSale(p));
+    public bool IsOwned(int x, int y) => _land.Contains(GetSquare(x, y));
 
-    public bool IsOwned(int x, int y) => Data.Parcels.Contains(GetParcel(x, y));
+    /// <summary>Price of the next square, the neighbours know what the club wants.</summary>
+    private double GetSquarePrice(GroundsTerrain terrain) => Catalog.LandPerTile * (double)(ParcelSize * ParcelSize) / (SquaresPerParcel * SquaresPerParcel)
+        * _stadium.GetCostLevel() * terrain switch { GroundsTerrain.Forest => ForestPrice, GroundsTerrain.City => Catalog.CityFactor, _ => 1 }
+        * (1 + LandGrowth * Math.Max(0, LandCount - StartParcels * SquaresPerParcel * SquaresPerParcel) / (SquaresPerParcel * SquaresPerParcel));
 
-    /// <summary>Every further parcel is more expensive, the neighbours know what the club wants.</summary>
-    public long GetLandCost(int parcel) => PlayerMarket.Round(Catalog.LandPerTile * ParcelSize * ParcelSize * _stadium.GetCostLevel()
-        * GetTerrain(parcel) switch { GroundsTerrain.Forest => ForestPrice, GroundsTerrain.City => Catalog.CityFactor, _ => 1 } * (1 + 0.25 * Math.Max(0, Data.Parcels.Count - StartParcels)));
+    public long GetLandCost(int parcel) => PlayerMarket.Round(GetSquarePrice(GetTerrain(parcel)));
 
-    public string BuyLand(int parcel, DateTime today)
+    /// <summary>Everything that can be bought between two corners.</summary>
+    public LandPlan PlanLand(int from, int to)
     {
-        if (Data.Parcels.Contains(parcel)) return Tr.T("This land already belongs to the club.");
-        if (!IsForSale(parcel)) return Tr.T("Nobody sells this land.");
-        long cost = GetLandCost(parcel);
-        if (cost > _team.TransferBudgetEur) return Tr.T("You do not have that much money.");
-        _season.Finances.Book(_team, FinanceCategory.Construction, -cost);
-        Data.Parcels.Add(parcel);
-        if (GetTerrain(parcel) == GroundsTerrain.City) Data.Demolitions[parcel] = today.Date.AddDays(Catalog.CityWeeks * 7);
+        int left = Math.Min(from % SquaresPerRow, to % SquaresPerRow), right = Math.Max(from % SquaresPerRow, to % SquaresPerRow);
+        int top = Math.Min(from / SquaresPerRow, to / SquaresPerRow), bottom = Math.Max(from / SquaresPerRow, to / SquaresPerRow);
+        var squares = new HashSet<int>();
+        for (int row = top; row <= bottom; row++)
+            for (int column = left; column <= right; column++)
+            {
+                var (x, y) = GetSquarePlace(row * SquaresPerRow + column);
+                // A house is not cut into pieces
+                int block = GetTerrain(GetParcel(x, y)) == GroundsTerrain.City ? CityBlock : 1;
+                for (int i = 0; i < block * block; i++)
+                    squares.Add((row / block * block + i / block) * SquaresPerRow + column / block * block + i % block);
+            }
+        var wanted = squares.Where(s => !_land.Contains(s) && GetSquarePlace(s) is var p && GetParcel(p.X, p.Y) != StadiumParcel).Order().ToList();
+        if (wanted.Count == 0 && GetFreeSquares(squares) is { Count: > 0 } free) return PlanSale(free, right - left + 1, bottom - top + 1);
+        int count = LandCount;
+        double growth = LandGrowth / (SquaresPerParcel * SquaresPerParcel), first = count - StartParcels * SquaresPerParcel * SquaresPerParcel;
+        var basic = Enum.GetValues<GroundsTerrain>().ToDictionary(t => t, t => GetSquarePrice(t) / (1 + growth * Math.Max(0, first)));
+        double cost = wanted.Select((s, i) => GetSquarePlace(s) is var p ? basic[GetTerrain(GetParcel(p.X, p.Y))] * (1 + growth * Math.Max(0, first + i)) : 0).Sum();
+        long price = PlayerMarket.Round(cost);
+        return new LandPlan(wanted, right - left + 1, bottom - top + 1, price, wanted.Count == 0 ? Tr.T("There is nothing to buy here.")
+            : price > _team.TransferBudgetEur ? Tr.T("You do not have that much money.") : "");
+    }
+
+    /// <summary>Land of the club without buildings, roads and old houses.</summary>
+    private List<int> GetFreeSquares(HashSet<int> squares)
+    {
+        bool IsEmpty(int square)
+        {
+            var (x, y) = GetSquarePlace(square);
+            if (!_land.Contains(square) || GetParcel(x, y) == StadiumParcel || GetDemolitionEnd(square) != null) return false;
+            for (int i = x; i < x + SquareSize; i++)
+                for (int j = y; j < y + SquareSize; j++)
+                    if (GetBuilding(i, j) != null || GetRoad(i, j) != null) return false;
+            return true;
+        }
+        static int GetBlock(int square) => square / SquaresPerRow / CityBlock * SquaresPerRow + square % SquaresPerRow / CityBlock;
+        var free = squares.Where(IsEmpty).ToList();
+        // In the city the new owner builds whole blocks again
+        var blocks = free.GroupBy(GetBlock).Where(b => b.Count() == CityBlock * CityBlock).Select(b => b.Key).ToHashSet();
+        return free.Where(s => GetSquarePlace(s) is var p && GetTerrain(GetParcel(p.X, p.Y)) != GroundsTerrain.City || blocks.Contains(GetBlock(s))).Order().ToList();
+    }
+
+    private LandPlan PlanSale(List<int> squares, int columns, int rows)
+    {
+        double growth = 1 + LandGrowth * Math.Max(0, LandCount - StartParcels * SquaresPerParcel * SquaresPerParcel) / (SquaresPerParcel * SquaresPerParcel);
+        double price = squares.Sum(s => GetSquarePlace(s) is var p ? GetSquarePrice(GetTerrain(GetParcel(p.X, p.Y))) / growth * LandSale : 0);
+        return new LandPlan(squares, columns, rows, PlayerMarket.Round(price), "", true);
+    }
+
+    public void SellLand(LandPlan plan)
+    {
+        _season.Finances.Book(_team, FinanceCategory.Construction, plan.Cost);
+        foreach (int square in plan.Squares)
+        {
+            _land.Remove(square);
+            Data.Land.Remove(square);
+        }
+        _landParcels.Clear();
+        foreach (int square in _land) AddLand(square);
+    }
+
+    // --- People and building sites ---
+
+    /// <summary>Everybody who works in the finished buildings. Nobody costs extra, the upkeep is enough for them.</summary>
+    public List<GroundsStaff> GetStaff()
+    {
+        var wages = new Dictionary<string, double>();
+        foreach (var (_, type, level) in GetFinished())
+            foreach (string job in type.Staff)
+                wages[job] = wages.GetValueOrDefault(job) + level.Upkeep * Catalog.WageShare / type.Staff.Count;
+        return wages.Where(w => w.Value > 0 && Catalog.Jobs.ContainsKey(w.Key))
+            .Select(w => new GroundsStaff(Catalog.Jobs[w.Key].Name, Math.Max(1, (int)Math.Round(w.Value / Math.Max(1, Catalog.Jobs[w.Key].Pay))), Scale((long)w.Value)))
+            .OrderBy(s => s.Job, StringComparer.CurrentCulture).ToList();
+    }
+
+    /// <summary>Buildings, old houses in the city and the work at the stadium, the next one to be ready first.</summary>
+    public List<GroundsWork> GetWorks()
+    {
+        var works = Data.Buildings.Where(b => b.BuildUntil != null).Select(b => new GroundsWork(GetType(b)?.Name ?? b.Type,
+            b.Level == 0 ? Tr.T("New building") : Tr.F($"Extension to level {b.Level + 1}"), b.BuildUntil!.Value)).ToList();
+        works.AddRange(Data.Demolitions.Values.Distinct().Select(end => new GroundsWork(Tr.T("City land"), Tr.T("Demolition"), end)));
+        works.AddRange(_stadium.Stadium.Projects.Select(p => new GroundsWork(StadiumManager.GetName(p), Tr.T("Stadium"), p.End)));
+        return works.OrderBy(w => w.End).ToList();
+    }
+
+    public string BuyLand(LandPlan plan, DateTime today)
+    {
+        if (plan.Obstacle != "") return plan.Obstacle;
+        _season.Finances.Book(_team, FinanceCategory.Construction, -plan.Cost);
+        foreach (int square in plan.Squares)
+        {
+            Data.Land.Add(square);
+            AddLand(square);
+            var (x, y) = GetSquarePlace(square);
+            if (GetTerrain(GetParcel(x, y)) == GroundsTerrain.City) Data.Demolitions[square] = today.Date.AddDays(Catalog.CityWeeks * 7);
+        }
         return "";
     }
 
@@ -484,7 +647,7 @@ public class GroundsManager
         x >= b.X && y >= b.Y && x < b.X + GetSize(b).Width && y < b.Y + GetSize(b).Height);
 
     /// <summary>Kinds that are no longer in the file still take room.</summary>
-    public (int Width, int Height) GetSize(GroundsBuilding building) => GetType(building) is { } type ? (type.Width, type.Height) : (3, 3);
+    public (int Width, int Height) GetSize(GroundsBuilding building) => building.Width > 0 ? (building.Width, building.Height) : GetType(building) is { } type ? (type.Width, type.Height) : (3, 3);
 
     /// <summary>Upper left corner for a building whose middle should be here, moved away from the roads.</summary>
     public static (int X, int Y) GetPlace(GroundsType type, int x, int y)
@@ -516,7 +679,7 @@ public class GroundsManager
             for (int j = y; j < y + height; j++)
             {
                 if (!IsOwned(i, j)) return Tr.T("This land does not belong to the club.");
-                if (GetDemolitionEnd(GetParcel(i, j)) is { } end) return Tr.F($"The old houses are still being pulled down, until {end:dd.MM.yyyy}.");
+                if (GetDemolitionEnd(GetSquare(i, j)) is { } end) return Tr.F($"The old houses are still being pulled down, until {end:dd.MM.yyyy}.");
                 if (GetParcel(i, j) == StadiumParcel) return Tr.T("The stadium is in the way.");
                 if (IsBorder(i, j)) return Tr.T("The road is in the way.");
                 if (GetBuilding(i, j) != null) return Tr.T("There is already a building here.");
@@ -587,6 +750,18 @@ public class GroundsManager
 
     public long GetDemolitionCost(GroundsBuilding building) => GetType(building) is { } type
         ? Scale((long)(type.Levels.Take(Math.Max(1, building.Level)).Sum(l => l.Cost) * DemolitionShare)) : 0;
+
+    /// <summary>What a buyer pays who builds it up somewhere else. 0 = nobody wants it, like trees or a car park.</summary>
+    public long GetSalePrice(GroundsBuilding building) => building.Level > 0 && building.BuildUntil == null && GetType(building) is { } type && (type.Sales != null || type.Levels.Any(l => l.Income > 0))
+        ? Scale((long)(type.Levels.Take(building.Level).Sum(l => l.Cost) * BuildingSale)) : 0;
+
+    public void Sell(GroundsBuilding building)
+    {
+        if (GetSalePrice(building) is not (> 0 and var price)) return;
+        _season.Finances.Book(_team, FinanceCategory.Construction, price);
+        Data.Buildings.Remove(building);
+        UpdateTeam();
+    }
 
     public string Demolish(GroundsBuilding building)
     {

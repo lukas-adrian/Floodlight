@@ -16,7 +16,7 @@ using Floodlight.ViewModels;
 namespace Floodlight.Controls;
 
 /// <summary>What is marked on the map. Plan = kind of building that is about to be built.</summary>
-public record GroundsSelection(GroundsBuilding? Building = null, int? Parcel = null, (int X, int Y)? Tile = null, GroundsType? Plan = null, bool Center = false);
+public record GroundsSelection(GroundsBuilding? Building = null, LandPlan? Land = null, (int X, int Y)? Tile = null, GroundsType? Plan = null, bool Center = false);
 
 /// <summary>
 /// The club grounds from above. The ground is flat, buildings rise to the upper left, so the front and the right side can be seen.
@@ -47,6 +47,12 @@ public class GroundsMap : Control
     // Gets the tile as (int X, int Y)
     public static readonly StyledProperty<ICommand?> TileCommandProperty = AvaloniaProperty.Register<GroundsMap, ICommand?>(nameof(TileCommand));
 
+    // Dragging marks land instead of moving the map. AreaCommand gets the two corners as (int From, int To)
+    public static readonly StyledProperty<bool> IsBuyingLandProperty = AvaloniaProperty.Register<GroundsMap, bool>(nameof(IsBuyingLand));
+    public static readonly StyledProperty<ICommand?> AreaCommandProperty = AvaloniaProperty.Register<GroundsMap, ICommand?>(nameof(AreaCommand));
+
+    public bool IsBuyingLand { get => GetValue(IsBuyingLandProperty); set => SetValue(IsBuyingLandProperty, value); }
+    public ICommand? AreaCommand { get => GetValue(AreaCommandProperty); set => SetValue(AreaCommandProperty, value); }
     public GroundsManager? Manager { get => GetValue(ManagerProperty); set => SetValue(ManagerProperty, value); }
     public ClubStadium? Stadium { get => GetValue(StadiumProperty); set => SetValue(StadiumProperty, value); }
     public Team? Team { get => GetValue(TeamProperty); set => SetValue(TeamProperty, value); }
@@ -63,6 +69,9 @@ public class GroundsMap : Control
     private Point? _pressed;
     private Point _lastDrag;
     private bool _isDragging;
+    // Corners of the land that is being marked
+    private (int From, int To)? _area;
+    private bool _isOnMiniMap;
     private (int X, int Y)? _hovered;
     // Where the signs were drawn, for the mouse
     private readonly List<(Rect Place, GroundsHint Hint)> _hintPlaces = new();
@@ -71,7 +80,7 @@ public class GroundsMap : Control
 
     static GroundsMap()
     {
-        AffectsRender<GroundsMap>(ManagerProperty, StadiumProperty, TeamProperty, SelectionProperty, VersionProperty, CarsProperty, HintsProperty);
+        AffectsRender<GroundsMap>(ManagerProperty, StadiumProperty, TeamProperty, SelectionProperty, VersionProperty, CarsProperty, HintsProperty, IsBuyingLandProperty);
         ClipToBoundsProperty.OverrideDefaultValue<GroundsMap>(true);
     }
 
@@ -141,6 +150,13 @@ public class GroundsMap : Control
         return tile.Item1 is >= 0 and < GroundsManager.MapSize && tile.Item2 is >= 0 and < GroundsManager.MapSize ? tile : null;
     }
 
+    /// <summary>Square of land under this point, at the edge of the map the nearest one.</summary>
+    private int GetSquare(Point point)
+    {
+        int Get(double value, double offset) => (int)Math.Clamp((value - offset) / _zoom, 0, GroundsManager.MapSize - 1);
+        return GroundsManager.GetSquare(Get(point.X, _offset.X), Get(point.Y, _offset.Y));
+    }
+
     /// <summary>Hint whose sign is at this point.</summary>
     public GroundsHint? GetHint(Point point) => _hintPlaces.LastOrDefault(h => h.Place.Contains(point)).Hint;
 
@@ -160,6 +176,21 @@ public class GroundsMap : Control
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
+        if (GetMiniMap() is { } mini && mini.Contains(e.GetPosition(this)))
+        {
+            _isOnMiniMap = true;
+            e.Pointer.Capture(this);
+            MoveTo(e.GetPosition(this));
+            return;
+        }
+        if (IsBuyingLand && !e.GetCurrentPoint(this).Properties.IsRightButtonPressed)
+        {
+            int square = GetSquare(e.GetPosition(this));
+            _area = (square, square);
+            e.Pointer.Capture(this);
+            InvalidateVisual();
+            return;
+        }
         _pressed = _lastDrag = e.GetPosition(this);
         _isDragging = false;
         e.Pointer.Capture(this);
@@ -169,6 +200,18 @@ public class GroundsMap : Control
     {
         base.OnPointerMoved(e);
         var point = e.GetPosition(this);
+        if (_isOnMiniMap)
+        {
+            MoveTo(point);
+            return;
+        }
+        if (_area is { } area)
+        {
+            if (GetSquare(point) is var corner && corner == area.To) return;
+            _area = (area.From, corner);
+            InvalidateVisual();
+            return;
+        }
         if (_pressed is { } pressed)
         {
             if (!_isDragging && Math.Abs(point.X - pressed.X) + Math.Abs(point.Y - pressed.Y) < DragDistance) return;
@@ -194,6 +237,20 @@ public class GroundsMap : Control
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
+        if (_isOnMiniMap)
+        {
+            _isOnMiniMap = false;
+            e.Pointer.Capture(null);
+            return;
+        }
+        if (_area is { } area)
+        {
+            _area = null;
+            e.Pointer.Capture(null);
+            if (AreaCommand?.CanExecute(area) == true) AreaCommand.Execute(area);
+            InvalidateVisual();
+            return;
+        }
         bool isClick = _pressed != null && !_isDragging;
         _pressed = null;
         e.Pointer.Capture(null);
@@ -210,6 +267,8 @@ public class GroundsMap : Control
     {
         base.OnPointerCaptureLost(e);
         _pressed = null;
+        _area = null;
+        _isOnMiniMap = false;
     }
 
     // -----------------------------------------------------------------------
@@ -422,7 +481,7 @@ public class GroundsMap : Control
             if (row.Count > 0) things.Add((y + 0.5, 0, () => Trees(context, row)));
         }
         for (int parcel = 0; parcel < GroundsManager.ParcelCount; parcel++)
-            if (manager.GetTerrain(parcel) == GroundsTerrain.City && (!manager.Data.Parcels.Contains(parcel) || manager.GetDemolitionEnd(parcel) != null)) AddCity(context, manager, parcel, things);
+            if (manager.GetTerrain(parcel) == GroundsTerrain.City) AddCity(context, manager, parcel, things);
         const double stadium = GroundsManager.StadiumParcel % GroundsManager.ParcelsPerRow * GroundsManager.ParcelSize;
         things.Add((stadium + GroundsManager.ParcelSize - 1, stadium, () => DrawStadium(context, stadium + GroundsManager.ParcelSize / 2.0 + 0.6, stadium + GroundsManager.ParcelSize / 2.0 + 0.5)));
         foreach (var thing in things.OrderBy(t => t.Front).ThenBy(t => t.X)) thing.Draw();
@@ -430,6 +489,48 @@ public class GroundsMap : Control
         DrawPrices(context, manager);
         DrawSelection(context, manager);
         DrawHints(context, manager);
+        DrawMiniMap(context, manager);
+    }
+
+    private const double MiniSize = 150;
+
+    /// <summary>Place of the small map, null while the whole map can be seen anyway.</summary>
+    private Rect? GetMiniMap() => _zoom * GroundsManager.MapSize <= Math.Max(Bounds.Width, Bounds.Height) ? null
+        : new Rect(Bounds.Width - MiniSize - 10, Bounds.Height - MiniSize - 10, MiniSize, MiniSize);
+
+    /// <summary>A click on the small map shows this place.</summary>
+    private void MoveTo(Point point)
+    {
+        if (GetMiniMap() is not { } mini) return;
+        double scale = _zoom * GroundsManager.MapSize / MiniSize;
+        SetView(_zoom, new Point(Bounds.Width / 2 - (point.X - mini.X) * scale, Bounds.Height / 2 - (point.Y - mini.Y) * scale));
+    }
+
+    /// <summary>Everything at a glance: buildings of the club red, all others yellow, the frame is what can be seen.</summary>
+    private void DrawMiniMap(DrawingContext context, GroundsManager manager)
+    {
+        if (GetMiniMap() is not { } mini) return;
+        const double scale = MiniSize / GroundsManager.MapSize;
+        void Part(Color color, double x, double y, double width, double height) =>
+            context.DrawRectangle(Brush(color), null, new Rect(mini.X + x * scale, mini.Y + y * scale, width * scale, height * scale));
+        const int size = GroundsManager.ParcelSize, square = GroundsManager.SquareSize;
+        context.DrawRectangle(Brush(Hex("#6B7078")), new Pen(Brush(Colors.White), 2), mini.Inflate(1));
+        for (int parcel = 0; parcel < GroundsManager.ParcelCount; parcel++)
+        {
+            Part(Hex(manager.GetTerrain(parcel) switch { GroundsTerrain.City => "#B5B1A4", GroundsTerrain.Forest => "#4F7D43", GroundsTerrain.Stadium => "#D6D3CB", _ => "#A9BC7A" }),
+                parcel % GroundsManager.ParcelsPerRow * size + 0.7, parcel / GroundsManager.ParcelsPerRow * size + 0.7, size - 1.4, size - 1.4);
+            if (parcel == GroundsManager.StadiumParcel) continue;
+            foreach (int owned in manager.GetOwnedSquares(parcel))
+                if (GroundsManager.GetSquarePlace(owned) is var (x, y)) Part(Hex("#86D36A"), x, y, square, square);
+        }
+        foreach (var building in manager.Data.Buildings)
+        {
+            var (width, height) = manager.GetSize(building);
+            Part(Hex(manager.GetType(building)?.Group == "club" ? "#DC2626" : "#FACC15"), building.X + 0.2, building.Y + 0.2, width - 0.4, height - 0.4);
+        }
+        Part(Hex("#DC2626"), GroundsManager.MapSize / 2.0 - 6, GroundsManager.MapSize / 2.0 - 7, 12, 14);
+        var view = new Rect(mini.X - _offset.X / _zoom * scale, mini.Y - _offset.Y / _zoom * scale, Bounds.Width / _zoom * scale, Bounds.Height / _zoom * scale).Intersect(mini);
+        context.DrawRectangle(null, new Pen(Brush(Hex("#1D4ED8")), 2), view);
     }
 
     /// <summary>Signs above the buildings. From far away, or if there is no room, only the symbol.</summary>
@@ -471,23 +572,38 @@ public class GroundsMap : Control
         const int size = GroundsManager.ParcelSize;
         double x = parcel % GroundsManager.ParcelsPerRow * size, y = parcel / GroundsManager.ParcelsPerRow * size;
         if (!IsInView(x, y, size, size, 0)) return;
-        bool isOwned = manager.Data.Parcels.Contains(parcel);
-        var color = Hex(manager.GetTerrain(parcel) switch
+        bool isOwned = manager.OwnsAll(parcel), isStadium = parcel == GroundsManager.StadiumParcel;
+        Color GetColor(bool owned) => Hex(manager.GetTerrain(parcel) switch
         {
-            GroundsTerrain.City    => !isOwned ? "#C4C1B4" : manager.GetDemolitionEnd(parcel) != null ? "#CDBB94" : "#8CCB72",
+            GroundsTerrain.City    => owned ? "#8CCB72" : "#C4C1B4",
             GroundsTerrain.Stadium => "#B9B6AE",
-            GroundsTerrain.Forest  => isOwned ? "#7FBF68" : "#6A9A58",
-            _                      => isOwned ? "#8CCB72" : "#B3C583"
+            GroundsTerrain.Forest  => owned ? "#7FBF68" : "#6A9A58",
+            _                      => owned ? "#8CCB72" : "#B3C583"
         });
+        var color = GetColor(isOwned);
         Flat(context, color, x, y, size, size);
         if (manager.GetTerrain(parcel) == GroundsTerrain.Meadow && !isOwned)
             // Fields of the farmers
             for (int i = 0; i < 4; i++)
                 Flat(context, Shade(color, manager.GetNoise(parcel, i, 5) % 2 == 0 ? 0.95 : 1.1), x + 1 + i % 2 * 9, y + 1 + i / 2 * 9, 8.6, 8.6);
-        // Tiles help to place a building
-        if (!isOwned || parcel == GroundsManager.StadiumParcel || Selection?.Plan == null || _zoom < 9) return;
+        if (isStadium) return;
+        const int square = GroundsManager.SquareSize;
+        // Tiles help to place a building, squares to buy land
         var pen = new Pen(Brush(Color.FromArgb(70, 60, 110, 60)), 1);
-        for (int i = 1; i < size; i++)
+        bool hasTiles = Selection?.Plan != null && _zoom >= 9;
+        foreach (int owned in manager.GetOwnedSquares(parcel))
+        {
+            var (left, top) = GroundsManager.GetSquarePlace(owned);
+            bool isDemolition = manager.GetDemolitionEnd(owned) != null;
+            if (!isOwned || isDemolition) Flat(context, isDemolition ? Hex("#CDBB94") : GetColor(true), left, top, square, square);
+            for (int i = 0; i <= square && hasTiles; i++)
+            {
+                context.DrawLine(pen, P(left + i, top), P(left + i, top + square));
+                context.DrawLine(pen, P(left, top + i), P(left + square, top + i));
+            }
+        }
+        if (!IsBuyingLand) return;
+        for (int i = 1; i < size; i += square)
         {
             context.DrawLine(pen, P(x + i, y + 1), P(x + i, y + size - 1));
             context.DrawLine(pen, P(x + 1, y + i), P(x + size - 1, y + i));
@@ -554,12 +670,15 @@ public class GroundsMap : Control
     {
         const int size = GroundsManager.ParcelSize, block = 6;
         int left = parcel % GroundsManager.ParcelsPerRow * size + 1, top = parcel / GroundsManager.ParcelsPerRow * size + 1;
-        bool isDemolition = manager.GetDemolitionEnd(parcel) != null;
         string[] roofs = ["#B4533C", "#8F4A3A", "#6B6F78", "#A9683F"], walls = ["#F1E6CF", "#E7D3B1", "#DDE3E8", "#F3EFE6"];
         for (int i = 0; i < 9; i++)
         {
             double x = left + i % 3 * block, y = top + i / 3 * block;
             if (!IsInView(x, y, block, block)) continue;
+            // Whole blocks belong to somebody, never a part of one
+            int square = GroundsManager.GetSquare((int)x, (int)y);
+            bool isDemolition = manager.GetDemolitionEnd(square) != null;
+            if (manager.OwnsSquare(square) && !isDemolition) continue;
             // Some of the houses are still there
             if (isDemolition && i % 2 == 0)
             {
@@ -606,16 +725,36 @@ public class GroundsMap : Control
         const int size = GroundsManager.ParcelSize;
         for (int parcel = 0; parcel < GroundsManager.ParcelCount; parcel++)
         {
-            var end = manager.GetDemolitionEnd(parcel);
+            // The marked land has its own price
+            if (IsBuyingLand && (_area != null || Selection?.Land != null)) return;
+            var ends = manager.GetOwnedSquares(parcel).Select(manager.GetDemolitionEnd).OfType<DateTime>().ToList();
+            DateTime? end = ends.Count > 0 ? ends.Max() : null;
             if (end == null && !manager.IsForSale(parcel)) continue;
             var middle = P((parcel % GroundsManager.ParcelsPerRow + 0.5) * size, (parcel / GroundsManager.ParcelsPerRow + 0.5) * size);
-            Sign(context, middle, end != null ? $"{Tr.T("Demolition")}\n{end:dd.MM.yyyy}" : $"{Tr.T("To buy")}\n{FinanceViewModel.FormatMoney(manager.GetLandCost(parcel))}", Math.Clamp(_zoom * 0.9, 10, 14), Hex("#3F3F46"), Color.FromArgb(215, 255, 251, 235));
+            Sign(context, middle, end != null ? $"{Tr.T("Demolition")}\n{end:dd.MM.yyyy}" : $"{Tr.T("To buy")}\n{FinanceViewModel.FormatMoney(manager.GetLandCost(parcel))} {Tr.T("per square")}", Math.Clamp(_zoom * 0.9, 10, 14), Hex("#3F3F46"), Color.FromArgb(215, 255, 251, 235));
         }
+    }
+
+    /// <summary>Land that could be bought, with the price in the middle.</summary>
+    private void DrawLand(DrawingContext context, LandPlan plan)
+    {
+        if (plan.Squares.Count == 0) return;
+        var color = Hex(plan.IsSale ? "#B45309" : plan.Obstacle == "" ? "#1D4ED8" : "#DC2626");
+        var places = plan.Squares.Select(GroundsManager.GetSquarePlace).ToList();
+        foreach (var (x, y) in places)
+            context.DrawRectangle(Brush(Color.FromArgb(90, color.R, color.G, color.B)), new Pen(Brush(color), 1), new Rect(P(x, y), P(x + GroundsManager.SquareSize, y + GroundsManager.SquareSize)));
+        var middle = P((places.Min(p => p.X) + places.Max(p => p.X) + GroundsManager.SquareSize) / 2.0, (places.Min(p => p.Y) + places.Max(p => p.Y) + GroundsManager.SquareSize) / 2.0);
+        Sign(context, middle, $"{Tr.F($"{plan.Squares.Count} squares")}\n{FinanceViewModel.FormatMoney(plan.Cost)}", 14, Colors.White, color);
     }
 
     private void DrawSelection(DrawingContext context, GroundsManager manager)
     {
         if (Selection is not { } selection) return;
+        if (_area is { } area)
+        {
+            DrawLand(context, manager.PlanLand(area.From, area.To));
+            return;
+        }
         var blue = Hex("#1D4ED8");
         void Mark(double x, double y, double width, double height, Color color, double strength = 0.18) =>
             context.DrawRectangle(Brush(Color.FromArgb((byte)(255 * strength), color.R, color.G, color.B)), new Pen(Brush(color), 3), new Rect(P(x, y), P(x + width, y + height)), 3, 3);
@@ -643,8 +782,7 @@ public class GroundsMap : Control
             if (manager.GetType(building) is { } kind)
                 Sign(context, P(building.X + width / 2.0, building.Y + height) + new Point(0, 14), manager.GetName(building), 14, Colors.White, blue);
         }
-        else if (selection.Parcel is { } parcel)
-            Mark(parcel % GroundsManager.ParcelsPerRow * GroundsManager.ParcelSize, parcel / GroundsManager.ParcelsPerRow * GroundsManager.ParcelSize, GroundsManager.ParcelSize, GroundsManager.ParcelSize, blue);
+        else if (selection.Land is { } land) DrawLand(context, land);
         else if (selection.Tile is { } tile) Mark(tile.X, tile.Y, 1, 1, blue);
     }
 

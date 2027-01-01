@@ -21,6 +21,11 @@ public record OwnedBuildingRow(GroundsBuilding Building, string Name, string Inf
 /// <summary>What the fans ask for. Percent = how many of them get it.</summary>
 public record FanWishRow(FanWish Wish, string Text, string Help, double Percent, string Color);
 
+/// <summary>Building site in the window with all of them.</summary>
+public record GroundsWorkRow(string Name, string Kind, string Time, string Date);
+
+public record GroundsStaffRow(string Job, string Count, string Wages);
+
 /// <summary>Map of the club grounds with the stadium in the middle. Click a building in the list, then a place on the map.</summary>
 public partial class GroundsViewModel : ViewModelBase
 {
@@ -36,6 +41,9 @@ public partial class GroundsViewModel : ViewModelBase
     // Asked once before a building is gone
     private GroundsBuilding? _demolition;
     private bool _isRefreshing;
+    // Corners of the land the player would like to buy
+    private (int From, int To)? _area;
+    private LandPlan? _land;
 
     private GroundsManager Manager => _stadium.Grounds;
     private GroundsBuilding? SelectedBuilding => _tile is { } t && SelectedType == null ? Manager.GetBuilding(t.X, t.Y) : null;
@@ -105,7 +113,49 @@ public partial class GroundsViewModel : ViewModelBase
     [ObservableProperty] private string _buildText = string.Empty;
     [ObservableProperty] private string _upgradeText = string.Empty;
     [ObservableProperty] private string _demolishText = string.Empty;
+    [ObservableProperty] private string _sellText = string.Empty;
+    // Asked once before a building is sold
+    private GroundsBuilding? _sale;
+
+    // Windows above the map: Staff, Works or empty
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsStaffOpen), nameof(IsWorksOpen))]
+    private string _window = string.Empty;
+    public bool IsStaffOpen => Window == "Staff";
+    public bool IsWorksOpen => Window == "Works";
+    public ObservableCollection<GroundsStaffRow> StaffRows { get; } = new();
+    public ObservableCollection<GroundsWorkRow> WorkRows { get; } = new();
+    [ObservableProperty] private string _staffTotal = string.Empty;
+    [ObservableProperty] private string _worksText = string.Empty;
+    public bool HasNoWorks => WorkRows.Count == 0;
+
+    [RelayCommand]
+    private void OpenWindow(string window) => Window = window;
+
+    [RelayCommand]
+    private void CloseWindow() => Window = string.Empty;
+
+    private void ShowWindows()
+    {
+        var staff = Manager.GetStaff();
+        StaffRows.Clear();
+        foreach (var job in staff) StaffRows.Add(new GroundsStaffRow(job.Job, job.Count.ToString("N0"), Money(job.Wages)));
+        StaffTotal = Tr.F($"{staff.Sum(s => s.Count):N0} people, {Money(staff.Sum(s => s.Wages))} per season. This is a part of the upkeep, not an extra cost.");
+        WorkRows.Clear();
+        foreach (var work in Manager.GetWorks())
+        {
+            int weeks = Math.Max(1, (int)Math.Ceiling((work.End.Date - _gameWorld.CurrentDate.Date).TotalDays / 7));
+            WorkRows.Add(new GroundsWorkRow(work.Name, work.Kind, weeks == 1 ? Tr.T("1 week") : Tr.F($"{weeks} weeks"), work.End.ToString("dd.MM.yyyy")));
+        }
+        WorksText = Tr.F($"Building sites ({WorkRows.Count})");
+        OnPropertyChanged(nameof(HasNoWorks));
+    }
     [ObservableProperty] private string _landText = string.Empty;
+    // Dragging on the map marks land
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(LandModeText))]
+    private bool _isBuyingLand;
+    public string LandModeText => IsBuyingLand ? Tr.T("Stop buying land") : Tr.T("Buy land");
 
     // Parking
     [ObservableProperty] private string _parkingText = string.Empty;
@@ -125,9 +175,29 @@ public partial class GroundsViewModel : ViewModelBase
     public void OnActivated()
     {
         Message = string.Empty;
+        IsBuyingLand = false;
         SelectedType = null;
         _stadiumHint = null;
         _tile = null;
+        _area = null;
+        Refresh();
+    }
+
+    [RelayCommand]
+    private void ToggleLand()
+    {
+        Cancel();
+        Message = string.Empty;
+        IsBuyingLand = !IsBuyingLand;
+        Refresh();
+    }
+
+    [RelayCommand]
+    private void MarkLand((int From, int To) area)
+    {
+        Message = string.Empty;
+        _tile = null;
+        _area = area;
         Refresh();
     }
 
@@ -137,7 +207,9 @@ public partial class GroundsViewModel : ViewModelBase
     partial void OnSelectedTypeChanged(GroundsTypeRow? value)
     {
         if (_isRefreshing) return;
+        if (value != null) IsBuyingLand = false;
         _tile = null;
+        _area = null;
         Refresh();
     }
 
@@ -184,6 +256,8 @@ public partial class GroundsViewModel : ViewModelBase
         if (_isRefreshing || value == null) return;
         Message = string.Empty;
         SelectedType = null;
+        IsBuyingLand = false;
+        _area = null;
         _tile = (value.Building.X, value.Building.Y);
         _isCentering = true;
         Refresh();
@@ -230,7 +304,8 @@ public partial class GroundsViewModel : ViewModelBase
     private void ClickHint(GroundsHint hint)
     {
         Message = string.Empty;
-        _demolition = null;
+        _demolition = _sale = null;
+        _area = null;
         _tile = hint.Building is { } building ? (building.X, building.Y) : null;
         _stadiumHint = hint.Building == null ? hint : null;
         Refresh();
@@ -254,7 +329,9 @@ public partial class GroundsViewModel : ViewModelBase
             DrawRoad(road, start, GroundsManager.GetPlace(road, x, y));
             return;
         }
+        _demolition = _sale = null;
         _tile = SelectedType is { } row ? GroundsManager.GetPlace(row.Type, x, y) : (x, y);
+        _area = SelectedType == null && !Manager.IsOwned(x, y) && GroundsManager.GetSquare(x, y) is var square ? (square, square) : null;
         Refresh();
     }
 
@@ -271,6 +348,8 @@ public partial class GroundsViewModel : ViewModelBase
     // -----------------------------------------------------------------------
     // Texts
     // -----------------------------------------------------------------------
+
+    private static int GetSquares(int tiles) => (tiles + GroundsManager.SquareSize - 1) / GroundsManager.SquareSize;
 
     private string Money(long amount) => FinanceViewModel.FormatMoney(amount);
 
@@ -307,7 +386,7 @@ public partial class GroundsViewModel : ViewModelBase
         _isRefreshing = true;
         var data = Manager.Data;
         BalanceText = Money(_team.TransferBudgetEur);
-        Overview = Tr.F($"{data.Buildings.Count} buildings, {data.Parcels.Count} of {Manager.GetParcelLimit()} parcels. Rents minus upkeep: {Money(Manager.GetResult())} per season, plus matchday sales");
+        Overview = Tr.F($"{data.Buildings.Count} buildings, {Manager.LandCount} squares of land. Rents minus upkeep: {Money(Manager.GetResult())} per season, plus matchday sales");
         CatalogError = Manager.Catalog.Error;
 
         string? selected = SelectedType?.Type.Id;
@@ -321,12 +400,13 @@ public partial class GroundsViewModel : ViewModelBase
                 continue;
             }
             Types.Add(new GroundsTypeRow(type, $"{type.Symbol} {type.Name}",
-                Tr.F($"{type.Width} x {type.Height}, {Money(Manager.Scale(type.Levels[0].Cost))}, {type.Levels[0].Weeks} wks")
+                Tr.F($"{GetSquares(type.Width)} x {GetSquares(type.Height)}, {Money(Manager.Scale(type.Levels[0].Cost))}, {type.Levels[0].Weeks} wks")
                 + (type.Levels.Count > 1 ? Tr.F($", {type.Levels.Count} levels") : ""),
                 GetEffect(type, type.Levels[0]), type.Max > 0 ? $"{count}/{type.Max}" : count > 0 ? count.ToString() : ""));
         }
         SelectedType = Types.FirstOrDefault(t => t.Type.Id == selected);
 
+        _land = _area is { } area ? Manager.PlanLand(area.From, area.To) : null;
         ShowParking();
         _allHints = Manager.GetHints();
         Hints = AreHintsVisible ? _allHints : [];
@@ -334,10 +414,10 @@ public partial class GroundsViewModel : ViewModelBase
         if (_tile != null || SelectedType != null) _stadiumHint = null;
         ShowOwnedBuildings();
         ShowFanWishes();
+        ShowWindows();
         ShowDetails();
         CarShare = Math.Max(20, ParkingShare);
-        Selection = new GroundsSelection(SelectedBuilding, SelectedType == null && SelectedBuilding == null && _tile is { } t && !Manager.IsOwned(t.X, t.Y)
-            ? GroundsManager.GetParcel(t.X, t.Y) : null, _tile, SelectedType?.Type, _isCentering);
+        Selection = new GroundsSelection(SelectedBuilding, _land, _tile, SelectedType?.Type, _isCentering);
         _isCentering = false;
         Version++;
         _isRefreshing = false;
@@ -360,7 +440,7 @@ public partial class GroundsViewModel : ViewModelBase
 
     private void ShowDetails()
     {
-        (Title, Details, BuildText, UpgradeText, DemolishText, LandText) = ("", "", "", "", "", "");
+        (Title, Details, BuildText, UpgradeText, DemolishText, LandText, SellText) = ("", "", "", "", "", "", "");
         if (SelectedType is { } row)
         {
             var type = row.Type;
@@ -389,6 +469,17 @@ public partial class GroundsViewModel : ViewModelBase
             Details = $"{stadiumHint.Reason}\n{Tr.T("Extend a car park or build another one.")}";
             return;
         }
+        if (_land is { } land)
+        {
+            ShowLand(land);
+            return;
+        }
+        if (IsBuyingLand)
+        {
+            Title = Tr.T("Buy land");
+            Details = Tr.T("Drag over the land you want to have, a single square is enough. Over your own empty land you can sell it. The right mouse button moves the map.");
+            return;
+        }
         if (_tile is not { } tile)
         {
             Title = Tr.T("Club grounds");
@@ -407,34 +498,50 @@ public partial class GroundsViewModel : ViewModelBase
                 UpgradeText = Tr.F($"Extend to level {building.Level + 1} ({Money(Manager.Scale(next.Cost))}, {next.Weeks} wks)");
                 Details += "\n" + Tr.F($"Next level: {GetEffect(kind, next)}");
             }
+            if (Manager.GetSalePrice(building) is > 0 and var price)
+                SellText = _sale == building ? Tr.F($"Really sell? ({Money(price)})") : Tr.F($"Sell for {Money(price)}");
             DemolishText = _demolition == building ? Tr.F($"Really demolish? ({Money(Manager.GetDemolitionCost(building))})") : Tr.T("Demolish");
             return;
         }
-        if (Manager.IsOwned(tile.X, tile.Y))
+        if (Manager.GetDemolitionEnd(GroundsManager.GetSquare(tile.X, tile.Y)) is { } end)
         {
-            if (Manager.GetDemolitionEnd(GroundsManager.GetParcel(tile.X, tile.Y)) is { } end)
-            {
-                Title = Tr.T("Demolition");
-                Details = Tr.F($"The old houses are still being pulled down, until {end:dd.MM.yyyy}.");
-                return;
-            }
-            if (Manager.GetRoad(tile.X, tile.Y) is { } own && Manager.Catalog.Buildings.Find(b => b.Id == own) is { } ownRoad)
-            {
-                Title = $"{ownRoad.Symbol} {ownRoad.Name}";
-                Details = Tr.T("To remove it, choose it in the list on the right and click on its start and its end.");
-                return;
-            }
-            Title = Tr.T("Free land");
-            Details = Tr.T("Choose a building on the right to use it.");
+            Title = Tr.T("Demolition");
+            Details = Tr.F($"The old houses are still being pulled down, until {end:dd.MM.yyyy}.");
             return;
         }
-        int parcel = GroundsManager.GetParcel(tile.X, tile.Y);
-        bool isForest = Manager.GetTerrain(parcel) == GroundsTerrain.Forest, isCity = Manager.GetTerrain(parcel) == GroundsTerrain.City;
-        Title = isForest ? Tr.T("Forest for sale") : isCity ? Tr.T("City land") : Tr.T("Land for sale");
-        Details = Tr.F($"{GroundsManager.ParcelSize} x {GroundsManager.ParcelSize} tiles. Every further parcel is more expensive.")
-            + (isForest ? "\n" + Tr.T("Cheaper, but trees have to be cut down for every building. Houses at the edge of the forest earn 10 % more.")
-                : isCity ? "\n" + Tr.F($"People live here, so it is very expensive. The price includes new homes for them and the demolition. After {Manager.Catalog.CityWeeks} weeks you can build.") : "");
-        LandText = Tr.F($"Buy ({Money(Manager.GetLandCost(parcel))})");
+        if (Manager.GetRoad(tile.X, tile.Y) is { } own && Manager.Catalog.Buildings.Find(b => b.Id == own) is { } ownRoad)
+        {
+            Title = $"{ownRoad.Symbol} {ownRoad.Name}";
+            Details = Tr.T("To remove it, choose it in the list on the right and click on its start and its end.");
+            return;
+        }
+        Title = Tr.T("Free land");
+        Details = Tr.T("Choose a building on the right to use it.");
+    }
+
+    private void ShowLand(LandPlan land)
+    {
+        var terrains = land.Squares.Select(GroundsManager.GetSquarePlace).Select(p => Manager.GetTerrain(GroundsManager.GetParcel(p.X, p.Y))).Distinct().ToList();
+        bool isForest = terrains.Contains(GroundsTerrain.Forest), isCity = terrains.Contains(GroundsTerrain.City);
+        if (land.IsSale)
+        {
+            Title = Tr.T("Your land");
+            Details = Tr.F($"{land.Squares.Count} squares without buildings. Others pay half of the usual price.");
+            LandText = Tr.F($"Sell for {Money(land.Cost)}");
+            return;
+        }
+        Title = terrains.Count > 1 ? Tr.T("Land for sale") : isForest ? Tr.T("Forest for sale") : isCity ? Tr.T("City land") : Tr.T("Land for sale");
+        if (land.Squares.Count == 0)
+        {
+            Details = land.Obstacle;
+            return;
+        }
+        Details = Tr.F($"{land.Squares.Count} squares. A kiosk needs one. The more land you have, the more expensive it gets.")
+            + (isForest ? "\n" + Tr.T("Cheaper, but trees have to be cut down for every building. Houses at the edge of the forest earn 10 % more.") : "")
+            + (isCity ? "\n" + Tr.F($"People live here, so it is very expensive. The price includes new homes for them and the demolition. After {Manager.Catalog.CityWeeks} weeks you can build.") : "")
+            + (IsBuyingLand ? "" : "\n" + Tr.T("For a bigger area use \"Buy land\" above the map."))
+            + (land.Obstacle != "" ? "\n" + land.Obstacle : "");
+        if (land.Obstacle == "") LandText = Tr.F($"Buy ({Money(land.Cost)})");
     }
 
     private static string GetPlaceText(double factor) => factor < 1 ? "\n" + Tr.F($"Noise next door: {(factor - 1) * 100:0} % rent")
@@ -447,7 +554,7 @@ public partial class GroundsViewModel : ViewModelBase
     private void Finish(string obstacle, string success)
     {
         Message = obstacle != "" ? obstacle : success;
-        _demolition = null;
+        _demolition = _sale = null;
         Refresh();
     }
 
@@ -473,7 +580,7 @@ public partial class GroundsViewModel : ViewModelBase
         if (SelectedBuilding is not { } building) return;
         if (_demolition != building)
         {
-            _demolition = building;
+            (_demolition, _sale) = (building, null);
             Refresh();
             return;
         }
@@ -481,17 +588,42 @@ public partial class GroundsViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    private void Sell()
+    {
+        if (SelectedBuilding is not { } building) return;
+        if (_sale != building)
+        {
+            (_sale, _demolition) = (building, null);
+            Refresh();
+            return;
+        }
+        Manager.Sell(building);
+        Finish("", Tr.T("Sold. The buyer builds it up again somewhere else."));
+    }
+
+    [RelayCommand]
     private void BuyLand()
     {
-        if (_tile is { } tile) Finish(Manager.BuyLand(GroundsManager.GetParcel(tile.X, tile.Y), _gameWorld.CurrentDate), Tr.T("The land belongs to the club now."));
+        if (_land is not { } land) return;
+        if (land.IsSale)
+        {
+            Manager.SellLand(land);
+            (_area, _tile) = (null, null);
+            Finish("", Tr.T("The land is sold."));
+            return;
+        }
+        string obstacle = Manager.BuyLand(land, _gameWorld.CurrentDate);
+        if (obstacle == "") (_area, _tile) = (null, null);
+        Finish(obstacle, Tr.T("The land belongs to the club now."));
     }
 
     [RelayCommand]
     private void Cancel()
     {
-        _demolition = null;
+        _demolition = _sale = null;
         _stadiumHint = null;
         _tile = null;
+        _area = null;
         SelectedType = null;
         Refresh();
     }

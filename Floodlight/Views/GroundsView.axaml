@@ -61,6 +61,9 @@
             <Setter Property="FontSize" Value="12" />
             <Setter Property="HorizontalAlignment" Value="Right" />
         </Style>
+        <Style Selector="Button.Action.on">
+            <Setter Property="Background" Value="#1E8449" />
+        </Style>
     </UserControl.Styles>
 
         <Grid ColumnDefinitions="*, 430" RowDefinitions="Auto, *" Margin="4" TextElement.Foreground="{DynamicResource StyleText}">
@@ -72,20 +75,25 @@
                         <TextBlock Text="{Binding CatalogError}" FontSize="13" Foreground="{DynamicResource StyleBad}" TextWrapping="Wrap" IsVisible="{Binding CatalogError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                     </StackPanel>
                     <TextBlock Grid.Column="1" Text="{l:TrFormat 'Balance: {0}', Value={Binding BalanceText}}" Classes="Title" Margin="0,0,16,0" />
-                    <Button Grid.Column="2" Content="{l:Tr 'To the stadium'}" Command="{Binding ShowStadiumCommand}" Classes="Action" Padding="14,6" />
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                        <Button Content="{l:Tr 'Employees'}" Command="{Binding OpenWindowCommand}" CommandParameter="Staff" Classes="Action" Padding="14,6" />
+                        <Button Content="{Binding WorksText}" Command="{Binding OpenWindowCommand}" CommandParameter="Works" Classes="Action" Padding="14,6" />
+                        <Button Content="{l:Tr 'To the stadium'}" Command="{Binding ShowStadiumCommand}" Classes="Action" Padding="14,6" />
+                    </StackPanel>
                 </Grid>
             </Border>
 
             <Border Grid.Row="1" Classes="Box" VerticalAlignment="Stretch" Margin="10,0,10,10">
                 <Panel>
                     <c:GroundsMap x:Name="Map" Manager="{Binding MapManager}" Stadium="{Binding MapStadium}" Team="{Binding Team}" Cars="{Binding CarShare}"
-                                  Selection="{Binding Selection}" Version="{Binding Version}" TileCommand="{Binding ClickTileCommand}"
+                                  Selection="{Binding Selection}" Version="{Binding Version}" TileCommand="{Binding ClickTileCommand}" IsBuyingLand="{Binding IsBuyingLand}" AreaCommand="{Binding MarkLandCommand}"
                                   Hints="{Binding Hints}" HintCommand="{Binding ClickHintCommand}" Cursor="Hand" />
                     <StackPanel Orientation="Horizontal" Spacing="6" Margin="10" HorizontalAlignment="Left" VerticalAlignment="Top">
                         <Button Content="+" Click="OnZoomIn" Classes="Action" Padding="12,4" FontSize="16" ToolTip.Tip="{l:Tr 'Closer, also with the mouse wheel'}" />
                         <Button Content="−" Click="OnZoomOut" Classes="Action" Padding="12,4" FontSize="16" ToolTip.Tip="{l:Tr 'Further away, also with the mouse wheel'}" />
                         <Button Content="{l:Tr 'Whole map'}" Click="OnShowAll" Classes="Action" Padding="12,6" />
                         <Button Content="{l:Tr 'Stadium'}" Click="OnShowStadium" Classes="Action" Padding="12,6" />
+                        <Button Content="{Binding LandModeText}" Command="{Binding ToggleLandCommand}" Classes="Action" Classes.on="{Binding IsBuyingLand}" Padding="12,6" />
                         <Button Content="{Binding HintsText}" Command="{Binding ToggleHintsCommand}" Classes="Action" Padding="12,6" />
                     </StackPanel>
                     <Border Background="#CC1F2937" CornerRadius="6" Padding="8,3" Margin="10" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsHitTestVisible="False">
@@ -104,6 +112,7 @@
                             <Button Content="{Binding BuildText}" Command="{Binding BuildCommand}" IsVisible="{Binding BuildText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Classes="Action" Background="{DynamicResource StyleAccent}" HorizontalAlignment="Left" Margin="0,0,8,4" Padding="12,5" />
                             <Button Content="{Binding UpgradeText}" Command="{Binding UpgradeCommand}" IsVisible="{Binding UpgradeText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Classes="Action" Background="{DynamicResource StyleAccent}" HorizontalAlignment="Left" Margin="0,0,8,4" Padding="12,5" />
                             <Button Content="{Binding LandText}" Command="{Binding BuyLandCommand}" IsVisible="{Binding LandText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Classes="Action" Background="{DynamicResource StyleAccent}" HorizontalAlignment="Left" Margin="0,0,8,4" Padding="12,5" />
+                            <Button Content="{Binding SellText}" Command="{Binding SellCommand}" IsVisible="{Binding SellText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Classes="Action" Background="#B45309" HorizontalAlignment="Left" Margin="0,0,8,4" Padding="12,5" />
                             <Button Content="{Binding DemolishText}" Command="{Binding DemolishCommand}" IsVisible="{Binding DemolishText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Classes="Action" Background="#C0392B" HorizontalAlignment="Left" Margin="0,0,8,4" Padding="12,5" />
                             <Button Content="{l:Tr 'Clear selection'}" Command="{Binding CancelCommand}" Classes="Action" Background="#6B7280" HorizontalAlignment="Left" Margin="0,0,0,4" Padding="12,5" />
                         </WrapPanel>
@@ -203,6 +212,67 @@
                             </ListBox>
                         </DockPanel>
                     </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Everybody who works here -->
+            <Grid Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#88000000" IsVisible="{Binding IsStaffOpen}">
+                <Border Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" BorderBrush="{DynamicResource StyleBorder}" BorderThickness="1" ClipToBounds="True"
+                        Width="860" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top" Background="{DynamicResource StyleTitle}" Padding="14,8">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="{l:Tr 'Employees on the club grounds'}" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
+                                <Button Grid.Column="1" Content="{l:Tr 'Close'}" Command="{Binding CloseWindowCommand}" Classes="Action" Padding="14,5" />
+                            </Grid>
+                        </Border>
+                        <TextBlock DockPanel.Dock="Bottom" Text="{Binding StaffTotal}" Classes="Cell" FontWeight="Bold" TextWrapping="Wrap" Margin="18,0,18,12" />
+                        <ItemsControl ItemsSource="{Binding StaffRows}" Margin="14,4,14,10">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:GroundsStaffRow">
+                                    <Border Classes="HoverRow" BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="4,4" Margin="0,0,12,0">
+                                        <Grid ColumnDefinitions="*, 60, 110">
+                                            <TextBlock Grid.Column="0" Text="{Binding Job}" Classes="Cell" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Count}" Classes="Cell" HorizontalAlignment="Right" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Wages}" Classes="Cell" HorizontalAlignment="Right" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <!-- Everything that is being built -->
+            <Grid Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#88000000" IsVisible="{Binding IsWorksOpen}">
+                <Border Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" BorderBrush="{DynamicResource StyleBorder}" BorderThickness="1" ClipToBounds="True"
+                        Width="1120" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top" Background="{DynamicResource StyleTitle}" Padding="14,8">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="{Binding WorksText}" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
+                                <Button Grid.Column="1" Content="{l:Tr 'Close'}" Command="{Binding CloseWindowCommand}" Classes="Action" Padding="14,5" />
+                            </Grid>
+                        </Border>
+                        <TextBlock DockPanel.Dock="Bottom" Text="{l:Tr 'Nothing is being built at the moment.'}" Classes="Cell" Margin="18,10" IsVisible="{Binding HasNoWorks}" />
+                        <ItemsControl ItemsSource="{Binding WorkRows}" Margin="14,4,14,10">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:GroundsWorkRow">
+                                    <Border Classes="HoverRow" BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="4,4" Margin="0,0,12,0">
+                                        <Grid ColumnDefinitions="*, 140, 80, 90">
+                                            <TextBlock Grid.Column="0" Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Kind}" Classes="Cell" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Time}" Classes="Cell" HorizontalAlignment="Right" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Date}" Classes="Cell" HorizontalAlignment="Right" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </DockPanel>
                 </Border>
             </Grid>
         </Grid>

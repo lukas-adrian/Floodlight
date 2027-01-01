@@ -22,6 +22,15 @@ public class GroundsSales
     public int Guests { get; set; }
 }
 
+/// <summary>Kind of work on the club grounds.</summary>
+public class GroundsJob
+{
+    // Per year at a top club
+    public long Pay { get; set; }
+    public Dictionary<string, string> Names { get; set; } = new();
+    public string Name => Names.TryGetValue(Strings.Culture?.TwoLetterISOLanguageName ?? "en", out var name) ? name : Names.GetValueOrDefault("en", "");
+}
+
 /// <summary>Kind of building on the club grounds.</summary>
 public class GroundsType
 {
@@ -44,6 +53,8 @@ public class GroundsType
     public bool Improves { get; set; }
     public GroundsSales? Sales { get; set; }
     public string Effect { get; set; } = "";
+    // Jobs, every one gets the same part of the wages
+    public List<string> Staff { get; set; } = new();
     public List<GroundsLevel> Levels { get; set; } = new();
 
     public string Description => About.TryGetValue(Strings.Culture?.TwoLetterISOLanguageName ?? "en", out var text)
@@ -98,6 +109,9 @@ public class GroundsCatalog
     public int CityWeeks { get; set; } = 12;
     // One letter for every parcel, see GroundsManager.GetTerrain
     public List<string> Map { get; set; } = new();
+    // Part of the upkeep that is paid to the staff
+    public double WageShare { get; set; } = 0.6;
+    public Dictionary<string, GroundsJob> Jobs { get; set; } = new();
     public List<GroundsType> Buildings { get; set; } = new();
     public List<GroundsWish> Wishes { get; set; } = new();
 
@@ -126,6 +140,9 @@ public class GroundsBuilding
     // Tile of the upper left corner
     public int X { get; set; }
     public int Y { get; set; }
+    // Only if it was built in another size than today, 0 = the size of its kind
+    public int Width { get; set; }
+    public int Height { get; set; }
     // 0 = the first level is still being built
     public int Level { get; set; }
     // The next level is ready on this day, the old one can be used meanwhile
@@ -137,14 +154,16 @@ public class ClubGrounds
 {
     // Tiles per side. 0 = from the time of the small map, see GroundsManager.MoveToNewMap
     public int Map { get; set; }
-    // Numbers of the parcels, row by row
+    // Land of the club in squares of 3 x 3 tiles, see GroundsManager.GetSquare
+    public List<int> Land { get; set; } = new();
+    // Whole parcels, row by row. Only the start and saves from before the squares, they become Land
     public List<int> Parcels { get; set; } = new();
     public List<GroundsBuilding> Buildings { get; set; } = new();
     // Tiles whose trees were cut down, y * tiles per side + x
     public List<int> Cleared { get; set; } = new();
     // Own roads and footpaths: tile as in Cleared, with the kind
     public Dictionary<int, string> Roads { get; set; } = new();
-    // City parcels whose old houses are being pulled down, with the last day of it
+    // City squares whose old houses are being pulled down, with the last day of it
     public Dictionary<int, DateTime> Demolitions { get; set; } = new();
     // Euros per car
     public int ParkingFee { get; set; }
