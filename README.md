@@ -4,7 +4,7 @@ Ein Fußballmanager im Stil der Klassiker aus den 90ern und 2000ern, nur moderne
 
 *A football manager in the style of the classics. Free, single player, in German and English. The documentation is in German.*
 
-**Stand:** Version 0.9.2, in Entwicklung. Fehler sind möglich, und Spielstände können mit einer neuen Version unbrauchbar werden.
+**Stand:** Version 0.9.3, in Entwicklung. Fehler sind möglich, und Spielstände können mit einer neuen Version unbrauchbar werden.
 
 **Herunterladen:** [Releases](https://github.com/lukas-adrian/Floodlight/releases)
 

@@ -536,7 +536,18 @@
                                         <DataTemplate x:DataType="vm:PlayerCardViewModel">
                                             <Border Classes="PlayerRow" Padding="5,1" PointerPressed="PlayerBox_PointerPressed"
                                                     views:PlayerMenu.Player="{Binding Player}">
-                                                <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource PlayerRowTemplate}" MinHeight="19" />
+                                                <Panel>
+                                                    <!-- Marks the player who changes places with the dragged one -->
+                                                    <Rectangle Margin="-5,-1" IsHitTestVisible="False">
+                                                        <Rectangle.Fill>
+                                                            <MultiBinding Converter="{StaticResource ObjectEqualityConverter}">
+                                                                <Binding Path="." />
+                                                                <Binding Path="((vm:FormationViewModel)DataContext).DropTarget" ElementName="FormationViewRoot" />
+                                                            </MultiBinding>
+                                                        </Rectangle.Fill>
+                                                    </Rectangle>
+                                                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource PlayerRowTemplate}" MinHeight="19" />
+                                                </Panel>
                                             </Border>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>

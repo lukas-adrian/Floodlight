@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="clr-namespace:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.WeekSpeedView"
+             x:DataType="vm:SimulateWeekViewModel">
+    <!-- Below the week and above the button that starts it -->
+    <Border Background="{DynamicResource StylePanel}" CornerRadius="8" Padding="16,0" Height="44" ToolTip.Tip="{l:Tr 'How long every day stays on the screen. Left slow, right fast.'}">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBlock Text="{l:Tr 'Speed of the week:'}" Foreground="{DynamicResource StyleText}" FontWeight="Bold" VerticalAlignment="Center" />
+            <TextBlock Text="{l:Tr 'slow'}" Foreground="{DynamicResource StyleSoftText}" VerticalAlignment="Center" />
+            <Slider Width="180" VerticalAlignment="Center" Value="{Binding Speed}" Minimum="1" Maximum="{Binding MaxSpeed}" TickFrequency="1" IsSnapToTickEnabled="True" />
+            <TextBlock Text="{l:Tr 'fast'}" Foreground="{DynamicResource StyleSoftText}" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding SpeedText}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" MinWidth="100" Margin="10,0,0,0" />
+        </StackPanel>
+    </Border>
+</UserControl>

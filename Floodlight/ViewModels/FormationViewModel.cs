@@ -749,7 +749,8 @@ public partial class FormationViewModel : ViewModelBase, IRecipient<LanguageChan
         {
             if (CurrentDropZone == DropZone.PlayerList)
             {
-                DraggedItem.Player = null;
+                // On a player there: the two change places. The list is made anew below
+                DraggedItem.Player = (DropTarget as PlayerCardViewModel)?.Player;
             }
             else if (DropTarget is PlayerCardViewModel targetCard)
             {

@@ -23,6 +23,9 @@ public partial class BottomMenuViewModel : ViewModelBase
     // Folds out from the date, set by MainGameViewModel
     public CalendarPopupViewModel? Dates { get; init; }
 
+    // Its speed can be set above the button that starts it
+    public SimulateWeekViewModel? Week { get; init; }
+
     // Current game date, filled by MainGameViewModel
     [ObservableProperty]
     private string _dateText = string.Empty;

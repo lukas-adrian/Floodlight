@@ -74,12 +74,24 @@ public partial class FormationView : UserControl
     // Row of the first eleven under the mouse, a drop there is the same as on the card on the pitch
     private PlayerCardViewModel? _elevenTarget;
 
+    // Row outside of the squad under the mouse, the two players change places
+    private PlayerCardViewModel? _standsTarget;
+
     private DropZone GetDropZone(FormationViewModel vm, Point point)
     {
-        var row = ElevenList.GetVisualDescendants().OfType<Border>().FirstOrDefault(b => b.Classes.Contains("PlayerRow")
+        _elevenTarget = GetRow(vm, ElevenList, point);
+        var zone = _elevenTarget != null ? DropZone.Pitch : vm.DetermineDropZone(new Vector2((float)point.X, (float)point.Y));
+        // Within the list there is nothing to change, and nobody from there can come into a running match
+        _standsTarget = zone == DropZone.PlayerList && vm.DraggedItem?.Location != DropZone.PlayerList && vm is not MatchFormationViewModel
+            ? GetRow(vm, PlayerListArea, point) : null;
+        return zone;
+    }
+
+    private PlayerCardViewModel? GetRow(FormationViewModel vm, Control list, Point point)
+    {
+        var row = list.GetVisualDescendants().OfType<Border>().FirstOrDefault(b => b.Classes.Contains("PlayerRow")
             && this.TranslatePoint(point, b) is { } inside && new Rect(b.Bounds.Size).Contains(inside));
-        _elevenTarget = row?.DataContext is PlayerCardViewModel card && card != vm.DraggedItem ? card : null;
-        return _elevenTarget != null ? DropZone.Pitch : vm.DetermineDropZone(new Vector2((float)point.X, (float)point.Y));
+        return row?.DataContext is PlayerCardViewModel card && card != vm.DraggedItem ? card : null;
     }
 
     private void UpdateViewModelCoordinates()
@@ -623,7 +635,7 @@ public partial class FormationView : UserControl
             if (_lastDropZone == DropZone.BenchArea)
                 return CheckItems(GetAreaControl<Border>(DropZone.BenchArea));
             if (_lastDropZone == DropZone.PlayerList)
-                return CheckItems(GetAreaControl<Border>(DropZone.PlayerList));
+                return _standsTarget;
 
             return null;
         }

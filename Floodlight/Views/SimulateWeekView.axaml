@@ -1,6 +1,7 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:l="using:Floodlight.Views"
+             xmlns:views="using:Floodlight.Views"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:Floodlight.ViewModels"
@@ -60,31 +61,23 @@
         <!-- ═══════════════════════════════════════ -->
         <Grid IsVisible="{Binding IsWeekVisible}" RowDefinitions="*, Auto">
             <!-- Stop between two days -->
-            <Panel Grid.Row="1" Margin="30,0,30,20" MinHeight="44">
-                <Grid ColumnDefinitions="Auto, *, Auto" IsVisible="{Binding !IsPaused}">
-                    <Border Background="{DynamicResource StylePanel}" CornerRadius="8" Padding="16,0" Height="44" ToolTip.Tip="{l:Tr 'How long every day stays on the screen. Left slow, right fast.'}">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <TextBlock Text="{l:Tr 'Speed of the week:'}" Foreground="{DynamicResource StyleText}" FontWeight="Bold" VerticalAlignment="Center" />
-                            <TextBlock Text="{l:Tr 'slow'}" Foreground="{DynamicResource StyleSoftText}" VerticalAlignment="Center" />
-                            <Slider Width="180" VerticalAlignment="Center" Value="{Binding Speed}" Minimum="1" Maximum="{Binding MaxSpeed}" TickFrequency="1" IsSnapToTickEnabled="True" />
-                            <TextBlock Text="{l:Tr 'fast'}" Foreground="{DynamicResource StyleSoftText}" VerticalAlignment="Center" />
-                            <TextBlock Text="{Binding SpeedText}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" MinWidth="100" Margin="10,0,0,0" />
-                        </StackPanel>
-                    </Border>
-                    <Button Grid.Column="2" Content="{l:Tr 'Stop after this day'}" Command="{Binding StopCommand}" IsEnabled="{Binding !IsStopRequested}"
-                            Background="#e67e22" Foreground="White" Padding="24,10" FontWeight="Bold" HorizontalAlignment="Right" />
-                </Grid>
-                <Border IsVisible="{Binding IsPaused}" Background="#7A4A00" CornerRadius="8" Padding="16,10">
+            <Grid Grid.Row="1" Margin="30,0,30,20" MinHeight="44" ColumnDefinitions="Auto, *">
+                <views:WeekSpeedView VerticalAlignment="Center" Margin="0,0,16,0" />
+                <Panel Grid.Column="1" IsVisible="{Binding !IsPaused}">
+                    <Button Content="{l:Tr 'Stop after this day'}" Command="{Binding StopCommand}" IsEnabled="{Binding !IsStopRequested}"
+                            Background="#e67e22" Foreground="White" Padding="24,10" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Panel>
+                <Border Grid.Column="1" IsVisible="{Binding IsPaused}" Background="#7A4A00" CornerRadius="8" Padding="16,10">
                     <Grid ColumnDefinitions="*, Auto">
                         <StackPanel VerticalAlignment="Center">
                             <TextBlock Text="{Binding PauseText}" Foreground="White" FontSize="16" FontWeight="Bold" TextWrapping="Wrap" />
-                            <TextBlock Text="{l:Tr 'The week is stopped. The menu below can be used, the week goes on with the next day.'}" Foreground="#F3E3C8" FontSize="13" />
+                            <TextBlock Text="{l:Tr 'The week is stopped. The menu below can be used, the week goes on with the next day.'}" Foreground="#F3E3C8" FontSize="13" TextWrapping="Wrap" />
                         </StackPanel>
                         <Button Grid.Column="1" Content="{l:Tr 'Continue week'}" Command="{Binding GoOnCommand}" Background="#1E8449" Foreground="White"
                                 Padding="24,10" FontWeight="Bold" />
                     </Grid>
                 </Border>
-            </Panel>
+            </Grid>
             <Grid ColumnDefinitions="200, *" Margin="30,30,30,12">
 
                 <!-- ─────────────────────────────── -->

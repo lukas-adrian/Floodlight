@@ -131,6 +131,13 @@ public partial class SimulateWeekViewModel : ViewModelBase
     public int MaxSpeed => SpeedCount;
     public string SpeedText => GetSpeedText(Speed);
 
+    /// <summary>It may have been changed in the settings.</summary>
+    public void LoadSpeed()
+    {
+        _settings.Load();
+        ShowSpeed();
+    }
+
     private void ShowSpeed()
     {
         OnPropertyChanged(nameof(Speed));
@@ -296,9 +303,7 @@ public partial class SimulateWeekViewModel : ViewModelBase
     /// <summary>Simulates the week from this day on. Stops at a match, there can be more than one per week.</summary>
     private async Task SimulateDays(int firstDay)
     {
-        // It may have been changed in the settings
-        _settings.Load();
-        ShowSpeed();
+        LoadSpeed();
         for (int dayIdx = firstDay; dayIdx < Week.Count; dayIdx++)
         {
             var day = Week[dayIdx];

@@ -333,6 +333,8 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         _simulateWeekViewModel.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(SimulateWeekViewModel.IsMatchReady)) _formationViewModel.IsMatchDay = _simulateWeekViewModel.IsMatchReady;
+            // The page of the settings can be open meanwhile
+            if (e.PropertyName == nameof(SimulateWeekViewModel.Speed)) _gameSettingsViewModel?.OnActivated();
             if (e.PropertyName == nameof(SimulateWeekViewModel.IsPaused)) BottomMenu.IsWeekPaused = _simulateWeekViewModel.IsPaused;
             if (e.PropertyName is nameof(SimulateWeekViewModel.IsSimulationVisible) or nameof(SimulateWeekViewModel.IsMatchReady))
                 OnPropertyChanged(nameof(IsBottomMenuVisible));
@@ -377,6 +379,7 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
 
         BottomMenu = new BottomMenuViewModel
         {
+            Week = _simulateWeekViewModel,
             Dates = CreateDates(),
             HelpCommand = OpenHelpCommand,
             NavigateCommand = new RelayCommand<string>(OpenMenu)
