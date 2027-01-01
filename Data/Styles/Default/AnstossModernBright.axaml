@@ -10,6 +10,11 @@
         <Setter Property="TextElement.FontFamily" Value="$Default" />
     </Style>
 
+    <!-- Marked text: the accent behind it can be too dark for the usual text color -->
+    <Style Selector="TextBox">
+        <Setter Property="SelectionForegroundBrush" Value="{DynamicResource StyleAccentText}" />
+    </Style>
+
     <!-- The row under the mouse. Without a background the gaps between the texts do not count -->
     <Style Selector="Border.Row, Border.HoverRow">
         <Setter Property="Background" Value="Transparent" />

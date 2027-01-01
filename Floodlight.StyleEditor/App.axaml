@@ -9,6 +9,10 @@
     </Application.Resources>
     <Application.Styles>
         <FluentTheme />
+        <!-- Marked text: the accent can be too dark for the usual text color -->
+        <Style Selector="TextBox">
+            <Setter Property="SelectionForegroundBrush" Value="{DynamicResource StyleAccentText}" />
+        </Style>
         <StyleInclude Source="avares://Floodlight/Views/PanelStyles.axaml" />
     </Application.Styles>
 </Application>
