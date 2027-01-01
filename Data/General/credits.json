@@ -44,6 +44,12 @@
           "author": "Mark Heath, Andrew Ward",
           "license": "MIT",
           "link": "https://github.com/naudio/NLayer"
+        },
+        {
+          "name": "Jersey 15 (font, letters enlarged)",
+          "author": "The Soft Type Project Authors",
+          "license": "OFL 1.1",
+          "link": "https://github.com/scfried/soft-type-jersey"
         }
       ]
     },

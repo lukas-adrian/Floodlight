@@ -4,7 +4,7 @@ Ein Fußballmanager im Stil der Klassiker aus den 90ern und 2000ern, nur moderne
 
 *A football manager in the style of the classics. Free, single player, in German and English. The documentation is in German.*
 
-**Stand:** Version 0.9.0, in Entwicklung. Fehler sind möglich, und Spielstände können mit einer neuen Version unbrauchbar werden.
+**Stand:** Version 0.9.1, in Entwicklung. Fehler sind möglich, und Spielstände können mit einer neuen Version unbrauchbar werden.
 
 **Herunterladen:** [Releases](https://github.com/lukas-adrian/Floodlight/releases)
 
@@ -18,7 +18,7 @@ Ein Fußballmanager im Stil der Klassiker aus den 90ern und 2000ern, nur moderne
 - Transfers, Leihen, Verträge, Sponsoren, Kredite, Rechtsform und Vorstand
 - Stadion und Vereinsgelände ausbauen, Eintrittspreise, Fanartikel
 - Ereignisse mit eigener Entscheidung, Humor und Privatleben (abschaltbar)
-- Aussehen änderbar: mehrere Stile zur Auswahl, im Stil-Editor eigene anlegen mit eigenen Bildern, Farben und Rahmen, auf Wunsch für jede Ligastufe anders
+- Aussehen änderbar: mehrere Stile zur Auswahl (auch einer im Look der 90er mit Pixelschrift), im Stil-Editor eigene anlegen mit eigenen Bildern, Symbolen, Farben, Rahmen und eigener Schrift, auf Wunsch für jede Ligastufe anders
 - Datenbank-Editor für Ligen, Vereine, Spieler, Pokale, Wappen und Töne
 
 Die mitgelieferte Welt „floodlight_invented“ hat erfundene Vereine und Spieler. Wer Anstoss 3 oder We Are Football besitzt, kann im Datenbank-Editor die Daten aus seinem eigenen Spiel übernehmen.
@@ -26,6 +26,10 @@ Die mitgelieferte Welt „floodlight_invented“ hat erfundene Vereine und Spiel
 Floodlight ist ein Hobbyprojekt und steht in keiner Verbindung zu den genannten Spielen, ihren Herstellern oder zu Vereinen und Verbänden.
 
 ## Bilder
+![Aufstellung im Stil 90er](Screenshots/aufstellung-90er.jpg)
+
+Die Aufstellung im Stil „90er“, mit Pixelschrift und erfundener Bandenwerbung.
+
 | | |
 |---|---|
 | ![Aufstellung](Screenshots/aufstellung.jpg) Aufstellung | ![Aufstellung im Stil Klassik](Screenshots/aufstellung-klassik.jpg) Dieselbe Aufstellung in einem anderen Stil |

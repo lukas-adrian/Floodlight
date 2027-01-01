@@ -192,6 +192,12 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
+                            <Grid ColumnDefinitions="235, *, Auto, 90" Height="32" Margin="12,4" Background="Transparent" ToolTip.Tip="{l:Tr 'A font file (TTF or OTF). Tables and small text keep the usual font, so they stay easy to read. Only pass on fonts whose license allows it.'}">
+                                <TextBlock Text="{l:Tr 'Font of titles and buttons'}" Classes="Cell" />
+                                <TextBlock Grid.Column="1" Text="{Binding FontName}" Classes="Cell" Margin="6,0" />
+                                <Button Grid.Column="2" Classes="Action" Content="{l:Tr 'Choose...'}" Click="OnChooseFont" Margin="0,0,6,0" />
+                                <Button Grid.Column="3" Classes="Action" Background="#6B7280" Content="{l:Tr 'Automatic'}" Command="{Binding RemoveFontCommand}" IsVisible="{Binding HasOwnFont}" />
+                            </Grid>
                         </StackPanel>
                     </Border>
                 </TabItem>
@@ -205,6 +211,7 @@
                 <ThemeVariantScope x:Name="Preview" RequestedThemeVariant="{Binding PreviewVariant}">
                     <!-- The same as in the style file of the game -->
                     <ThemeVariantScope.Styles>
+                        <Style Selector="Button, TextBlock.Title"><Setter Property="TextElement.FontFamily" Value="{DynamicResource StyleTitleFont}" /></Style>
                         <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
                             <Setter Property="Background" Value="{TemplateBinding Background}" />
                             <Setter Property="Foreground" Value="{TemplateBinding Foreground}" />

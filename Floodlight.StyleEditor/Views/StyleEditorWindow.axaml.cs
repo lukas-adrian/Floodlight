@@ -42,6 +42,15 @@ public partial class StyleEditorWindow : Window
         if ((sender as Control)?.DataContext is PictureRow row && await ChoosePicture() is { } path) _editor?.SetPicture(row, path);
     }
 
+    private async void OnChooseFont(object? sender, RoutedEventArgs e)
+    {
+        var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            AllowMultiple = false, FileTypeFilter = [new FilePickerFileType(Tr.T("Fonts")) { Patterns = ["*.ttf", "*.otf"] }]
+        });
+        if (files.FirstOrDefault()?.TryGetLocalPath() is { } path) _editor?.SetFont(path);
+    }
+
     private async void OnAddBackground(object? sender, RoutedEventArgs e)
     {
         if (await ChoosePicture() is { } path) _editor?.AddBackground(path);

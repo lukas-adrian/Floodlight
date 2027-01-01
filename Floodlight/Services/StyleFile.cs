@@ -49,6 +49,11 @@ public class StyleFile
     public string? SoftText { get; set; }
     public string? MenuText { get; set; }
 
+    // File in the folder Fonts next to the style.json, for titles, buttons and the menu. The tables keep the usual font, they have to be easy to read
+    public string? TitleFont { get; set; }
+    // The fonts of other folders stay where they are
+    [JsonIgnore] public string? TitleFontPath { get; set; }
+
     private static readonly JsonSerializerOptions Options = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase, PropertyNameCaseInsensitive = true, WriteIndented = true, AllowTrailingCommas = true,
@@ -61,7 +66,9 @@ public class StyleFile
         try
         {
             string path = Path.Combine(folder, FileName);
-            return File.Exists(path) ? JsonSerializer.Deserialize<StyleFile>(File.ReadAllText(path), Options) ?? new StyleFile() : new StyleFile();
+            var style = File.Exists(path) ? JsonSerializer.Deserialize<StyleFile>(File.ReadAllText(path), Options) ?? new StyleFile() : new StyleFile();
+            if (!string.IsNullOrWhiteSpace(style.TitleFont)) style.TitleFontPath = GetFontPath(folder, style.TitleFont);
+            return style;
         }
         catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
         {
@@ -69,6 +76,8 @@ public class StyleFile
             return new StyleFile();
         }
     }
+
+    public static string GetFontPath(string folder, string file) => Path.Combine(folder, "Fonts", Path.GetFileName(file));
 
     public void Save(string folder)
     {
@@ -90,6 +99,7 @@ public class StyleFile
         }
         if (Menu == null) MenuText ??= Valid(other.MenuText);
 
+        TitleFontPath ??= other.TitleFontPath;
         BackgroundSeconds ??= other.BackgroundSeconds;
         Panel ??= Valid(other.Panel);
         PanelOpacity ??= other.PanelOpacity;

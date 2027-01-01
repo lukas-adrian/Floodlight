@@ -505,6 +505,33 @@ public partial class StyleEditorViewModel : ViewModelBase
         OnPropertyChanged(nameof(Blue));
     }
 
+    // --- Font ---
+
+    public bool HasOwnFont => !string.IsNullOrEmpty(_file.TitleFont);
+    public string FontName => StyleFonts.Get(Effective.TitleFontPath)?.Name ?? Tr.T("Usual font");
+
+    /// <summary>Copied into the style, so it can be passed on with everything.</summary>
+    public void SetFont(string source)
+    {
+        if (StyleFonts.Get(source) == null)
+        {
+            Show(Tr.T("This file is not a font that can be used."), true);
+            return;
+        }
+        string file = System.IO.Path.GetFileName(source), target = "";
+        if (!Try(() => target = StyleLibrary.SetFont(source, UserData.MakeStyleOwn(Folder)))) return;
+        _file.TitleFont = file;
+        _file.TitleFontPath = target;
+        OnValueChanged();
+    }
+
+    [RelayCommand]
+    private void RemoveFont()
+    {
+        _file.TitleFont = _file.TitleFontPath = null;
+        OnValueChanged();
+    }
+
     private void OnValueChanged()
     {
         HasChanges = true;
@@ -520,6 +547,8 @@ public partial class StyleEditorViewModel : ViewModelBase
         ShowSliders();
         ShowPitch();
         PreviewVariant = StyleTheme.GetVariant(style);
+        OnPropertyChanged(nameof(HasOwnFont));
+        OnPropertyChanged(nameof(FontName));
         PreviewChanged?.Invoke(style);
 
         _backgroundTimer.Stop();

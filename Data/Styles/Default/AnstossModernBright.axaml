@@ -1,6 +1,11 @@
 ﻿<Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <!-- Font of the style for titles, buttons and the menu -->
+    <Style Selector="Button, TextBlock.Title, TextBlock.StatsTitle, TextBlock.PageTitle, TextBlock.HeaderContainer">
+        <Setter Property="TextElement.FontFamily" Value="{DynamicResource StyleTitleFont}" />
+    </Style>
+
     <!-- Every button keeps its own colors under the mouse and only becomes a little lighter. Own rules below win -->
     <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="{TemplateBinding Background}"/>

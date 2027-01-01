@@ -107,6 +107,7 @@ public static class StyleTheme
         // A click must be seen, even if nothing changes under the mouse
         target["StylePressedOpacity"] = hover * 0.75;
         target["StyleBorderThickness"] = new Thickness(Math.Clamp(style.PanelBorderThickness ?? 0, 0, 6));
+        target["StyleTitleFont"] = StyleFonts.Get(style.TitleFontPath) ?? FontFamily.Default;
         target["StyleCorners"] = new CornerRadius(Math.Clamp(style.PanelCorners ?? 12, 0, 30));
     }
 

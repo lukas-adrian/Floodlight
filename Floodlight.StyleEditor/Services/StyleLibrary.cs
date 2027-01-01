@@ -94,6 +94,14 @@ public static class StyleLibrary
         File.Move(temporary, target, true);
     }
 
+    public static string SetFont(string source, string folder)
+    {
+        string target = StyleFile.GetFontPath(folder, source);
+        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+        if (Path.GetFullPath(source) != Path.GetFullPath(target)) File.Copy(source, target, true);
+        return target;
+    }
+
     /// <summary>The following backgrounds move up, the numbers must not have a gap.</summary>
     public static void RemoveBackground(string folder, int index)
     {
