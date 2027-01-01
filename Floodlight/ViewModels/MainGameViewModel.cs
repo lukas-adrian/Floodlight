@@ -378,6 +378,7 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         BottomMenu = new BottomMenuViewModel
         {
             Dates = CreateDates(),
+            HelpCommand = OpenHelpCommand,
             NavigateCommand = new RelayCommand<string>(OpenMenu)
         };
         // A loaded game can have open requests
@@ -1712,6 +1713,36 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         _formationViewModel.NextOpponentPlaceText = place >= 0 && table.Any(e => e.Played > 0)
             ? $"{place + 1}."
             : "-";
+    }
+
+    // Chapter of the help for the page on the screen
+    internal string HelpChapter =>
+        IsCareerActive && _careerViewModel.Private.IsOpen ? "events"
+        : IsFormationActive ? "lineup"
+        : IsTacticsActive || IsTacticWindowVisible ? "tactics"
+        : IsTrainingActive ? "training"
+        : IsSaveLoadActive ? "saving"
+        : IsSettingsActive ? "settings"
+        : IsCalendarActive ? "calendar"
+        : IsSimulateWeekActive ? "basics"
+        : IsStatisticsActive ? "statistics"
+        : IsFinanceActive || IsSeasonReviewActive ? "finance"
+        : IsStadiumActive ? "stadium"
+        : IsGroundsActive ? "grounds"
+        : IsYouthActive ? "youth"
+        : IsTransfersActive || IsNegotiationActive ? "transfers"
+        : IsSquadActive ? "squad"
+        : IsCareerActive ? "board"
+        : IsCupDrawActive || IsCupMatchActive ? "cups"
+        : IsPreMatchActive || IsPostMatchActive || IsMatchSimulationActive ? "matchday"
+        : "start";
+
+    [RelayCommand]
+    private void OpenHelp()
+    {
+        // Nobody can read and watch at the same time
+        if (IsMatchSimulationActive) _preMatchViewModel?.MatchSimulation?.StopForHelp();
+        HelpPages.Open(HelpChapter);
     }
 
     partial void OnCurrentViewChanged(ViewModelBase value)

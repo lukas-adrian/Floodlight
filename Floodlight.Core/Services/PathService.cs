@@ -101,6 +101,7 @@ public static class PathService
     public static string ReserveTeamsPath => Path.Combine(DataRoot, "World", "reserve_teams.json");
     public static string SideCountriesPath => Path.Combine(DataRoot, "World", "side_countries.json");
     public static string CupsPath => Path.Combine(DataRoot, "World", "cups.json");
+    public static string HelpFolderPath => Path.Combine(DataRoot, "Help");
     public static string LanguagesFolderPath => Path.Combine(DataRoot, "Languages");
     public static string WorldNamesPath => Path.Combine(DataRoot, "World", "names.json");
     public static string FormationsFolderPath => Path.Combine(DataRoot, "Formations");

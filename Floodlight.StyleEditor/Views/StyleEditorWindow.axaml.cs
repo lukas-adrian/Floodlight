@@ -2,9 +2,11 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Floodlight.Core.Resources;
+using Floodlight.Core.Services;
 using Floodlight.Services;
 using Floodlight.StyleEditor.ViewModels;
 
@@ -60,6 +62,12 @@ public partial class StyleEditorWindow : Window
     {
         var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { AllowMultiple = false, FileTypeFilter = [FilePickerFileTypes.ImageAll] });
         return files.FirstOrDefault()?.TryGetLocalPath();
+    }
+
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (!e.Handled && e.Key == Key.F1) e.Handled = HelpPages.Open("style-editor");
     }
 
     /// <summary>The first try only warns when something is not saved.</summary>

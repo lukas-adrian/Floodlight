@@ -171,6 +171,9 @@ dann die neue ZIP darüber entpacken und "Ersetzen" wählen. Data\User bleibt da
 3D-Ansicht des Stadions (freiwillig): die Extra-ZIP "3D-Stadion" in diesen Ordner entpacken und neu starten.
 Dann erscheint der Knopf "3D-Ansicht" auf der Stadionseite.
 
+Hilfe: im Spiel F1 drücken. Sie öffnet sich im Browser und braucht kein Internet.
+Ohne das Spiel: Data\Help\de\index.html doppelt anklicken.
+
 Datenbank-Editor.exe: Datenbanken bearbeiten. Stil-Editor.exe: Aussehen ändern.
 Der Ordner "Programm" wird gebraucht, dort muss man nichts anklicken.
 Mitwirkende und Lizenzen der Töne stehen im Hauptmenü.
@@ -190,6 +193,7 @@ Alles Eigene (Spielstände, Einstellungen, Datenbanken, Stile) liegt in Data/Use
 Neue Version einspielen: im alten Ordner alles löschen außer "Data" und "Stadium3D" (falls vorhanden),
 dann das neue Paket darüber entpacken. Data/User bleibt dabei erhalten.
 
+Hilfe: im Spiel F1 drücken oder Data/Help/de/index.html im Browser öffnen, ohne Internet.
 Datenbank-Editor: Datenbanken bearbeiten. Stil-Editor: Aussehen ändern.
 "@
 }

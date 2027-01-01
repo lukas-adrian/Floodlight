@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floodlight Hilfe</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<nav>
+  <h1>Floodlight Hilfe</h1>
+  <input type="search" placeholder="Suchen …" aria-label="Hilfe durchsuchen">
+  <ul></ul>
+</nav>
+<main>
+<div id="results" hidden></div>
+
+<section id="start">
+<h2>Erste Schritte</h2>
+<p>Floodlight ist ein Fußballmanager im Stil der Klassiker aus den 90ern und 2000ern. Du übernimmst einen Verein, stellst auf, trainierst, kaufst Spieler, baust das Stadion aus und versuchst, den Vorstand bei Laune zu halten.</p>
+<img src="images/menu.jpg" alt="Das Hauptmenü mit den Knöpfen Neues Spiel und Spiel laden">
+<h3>Ein neues Spiel beginnen</h3>
+<ol>
+<li>Klicke im Hauptmenü auf <kbd>Neues Spiel</kbd>.</li>
+<li>Gib deinem Manager Namen, Geburtstag und Gesicht. Bei „Wie gut ist dein Manager?“ bedeutet <kbd>Anfänger</kbd> niedrige, <kbd>Star</kbd> hohe Startwerte bei den Fähigkeiten.</li>
+<li>Wähle Land, Liga und Verein. Gibt es mehrere Datenbanken, suchst du oben zuerst eine aus. Unter „Optionen“ stellst du das Aussehen des Spiels ein, das geht auch später noch.</li>
+<li>Sprich mit dem Präsidenten über deinen Vertrag. Du darfst handeln, aber seine Geduld ist begrenzt.</li>
+<li>Plane in der Kalkulation die Saison: Preise, Sponsoren und Fernsehen. Mit <kbd>Weiter ▶</kbd> geht es zur Mannschaft.</li>
+</ol>
+<h3>Die erste Woche</h3>
+<ol>
+<li><b>Aufstellung:</b> Unter dem Spielfeld findest du bei <kbd>Mehr ▾</kbd> die „Beste Elf“. Damit steht eine gute Mannschaft auf dem Platz.</li>
+<li><b>Training:</b> Wähle rechts bei den Trainingswochen einen fertigen Plan. Für den Anfang passt eine gemischte Woche.</li>
+<li><b>Woche starten:</b> Der grüne Knopf rechts unten lässt die Tage laufen, bis zum nächsten Spiel oder bis etwas passiert.</li>
+<li><b>Speichern:</b> Lege unter <kbd>Speichern</kbd> einen eigenen Spielstand an. Automatisch gespeichert wird zusätzlich.</li>
+</ol>
+<div class="tip"><b>Gut zu wissen:</b> Um vieles musst du dich nicht kümmern. Die Geschäftsstelle unterschreibt offene Sponsorenverträge am 15. August selbst, Fanartikel verkaufen sich von allein, und der Co-Trainer stellt auf Wunsch auf. Du kannst dich also erst einmal nur um den Fußball kümmern.</div>
+<h3>Worauf es am Anfang ankommt</h3>
+<ul>
+<li>Achte auf die <b>Frische</b> deiner Spieler. Müde Spieler werden schlechter und verletzen sich öfter.</li>
+<li>Erfülle das <b>Saisonziel</b> des Vorstands. Es steht unter <kbd>Vorstand</kbd>.</li>
+<li>Habe am <b>30. Juni keine Schulden</b>, sonst gibt es Auflagen vom Verband.</li>
+<li>Verlängere Verträge rechtzeitig. Wer am 30. Juni keinen Vertrag mehr hat, ist weg.</li>
+</ul>
+</section>
+
+<section id="basics">
+<h2>Bedienung</h2>
+<h3>Die Menüleiste</h3>
+<p>Unten liegen alle Bereiche des Spiels. Ein Klick öffnet immer die erste Seite des Bereichs. Eine rote Zahl zeigt, dass dort etwas auf dich wartet, zum Beispiel ein Angebot.</p>
+<div class="table"><table>
+<tr><th>Bereich</th><th>Was du dort machst</th></tr>
+<tr><td><a href="#lineup">Aufstellung</a></td><td>Elf, Bank, Formation, Kapitän und Schützen</td></tr>
+<tr><td><a href="#squad">Kader</a></td><td>alle Spieler, Verträge, Verkauf, Verletzte, Leihen</td></tr>
+<tr><td><a href="#tactics">Taktik</a></td><td>Spielweise, Härte, Einsatz, Pressing</td></tr>
+<tr><td><a href="#training">Training</a></td><td>Wochenplan, Einzeltraining, Trainerteam, Hausordnung</td></tr>
+<tr><td><a href="#stadium">Stadion</a></td><td>Ausbau, Veranstaltungen, Fans, Fanartikel und das <a href="#grounds">Vereinsgelände</a></td></tr>
+<tr><td><a href="#finance">Finanzen</a></td><td>Kalkulation, Preise, Sponsoren, Fernsehen, Bank</td></tr>
+<tr><td><a href="#transfers">Transfers</a></td><td>Spieler suchen, Angebote, Termine, Partnervereine</td></tr>
+<tr><td><a href="#youth">Jugend</a></td><td>Akademie und 2. Mannschaft</td></tr>
+<tr><td><a href="#board">Vorstand</a></td><td>Vertrauen, dein Vertrag, deine Laufbahn, Privatleben</td></tr>
+<tr><td><a href="#calendar">Kalender</a></td><td>Spiele, Trainingslager, Testspiele, Feiern</td></tr>
+<tr><td><a href="#statistics">Statistiken</a></td><td>Tabellen, Ergebnisse, Torjäger, Rekorde</td></tr>
+<tr><td><a href="#saving">Speichern</a></td><td>Spielstände</td></tr>
+<tr><td><a href="#settings">Einstellungen</a></td><td>Ton, Anzeige, Stil, Sprache</td></tr>
+</table></div>
+<h3>Die Woche läuft</h3>
+<p>Der grüne Knopf rechts unten startet die Woche. Training, Termine und Meldungen laufen Tag für Tag ab. Sie hält von selbst an, wenn du gebraucht wirst: bei Verletzungen, Angeboten für deine Spieler oder Anfragen für das Stadion. Was davon die Woche anhält, stellst du in den <a href="#settings">Einstellungen</a> ein. Mit <kbd>Nach diesem Tag anhalten</kbd> stoppst du sie selbst.</p>
+<p>Ist die Woche angehalten, kannst du alle Bereiche benutzen und danach weitermachen.</p>
+<h3>Tasten und Maus</h3>
+<div class="table"><table>
+<tr><th>Taste</th><th>Wirkung</th></tr>
+<tr><td><b>F1</b></td><td>Hilfe zur Seite, auf der du gerade bist. Ein laufendes Spiel hält dabei an. Dasselbe macht das kleine <b>?</b> in der Menüleiste.</td></tr>
+<tr><td><b>F11</b></td><td>zwischen Vollbild und Fenster wechseln</td></tr>
+<tr><td><b>Rechtsklick auf einen Spieler</b></td><td>Menü mit allem, was mit ihm geht: Gespräch, Prämie, Geldstrafe, Rückennummer, Verkauf und mehr</td></tr>
+<tr><td><b>Rechtsklick auf einen Verein</b></td><td>Vereinsinformation mit Kader</td></tr>
+<tr><td><b>Klick auf einen Spaltenkopf</b></td><td>Liste sortieren, noch einmal für die andere Richtung</td></tr>
+<tr><td><b>Maus ruhig halten</b></td><td>Viele Felder erklären sich selbst, wenn die Maus kurz darauf steht.</td></tr>
+<tr><td><b>Klick auf das Datum</b></td><td>kleiner Kalender mit Spielen und Terminen</td></tr>
+<tr><td><b>Klick auf ♪</b></td><td>nächstes Lied</td></tr>
+</table></div>
+<p>Der Pokal in der Menüleiste gibt Tipps zur aktuellen Seite. Klicke ihn an. In den Einstellungen lässt er sich abschalten.</p>
+</section>
+
+<section id="lineup">
+<h2>Aufstellung</h2>
+<img src="images/lineup.jpg" alt="Die Aufstellung mit Spielfeld, Spielerliste und Neuigkeiten">
+<h3>Spieler aufstellen</h3>
+<p>Ziehe einen Spieler aus der Liste rechts auf einen Spieler auf dem Feld, dann tauschen die beiden. Auf dem Feld kannst du die Spieler auch untereinander tauschen. In der Liste stehen Elf, Bank, Reserve und Tribüne untereinander, die oberen elf sind nur zum Ansehen. Nur Spieler auf der Bank kannst du im Spiel einwechseln, das sind sieben.</p>
+<p>Die Farbe der Position zeigt, ob der Spieler dort hingehört:</p>
+<ul>
+<li><b>Grün:</b> seine eigene Position, volle Stärke</li>
+<li><b>Gelb:</b> kann er auch, mit etwas weniger Stärke</li>
+<li><b>Rot:</b> passt nicht</li>
+</ul>
+<p>Hat ein Spieler Nebenpositionen (Spalte „NP“), ist er dort fast so stark wie auf seiner eigenen.</p>
+<h3>Die Werte in der Liste</h3>
+<div class="table"><table>
+<tr><th>Wert</th><th>Bedeutung</th></tr>
+<tr><td>Stärke (St)</td><td>Das Können des Spielers. Ändert sich nur langsam, in der Winterpause und im Sommer.</td></tr>
+<tr><td>Form (Fo)</td><td>0 bis 20, normal ist 10. Steigt durch Training und gute Ergebnisse.</td></tr>
+<tr><td>Kondition</td><td>0 bis 100. Ausdauer über die Saison, sinkt jeden Tag ein wenig und muss trainiert werden.</td></tr>
+<tr><td>Frische</td><td>0 bis 100. Ein ganzes Spiel kostet rund 20, Ruhe und Erholung bringen sie zurück.</td></tr>
+<tr><td>Motivation (Mo)</td><td>0 bis 100, normal sind 70. Dorthin pendelt sie sich immer wieder ein.</td></tr>
+<tr><td>Tagesstärke (TS)</td><td>Stärke zusammen mit Form, Kondition, Frische und Motivation. Danach stellst du am besten auf.</td></tr>
+</table></div>
+<h3>Hilfen beim Aufstellen</h3>
+<ul>
+<li><kbd>Auffüllen</kbd> besetzt leere Plätze und ersetzt, wer nicht spielen kann.</li>
+<li><kbd>Mehr ▾</kbd> und dort „Beste Elf“ sucht für deine Formation die stärkste Elf ohne Verletzte und Gesperrte.</li>
+<li>Ebenfalls unter <kbd>Mehr ▾</kbd>: die frischesten, junge oder wenig eingesetzte Spieler. Dort merkst du dir auch deine Stammelf und holst sie zurück.</li>
+</ul>
+<p>Verletzte und gesperrte Spieler ersetzt das Spiel nicht heimlich. Fehlt jemand, warnt der Co-Trainer, und vor dem Spiel wirst du noch einmal gefragt.</p>
+<h3>Formation</h3>
+<p>Der erste Knopf unter dem Spielfeld zeigt die Grundordnung, zum Beispiel 4-4-2. Ein Klick öffnet die Auswahl. Beim Wechsel bleiben dieselben elf Spieler auf dem Feld und verteilen sich auf die Plätze, die am besten passen. Hast du Spieler selbst verschoben, kannst du das als eigene Formation speichern. Eigene Formationen gelten für alle deine Spielstände.</p>
+<div class="warn">Übertreibe es nicht. Mit zu wenigen Verteidigern laufen Gegner allein auf dein Tor zu, ohne Mittelfeld verlierst du den Ball, ohne Stürmer verpuffen die Angriffe. Feldspieler im Tor sind auch keine gute Idee.</div>
+<h3>Kapitän und Standards</h3>
+<p>Unter <kbd>Kapitän &amp; Standards</kbd> bestimmst du Kapitän, Elfmeter-, Freistoß- und Eckenschützen. Wählst du niemanden, schießt der beste Spieler auf dem Platz. Ein Kapitän mit Führungsqualitäten macht die Mannschaft etwas stärker, ein Unruhestifter etwas schwächer. Wer die Binde verliert, ist enttäuscht, also wechsle nicht ständig.</p>
+<h3>Neuigkeiten</h3>
+<p>Links steht, was im Verein los ist: zuerst alles, was eine Antwort braucht, darunter die letzten Ereignisse. Ein Klick führt zur passenden Seite.</p>
+</section>
+
+<section id="tactics">
+<h2>Taktik</h2>
+<p>Jede Änderung gilt sofort und bleibt gespeichert. Die Grundeinstellung ist für alle Mannschaften brauchbar. Jede andere Einstellung hat Vorteile und einen Preis.</p>
+<img src="images/tactics.jpg" alt="Die Seite Taktik mit Spielweise, Härte und Einsatz">
+<h3>Spielweise, Härte, Einsatz</h3>
+<div class="table"><table>
+<tr><th>Einstellung</th><th>Bringt</th><th>Kostet</th></tr>
+<tr><td>Spielweise</td><td>offensiv: mehr eigene Angriffe</td><td>mehr Angriffe des Gegners. Defensiv ist es umgekehrt.</td></tr>
+<tr><td>Härte</td><td>mehr gewonnene Zweikämpfe</td><td>deutlich mehr Karten, mehr verletzte Gegner</td></tr>
+<tr><td>Einsatz</td><td>mehr Angriffe</td><td>Kraft, heute und in den Tagen danach, dazu mehr Verletzungen</td></tr>
+<tr><td>Miese Tricks</td><td>etwas stärker im Zweikampf</td><td>mehr Karten</td></tr>
+<tr><td>Zeitspiel</td><td>weniger Angriffe für beide, gut bei Führung</td><td>„Immer“ bringt zusätzliche Karten. Bei Rückstand wird nie auf Zeit gespielt.</td></tr>
+</table></div>
+<div class="tip">150 % Einsatz über das ganze Spiel lohnt sich nicht. In der Schlussphase bei Rückstand ist er genau richtig.</div>
+<h3>Pressing und Abseitsfalle</h3>
+<p>Beides wirkt nur so gut, wie deine Mannschaft es kann. Wie gut, steht unter den Haken.</p>
+<ul>
+<li><b>Pressing</b> stört das Mittelfeld des Gegners. Es braucht Laufstärke, Zweikampf und schnelle Spieler und kostet Kraft.</li>
+<li><b>Abseitsfalle</b> stoppt viele Angriffe. Wer durchkommt, steht aber allein vor dem Tor. Sie braucht Innenverteidiger mit „Viererkette“ und lohnt sich erst, wenn sie trainiert ist.</li>
+</ul>
+<p>Zusätzlich gibt es die passenden Trainings „Pressing“ und „Abseitsfalle“. Mehrere Einheiten pro Woche spielen die Taktik in zwei bis drei Wochen ein, ohne Training geht das langsam wieder verloren.</p>
+<h3>Spezialtaktik</h3>
+<p>Davon ist immer nur eine aktiv.</p>
+<div class="table"><table>
+<tr><th>Spezialtaktik</th><th>Bringt</th><th>Kostet</th></tr>
+<tr><td>Schießen bei jeder Gelegenheit</td><td>mehr Angriffe</td><td>schlechtere Schüsse</td></tr>
+<tr><td>Hohe Flanken</td><td>mehr Flanken und Kopfbälle</td><td>ohne Kopfballspieler wenig wert</td></tr>
+<tr><td>Ball wegschlagen</td><td>bessere Abwehr</td><td>weniger eigene Angriffe, ungenaue Pässe</td></tr>
+<tr><td>Lange Bälle auf Stürmer</td><td>die Stürmer bekommen den Ball viel öfter</td><td>ein mitspielender Torwart fängt viele davon ab</td></tr>
+<tr><td>Langsamer Aufbau</td><td>sichere Pässe, etwas bessere Abwehr</td><td>die Abwehr des Gegners kann sich sortieren</td></tr>
+<tr><td>Offener Schlagabtausch</td><td>deutlich mehr Angriffe</td><td>deutlich schwächere Abwehr</td></tr>
+<tr><td>Ruhe ins Spiel bringen</td><td>bessere Abwehr, sichere Pässe</td><td>weniger eigene Angriffe</td></tr>
+</table></div>
+<p><b>Mitspielender Torwart:</b> hilft gegen lange Bälle, ist aber bei Flanken schwächer.</p>
+<h3>Angriff über eine Seite</h3>
+<p>Spieler der gewählten Seite bekommen öfter den Ball und treffen meist auf den Verteidiger gegenüber. Das lohnt sich, wenn der Gegner dort eine Schwachstelle hat. Nur eine Seite ist leichter zu durchschauen. „Angriff über die Flügel“ nutzt beide Seiten und bringt viele Flanken, dafür brauchst du Kopfballspieler.</p>
+<h3>Pässe und Positionen</h3>
+<ul>
+<li><b>Passlänge:</b> Kurze Pässe sind sicher. Lange überraschen die Abwehr, gehen aber öfter verloren. Gut mit schnellen Stürmern.</li>
+<li><b>Passrisiko:</b> Riskante Pässe kommen seltener an, bringen aber bessere Chancen.</li>
+<li><b>Positionstreue:</b> Hoch bedeutet gute Abwehr, niedrig mehr Freiheit für den Angriff.</li>
+</ul>
+<p>Auf der Taktikseite stellst du die normale Taktik ein. Am Spieltag kannst du sie nur für dieses eine Spiel ändern.</p>
+</section>
+
+<section id="matchday">
+<h2>Spieltag</h2>
+<h3>Vor dem Spiel</h3>
+<p>Der Spieltag läuft in festen Schritten: Vorstellung des Gegners, Aufstellung, Ansprache, Anpfiff. Du kannst jederzeit einen Schritt zurück.</p>
+<img src="images/prematch.jpg" alt="Die Vorschau auf das nächste Spiel">
+<ul>
+<li><b>Vorschau:</b> Die vermutete Elf des Gegners stimmt meistens, ein oder zwei Plätze können anders sein.</li>
+<li><b>Ansprache:</b> Wähle, wie du mit der Mannschaft sprichst. Es muss zur Lage passen: aufmuntern gegen Stärkere, beruhigen vor wichtigen Spielen, Wut nach Niederlagen. Immer dieselbe Ansprache nutzt sich ab. Nichts sagen ist auch erlaubt.</li>
+<li><b>Siegprämie:</b> wird nur bei einem Sieg gezahlt. In jedem Spiel ausgelobt, wirkt sie immer weniger.</li>
+<li><b>Schiedsrichter:</b> Strenge Schiedsrichter zeigen mehr Karten. Zweimal pro Saison darfst du einen ablehnen.</li>
+</ul>
+<p>Mit <kbd>Simulieren ▶▶</kbd> siehst du nur das Ergebnis. Der Co-Trainer wechselt dann aus.</p>
+<h3>Das Live-Spiel</h3>
+<img src="images/match.jpg" alt="Ein laufendes Live-Spiel mit Spielgeschehen und Tabelle">
+<ul>
+<li>Der Regler <b>TEMPO</b> bestimmt, wie schnell die Minuten laufen.</li>
+<li><kbd>PAUSE</kbd> hält alles an, das Spiel bleibt zu sehen.</li>
+<li><kbd>ZUM TEAM</kbd> öffnet Wechsel, Taktik und Ansprachen.</li>
+<li>Spielweise, Einsatz und Pressing kannst du auch direkt über dem Spielgeschehen ändern. Sie gelten ab der nächsten Minute.</li>
+<li>Rechts stehen Tabelle, andere Spiele und Torschützen, immer mit dem Stand dieser Minute. Mit den Pfeilen wechselst du die Ansicht.</li>
+<li>Wie viel Text erscheint, stellst du über dem Spielgeschehen ein.</li>
+</ul>
+<h3>Wechsel und Ansprachen im Spiel</h3>
+<p>Drei Wechsel sind erlaubt, in der Verlängerung einer mehr. Ziehe einen Spieler von der Bank auf einen Spieler auf dem Feld. Der Reiter <kbd>Stärke</kbd> zeigt, was der Wechsel bringt. Die Mannschaft sprichst du einmal pro Halbzeit an, dazu bis zu drei einzelne Spieler. Lob hilft nach guter Leistung, Kritik nach schlechter, und sie kann auch schiefgehen.</p>
+<p>Ob ein Spieler einen guten oder schlechten Tag hat, steht nirgends. Du merkst es an seiner Note, und der Co-Trainer gibt manchmal einen Hinweis.</p>
+<h3>Karten und Verletzungen</h3>
+<ul>
+<li>Gelb-Rot bedeutet ein Spiel Sperre, Rot zwei bis vier. Sperren gelten nur im selben Wettbewerb.</li>
+<li>Gelbsperre: in der Liga nach jeder 5., im nationalen Pokal nach jeder 2., im Europapokal nach jeder 3. Karte.</li>
+<li>Gegen eine Sperre ab zwei Spielen kannst du per Rechtsklick auf den Spieler Einspruch einlegen. Das kostet Geld und kann auch nach hinten losgehen.</li>
+<li>Verletzt sich einer deiner Spieler, hält das Spiel an. Bis zur Auswechslung spielt er nur mit halber Stärke.</li>
+</ul>
+<h3>Verlängerung und Elfmeterschießen</h3>
+<p>Im Pokal geht es bei Gleichstand in die Verlängerung und danach ins Elfmeterschießen. Im Live-Spiel siehst du es Schuss für Schuss. Mit <kbd>Überspringen</kbd> kommst du sofort zum Ergebnis.</p>
+<img src="images/penalties.jpg" alt="Elfmeterschießen: Der Torwart hält einen Schuss">
+<p>Die besten Schützen sind zuerst dran. Spieler mit der Stärke „Elfmeter“ treffen öfter, ein „Elfmetertöter“ im Tor hält mehr. Beides lässt sich trainieren.</p>
+<h3>Nach dem Spiel</h3>
+<p>Du bekommst Torschützen, Noten, Statistik, Zuschauer und Einnahmen, danach die Tabelle. Die Noten sind Schulnoten, 1 ist die beste. In den Einstellungen kannst du auf 1 bis 10 umstellen, dann ist 10 die beste. Wer weniger als etwa 23 Minuten spielt, bekommt keine Note.</p>
+</section>
+
+<section id="training">
+<h2>Training</h2>
+<img src="images/training.jpg" alt="Der Wochenplan im Training">
+<h3>Der Wochenplan</h3>
+<p>Jeder Tag hat drei Einheiten. Links wählst du die Woche, rechts einen fertigen Plan dafür. Einzelne Einheiten änderst du so: erst die Einheit im Plan anklicken, dann die neue Trainingsart auswählen. Unter dem Plan stehen Kondition, Frische und Motivation deiner Aufstellung und ihre schwächsten Fähigkeiten. Daneben steht jeweils, welches Training hilft.</p>
+<p>Gefällt dir eine Woche, speichere sie mit <kbd>Training als Vorlage speichern</kbd>. Vorlagen gibt es in jedem Spielstand.</p>
+<h3>Die Trainingsarten</h3>
+<div class="table"><table>
+<tr><th>Gruppe</th><th>Beispiele</th><th>Wirkung</th></tr>
+<tr><td>Kondition</td><td>Waldlauf, Zirkeltraining, Harte Kondition</td><td>mehr Kondition, weniger Frische. Je härter, desto mehr Verletzungen.</td></tr>
+<tr><td>Technik</td><td>Passspiel, Torschuss, Flanken, Kopfball, Elfmeter</td><td>Spieler lernen Fähigkeiten, die Form steigt</td></tr>
+<tr><td>Spielverhalten</td><td>Zweikampf, 1 gegen 1, Trainingsspiel, Sprints</td><td>viel Form, kostet Frische, erhöhte Verletzungsgefahr</td></tr>
+<tr><td>Taktik</td><td>Abseitsfalle, Pressing, Ecken, Freistöße</td><td>spielt die Taktik ein</td></tr>
+<tr><td>Erholung</td><td>Massage, Schwimmen, Gymnastik, Frei</td><td>bringt Frische zurück</td></tr>
+<tr><td>Kopf</td><td>Ansprache, Mannschaftsabend</td><td>hebt die Motivation</td></tr>
+</table></div>
+<div class="tip"><b>Faustregel:</b> Am Anfang der Woche hart, vor dem Spiel Erholung. Eine ausgewogene Woche bringt auf Dauer mehr Punkte als reines Kraft- oder reines Spaßtraining. Nach dem Sommer ist die Kondition niedrig, dann lohnt sich ein Trainingslager.</div>
+<h3>Fähigkeiten</h3>
+<p>Spieler lernen nur Fähigkeiten, die zu ihrer Position passen, junge Spieler schneller. Mehr als drei Stärken hat kaum jemand: Eine vierte gibt es nur über den Schwerpunkt im Einzeltraining, und dafür verlernt der Spieler eine andere. Rote Schwächen wirken umgekehrt, man kann sie wegtrainieren. Ab etwa 31 Jahren verlieren Spieler langsam Schnelligkeit oder Ausdauer, Torhüter später.</p>
+<h3>Einzeltraining</h3>
+<img src="images/individual.jpg" alt="Das Einzeltraining mit Schwerpunkt und Intensität je Spieler">
+<ul>
+<li><b>Schwerpunkt:</b> eine Fähigkeit, die der Spieler in jeder Einheit übt. Auch eine neue Position ist möglich. Das dauert Wochen bis Monate, bei älteren Spielern und fremden Positionen sehr lange.</li>
+<li><b>Intensität:</b> Leicht schont, Hart bringt mehr Kondition und lernt schneller. „Aufbau“ bringt müde oder verletzte Spieler zurück.</li>
+<li><b>Heute gilt:</b> Was der Spieler wirklich macht. Sehr müde Spieler trainieren zu ihrem Schutz leichter.</li>
+<li><b>Sonderschicht:</b> eine Woche lang eine Einheit mehr pro Trainingstag. Wer fit und motiviert ist, nimmt das übel.</li>
+<li><b>Nachwuchsrunde:</b> Spieler ohne Einsatz spielen am Sonntag beim Nachwuchs mit. Gut für Junge, Stammkräfte ärgern sich.</li>
+</ul>
+<h3>Trainerteam</h3>
+<p>Sieben Posten mit ein bis fünf Sternen: Co-Trainer, Torwarttrainer, Fitnesstrainer, Mannschaftsarzt, Physiotherapeut, Jugendtrainer und Chefscout. Drei Sterne sind normal, mehr hilft, weniger schadet. Jeden Monat gibt es neue Bewerber, eine Fortbildung kann einen Stern bringen. Auch eigene Spieler bewerben sich manchmal nach der Karriere. Wer lange im Verein ist, tut das eher.</p>
+<h3>Hausordnung</h3>
+<p>Essen und Ausgang regelst du in fünf Stufen. Streng hilft Kondition und Frische, drückt aber die Stimmung und führt zu mehr Verstößen. Ein Detektiv findet mehr heraus, irrt sich aber auch mal. Wer den Falschen bestraft, macht sich keine Freunde.</p>
+</section>
+
+<section id="squad">
+<h2>Kader und Verträge</h2>
+<img src="images/squad.jpg" alt="Die Kaderliste">
+<h3>Die Liste</h3>
+<p>Unter <kbd>Spalten</kbd> wählst du, was zu sehen ist. Ein Klick auf den Spaltenkopf sortiert. Weitere Listen zeigen Verletzte, Leihen und den <kbd>Kader nächste Saison</kbd>, also wer nach den heutigen Verträgen noch da ist.</p>
+<h3>Verträge</h3>
+<ul>
+<li>Verträge enden am 30. Juni. Mit <kbd>Verhandeln</kbd> verlängerst du, sobald höchstens zwei Jahre übrig sind.</li>
+<li>Du einigst dich auf Gehalt, Laufzeit und Prämien: pro Spiel, pro Tor, pro Spiel zu null, für Titel oder Aufstieg.</li>
+<li>Mit einer Ausstiegsklausel, die nicht zu hoch ist, unterschreibt ein Spieler etwas leichter. Andere Vereine können ihn dann aber zu diesem Preis holen.</li>
+<li>Ab Januar dürfen andere Vereine mit deinen Spielern sprechen, wenn ihr Vertrag im Sommer endet.</li>
+</ul>
+<h3>Rechtsklick auf einen Spieler</h3>
+<ul>
+<li><b>Einzelgespräch</b> (alle 14 Tage): Lob bei guter Form, Aufmuntern bei schlechter, Sorgen anhören bei schlechter Stimmung. Kritik verträgt nicht jeder.</li>
+<li><b>Prämie:</b> hebt die Motivation. Zu oft wirkt sie weniger, und andere werden neidisch.</li>
+<li><b>Geldstrafe:</b> nur mit gutem Grund, sonst ist die ganze Mannschaft sauer.</li>
+<li><b>Krankenbesuch:</b> Verletzte freuen sich. Wer lange ausfällt und nie besucht wird, kann beleidigt sein. Ein Geschenk hilft, wenn es zum Spieler passt.</li>
+<li><b>Zusage für später:</b> Verdienten Spielern ab 31 kannst du einen Posten im Trainerteam versprechen.</li>
+</ul>
+<h3>Charakter</h3>
+<p>Jeder Spieler hat Eigenschaften, zum Beispiel Musterprofi, Hitzkopf, Geldgeier oder Sensibelchen. Sie bestimmen, wie er auf Lob, Strafen, Prämien und die Hausordnung reagiert. Hitzköpfe sehen außerdem mehr Karten.</p>
+<h3>Talent</h3>
+<p>Das Talent sagt, wie weit ein junger Spieler kommen kann. Von selbst wird er nicht gut: Er braucht Einsätze und ordentliche Noten. Bekommt er sie bei dir nicht, verleihe ihn.</p>
+<h3>Rückennummern</h3>
+<p>Unter <kbd>Rückennummern</kbd> vergibst du 1 bis 99. Ist eine Nummer vergeben, tauschen die beiden Spieler. Auf die Leistung hat das keinen Einfluss.</p>
+</section>
+
+<section id="transfers">
+<h2>Transfers</h2>
+<img src="images/transfers.jpg" alt="Der Transfermarkt mit Suche">
+<h3>Wann du kaufen kannst</h3>
+<p>Das Transferfenster ist im <b>Juli, August und Januar</b> offen. Der Kalender zeigt den ersten und letzten Tag. Verträge im eigenen Verein verlängern geht immer.</p>
+<h3>Einen Spieler holen</h3>
+<ol>
+<li>Suche ihn unter <kbd>Markt</kbd>. Der Haken <kbd>Nur Spieler mit Interesse</kbd> blendet alle aus, die sowieso nicht kommen.</li>
+<li>Vereinbare mit <kbd>Termin</kbd> einen Tag. An Spieltagen und bei den meisten Ereignissen geht das nicht.</li>
+<li>An diesem Tag hält die Woche an. Zuerst redest du mit dem Verein über die Ablöse, dann mit dem Spieler über den Vertrag.</li>
+</ol>
+<p>Spieler kommen nur, wenn dein Verein gut genug für sie ist. Es zählt das Bessere aus Stärke des Kaders und Ruf des Vereins. Wer nicht will, lacht dich aus und redet erst einmal nicht mehr mit dir.</p>
+<h3>Verhandeln</h3>
+<p>Die Gegenseite hat fünf Punkte Geduld. Jedes Angebot kostet, sehr niedrige kosten mehr. Dafür kommt sie dir Schritt für Schritt entgegen. Ist die Geduld am Ende, platzt das Geschäft. Interessiert sich noch jemand für den Spieler, wird er teurer, und der andere kann schneller sein.</p>
+<h3>Leihen und ablösefreie Spieler</h3>
+<ul>
+<li><b>Leihe:</b> bis Saisonende, mit Gebühr und einem Anteil am Gehalt, auf Wunsch mit Kaufoption.</li>
+<li><b>Ablösefrei:</b> Ab Januar sprichst du mit Spielern, deren Vertrag im Sommer endet.</li>
+</ul>
+<h3>Spieler abgeben</h3>
+<p>Setze sie im Kader auf <kbd>Verkauf</kbd> oder <kbd>Verleih</kbd>. Angebote stehen unter „Angebote und Termine“. Einmal kannst du mehr fordern. Angebote gelten höchstens 14 Tage.</p>
+<h3>Partnervereine</h3>
+<p>Mit bis zu zwei Vereinen kannst du zusammenarbeiten: günstigere Leihen in beide Richtungen, ein Vorkaufsrecht oder Talente für die Jugend. Kleinere Partner kosten weniger und geben deinen jungen Spielern Einsätze.</p>
+</section>
+
+<section id="youth">
+<h2>Jugend und 2. Mannschaft</h2>
+<img src="images/youth.jpg" alt="Die Jugendakademie">
+<h3>Jugendakademie</h3>
+<p>Jeden Sommer kommen neue Talente mit 15 Jahren. Je höher die Stufe der Akademie, desto mehr und desto bessere. Ein Ausbau dauert ein halbes Jahr und kostet danach laufend Geld. Unter „Gesucht wird“ legst du fest, worauf die Suche achtet: ausgewogen, Tor, Abwehr, Mittelfeld oder Sturm.</p>
+<p>Ab 16 kannst du Verträge geben, für die 1. oder 2. Mannschaft. Mit 19 muss ein Spieler unterschreiben oder gehen, das Alter wird dann rot.</p>
+<h3>2. Mannschaft</h3>
+<p>Sie spielt in einer eigenen Liga mit, aber nie in derselben wie die erste. Nicht jedes Land erlaubt zweite Mannschaften. Junge Spieler bekommen dort Spielpraxis. Hoch und runter geht jederzeit, doch wer sich für die erste Mannschaft gut genug fühlt, ist über einen Abstieg nicht glücklich.</p>
+<h3>Was Talenten hilft</h3>
+<ul>
+<li>Einsätze und gute Noten, notfalls als Leihe</li>
+<li>ein guter Jugendtrainer und Jugendgebäude auf dem <a href="#grounds">Vereinsgelände</a></li>
+<li>deine eigene Fähigkeit im Umgang mit jungen Spielern (<a href="#board">Vorstand</a>)</li>
+<li>der Jugendtag im <a href="#calendar">Kalender</a>, der manchmal ein Talent entdeckt</li>
+</ul>
+</section>
+
+<section id="finance">
+<h2>Finanzen</h2>
+<img src="images/finance.jpg" alt="Die Übersicht der Finanzen">
+<h3>Übersicht und Kalkulation</h3>
+<p>Die <kbd>Übersicht</kbd> zeigt, was bisher gebucht ist und wie die Saison voraussichtlich endet. Die <kbd>Kalkulation</kbd> ist dein Plan: erwarteter Platz, Pokal, Käufe, Verkäufe, Bauten. Dabei fließt kein Geld. Du siehst aber sofort, ob dein Plan aufgeht. Nach der ersten Saison kannst du auch mit dem Vorjahr vergleichen.</p>
+<h3>Eintrittskarten</h3>
+<p>Teure Karten bringen mehr pro Zuschauer, aber weniger kommen. Für Topspiele gibt es einen Zuschlag, und jedes Heimspiel kann eigene Preise haben. Klicke dazu auf das Spiel in der Liste. Dauerkarten bringen schon im Juli Geld.</p>
+<h3>Sponsoren und Fernsehen</h3>
+<p>Jeden Sommer kommen neue Angebote für Hauptsponsor, Ausrüster, Banden und Tribünen. Auch den Namen des Stadions kannst du verkaufen, das mögen die Fans aber nicht. Du kannst mit allen verhandeln, ohne etwas zu unterschreiben. Manche zahlen fest, andere nach Erfolg. Achte darauf, was für deinen Verein realistisch ist. Beim Fernsehen ist es genauso: viel Sicherheit oder mehr für einen guten Platz.</p>
+<h3>Kredite und Anlagen</h3>
+<ul>
+<li><b>Kredit:</b> höchstens drei, Rückzahlung jeden Monat. Ein Minus auf dem Konto ist viel teurer als ein Kredit.</li>
+<li><b>Festgeld:</b> sicher, aber gebunden. Wer es vorher auflöst, bekommt keine Zinsen.</li>
+<li><b>Fonds und Aktien:</b> können steigen und fallen.</li>
+</ul>
+<h3>Rechtsform</h3>
+<p>Aus dem eingetragenen Verein kann eine GmbH und später eine AG werden, wenn Vorstand und Mitglieder zustimmen. Dann kannst du Anteile an Investoren oder an der Börse verkaufen. Das bringt auf einen Schlag Geld, dafür wollen die Investoren jedes Jahr etwas zurück und haben eigene Ziele. Die Mehrheit bleibt immer beim Verein. Zurück geht es nicht.</p>
+<h3>Der Verband</h3>
+<div class="warn">Am <b>30. Juni</b> prüft der Verband dein Konto. Bei Schulden bekommst du für die nächste Saison eine Auflage. Verfehlst du sie, kostet das eine Geldstrafe und 3, 6 oder 9 Punkte. Im Februar wirst du gewarnt, wenn es eng wird. Ein schneller Kredit im Frühjahr hilft nicht, der zählt als Schulden.</div>
+<h3>Wo man Geld verdient</h3>
+<p>Bezahle nicht mehr Gehalt, als du einnimmst, das ist der größte Posten. Zusätzliche Einnahmen bringen gute Plätze, Pokalrunden, Europapokal, Veranstaltungen im Stadion, Catering und Fanshop sowie Häuser und Buden auf dem Vereinsgelände.</p>
+</section>
+
+<section id="stadium">
+<h2>Stadion und Fans</h2>
+<img src="images/stadium.jpg" alt="Das Stadion mit Tribünen">
+<h3>Tribünen ausbauen</h3>
+<p>Klicke eine Tribüne an und wähle Plätze, Dach oder Heizstrahler. Die Seiten fassen bis 25.000 Plätze, die Ecken bis 7.000. Während des Umbaus ist die halbe Tribüne gesperrt, plane das also für den Sommer. Aus zwei Stehplätzen wird beim Umbau ein Sitzplatz.</p>
+<p>Ausbauen lohnt sich erst, wenn das Stadion oft voll ist.</p>
+<h3>Ausstattung</h3>
+<p>Rasenheizung, Flutlicht, Videowand, Fanshop, Catering, Logen und mehr. Fanshop und Catering verdienen Geld, Dach und Heizstrahler halten die Zuschauer bei Regen und Kälte. Alles kostet Unterhalt.</p>
+<h3>Rasen und Veranstaltungen</h3>
+<p>Künstler und Shows fragen von selbst an, vor allem im Sommer. Das bringt Gage, schadet aber dem Rasen. Auf schlechtem Rasen verletzen sich Spieler leichter. Mit einem ausfahrbaren Spielfeld passiert ihm nichts. Auf Wunsch sagt das Büro selbst zu.</p>
+<h3>Fans</h3>
+<ul>
+<li><b>Fanstamm:</b> so viele Anhänger hat der Verein. Er wächst über Jahre durch Erfolg und schrumpft durch Misserfolg.</li>
+<li><b>Stimmung:</b> hebt oder senkt die Zuschauerzahl für einige Wochen. Freikarten, Zuschüsse zu Auswärtsfahrten, Werbung und Treffen mit dem Fanclub helfen.</li>
+<li><b>Fanartikel:</b> laufen von allein. Du bestimmst höchstens, ob sie günstig oder teuer sind.</li>
+<li><b>Derbys:</b> bringen mehr Zuschauer, und der Ausgang geht den Fans besonders nahe.</li>
+</ul>
+<h3>3D-Ansicht</h3>
+<p>Der Knopf <kbd>3D-Ansicht</kbd> erscheint nur, wenn das Extra-Paket „3D-Stadion“ im Ordner des Spiels liegt. Ziehen dreht, das Mausrad zoomt, V wechselt die Ansicht, N schaltet Tag und Nacht um, Esc schließt.</p>
+</section>
+
+<section id="grounds">
+<h2>Vereinsgelände</h2>
+<p>Rund um das Stadion gehört dir Land, auf dem du bauen kannst. Jeder Verein hat seine eigene Landschaft mit Orten, Wäldern und Straßen. Du erreichst die Karte über <kbd>Stadion</kbd> und dort <kbd>Vereinsgelände</kbd>.</p>
+<img src="images/grounds.jpg" alt="Die Karte des Vereinsgeländes">
+<h3>Karte bedienen</h3>
+<ul>
+<li>Ziehen verschiebt, das Mausrad zoomt.</li>
+<li>Die kleine Karte unten rechts zeigt deine Gebäude rot und andere gelb. Ein Klick springt dorthin.</li>
+<li>Mit <kbd>Zum Stadion</kbd> findest du zurück.</li>
+</ul>
+<h3>Land kaufen</h3>
+<p>Land gibt es in kleinen Quadraten. Klicke eins an und ziehe einen Bereich auf oder benutze zuerst <kbd>Land kaufen</kbd>. Wiese ist am billigsten, Wald muss beim Bauen gerodet werden. In der Stadt ist Land viel teurer, und die Häuser müssen erst abgerissen werden. Je mehr dir gehört, desto teurer wird weiteres Land. Öffentliche Straßen sind nicht zu haben.</p>
+<h3>Bauen</h3>
+<div class="table"><table>
+<tr><th>Gruppe</th><th>Beispiele</th><th>Wozu</th></tr>
+<tr><td>Fans</td><td>Parkplatz, Pommesbude, Bierstand, Toilettenhaus, Spielplatz</td><td>Einnahmen an Spieltagen und zufriedene Fans</td></tr>
+<tr><td>Verein</td><td>Jugendinternat, Sportklinik, Trainingshalle, Sauna</td><td>bessere Talente, schnellere Heilung, besseres Training</td></tr>
+<tr><td>Wohnen &amp; Freizeit</td><td>Häuser, Hotel, Kino, Einkaufszentrum</td><td>regelmäßige Einnahmen</td></tr>
+<tr><td>Landschaft</td><td>Park, See, Bäume, Straße, Fußweg</td><td>schöner, und Häuser daneben bringen mehr Miete</td></tr>
+<tr><td>Bauwerke</td><td>Denkmal, Schloss, Fernsehturm</td><td>locken mehr Zuschauer an und sehen gut aus</td></tr>
+</table></div>
+<ul>
+<li>Parkplätze zuerst: Wer keinen findet, kommt oft gar nicht. Eine hohe Gebühr schreckt ab.</li>
+<li>Häuser nicht neben das Stadion oder andere laute Gebäude stellen, das drückt die Miete.</li>
+<li>Mehr Buden als Hungrige bringen nichts.</li>
+<li>Kleine Schilder auf der Karte weisen auf Probleme hin, zum Beispiel volle Parkplätze. Sie lassen sich ausblenden.</li>
+</ul>
+<h3>Fanwünsche</h3>
+<p>Die Liste zeigt, was die Fans rund um das Stadion vermissen. Je mehr erfüllt ist, desto besser die Stimmung. Unerfüllte Wünsche kosten nichts, nur ab und zu meckert jemand.</p>
+<h3>Verkaufen und abreißen</h3>
+<p>Leeres Land und Gebäude mit Einnahmen kannst du für die Hälfte verkaufen. Anderes lässt sich nur abreißen, auch das kostet etwas.</p>
+</section>
+
+<section id="board">
+<h2>Vorstand und Karriere</h2>
+<img src="images/board.jpg" alt="Die Seite Vorstand mit dem Vertrauen">
+<h3>Vertrauen</h3>
+<p>Der Vorstand vergleicht jede Woche Ergebnisse und Erwartung. Dazu kommen Tabellenplatz, Saisonziel und Schulden. <b>Fällt das Vertrauen unter 50, kannst du entlassen werden.</b> In den ersten acht Wochen passiert das nicht. Manche Vorstände sind geduldig, andere ein Pulverfass.</p>
+<ul>
+<li>Vor dem ersten Spieltag kannst du bis zu dreimal um ein niedrigeres Ziel bitten. Das kostet Vertrauen.</li>
+<li>Einmal im Jahr hilft <kbd>Um Aussprache bitten</kbd>, aber nicht immer.</li>
+</ul>
+<h3>Dein Vertrag</h3>
+<p>Du bekommst Gehalt und Prämien. Mit Ausstiegsklausel kannst du jederzeit zu einem anderen Verein. Ohne sie muss dich der Vorstand freigeben, und schon die Frage hört er nicht gern.</p>
+<h3>Andere Vereine</h3>
+<p>Freie Posten stehen auf derselben Seite, mit <kbd>Bewerben</kbd> versuchst du dein Glück. Entscheidend ist dein Ruf. Gute Manager werden auch gefragt. Ohne Verein ist das Spiel nicht vorbei: Die Welt läuft weiter, und irgendwann meldet sich jemand.</p>
+<h3>Deine Fähigkeiten</h3>
+<p>Sieben Fähigkeiten wachsen langsam von selbst, zum Beispiel Verhandeln, Motivation und Training. Eine davon wählst du als Schwerpunkt, sie wächst doppelt so schnell. Dazu kommt ein Kurs pro Saison.</p>
+<h3>Ansehen und Geld</h3>
+<p>Öffentlichkeit, Medien, Fans und Spieler haben eine Meinung über dich. Dein eigenes Geld kannst du anlegen, spenden oder ins <a href="#events">Privatleben</a> stecken.</p>
+</section>
+
+<section id="cups">
+<h2>Ligen und Pokale</h2>
+<h3>Liga</h3>
+<p>Drei Punkte für einen Sieg, einer für ein Unentschieden. Bei Gleichstand zählt die Tordifferenz, dann die Zahl der Tore. Wie viele auf- und absteigen, hängt vom Land ab. Manche Ligen teilen sich am Ende in Meisterrunde und Abstiegsrunde, dort können auch die Punkte halbiert werden.</p>
+<h3>Nationale Pokale</h3>
+<p>Ein Spiel entscheidet, sonst Verlängerung und Elfmeterschießen. Jede Runde bringt Prämien. Spiele deines Vereins werden Los für Los gezogen. Danach siehst du den Gegner, legst Preise für ein Heimspiel fest und kannst eine Prämie fürs Weiterkommen aussetzen.</p>
+<h3>Europapokale</h3>
+<p>Über gute Plätze in der Liga und Pokalsiege kommst du nach Europa. Es gibt drei Wettbewerbe. Im August wird die Qualifikation gespielt, danach die Ligaphase: eine gemeinsame Tabelle, in der du acht Gegner hast, im kleinsten Wettbewerb sechs. Die Besten kommen direkt ins Achtelfinale, andere über ein Playoff. Ab dann gibt es Hin- und Rückspiele, Auswärtstore zählen nicht doppelt. Das Finale ist auf neutralem Platz.</p>
+<h3>Supercups</h3>
+<p>Zum Beispiel Meister gegen Pokalsieger. Hier gibt es keine Verlängerung, bei Gleichstand geht es sofort zum Elfmeterschießen.</p>
+<h3>Ruf des Vereins</h3>
+<p>Der Ruf folgt langsam den Ergebnissen, Titel geben extra. Er entscheidet mit, welche Spieler zu dir kommen.</p>
+</section>
+
+<section id="calendar">
+<h2>Kalender und Termine</h2>
+<img src="images/calendar.jpg" alt="Der Kalender mit Terminen">
+<p>Ziehe ein Ereignis auf einen Tag oder klicke den Tag an. An Spieltagen und an belegten Tagen geht nichts. Vor dem Beginn kannst du Termine löschen und bekommst das Geld zurück.</p>
+<h3>Was es gibt</h3>
+<div class="table"><table>
+<tr><th>Termin</th><th>Nutzen</th></tr>
+<tr><td>Trainingslager (3 bis 14 Tage)</td><td>Kondition und Form, je nach Ort auch Frische oder Motivation. Ideal im Sommer und in der Winterpause. Zu viele machen müde.</td></tr>
+<tr><td>Freundschaftsspiel, Turnier</td><td>bringt Form, kostet Frische. Nur Vereine, die an dem Tag Zeit und Lust haben, stehen zur Wahl.</td></tr>
+<tr><td>Essen, Grillen, Kegeln, Konsolenturnier</td><td>Motivation. Beim Wiederholen lässt die Wirkung oft nach.</td></tr>
+<tr><td>Saufabend</td><td>viel Motivation, kostet Frische und Kondition, und vielleicht schreibt die Zeitung darüber</td></tr>
+<tr><td>Wellnesstag</td><td>viel Frische auf einmal</td></tr>
+<tr><td>Familientag, Kletterpark, Krisensitzung</td><td>Motivation</td></tr>
+<tr><td>Fanclubtreffen, Autogrammstunde, Tag der offenen Tür, Benefiztag</td><td>bessere Stimmung bei den Fans</td></tr>
+<tr><td>Jugendtag</td><td>manchmal entdeckst du ein Talent</td></tr>
+<tr><td>Saisoneröffnung, Weihnachtsfeier, Saisonabschluss, Meister- und Aufstiegsfeier</td><td>nur zu bestimmten Anlässen</td></tr>
+</table></div>
+</section>
+
+<section id="statistics">
+<h2>Statistiken</h2>
+<img src="images/tables.jpg" alt="Tabelle, Ergebnisse und Torjäger">
+<h3>Ligen, Pokale, Europa</h3>
+<p>Über der Tabelle wählst du die Ansicht: Heim, Auswärts, Hinrunde, Rückrunde, Halbzeiten, Kreuztabelle aller Ergebnisse oder die Meisterprognose. Ein Klick auf ein Ergebnis öffnet den Spielbericht. Die Rangliste der Spieler zeigt Tore, Vorlagen, Karten, Noten und mehr.</p>
+<h3>Serien</h3>
+<p>Platz nach jedem Spieltag, Tore nach Minuten und die längsten Serien aller Vereine der Liga.</p>
+<h3>Verein und Trophäen</h3>
+<p>Ewige Torjäger, Rekorde, Angst- und Lieblingsgegner deines Vereins. Gezählt wird ab Beginn des Spielstands. Unter <kbd>Trophäen</kbd> stehen Titel und Ehrungen früherer Saisons.</p>
+<h3>Saison überspringen</h3>
+<p><kbd>Bis Saisonende simulieren</kbd> spielt den Rest der Saison ohne dich, auch deine eigenen Spiele. Das lässt sich nur mit einem älteren Spielstand rückgängig machen.</p>
+</section>
+
+<section id="events">
+<h2>Ereignisse und Privatleben</h2>
+<h3>Was sonst noch geschah</h3>
+<p>Im Verein passiert ständig etwas: Krankheiten, Presse, Familiengeschichten und reichlich Unsinn. Manches ändert Motivation oder Geld ein wenig. Manche Meldungen sind so selten, dass du sie vielleicht nie siehst.</p>
+<h3>Entscheidungen</h3>
+<p>Ein paar Mal im Jahr musst du selbst entscheiden, zum Beispiel nach einer Schlägerei beim Friseur. Was danach passiert, erfährst du erst hinterher. Es gibt nicht immer eine richtige Antwort.</p>
+<h3>Privatleben</h3>
+<p>Unter <kbd>Vorstand</kbd> findest du dein Privatleben: Wohnung, Beziehung, Kinder, Hobbys. Es ist freiwillig, kostet nur dein eigenes Geld und hat <b>keinen Einfluss auf den Fußball</b>. Wer es nicht will, schaltet es in den Einstellungen ab.</p>
+</section>
+
+<section id="saving">
+<h2>Speichern und Laden</h2>
+<h3>Eigene Spielstände</h3>
+<p>Gib unter „Neuer Spielstand“ einen Namen ein und klicke auf <kbd>Neu speichern</kbd>. Mit <kbd>Überschreiben</kbd> ersetzt du den ausgewählten Stand.</p>
+<h3>Automatisch speichern</h3>
+<p>Das Spiel speichert alle paar Wochen selbst, wie oft, stellst du ein. Jedes Spiel hat drei dieser Autosaves, der älteste wird ersetzt. Deine eigenen Spielstände bleiben unberührt. Im Hauptmenü lädt <kbd>Spiel fortsetzen</kbd> den neuesten Stand.</p>
+<h3>Löschen</h3>
+<p>Der Stand des laufenden Spiels lässt sich nicht löschen, denn neue Spielstände bauen darauf auf.</p>
+<h3>Spielstände sichern oder mitnehmen</h3>
+<p>Kopiere bei beendetem Spiel den Ordner <code>Data/User/Saves</code>. Mehr dazu unter <a href="#files">Ordner und Dateien</a>.</p>
+</section>
+
+<section id="settings">
+<h2>Einstellungen und Stile</h2>
+<h3>Einstellungen</h3>
+<ul>
+<li><b>Sprache:</b> Deutsch oder Englisch. Diese Hilfe gibt es bisher nur auf Deutsch.</li>
+<li><b>Anzeige:</b> Vollbild oder Fenster, auch mit F11. Nötig sind mindestens 1600 × 900 Punkte.</li>
+<li><b>Töne im Spiel, Musik im Menü:</b> einzeln abschaltbar, mit eigener Lautstärke.</li>
+<li><b>Die Woche hält an:</b> bei welchen Ereignissen du gefragt werden willst.</li>
+<li><b>Schulnoten, Maskottchen, Privatleben:</b> nach Geschmack.</li>
+</ul>
+<h3>Stile</h3>
+<p>Ein Stil ändert Bilder, Farben, Rahmen und Schrift, nicht das Spiel. Du kannst ihn jederzeit wechseln, auch mitten in der Saison. Manche Stile sehen in unteren Ligen anders aus als oben.</p>
+<img src="images/nineties.jpg" alt="Die Aufstellung im Stil 90er">
+<p>Eigene Stile baust du im <a href="#style-editor">Stil-Editor</a>.</p>
+<h3>Eigene Töne und Musik</h3>
+<p>Lege Dateien (MP3, WAV oder M4A, kein OGG) in den passenden Ordner unter <code>Data/User/Sounds</code>. Gibt es den Ordner noch nicht, lege ihn an. Mehrere Dateien wechseln sich zufällig ab.</p>
+<div class="table"><table>
+<tr><th>Ordner</th><th>Wann er zu hören ist</th></tr>
+<tr><td><code>Music</code></td><td>in den Menüs</td></tr>
+<tr><td><code>MusicChristmas</code></td><td>im Dezember ab und zu dazwischen</td></tr>
+<tr><td><code>Whistle</code>, <code>WhistleHalfTime</code>, <code>WhistleEnd</code></td><td>Anpfiff, Halbzeit, Abpfiff</td></tr>
+<tr><td><code>Stadium</code></td><td>Stadionrauschen während des Spiels</td></tr>
+<tr><td><code>Entrance</code></td><td>Einlauf der Mannschaften</td></tr>
+<tr><td><code>Chant</code></td><td>Fangesang</td></tr>
+<tr><td><code>Goal</code></td><td>Torjubel</td></tr>
+<tr><td><code>Chance</code></td><td>vergebene Chance</td></tr>
+<tr><td><code>Anger</code></td><td>Ärger und Pfiffe</td></tr>
+<tr><td><code>Victory</code>, <code>Defeat</code></td><td>Sieg, Niederlage</td></tr>
+</table></div>
+<p>Töne nur für einen Verein stellst du im Datenbank-Editor ein.</p>
+</section>
+
+<section id="database-editor">
+<h2>Datenbank-Editor</h2>
+<p>Mit dem Datenbank-Editor änderst du die Welt, in der du spielst: Ligen, Vereine, Spieler und Pokale. Du startest ihn im Hauptmenü oder über <code>Datenbank-Editor.exe</code> im Ordner des Spiels.</p>
+<div class="warn">Änderungen gelten für <b>neue Spiele</b>. Ein laufendes Spiel hat seine eigene Kopie der Datenbank. Nur gemeinsame Wappen und Töne ändern sich auch dort.</div>
+<h3>Mit Datenbanken arbeiten</h3>
+<ul>
+<li><kbd>Bearbeiten</kbd> öffnet eine Datenbank. Änderst du die mitgelieferte, entsteht eine eigene Kopie. Das Original bleibt erhalten.</li>
+<li><kbd>Kopieren</kbd> legt eine zweite an, gut zum Ausprobieren.</li>
+<li><kbd>Datensatz</kbd> öffnet Bilder und Töne, Startjahr, Fehlerprüfung und das Weitergeben als eine Datei.</li>
+</ul>
+<h3>Ligen</h3>
+<p>Vereine tauschen, Auf- und Absteiger festlegen, neue Ligen anlegen. Passt etwas nicht zusammen, etwa die Zahl der Auf- und Absteiger, sagt der Editor, was zu ändern ist, und speichert erst danach. <kbd>Auf- und Abstieg anpassen</kbd> erledigt das meist von selbst.</p>
+<h3>Vereine und Spieler</h3>
+<p>Name, Geld, Farben, Trikot, Wappen, Stadion, Fans, Rivalen und jeden Spieler mit Stärke, Talent und Fähigkeiten. Ein eigenes Wappen ist am besten ein quadratisches PNG mit durchsichtigem Hintergrund, mindestens 256 × 256 Punkte.</p>
+<h3>Pokale</h3>
+<p>Runden, Termine, Teilnehmer und Plätze für Europa. Auch eigene Pokale sind möglich.</p>
+<h3>Daten aus einem anderen Spiel übernehmen</h3>
+<p>Besitzt du Anstoss 3 oder We Are Football, kannst du Vereine und Spieler aus deinem eigenen Spiel einlesen. Wähle unter „Ordner des Spiels“ den Ordner und gib der neuen Datenbank einen Namen. Die Dateien des anderen Spiels werden nur gelesen. Fehlende Spieler oder Vereine füllt der Editor mit erfundenen auf.</p>
+<div class="warn">Namen, Wappen und Trikots echter Vereine gehören den Vereinen. Solche Datenbanken sind nur für dich selbst, bitte nicht veröffentlichen.</div>
+</section>
+
+<section id="style-editor">
+<h2>Stil-Editor</h2>
+<p>Hier änderst du das Aussehen. Du startest ihn im Hauptmenü oder über <code>Stil-Editor.exe</code>.</p>
+<h3>Einen eigenen Stil anlegen</h3>
+<ol>
+<li>Schreibe links einen Namen und klicke auf <kbd>Neu</kbd>. Oder wähle einen vorhandenen Stil und klicke auf <kbd>Kopieren</kbd>.</li>
+<li>Tausche unter <kbd>Bilder</kbd> Hintergründe, Platz, Spielerkarte und Symbole aus. Die beste Größe steht daneben.</li>
+<li>Hat der Platz ein neues Bild, ziehe unter <kbd>Spielfeld</kbd> den Rahmen auf die Außenlinien. Dann stehen die Spieler richtig.</li>
+<li>Stelle unter <kbd>Farben</kbd> und <kbd>Kästen und Hintergrund</kbd> den Rest ein. Rechts siehst du sofort eine Vorschau.</li>
+<li>Klicke auf <kbd>Speichern</kbd> und wähle den Stil im Spiel in den Einstellungen.</li>
+</ol>
+<h3>Andere Bilder je Liga</h3>
+<p>Unter „Ligen“ kannst du festlegen, dass es ab einer bestimmten Liga anders aussieht, zum Beispiel in der 4. Liga ein Holztisch statt eines Tablets. Was dort fehlt, kommt von der nächsthöheren Liga, dann vom Stil selbst und zuletzt vom Standard. Ein eigener Stil muss also nicht vollständig sein.</p>
+</section>
+
+<section id="files">
+<h2>Ordner und Dateien</h2>
+<p>Fast alles im Spiel steht in Dateien, die du lesen und ändern kannst. Das musst du nicht, aber du kannst damit eigene Sprüche, Ereignisse oder Gebäude hinzufügen.</p>
+<h3>Der Ordner des Spiels</h3>
+<div class="table"><table>
+<tr><th>Ordner oder Datei</th><th>Inhalt</th></tr>
+<tr><td><code>Floodlight.exe</code></td><td>startet das Spiel (unter Linux ohne „.exe“)</td></tr>
+<tr><td><code>Datenbank-Editor.exe</code>, <code>Stil-Editor.exe</code></td><td>die beiden Editoren</td></tr>
+<tr><td><code>Programm</code></td><td>Das eigentliche Programm. Hier musst du nichts anklicken oder ändern.</td></tr>
+<tr><td><code>Stadium3D</code></td><td>die 3D-Ansicht, nur wenn du das Extra-Paket entpackt hast</td></tr>
+<tr><td><code>Data</code></td><td>alle Texte, Bilder, Töne und Werte des Spiels</td></tr>
+<tr><td><code>Data/User</code></td><td><b>alles, was dir gehört</b></td></tr>
+</table></div>
+<div class="warn">Der Ordner des Spiels darf nicht unter „Programme“ liegen, weil Windows dort das Speichern verbietet.</div>
+<h3>Deine eigenen Dateien: Data/User</h3>
+<p>Diesen Ordner lässt jede neue Version in Ruhe. Willst du alles sichern oder auf einen anderen Rechner mitnehmen, kopiere einfach <code>Data/User</code>. Die Unterordner entstehen erst, wenn du sie brauchst.</p>
+<div class="table"><table>
+<tr><th>Ordner</th><th>Inhalt</th></tr>
+<tr><td><code>Saves</code></td><td>Spielstände, jeder in einem eigenen Ordner mit langem Namen</td></tr>
+<tr><td><code>Settings</code></td><td><code>settings.json</code> mit deinen Einstellungen und Trainingsvorlagen. Löschst du sie, gilt wieder der Anfangszustand.</td></tr>
+<tr><td><code>DataBase</code></td><td>eigene und eingelesene Datenbanken, daneben je ein Ordner mit ihren Bildern</td></tr>
+<tr><td><code>Clubs</code></td><td>Wappen und Töne, die du im Editor für einzelne Vereine gewählt hast</td></tr>
+<tr><td><code>Formations</code></td><td>deine gespeicherten Formationen</td></tr>
+<tr><td><code>Styles</code></td><td>eigene und geänderte Stile</td></tr>
+<tr><td><code>Sounds</code></td><td>eigene Töne für alle Vereine, siehe <a href="#settings">Einstellungen</a></td></tr>
+<tr><td><code>World</code></td><td>eigene Fassungen von vier Dateien mit Vereinsdaten, siehe unten</td></tr>
+</table></div>
+<h3>In einem Spielstand</h3>
+<div class="table"><table>
+<tr><th>Datei</th><th>Inhalt</th></tr>
+<tr><td><code>floodlight.db</code></td><td>die ganze Welt: Vereine, Spieler, Ergebnisse, Geld</td></tr>
+<tr><td><code>config.json</code></td><td>Name, Verein, Datum und ob automatisch gespeichert wird</td></tr>
+<tr><td><code>club_formation.json</code></td><td>deine Aufstellung</td></tr>
+<tr><td><code>club_tactics.json</code></td><td>deine Taktik</td></tr>
+<tr><td><code>database_check.txt</code></td><td>nur manchmal da: was beim Start an der Datenbank repariert wurde</td></tr>
+</table></div>
+<p>Kopiere immer den ganzen Ordner, nie einzelne Dateien daraus. Ändern solltest du dort nichts.</p>
+
+<h3>Was ist eine JSON-Datei?</h3>
+<p>Eine Textdatei, in der jeder Wert einen Namen hat. Du kannst sie mit jedem Texteditor öffnen, am besten mit einem, der Fehler farbig anzeigt, zum Beispiel Notepad++ oder Visual Studio Code. So sieht ein Künstler für das Stadion aus:</p>
+<pre><code>{ "name": "Velvet Bulldozer", "kind": "rock", "visitors": 810, "fee": 2000 }</code></pre>
+<ul>
+<li>Links vom Doppelpunkt steht der <b>Name</b>. Den nicht ändern.</li>
+<li>Rechts steht der <b>Wert</b>. Texte stehen in Anführungszeichen, Zahlen nicht. Kommazahlen brauchen einen Punkt: <code>0.5</code>.</li>
+<li><code>true</code> heißt ja, <code>false</code> heißt nein.</li>
+<li>Zwischen zwei Einträgen steht ein Komma, nach dem letzten keins.</li>
+<li><code>{ }</code> ist ein Eintrag, <code>[ ]</code> eine Liste von Einträgen.</li>
+<li><code>"en"</code> ist der englische, <code>"de"</code> der deutsche Text.</li>
+<li><code>"id"</code> ist der feste Name im Spiel. Jede darf nur einmal vorkommen. Ändere keine vorhandene, Spielstände kennen sie.</li>
+<li>Wörter in geschweiften Klammern wie <code>{player}</code> ersetzt das Spiel durch den echten Namen.</li>
+<li>Zeilen mit <code>//</code> am Anfang sind Erklärungen. Viele Dateien haben oben eine solche Anleitung, leider nur auf Englisch. Schreibe <code>//</code> nur in Dateien, in denen es schon vorkommt.</li>
+</ul>
+
+<h3>So änderst du eine Datei</h3>
+<ol>
+<li>Beende das Spiel.</li>
+<li><b>Mache eine Kopie der Datei</b>, am besten außerhalb des Spielordners.</li>
+<li>Ändere wenig auf einmal und speichere als UTF-8, sonst werden Umlaute unleserlich.</li>
+<li>Starte das Spiel und lade deinen Spielstand.</li>
+</ol>
+<div class="warn"><b>Eine neue Version überschreibt alle Dateien in <code>Data</code> außer <code>Data/User</code>.</b> Hebe deine geänderten Dateien deshalb auf und trage die Änderungen danach wieder ein. Kopiere nicht einfach die alte Datei über die neue, sonst fehlt, was neu dazugekommen ist.</div>
+<p>Fehlt nach einer Änderung etwas oder startet das Spiel nicht mehr, ist meist ein Komma oder Anführungszeichen falsch. Kopiere dann die gesicherte Datei zurück.</p>
+
+<h3>Data/Events: Texte und Ereignisse</h3>
+<p>Hier kannst du am einfachsten etwas hinzufügen.</p>
+<div class="table"><table>
+<tr><th>Datei</th><th>Inhalt</th></tr>
+<tr><td><code>humor_events.json</code></td><td>Meldungen aus dem Vereinsalltag, ernst und lustig, dazu Aprilscherze und Krankenbesuche</td></tr>
+<tr><td><code>decisions.json</code></td><td>Ereignisse, bei denen du entscheiden musst</td></tr>
+<tr><td><code>kickoff_talks.json</code></td><td>Sprüche für die Ansprache vor dem Spiel</td></tr>
+<tr><td><code>fan_chants.json</code></td><td>Gesänge der Fans als Text</td></tr>
+<tr><td><code>match_texts.json</code></td><td>Sätze des Reporters im Spielgeschehen</td></tr>
+<tr><td><code>farewells.json</code></td><td>Abschiedsworte am Ende einer Karriere</td></tr>
+<tr><td><code>events.json</code></td><td>Termine im Kalender: Dauer, Kosten, Wirkung pro Tag</td></tr>
+<tr><td><code>training_locations.json</code></td><td>Orte für das Trainingslager</td></tr>
+<tr><td><code>stadium_events.json</code></td><td>Künstler und Shows für das Stadion: Besucher, Gage und Schaden am Rasen</td></tr>
+</table></div>
+<p>Beispiel für eine eigene Meldung in <code>humor_events.json</code>:</p>
+<pre><code>{ "id": "my_lost_bus", "rarity": "occasional",
+  "texts": { "en": "The team bus took a wrong turn. {player} had the map.",
+             "de": "Der Mannschaftsbus ist falsch abgebogen. {player} hatte die Karte." },
+  "effects": { "motivation": 2 } },</code></pre>
+<p><code>rarity</code> sagt, wie oft so etwas vorkommt: <code>serious</code> (ernst), <code>common</code>, <code>occasional</code>, <code>rare</code>, <code>very_rare</code> oder <code>once_in_a_lifetime</code>. Statt dessen kann dort ein fester Tag stehen, etwa <code>"date": "04-01"</code> für den 1. April (erst Monat, dann Tag).</p>
+
+<h3>Data/World: Werte der Spielwelt</h3>
+<div class="table"><table>
+<tr><th>Datei</th><th>Inhalt</th></tr>
+<tr><td><code>club_grounds.json</code></td><td>Gebäude auf dem Vereinsgelände: Kosten, Bauzeit, Einnahmen, Wirkung, Fanwünsche</td></tr>
+<tr><td><code>income.json</code></td><td>Namen der Sponsoren und Fernsehsender, Fernsehverträge, Pokalprämien</td></tr>
+<tr><td><code>bank.json</code></td><td>Kredite, Festgeld, Fonds und Aktien</td></tr>
+<tr><td><code>company.json</code></td><td>Rechtsform und Investoren</td></tr>
+<tr><td><code>staff.json</code></td><td>Trainerteam: Gehälter, Wirkung, Fortbildung</td></tr>
+<tr><td><code>house_rules.json</code></td><td>Hausordnung, Detektiv und die Texte zu Verstößen</td></tr>
+<tr><td><code>partners.json</code></td><td>Partnervereine</td></tr>
+<tr><td><code>referees.json</code></td><td>Schiedsrichter und Videobeweis</td></tr>
+<tr><td><code>reserve_teams.json</code></td><td>Regeln für zweite Mannschaften je Land</td></tr>
+<tr><td><code>fan_base.json</code>, <code>fan_articles.json</code></td><td>Fanstamm und Fanartikel</td></tr>
+<tr><td><code>private_life.json</code></td><td>Wohnungen, Hobbys und Geschichten im Privatleben</td></tr>
+<tr><td><code>mascot.json</code></td><td>Tipps und Bilder des Maskottchens</td></tr>
+<tr><td><code>cups.json</code></td><td>Pokale: Runden, Termine, Teilnehmer. Einfacher geht es im Datenbank-Editor.</td></tr>
+<tr><td><code>names.json</code></td><td>Vor- und Nachnamen für neue Spieler</td></tr>
+<tr><td><code>invented_world.json</code></td><td>Vereine, Orte und Namen der erfundenen Welt</td></tr>
+<tr><td><code>side_countries.json</code></td><td>Länder, die nur im Europapokal mitspielen</td></tr>
+<tr><td><code>world_setup.json</code>, <code>waf_import.json</code></td><td>Regeln für das Einlesen aus anderen Spielen</td></tr>
+</table></div>
+<p>Vier Dateien sind leer und für deine eigenen Vereinsdaten gedacht. Lege deine Fassung nach <code>Data/User/World</code>, dann gilt sie statt der mitgelieferten und übersteht jede neue Version:</p>
+<div class="table"><table>
+<tr><th>Datei</th><th>Inhalt je Vereinsnummer</th></tr>
+<tr><td><code>club_looks.json</code></td><td>Farben, Trikot und Wappen</td></tr>
+<tr><td><code>club_stadiums.json</code></td><td>Plätze, Dächer und Ausstattung zu Beginn</td></tr>
+<tr><td><code>club_boards.json</code></td><td>Vorstand zu Beginn</td></tr>
+<tr><td><code>club_ties.json</code></td><td>Derbys, Rivalen und befreundete Vereine</td></tr>
+</table></div>
+<p>Auch das geht bequemer im Datenbank-Editor.</p>
+
+<h3>Die übrigen Ordner in Data</h3>
+<div class="table"><table>
+<tr><th>Ordner</th><th>Inhalt</th></tr>
+<tr><td><code>DataBase</code></td><td>die mitgelieferte Welt mit erfundenen Namen</td></tr>
+<tr><td><code>Training</code></td><td><code>TrainingTypes.json</code>: was jedes Training bewirkt. <code>training_presets.json</code>: die fertigen Trainingswochen.</td></tr>
+<tr><td><code>Formations</code></td><td>die mitgelieferten Formationen. Eigene speicherst du im Spiel.</td></tr>
+<tr><td><code>MatchEngineConfig</code></td><td>wie viele Tore fallen und wie stark der Heimvorteil ist, für alle oder je Liga. Mehr dazu gleich unten.</td></tr>
+<tr><td><code>General</code></td><td><code>position_compatibility.json</code>: wie gut Spieler auf fremden Positionen sind. <code>credits.json</code>: Mitwirkende.</td></tr>
+<tr><td><code>Languages</code></td><td><code>de.json</code>: die deutschen Texte. Links steht der englische Text, der muss genau so bleiben.</td></tr>
+<tr><td><code>Styles</code></td><td>die mitgelieferten Stile, jeder mit Bildern und einer <code>style.json</code> für Farben, Rahmen und Schrift</td></tr>
+<tr><td><code>Images</code></td><td>Bilder für Manager, Training und Taktik</td></tr>
+<tr><td><code>Sounds</code></td><td>mitgelieferte Töne und Musik</td></tr>
+<tr><td><code>Help</code></td><td>diese Hilfe</td></tr>
+</table></div>
+<h3>Tore und Heimvorteil: MatchEngineConfig</h3>
+<p>Im Ordner <code>Data/MatchEngineConfig</code> stellst du ein, wie die Spiele ausgehen. So ist er aufgebaut:</p>
+<div class="table"><table>
+<tr><th>Datei oder Ordner</th><th>Gilt für</th></tr>
+<tr><td><code>game_config.json</code></td><td>alle Spiele. Das ist die Grundlage.</td></tr>
+<tr><td><code>Countries/de.json</code></td><td>ein ganzes Land mit allen Ligen und dem Landespokal. Mitgeliefert ist keine solche Datei. Lege Ordner und Datei selbst an, wenn du sie brauchst.</td></tr>
+<tr><td><code>DE/division_1.json</code> bis <code>division_4.json</code></td><td>eine Ligastufe in Deutschland. Die 3. Liga Nord und Süd teilen sich <code>division_3.json</code>.</td></tr>
+<tr><td><code>ES/division_1.json</code></td><td>die 1. Liga in Spanien</td></tr>
+<tr><td><code>IT/division_1.json</code></td><td>die 1. Liga in Italien</td></tr>
+</table></div>
+<p>Das Spiel liest die Dateien in dieser Reihenfolge: erst alle, dann das Land, dann die Liga. Die letzte gewinnt. In einer Länder- oder Ligadatei müssen nur die Werte stehen, die anders sein sollen. Ligen ohne eigene Datei nehmen die Werte aus <code>game_config.json</code>. Landespokale benutzen keine Ligadatei, Europapokale nur <code>game_config.json</code>.</p>
+<div class="table"><table>
+<tr><th>Name</th><th>Bedeutung</th></tr>
+<tr><td><code>TotalChancesInMatch</code></td><td>Angriffe pro Spiel, beide Mannschaften zusammen. Mehr Angriffe, mehr Tore. Nur ganze Zahlen.</td></tr>
+<tr><td><code>HomeAdvantageMultiplier</code></td><td>Heimvorteil. 1.0 = keiner, 1.10 = deutlich. Auf neutralem Platz gilt er nicht.</td></tr>
+<tr><td><code>BaseFinishingChance</code></td><td>Wie oft Schüsse reingehen. Höher = mehr Tore.</td></tr>
+<tr><td><code>BaseSaveChance</code></td><td>Wie gut die Torhüter halten. Höher = weniger Tore.</td></tr>
+<tr><td><code>VarianceFactor</code></td><td>Wie stark der Zufall beim Schuss schwankt. Höher = auch etwas weniger Tore.</td></tr>
+</table></div>
+<p>Die übrigen Werte in <code>game_config.json</code> haben zurzeit keine Wirkung.</p>
+<p><b>Beispiel:</b> In der 1. Liga in England sollen mehr Tore fallen. Lege den Ordner <code>EN</code> an und darin die Datei <code>division_1.json</code> mit diesem Inhalt:</p>
+<pre><code>{
+  "TotalChancesInMatch": 46,
+  "HomeAdvantageMultiplier": 1.05
+}</code></pre>
+<p>Die Kürzel der Länder: Aserbaidschan <code>AZ</code>, Belgien <code>BE</code>, Bosnien-Herz. <code>BA</code>, Brasilien <code>BR</code>, Bulgarien <code>BG</code>, Deutschland <code>DE</code>, Dänemark <code>DK</code>, England <code>EN</code>, Finnland <code>FI</code>, Frankreich <code>FR</code>, Griechenland <code>GR</code>, Irland <code>IE</code>, Israel <code>IL</code>, Italien <code>IT</code>, Kroatien <code>HR</code>, Niederlande <code>NL</code>, Norwegen <code>NO</code>, Polen <code>PL</code>, Portugal <code>PT</code>, Rumänien <code>RO</code>, Schottland <code>SCO</code>, Schweden <code>SE</code>, Schweiz <code>CH</code>, Serbien <code>RS</code>, Slowakei <code>SK</code>, Slowenien <code>SI</code>, Spanien <code>ES</code>, Tschechien <code>CZ</code>, Türkei <code>TR</code>, Ukraine <code>UA</code>, Ungarn <code>HU</code>, Zypern <code>CY</code>, Österreich <code>AT</code>.</p>
+<ul>
+<li>Schreibe Kommazahlen mit Punkt, also <code>1.05</code>.</li>
+<li>Die Änderung gilt ab dem nächsten Spieltag, auch in laufenden Spielständen.</li>
+<li>Ändere immer nur wenig, zum Beispiel zwei bis vier Angriffe, und schau dir ein paar Spieltage an.</li>
+<li>Eine neue Version überschreibt die mitgelieferten Dateien. Hebe deine Fassung auf.</li>
+</ul>
+<h3>Ein eigenes Gesicht für den Manager</h3>
+<p>Lege ein quadratisches PNG mit durchsichtigem Hintergrund nach <code>Data/Images/Manager</code>, zum Beispiel <code>50.png</code>. Es erscheint von selbst in der Auswahl. <code>50_angry.png</code> zeigt das Spiel nach Niederlagen, <code>50_winter.png</code> im Dezember. Beide sind freiwillig. Hebe eine Kopie auf, falls du den Ordner bei einer neuen Version löschst.</p>
+</section>
+
+<section id="faq">
+<h2>Häufige Fragen</h2>
+<h3>Wie spiele ich eine neue Version ein?</h3>
+<p>Beende das Spiel und sichere am besten <code>Data/User</code>. Lösche im alten Ordner alles außer <code>Data</code> und <code>Stadium3D</code>, entpacke die neue Version darüber und wähle „Ersetzen“. Deine Spielstände bleiben erhalten. Solange das Spiel noch nicht Version 1.0 hat, kann es vorkommen, dass alte Spielstände nicht mehr passen.</p>
+<h3>Das Spiel startet nicht</h3>
+<ul>
+<li>Hast du die ganze ZIP-Datei entpackt? Direkt aus der ZIP heraus geht es nicht.</li>
+<li>Liegt der Ordner unter „Programme“? Verschiebe ihn woandershin.</li>
+<li>Hast du zuletzt eine JSON-Datei geändert? Kopiere die alte zurück.</li>
+<li>Unter Linux: Starte <code>./Floodlight</code> im Terminal, dort steht die Fehlermeldung.</li>
+</ul>
+<h3>Ich höre nichts</h3>
+<p>Prüfe in den Einstellungen die Haken und die Lautstärke. Unter Linux braucht der Ton PulseAudio oder PipeWire, oft fehlt nur das Paket <code>libpulse0</code>.</p>
+<h3>Der Text ist abgeschnitten oder zu klein</h3>
+<p>Das Spiel braucht mindestens 1600 × 900 Punkte. Stelle unter Windows die Skalierung der Anzeige auf 100 %, wenn der Bildschirm klein ist, oder schalte mit F11 auf Vollbild.</p>
+<h3>Warum will kein guter Spieler zu mir?</h3>
+<p>Deine Mannschaft und der Ruf des Vereins sind noch nicht gut genug. Benutze den Haken <kbd>Nur Spieler mit Interesse</kbd> und hole junge Talente. Mit Erfolg steigt der Ruf.</p>
+<h3>Warum verliert meine Mannschaft plötzlich?</h3>
+<p>Schau zuerst auf die Frische. Unter 50 wird es schlecht, vor allem nach Wochen mit zwei Spielen. Plane mehr Erholung und wechsle durch. Danach kommen Kondition, Form und Motivation. Und manchmal ist der Ball einfach rund.</p>
+<h3>Kann ich eine Sache rückgängig machen?</h3>
+<p>Nein, nur einen älteren Spielstand laden. Dafür gibt es drei Autosaves.</p>
+<h3>Ich wurde entlassen. Ist das Spiel vorbei?</h3>
+<p>Nein. Du landest auf dem Stellenmarkt und kannst dich bewerben. Meldet sich lange niemand, kommt irgendwann trotzdem ein Angebot.</p>
+<h3>Gibt es echte Vereine?</h3>
+<p>Mitgeliefert wird eine erfundene Welt. Im <a href="#database-editor">Datenbank-Editor</a> kannst du Daten aus bestimmten anderen Spielen einlesen, die du besitzt, oder alles selbst umbenennen.</p>
+<h3>Ich habe einen Fehler gefunden</h3>
+<p>Schreib dir auf, was du gemacht hast, und hebe den Spielstand auf. Melden kannst du ihn auf <a href="https://github.com/lukas-adrian/Floodlight/issues">GitHub</a>. Die Versionsnummer steht unten im Hauptmenü.</p>
+</section>
+</main>
+<script src="help.js"></script>
+</body>
+</html>

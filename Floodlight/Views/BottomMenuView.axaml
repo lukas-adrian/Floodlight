@@ -3,6 +3,7 @@
              xmlns:vm="clr-namespace:Floodlight.ViewModels"
              xmlns:converters="clr-namespace:Floodlight.Converters"
              xmlns:views="using:Floodlight.Views"
+             xmlns:l="using:Floodlight.Views"
              x:Class="Floodlight.Views.BottomMenuView"
              x:DataType="vm:BottomMenuViewModel">
     <UserControl.Resources>
@@ -29,6 +30,9 @@
             <Setter Property="FontSize" Value="{DynamicResource StyleMenuFontSize}" />
             <Setter Property="HorizontalAlignment" Value="Center" />
         </Style>
+        <!-- As quiet as the note for the next song -->
+        <Style Selector="Button#Help"><Setter Property="Opacity" Value="0.6" /></Style>
+        <Style Selector="Button#Help:pointerover"><Setter Property="Opacity" Value="1" /></Style>
         <Style Selector="Border.Badge">
             <Setter Property="Background" Value="#C0392B" />
             <Setter Property="CornerRadius" Value="9" />
@@ -173,6 +177,9 @@
             <!-- Free space between the menu and the date -->
             <views:MascotView DataContext="{Binding Mascot}" Grows="True" Height="68" Width="68" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,10,1" />
             <views:NextSongButton HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,84,4" Foreground="{DynamicResource StyleMenuText}" />
+
+            <Button x:Name="Help" Content="?" Command="{Binding HelpCommand}" ToolTip.Tip="{l:Tr 'Help for this page (F1)'}" FontSize="18" FontWeight="Bold" Padding="9,1"
+                    Background="Transparent" BorderThickness="0" Foreground="{DynamicResource StyleMenuText}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,84,0" />
 
             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
                 <views:CalendarPopupButton DataContext="{Binding Dates}" Foreground="{DynamicResource StyleMenuText}" FontSize="18" FontWeight="Bold"

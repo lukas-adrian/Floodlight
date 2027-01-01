@@ -4,7 +4,7 @@ Ein Fußballmanager im Stil der Klassiker aus den 90ern und 2000ern, nur moderne
 
 *A football manager in the style of the classics. Free, single player, in German and English. The documentation is in German.*
 
-**Stand:** Version 0.9.1, in Entwicklung. Fehler sind möglich, und Spielstände können mit einer neuen Version unbrauchbar werden.
+**Stand:** Version 0.9.2, in Entwicklung. Fehler sind möglich, und Spielstände können mit einer neuen Version unbrauchbar werden.
 
 **Herunterladen:** [Releases](https://github.com/lukas-adrian/Floodlight/releases)
 
@@ -34,6 +34,7 @@ Wer es anders mag, nimmt einen der übrigen Stile oder baut sich im Stil-Editor 
 - Ereignisse mit eigener Entscheidung, Humor und Privatleben (abschaltbar)
 - Aussehen änderbar: mehrere Stile zur Auswahl, im Stil-Editor eigene anlegen mit eigenen Bildern, Symbolen, Farben, Rahmen und eigener Schrift, auf Wunsch für jede Ligastufe anders
 - Datenbank-Editor für Ligen, Vereine, Spieler, Pokale, Wappen und Töne
+- Ausführliche Hilfe mit Suche, im Spiel mit F1 (bisher nur auf Deutsch). Sie erklärt auch alle Ordner und Dateien
 
 Die mitgelieferte Welt „floodlight_invented“ hat erfundene Vereine und Spieler. Wer Anstoss 3 oder We Are Football besitzt, kann im Datenbank-Editor die Daten aus seinem eigenen Spiel übernehmen.
 

@@ -124,6 +124,12 @@ public partial class MatchSimulationViewModel : ViewModelBase
         else _timer.Start();
     }
 
+    /// <summary>The help opens in the browser, so nobody is watching.</summary>
+    public void StopForHelp()
+    {
+        if (!IsStopped) ToggleStop();
+    }
+
     // Then the manager has nothing to explain
     public bool IsAssistantInCharge => _orchestrator.IsAssistantInCharge;
 

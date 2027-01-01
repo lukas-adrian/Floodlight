@@ -64,6 +64,7 @@
                           ToolTip.Tip="{l:Tr 'Pictures and colors can also depend on the league you play in.'}"/>
             </Grid>
 
+            <Button Content="{l:Tr 'Help (F1)'}" Command="{Binding OpenHelpCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
             <Button Content="{l:Tr 'Quit game'}" Command="{Binding AskQuitCommand}" IsVisible="{Binding !IsAskingQuit}"
                     Background="#C0392B" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
             <StackPanel Spacing="8" IsVisible="{Binding IsAskingQuit}">

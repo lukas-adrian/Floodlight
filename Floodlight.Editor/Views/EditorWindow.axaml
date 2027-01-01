@@ -6,7 +6,7 @@
         Width="1600" Height="900" MinWidth="1300" MinHeight="800"
         WindowStartupLocation="CenterScreen"
         Background="#EEF2F7" Foreground="#1C1C1E"
-        Title="Floodlight Editor">
+        Title="Floodlight Editor (F1: Hilfe / Help)">
     <Panel>
         <ContentControl Content="{Binding CurrentView}"/>
         <!-- Nothing can be clicked while the editor reads -->

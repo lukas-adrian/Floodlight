@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Floodlight.Core.Resources;
+using Floodlight.Core.Services;
 using Floodlight.Services;
 using System;
 using System.Linq;
@@ -71,6 +72,9 @@ public partial class MainMenuViewModel : ViewModelBase
 
     [RelayCommand]
     private void OpenEditor(string name) => EditorError = EditorPrograms.Start(name) ? string.Empty : Tr.T("The editor could not be started.");
+
+    [RelayCommand]
+    private void OpenHelp() => EditorError = HelpPages.Open() ? string.Empty : Tr.T("The help could not be opened.");
 
     // Null = not shown
     [ObservableProperty] private CreditsViewModel? _credits;

@@ -15,6 +15,8 @@ public partial class BottomMenuViewModel : ViewModelBase
     private string _activeViewName = "LINEUP";
 
     public ICommand? NavigateCommand { get; set; }
+    // Opens the chapter of the present page
+    public ICommand? HelpCommand { get; init; }
 
     public MascotViewModel Mascot { get; } = new();
 

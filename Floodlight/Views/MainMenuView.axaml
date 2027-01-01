@@ -43,7 +43,10 @@
         </Grid>
         <TextBlock Text="{Binding EditorError}" Foreground="#C0392B" IsVisible="{Binding EditorError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
         <Button Content="{Binding ScreenText}" Command="{Binding ToggleFullScreenCommand}" HorizontalAlignment="Stretch"/>
-        <Button Content="{l:Tr 'Credits'}" Command="{Binding ToggleCreditsCommand}" HorizontalAlignment="Stretch"/>
+        <Grid ColumnDefinitions="*, 8, *">
+            <Button Content="{l:Tr 'Help (F1)'}" Command="{Binding OpenHelpCommand}" HorizontalAlignment="Stretch" />
+            <Button Grid.Column="2" Content="{l:Tr 'Credits'}" Command="{Binding ToggleCreditsCommand}" HorizontalAlignment="Stretch" />
+        </Grid>
         <Button Content="{l:Tr 'Quit game'}" Command="{Binding QuitCommand}" HorizontalAlignment="Stretch"/>
         <TextBlock Text="{Binding Version}" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
     </StackPanel>

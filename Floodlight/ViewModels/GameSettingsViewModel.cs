@@ -83,6 +83,9 @@ public partial class GameSettingsViewModel : ViewModelBase
     [ObservableProperty] private bool _isAskingQuit;
 
     [RelayCommand]
+    private void OpenHelp() => Floodlight.Core.Services.HelpPages.Open("start");
+
+    [RelayCommand]
     private void AskQuit() => IsAskingQuit = !IsAskingQuit;
 
     [RelayCommand]
