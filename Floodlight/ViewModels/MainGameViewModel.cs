@@ -1215,7 +1215,8 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         // On a match day the lineup has no menu, then a click does nothing
         RelayCommand Page(string page) => new(() => { if (IsBottomMenuVisible) Navigate(page); });
         void Add(string text, string color, ICommand command, DateTime? date = null) =>
-            rows.Add(new NewsRow(text, color, command, date?.ToString("dd.MM.") ?? ""));
+            rows.Add(new NewsRow(text, color, command, date?.ToString("dd.MM.") ?? "",
+                date is { } day ? new RelayCommand(() => HideNews([new TransferNews(day.Date, text)])) : null));
 
         foreach (var offer in state.Offers)
             if (_gameWorld.Teams.TryGetValue(offer.TeamId, out var club) && _gameWorld.Players.TryGetValue(offer.PlayerId, out var player))
@@ -1249,9 +1250,20 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
             .Concat(_stadiumManager.Stadium.News.Select(n => (n.Date, n.Text, Color: plain, Command: (ICommand)Page("STADIUM"))));
         // An open request is already above
         var shown = rows.Select(r => r.Text).ToHashSet();
-        foreach (var item in events.Where(n => n.Date.Date > today.AddDays(-maxDays) && !shown.Contains(n.Text)).OrderByDescending(n => n.Date.Date).Take(maxRows))
+        state.HiddenNews.RemoveWhere(n => n.Date <= today.AddDays(-maxDays));
+        var recent = events.Where(n => n.Date.Date > today.AddDays(-maxDays) && !shown.Contains(n.Text)
+            && !state.HiddenNews.Contains(new TransferNews(n.Date.Date, n.Text))).OrderByDescending(n => n.Date.Date).ToList();
+        // Also the older ones that have no room, otherwise they would move up
+        _formationViewModel.OnClearNews = () => HideNews(recent.Select(n => new TransferNews(n.Date.Date, n.Text)));
+        foreach (var item in recent.Take(maxRows))
             Add(item.Text, item.Color, item.Command, item.Date);
         _formationViewModel.News = rows;
+    }
+
+    private void HideNews(IEnumerable<TransferNews> news)
+    {
+        _gameWorld.TransferState.HiddenNews.UnionWith(news);
+        UpdateNews();
     }
 
     /// <summary>Calendar and menu after a request for the stadium was answered.</summary>

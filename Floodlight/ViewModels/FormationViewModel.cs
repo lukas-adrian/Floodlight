@@ -26,7 +26,11 @@ using Floodlight.Core.Services;
 public record UnavailablePlayer(Player Player, bool IsOnPitch, string Reason);
 
 /// <summary>One line of the news beside the pitch. A click leads to the page or the player.</summary>
-public record NewsRow(string Text, string Color, ICommand OpenCommand, string DateText = "");
+/// <summary>RemoveCommand = null for what still needs an answer.</summary>
+public record NewsRow(string Text, string Color, ICommand OpenCommand, string DateText = "", ICommand? RemoveCommand = null)
+{
+    public bool CanRemove => RemoveCommand != null;
+}
 
 public partial class FormationViewModel : ViewModelBase, IRecipient<LanguageChangedMessage>
 {
@@ -152,7 +156,14 @@ public partial class FormationViewModel : ViewModelBase, IRecipient<LanguageChan
     }
 
     // The last events of the club, filled by MainGameViewModel
-    [ObservableProperty] private List<NewsRow> _news = [];
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanClearNews))]
+    private List<NewsRow> _news = [];
+    public bool CanClearNews => News.Any(n => n.CanRemove);
+    public Action? OnClearNews { get; set; }
+
+    [RelayCommand]
+    private void ClearNews() => OnClearNews?.Invoke();
 
     // Decides who is banned in the next match
     private Competition _nextCompetition = Competition.League;

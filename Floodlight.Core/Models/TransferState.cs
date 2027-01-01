@@ -46,6 +46,8 @@ public class TransferState
     public List<TransferOffer> Offers { get; set; } = new();
     // The last one first
     public List<TransferNews> News { get; set; } = new();
+    // Thrown away by the manager. They only disappear from the news beside the lineup
+    public HashSet<TransferNews> HiddenNews { get; set; } = new();
     // Injuries, bans and players who are back, the last one first
     public List<PlayerNews> TeamNews { get; set; } = new();
     // Promised to the team for the next cup rounds
@@ -111,6 +113,7 @@ public class TransferState
         Offers.Clear();
         News.Clear();
         TeamNews.Clear();
+        HiddenNews.Clear();
         CupBonuses.Clear();
         KickoffTalks.Clear();
         WinBonuses.Clear();

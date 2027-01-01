@@ -41,6 +41,24 @@
             <Setter Property="Foreground" Value="{DynamicResource StyleBad}" />
             <Setter Property="FontWeight" Value="Bold" />
         </Style>
+        <Style Selector="Button.Bin">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="4,2" />
+            <Setter Property="Opacity" Value="0.55" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                        <Path Data="M6,2 L10,2 L10,3.5 L14,3.5 L14,5 L2,5 L2,3.5 L6,3.5 Z M3.5,6 L12.5,6 L11.7,15 L4.3,15 Z" Width="12" Height="14" Stretch="Uniform" Fill="{DynamicResource StyleText}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.Bin:pointerover">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
         <Style Selector="Border.ListPart">
             <Setter Property="Background" Value="{DynamicResource StyleTitle}" />
             <Setter Property="Padding" Value="6,0" />
@@ -376,7 +394,11 @@
 
                 <!-- Only as many as fit, the last ones first -->
                 <DockPanel Grid.Row="1" ClipToBounds="True">
-                    <TextBlock DockPanel.Dock="Top" Text="{l:Tr 'NEWS'}" Classes="HeaderContainer" FontSize="15" />
+                    <Panel DockPanel.Dock="Top">
+                        <TextBlock Text="{l:Tr 'NEWS'}" Classes="HeaderContainer" FontSize="15" />
+                        <Button Classes="Bin" Command="{Binding ClearNewsCommand}" IsVisible="{Binding CanClearNews}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,4,10"
+                                ToolTip.Tip="{l:Tr 'Throw all news away. What still needs an answer stays.'}" />
+                    </Panel>
                     <Panel ClipToBounds="True">
                         <TextBlock Text="{l:Tr 'Nothing new'}" Foreground="{DynamicResource StyleSoftText}" Margin="10,0" IsVisible="{Binding !News.Count}" />
                         <ItemsControl ItemsSource="{Binding News}">
@@ -390,10 +412,12 @@
                                     <Button Command="{Binding OpenCommand}" Background="{DynamicResource StylePanel}" BorderThickness="0" Padding="0" Margin="0,0,0,3"
                                             CornerRadius="4" Cursor="Hand" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                                         <Border BorderBrush="{Binding Color, Converter={StaticResource StringToColorConverter}}" BorderThickness="4,0,0,0" Padding="8,4">
-                                            <Grid ColumnDefinitions="*, Auto">
+                                            <Grid ColumnDefinitions="*, Auto, Auto">
                                                 <TextBlock Text="{Binding Text}" FontSize="13" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"
                                                            Foreground="{DynamicResource StyleText}" ToolTip.Tip="{Binding Text}" />
                                                 <TextBlock Grid.Column="1" Text="{Binding DateText}" FontSize="12" Margin="8,0,0,0" Foreground="{DynamicResource StyleSoftText}" />
+                                                <Button Grid.Column="2" Classes="Bin" Command="{Binding RemoveCommand}" IsVisible="{Binding CanRemove}" Margin="4,0,-4,0"
+                                                        ToolTip.Tip="{l:Tr 'Throw this message away'}" />
                                             </Grid>
                                         </Border>
                                     </Button>
