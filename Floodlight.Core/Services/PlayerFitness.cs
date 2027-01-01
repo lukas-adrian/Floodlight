@@ -69,21 +69,22 @@ public static class PlayerFitness
     }
 
     /// <summary>Form and motivation slowly return to normal.</summary>
-    public static void ApplyDrift(Player player, int days = 1)
+    public static void ApplyDrift(Player player, int days = 1, double normalForm = NeutralForm, double normalMotivation = NeutralMotivation)
     {
-        player.Form = Limit(NeutralForm + (player.Form - NeutralForm) * Math.Pow(1 - FormDrift, days), MaxForm);
-        player.Motivation = Limit(NeutralMotivation
-            + (player.Motivation - NeutralMotivation) * Math.Pow(1 - MotivationDrift, days));
+        player.Form = Limit(normalForm + (player.Form - normalForm) * Math.Pow(1 - FormDrift, days), MaxForm);
+        player.Motivation = Limit(normalMotivation
+            + (player.Motivation - normalMotivation) * Math.Pow(1 - MotivationDrift, days));
     }
 
     /// <summary>Days without a match for a computer team.</summary>
     public static void Rest(Team team, int days)
     {
+        double form = Difficulty.GetForm(team), motivation = Difficulty.GetMotivation();
         foreach (var player in team.Players)
         {
             player.Freshness = Limit(player.Freshness + ComputerRecovery * days);
             player.Condition += (NeutralCondition - player.Condition) * Math.Min(1.0, 0.03 * days);
-            ApplyDrift(player, days);
+            ApplyDrift(player, days, form, motivation);
         }
     }
 

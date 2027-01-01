@@ -29,6 +29,7 @@ public partial class App : Application
         UserData.MoveOldFolders();
         LanguageService.Set(new SettingsService().Settings.LanguageCode);
         MatchNoteText.IsSchoolGrade = new SettingsService().Settings.HasSchoolGrades;
+        Difficulty.Level = new SettingsService().Settings.Difficulty;
 
         string rulesPath = PathService.PositionCompatibilityPath;
         

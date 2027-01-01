@@ -166,6 +166,20 @@ public partial class GameSettingsViewModel : ViewModelBase
         }
     }
 
+    // In the order of DifficultyLevel
+    public List<string> Difficulties { get; } = [Tr.T("Easy"), Tr.T("Normal"), Tr.T("Difficult")];
+    public int SelectedDifficulty
+    {
+        get => (int)_settings.Settings.Difficulty;
+        set
+        {
+            if (value < 0 || value == SelectedDifficulty) return;
+            _settings.Change(s => s.Difficulty = (DifficultyLevel)value);
+            Difficulty.Level = (DifficultyLevel)value;
+            OnPropertyChanged();
+        }
+    }
+
     public bool ShowMascot
     {
         get => _settings.Settings.ShowMascot;

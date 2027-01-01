@@ -23,6 +23,8 @@ public class GlobalSettings
     public bool ShowMascot { get; set; } = true;
     // Match notes from 1 (very good) to 6, otherwise from 1 to 10 (world class)
     public bool HasSchoolGrades { get; set; } = true;
+    // How well the computer clubs work
+    public DifficultyLevel Difficulty { get; set; } = DifficultyLevel.Normal;
     // Home and family of the manager
     public bool HasPrivateLife { get; set; } = true;
     // List of saves

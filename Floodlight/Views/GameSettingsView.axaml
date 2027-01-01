@@ -31,6 +31,12 @@
                 </StackPanel>
             </Grid>
 
+            <Grid ColumnDefinitions="Auto, *">
+                <TextBlock Text="{l:Tr 'Difficulty:'}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <ComboBox Grid.Column="1" ItemsSource="{Binding Difficulties}" SelectedIndex="{Binding SelectedDifficulty}" HorizontalAlignment="Stretch"
+                          ToolTip.Tip="{l:Tr 'How well the other clubs train and choose their formation. Changes take two to three weeks to show.'}" />
+            </Grid>
+
             <Grid ColumnDefinitions="Auto, *, 50" RowDefinitions="32, 32">
                 <CheckBox Content="{l:Tr 'Sounds in the match'}" IsChecked="{Binding IsSoundOn}" Margin="0,0,12,0" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" />
                 <Slider Grid.Column="1" VerticalAlignment="Center" Value="{Binding SoundVolume}" IsEnabled="{Binding IsSoundOn}" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Margin="0,-8" />

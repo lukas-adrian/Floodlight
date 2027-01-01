@@ -671,7 +671,15 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
     {
         var formations = FormationLibrary.GetDefaultFormations().Where(f => f.Slots.Count > 0).ToList();
         var random = new Random(date.DayOfYear * 131 + team.Id);
+        // A good trainer only uses formations that suit his players
+        if (Difficulty.GoodFormations > 0) formations = formations.OrderByDescending(f => GetLineupValue(team, f)).Take(Difficulty.GoodFormations).ToList();
         return formations[(random.NextDouble() < 0.75 ? new Random(team.Id * 17).Next(1000) : random.Next(1000)) % formations.Count];
+    }
+
+    private static double GetLineupValue(Team team, Formation formation)
+    {
+        TeamFormationService.AutoFillFormation(new MatchSquad { Team = team, Competition = Competition.League, Formation = formation });
+        return formation.Slots.Sum(s => s.AssignedPlayer?.CalculateMatchRating(TacticalZoneMapper.ToPosition(s.Zone)) ?? 0);
     }
 
     /// <summary>On a match day only for this match, otherwise the usual tactics.</summary>
