@@ -268,6 +268,8 @@ public partial class MatchSimulationViewModel : ViewModelBase
         foreach (var line in lines)
             AddLine(line.IsChant ? $"♪ {(line.IsHomeTeam ? _homeSquad : _awaySquad).Team.Name}: „{line.Text}“" : $"{state.CurrentMinute}': {line.Text}", line.Detail, MatchLogKind.Atmosphere);
         var cues = _sounds.GetCues(state, events, lines);
+        // Melodies and songs from before the final whistle do not go on into the report
+        if (state.IsFinished) SoundPlayer.LeaveMatch();
         if (!_isSkipping) SoundPlayer.Play(cues);
     }
 
