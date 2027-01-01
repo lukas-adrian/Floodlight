@@ -474,13 +474,25 @@
 
                     <ScrollViewer Grid.Row="1" x:Name="RightPanelScrollViewer">
                         <StackPanel>
-                            <!-- Only to look at, the players are moved on the pitch -->
+                            <!-- The same cards as on the pitch, players can be dragged from and to both -->
                             <ItemsControl x:Name="ElevenList" ItemsSource="{Binding PitchSlots}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="vm:PlayerCardViewModel">
                                         <Border Classes="PlayerRow" Classes.highlighted="{Binding IsHighlighted}" Padding="5,1" views:PlayerMenu.Player="{Binding Player}"
+                                                PointerPressed="PlayerBox_PointerPressed"
                                                 PointerEntered="ElevenRow_PointerEntered" PointerExited="ElevenRow_PointerExited">
-                                            <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource PlayerRowTemplate}" MinHeight="19" />
+                                            <Panel>
+                                                <!-- Marks the place under the dragged player -->
+                                                <Rectangle Margin="-5,-1" IsHitTestVisible="False">
+                                                    <Rectangle.Fill>
+                                                        <MultiBinding Converter="{StaticResource ObjectEqualityConverter}">
+                                                            <Binding Path="." />
+                                                            <Binding Path="((vm:FormationViewModel)DataContext).DropTarget" ElementName="FormationViewRoot" />
+                                                        </MultiBinding>
+                                                    </Rectangle.Fill>
+                                                </Rectangle>
+                                                <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource PlayerRowTemplate}" MinHeight="19" />
+                                            </Panel>
                                         </Border>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>

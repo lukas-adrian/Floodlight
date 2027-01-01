@@ -71,6 +71,17 @@ public partial class FormationView : UserControl
         }
     }
 
+    // Row of the first eleven under the mouse, a drop there is the same as on the card on the pitch
+    private PlayerCardViewModel? _elevenTarget;
+
+    private DropZone GetDropZone(FormationViewModel vm, Point point)
+    {
+        var row = ElevenList.GetVisualDescendants().OfType<Border>().FirstOrDefault(b => b.Classes.Contains("PlayerRow")
+            && this.TranslatePoint(point, b) is { } inside && new Rect(b.Bounds.Size).Contains(inside));
+        _elevenTarget = row?.DataContext is PlayerCardViewModel card && card != vm.DraggedItem ? card : null;
+        return _elevenTarget != null ? DropZone.Pitch : vm.DetermineDropZone(new Vector2((float)point.X, (float)point.Y));
+    }
+
     private void UpdateViewModelCoordinates()
     {
         //var sw = Stopwatch.StartNew();
@@ -243,7 +254,9 @@ public partial class FormationView : UserControl
         // Debug.WriteLine($"Card.Location: {card.Location}");
         // Debug.WriteLine($"Card.Position: {card.Position.X}, {card.Position.Y}");
         
-        bool isPitchCard = card.Location == DropZone.Pitch;
+        // The rows of the first eleven belong to the same cards, but they are not as big
+        bool isElevenRow = sourceControl.Classes.Contains("PlayerRow") && card.Location == DropZone.Pitch;
+        bool isPitchCard = card.Location == DropZone.Pitch && !isElevenRow;
         _dragAdornerViewbox = this.FindControl<Canvas>("DragAdornerViewbox");
         _activeAdorner = this.FindControl<ContentControl>("DragAdorner");
         _dragSource = sourceControl;
@@ -260,7 +273,7 @@ public partial class FormationView : UserControl
             new Point(sourceControl.Bounds.Width, sourceControl.Bounds.Height), this);
         
         //var screenPos = new Vector2((float)localPoint.X, (float)localPoint.Y);
-        _lastDropZone = vm.DetermineDropZone(new Vector2((float)rootPoint.X, (float)rootPoint.Y));
+        _lastDropZone = GetDropZone(vm, rootPoint);
         vm.CurrentDropZone = _lastDropZone;
 
         vm.DraggedItem = card;
@@ -331,6 +344,8 @@ public partial class FormationView : UserControl
                 }
                 else { w = 130; h = 60; }
             }
+            // A row is much wider than a card: the card hangs in the middle under the mouse
+            if (isElevenRow) _dragOffset = new Point(w / 2, h / 2);
             _activeAdorner.Width    = w;
             _activeAdorner.Height   = h;
             _dragAdornerViewbox.IsVisible = true;
@@ -406,7 +421,7 @@ public partial class FormationView : UserControl
         float normY = (float)((rootPoint.Y - greenTopLeft.Y) / (greenBottomRight.Y - greenTopLeft.Y));
 
         vm.UpdateHover(new Vector2(normX, normY));
-        _lastDropZone = vm.DetermineDropZone(new Vector2((float)rootPoint.X, (float)rootPoint.Y));
+        _lastDropZone = GetDropZone(vm, rootPoint);
         
         
         var ghostWidth  = _activeAdorner?.Width  ?? 120;
@@ -486,10 +501,9 @@ public partial class FormationView : UserControl
         Vector2? dropPos = null;
 
         var rootPoint = e.GetPosition(this);  // Use 'this' (FormationView), not _dragAdornerViewbox
-        var screenPos = new Vector2((float)rootPoint.X, (float)rootPoint.Y);
 
         // Final, authoritative zone/target at release
-        _lastDropZone = vm.DetermineDropZone(screenPos);
+        _lastDropZone = GetDropZone(vm, rootPoint);
         vm.CurrentDropZone = _lastDropZone;
         vm?.DraggedItem?.IsDragging = false;
         
@@ -560,6 +574,7 @@ public partial class FormationView : UserControl
     private PlayerCardViewModel? FindSlotIntersecting(Rect ghostRect)
     {
         if (DataContext is not FormationViewModel vm) return null;
+        if (_elevenTarget != null) return _elevenTarget;
 
             PlayerCardViewModel? CheckItems(Control? container)
             {
