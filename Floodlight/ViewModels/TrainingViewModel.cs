@@ -714,7 +714,7 @@ public partial class TrainingViewModel : ViewModelBase, IRecipient<LanguageChang
             double load = IndividualTraining.GetLoad(intensity);
             // Tired players get injured more often
             double injuryRisk = definition.BaseEffects.InjuryRisk * InjuryScale * load * (1 + Math.Max(0, 70 - player.Freshness) / 20)
-                * (1 - (Staff?.Manager.GetInjuryEffect() ?? 0) / 100);
+                * (1 - (Staff?.Manager.GetInjuryEffect() ?? 0) / 100) * (1 - _team.GroundsSafety / 100);
             if (Random.Shared.NextDouble() < injuryRisk)
             {
                 player.InjuryDaysRemaining = MatchIncidents.RollInjury().Days;
@@ -724,7 +724,7 @@ public partial class TrainingViewModel : ViewModelBase, IRecipient<LanguageChang
             bool isLazy = player.Property1 == PlayerProperty.Lazy || player.Property2 == PlayerProperty.Lazy;
             bool isFighter = player.Property1 == PlayerProperty.Fighter || player.Property2 == PlayerProperty.Fighter;
 
-            double learning = GetStaffFactor(StaffPost.Assistant) * (player.Position == Position.GK ? GetStaffFactor(StaffPost.Keeper) : 1);
+            double learning = GetStaffFactor(StaffPost.Assistant) * (player.Position == Position.GK ? GetStaffFactor(StaffPost.Keeper) : 1) * (1 + _team.GroundsTraining / 100);
             double efficiency = 1.0;
             if (isFighter) efficiency = 1.1;
             if (isLazy) efficiency = 0.8;

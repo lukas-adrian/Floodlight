@@ -143,6 +143,7 @@ public class BoardRoom
                 double change = (points - matches * expected) * PointValue;
                 if (entry.Played >= MatchesBeforeTable)
                     change += (board.GoalPlace - (i + 1)) * 18.0 / table.Count * PlaceValue * matches;
+                change += entry.Team.GroundsTrust * matches;
                 if (entry.Team.TransferBudgetEur < 0) change -= DebtValue * matches;
                 // Not more than half at once, a whole season can be simulated in one go
                 change += (UsualTrust - board.Trust) * Math.Min(0.5, TrustFade * matches);

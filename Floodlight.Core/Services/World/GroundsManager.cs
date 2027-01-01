@@ -16,6 +16,9 @@ public record FanWish(GroundsWish Wish, double Served)
     public bool IsDone => Served >= 1;
 }
 
+/// <summary>A straight piece of road before it is built. Removes = it is already there and would be taken away.</summary>
+public record RoadPlan(List<(int X, int Y)> Tiles, long Cost, bool Removes, string Obstacle);
+
 /// <summary>Club grounds of the managed team: land, buildings, rents, matchday sales and parking.</summary>
 public class GroundsManager
 {
@@ -52,6 +55,9 @@ public class GroundsManager
     private const double MaxVisitorBonus = 5;
     private const double DemolitionShare = 0.1;
     private const double GoodCondition = 85;
+    // Percent
+    private const double MaxTraining = 10;
+    private const double MaxSafety = 25;
 
     private readonly StadiumManager _stadium;
     private readonly Team _team;
@@ -229,7 +235,7 @@ public class GroundsManager
         select (building, type, type.Levels[Math.Min(building.Level, type.Levels.Count) - 1]);
 
     /// <summary>Sum of all buildings with this effect.</summary>
-    public double GetEffect(string effect) => GetFinished().Where(b => b.Type.Effect == effect).Sum(b => b.Level.Value);
+    public double GetEffect(string effect) => GetFinished().Sum(b => b.Type.GetEffects(b.Level).GetValueOrDefault(effect));
 
     public double GetVisitorFactor() => 1 + Math.Clamp(GetEffect("visitors"), 0, MaxVisitorBonus) / 100;
 
@@ -313,6 +319,7 @@ public class GroundsManager
             double wanted = visitors * (isParking ? GetCarShare() : wish.Share);
             double served = finished.Where(b => wish.Buildings.ContainsKey(b.Type.Id))
                 .Sum(b => b.Type.IsParking ? b.Level.Spaces * PeoplePerCar : wish.Buildings[b.Type.Id]);
+            served += Data.Roads.Values.Sum(r => wish.Buildings.GetValueOrDefault(r));
             if (_stadium.Stadium.Has(StadiumFeature.Catering)) served += visitors * wish.Catering;
             wishes.Add(new FanWish(wish, wanted <= 0 ? 1 : Math.Min(1, served / wanted)));
         }
@@ -406,11 +413,12 @@ public class GroundsManager
             foreach (var player in _team.Players.Where(p => p.InjuryDaysRemaining > 1 && random.NextDouble() < healing))
                 player.InjuryDaysRemaining--;
         // Only up to a good level, the training does the rest
-        double condition = GetEffect("condition"), freshness = GetEffect("freshness");
+        double condition = GetEffect("condition"), freshness = GetEffect("freshness"), motivation = GetEffect("motivation");
         foreach (var player in _team.Players.Where(p => p.InjuryDaysRemaining == 0))
         {
             if (player.Condition < GoodCondition) player.Condition = Math.Min(GoodCondition, player.Condition + condition);
             if (player.Freshness < 100) player.Freshness = Math.Min(100, player.Freshness + freshness);
+            if (player.Motivation < GoodCondition) player.Motivation = Math.Min(GoodCondition, player.Motivation + motivation);
         }
         return GetResult() / 365.0;
     }
@@ -431,7 +439,13 @@ public class GroundsManager
         return sum;
     }
 
-    private void UpdateTeam() => _team.GroundsAttraction = GetEffect("attraction");
+    private void UpdateTeam()
+    {
+        _team.GroundsAttraction = GetEffect("attraction");
+        _team.GroundsTraining = Math.Min(MaxTraining, GetEffect("training"));
+        _team.GroundsSafety = Math.Min(MaxSafety, GetEffect("injuries"));
+        _team.GroundsTrust = GetEffect("trust");
+    }
 
     public string GetName(GroundsBuilding building) => GetType(building) is not { } type ? building.Type
         : type.Levels.Count > 1 ? Tr.F($"{type.Name}, level {Math.Max(1, building.Level)}") : type.Name;
@@ -486,7 +500,7 @@ public class GroundsManager
     public string GetObstacle(GroundsType type, int x, int y)
     {
         if (type.Max > 0 && Data.Buildings.Count(b => b.Type == type.Id) >= type.Max) return Tr.F($"{type.Name}: not more than {type.Max}.");
-        if (GetPlaceObstacle(x, y, type.Width, type.Height) is { Length: > 0 } obstacle) return obstacle;
+        if (GetPlaceObstacle(x, y, type.Width, type.Height, type.IsRoad) is { Length: > 0 } obstacle) return obstacle;
         return GetBuildCost(type, x, y) > _team.TransferBudgetEur ? Tr.T("You do not have that much money.") : "";
     }
 
@@ -495,7 +509,7 @@ public class GroundsManager
 
     public long GetClearingCost(GroundsType type, int x, int y) => Scale(CountTrees(x, y, type.Width, type.Height) * Catalog.Clearing);
 
-    private string GetPlaceObstacle(int x, int y, int width, int height)
+    private string GetPlaceObstacle(int x, int y, int width, int height, bool isRoad = false)
     {
         if (x < 0 || y < 0 || x + width > MapSize || y + height > MapSize) return Tr.T("There is not enough room here.");
         for (int i = x; i < x + width; i++)
@@ -506,6 +520,7 @@ public class GroundsManager
                 if (GetParcel(i, j) == StadiumParcel) return Tr.T("The stadium is in the way.");
                 if (IsBorder(i, j)) return Tr.T("The road is in the way.");
                 if (GetBuilding(i, j) != null) return Tr.T("There is already a building here.");
+                if (!isRoad && GetRoad(i, j) != null) return Tr.T("The road is in the way.");
             }
         return "";
     }
@@ -516,6 +531,44 @@ public class GroundsManager
         _season.Finances.Book(_team, FinanceCategory.Construction, -GetBuildCost(type, x, y));
         Clear(x, y, type.Width, type.Height);
         Data.Buildings.Add(new GroundsBuilding { Type = type.Id, X = x, Y = y, BuildUntil = today.Date.AddDays(type.Levels[0].Weeks * 7) });
+        return "";
+    }
+
+    // --- Own roads ---
+
+    /// <summary>Kind of the road or footpath on this tile, null = none.</summary>
+    public string? GetRoad(int x, int y) => Data.Roads.GetValueOrDefault(y * MapSize + x);
+
+    /// <summary>Straight line from one tile to another, along the longer side. The big roads in between are crossed.</summary>
+    public RoadPlan PlanRoad(GroundsType type, (int X, int Y) from, (int X, int Y) to)
+    {
+        int dx = to.X - from.X, dy = to.Y - from.Y, length = Math.Max(Math.Abs(dx), Math.Abs(dy));
+        bool isWide = Math.Abs(dx) >= Math.Abs(dy);
+        var line = Enumerable.Range(0, length + 1).Select(i => isWide ? (X: from.X + i * Math.Sign(dx), from.Y) : (from.X, Y: from.Y + i * Math.Sign(dy)))
+            .Where(t => !IsBorder(t.X, t.Y)).ToList();
+        var missing = line.Where(t => GetRoad(t.X, t.Y) != type.Id).ToList();
+        if (missing.Count == 0) return new RoadPlan(line, 0, true, "");
+        string obstacle = missing.Select(t => GetPlaceObstacle(t.X, t.Y, 1, 1, true)).FirstOrDefault(o => o != "") ?? "";
+        // Rounded once, otherwise small clubs would pay nothing for a tile
+        long cost = Scale(missing.Count * type.Levels[0].Cost + missing.Count(t => HasTree(t.X, t.Y)) * Catalog.Clearing);
+        if (obstacle == "" && cost > _team.TransferBudgetEur) obstacle = Tr.T("You do not have that much money.");
+        return new RoadPlan(missing, cost, false, obstacle);
+    }
+
+    public string BuildRoad(GroundsType type, RoadPlan plan)
+    {
+        if (plan.Obstacle != "") return plan.Obstacle;
+        if (!plan.Removes) _season.Finances.Book(_team, FinanceCategory.Construction, -plan.Cost);
+        foreach (var (x, y) in plan.Tiles)
+        {
+            if (plan.Removes)
+            {
+                Data.Roads.Remove(y * MapSize + x);
+                continue;
+            }
+            Clear(x, y, 1, 1);
+            Data.Roads[y * MapSize + x] = type.Id;
+        }
         return "";
     }
 

@@ -403,6 +403,7 @@ public class GroundsMap : Control
 
         for (int parcel = 0; parcel < GroundsManager.ParcelCount; parcel++) DrawGround(context, manager, parcel);
         DrawRoads(context, manager);
+        DrawOwnRoads(context, manager);
 
         // Everything that stands on the ground, from the back to the front
         var things = new List<(double Front, double X, Action Draw)>();
@@ -524,6 +525,31 @@ public class GroundsMap : Control
         foreach (var (from, to) in lines) context.DrawLine(pen, from, to);
     }
 
+    /// <summary>Roads and footpaths of the player, every tile reaches to its neighbours and to the big roads.</summary>
+    private void DrawOwnRoads(DrawingContext context, GroundsManager manager)
+    {
+        const int size = GroundsManager.ParcelSize;
+        foreach (var (tile, id) in manager.Data.Roads)
+        {
+            int x = tile % GroundsManager.MapSize, y = tile / GroundsManager.MapSize;
+            if (!IsInView(x, y, 1, 1, 0) || manager.Catalog.Buildings.Find(b => b.Id == id) is not { } type) continue;
+            bool isRoad = type.Look == "road";
+            double gap = isRoad ? 0.15 : 0.25;
+            // How far it goes over the edge of the tile
+            double Reach(int dx, int dy)
+            {
+                int i = x + dx, j = y + dy;
+                if (i % size is 0 or size - 1 || j % size is 0 or size - 1) return 0.35;
+                return manager.GetRoad(i, j) != null ? 0 : -gap;
+            }
+            double left = Reach(-1, 0), right = Reach(1, 0), top = Reach(0, -1), bottom = Reach(0, 1);
+            if (isRoad) Flat(context, Hex("#CFCBC0"), x, y, 1, 1);
+            var color = Hex(type.Color);
+            Flat(context, color, x - left, y + gap, 1 + left + right, 1 - 2 * gap);
+            Flat(context, color, x + gap, y - top, 1 - 2 * gap, 1 + top + bottom);
+        }
+    }
+
     private void AddCity(DrawingContext context, GroundsManager manager, int parcel, List<(double, double, Action)> things)
     {
         const int size = GroundsManager.ParcelSize, block = 6;
@@ -599,6 +625,12 @@ public class GroundsMap : Control
             // Follows the mouse until a place is chosen
             var place = selection.Tile ?? (_hovered is { } h ? GroundsManager.GetPlace(plan, h.X, h.Y) : null);
             if (place is not { } p) return;
+            if (plan.IsRoad && selection.Tile is { } start && _hovered is { } end)
+            {
+                var road = manager.PlanRoad(plan, start, GroundsManager.GetPlace(plan, end.X, end.Y));
+                foreach (var (x, y) in road.Tiles) Mark(x, y, 1, 1, Hex(road.Removes ? "#F97316" : road.Obstacle == "" ? "#16A34A" : "#DC2626"), 0.5);
+                return;
+            }
             var color = Hex(manager.GetObstacle(plan, p.X, p.Y) == "" ? "#16A34A" : "#DC2626");
             Mark(p.X, p.Y, plan.Width, plan.Height, color, 0.4);
             Sign(context, P(p.X + plan.Width / 2.0, p.Y + plan.Height / 2.0), plan.Symbol, Math.Clamp(_zoom * 1.4, 14, 40), Colors.White);
@@ -628,8 +660,8 @@ public class GroundsMap : Control
     private static double GetHeight(GroundsType type, int level) => level == 0 ? 0 : type.Look switch
     {
         "parking"                          => (GetDecks(level) - 1) * 0.6,
-        "park" or "enclosure"              => 0,
-        "tent" or "carousel" or "kiosk"    => 1.4,
+        "park" or "enclosure" or "pitch" or "pool" or "lake" or "trees" or "flowers" or "runway" => 0,
+        "tent" or "carousel" or "kiosk" or "monument" or "screen" => 1.4,
         "canopy"                           => 0.9,
         "house"                            => 0.9 + GetFloors(type, level) * FloorHeight,
         _                                  => GetFloors(type, level) * FloorHeight
@@ -662,6 +694,87 @@ public class GroundsMap : Control
                 return;
             case "park":
                 DrawPark(context, manager, x, y, w, d);
+                return;
+            case "pitch":
+            {
+                Flat(context, Shade(color, 0.85), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                for (int i = 0; i < 6; i += 2) Flat(context, color, x + 0.3 + (w - 0.6) * i / 6, y + 0.3, (w - 0.6) / 6, d - 0.6);
+                var line = new Pen(Brush(Color.FromArgb(220, 255, 255, 255)), Math.Max(1, _zoom * 0.08));
+                context.DrawRectangle(null, line, new Rect(P(x + 0.5, y + 0.5), P(x + w - 0.5, y + d - 0.5)));
+                context.DrawLine(line, P(x + w / 2, y + 0.5), P(x + w / 2, y + d - 0.5));
+                context.DrawEllipse(null, line, P(x + w / 2, y + d / 2), d * 0.14 * _zoom, d * 0.14 * _zoom);
+                foreach (double left in new[] { x + 0.5, x + w - 0.5 - w * 0.13 })
+                    context.DrawRectangle(null, line, new Rect(P(left, y + d * 0.28), P(left + w * 0.13, y + d * 0.72)));
+                return;
+            }
+            case "pool":
+                Flat(context, Hex("#9FD08A"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                Flat(context, Hex("#E7E2D5"), x + 0.5, y + 1.6, w - 1, d - 2.1);
+                Flat(context, color, x + 0.9, y + 2, w * 0.62, d - 2.9);
+                for (int i = 1; i < 5; i++)
+                    context.DrawLine(new Pen(Brush(Colors.White), Math.Max(1, _zoom * 0.06)), P(x + 0.9, y + 2 + (d - 2.9) * i / 5), P(x + 0.9 + w * 0.62, y + 2 + (d - 2.9) * i / 5));
+                Flat(context, Shade(color, 1.2), x + w * 0.76, y + 2.3, w * 0.15, d - 3.6);
+                Shadow(context, x + 0.5, y + 0.4, w * 0.5, 0.9, 0.6);
+                Box(context, x + 0.5, y + 0.4, w * 0.5, 0.9, 0.6, Hex("#F8FAFC"), Hex("#F87171"));
+                Tree(context, x + w - 0.9, y + 0.9, 1.1, 20);
+                Tree(context, x + w - 2, y + 0.8, 1, 60);
+                return;
+            case "lake":
+                Flat(context, Hex("#7CC464"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                context.DrawEllipse(Brush(Hex("#D9CFAE")), null, P(x + w * 0.5, y + d * 0.5), w * 0.42 * _zoom, d * 0.37 * _zoom);
+                context.DrawEllipse(Brush(color), null, P(x + w * 0.5, y + d * 0.5), w * 0.39 * _zoom, d * 0.33 * _zoom);
+                context.DrawEllipse(Brush(Shade(color, 1.2)), null, P(x + w * 0.43, y + d * 0.44), w * 0.2 * _zoom, d * 0.13 * _zoom);
+                foreach (var (tx, ty) in new[] { (0.06, 0.12), (0.93, 0.14), (0.05, 0.9), (0.94, 0.88), (0.8, 0.95) })
+                    Tree(context, x + w * tx, y + d * ty, 1.1, manager.GetNoise((int)(x + tx * 10), (int)(y + ty * 10), 4));
+                Sign(context, P(x + w * 0.58, y + d * 0.55), type.Symbol, sign * 0.7, Colors.Black);
+                return;
+            case "trees":
+                Flat(context, Hex("#7CC464"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                foreach (var (tx, ty) in new[] { (0.25, 0.25), (0.7, 0.2), (0.48, 0.5), (0.2, 0.75), (0.78, 0.72) })
+                    Tree(context, x + w * tx, y + d * ty, 1.3, manager.GetNoise((int)(x + tx * 10), (int)(y + ty * 10), 4));
+                return;
+            case "flowers":
+            {
+                Flat(context, Hex("#8FD17A"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                context.DrawEllipse(Brush(Hex("#7A5636")), null, P(x + w / 2, y + d / 2), w * 0.4 * _zoom, d * 0.4 * _zoom);
+                // Three rings in different colors
+                var petals = new[] { color, Hex("#FDE047"), Hex("#FFFFFF") };
+                for (int ring = 0; ring < 3; ring++)
+                    for (int i = 0; i < 14 - ring * 4; i++)
+                    {
+                        double a = i * 2 * Math.PI / (14 - ring * 4), r = (0.34 - ring * 0.12) * w;
+                        context.DrawEllipse(Brush(petals[ring]), null, P(x + w / 2 + Math.Cos(a) * r, y + d / 2 + Math.Sin(a) * r), 0.16 * _zoom, 0.16 * _zoom);
+                    }
+                return;
+            }
+            case "monument":
+                Flat(context, Hex("#CFCBC0"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                Shadow(context, x + 0.9, y + 0.9, w - 1.8, d - 1.8, 1.4);
+                Box(context, x + 0.7, y + 0.7, w - 1.4, d - 1.4, 0.3, Hex("#A8A29E"), Hex("#E7E5E4"));
+                Box(context, x + 1.1, y + 1.1, w - 2.2, d - 2.2, 0.8, Hex("#8B8680"), color, 0.3);
+                Sign(context, P(x + w / 2, y + d / 2, 1.5), type.Symbol, sign, Colors.Black);
+                return;
+            case "runway":
+            {
+                Flat(context, Hex("#9CCB7E"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                Flat(context, color, x + 0.4, y + d * 0.55, w - 0.8, d * 0.32);
+                context.DrawLine(new Pen(Brush(Colors.White), Math.Max(1, _zoom * 0.12), new DashStyle([5, 4], 0)), P(x + 1.2, y + d * 0.71), P(x + w - 1.2, y + d * 0.71));
+                Flat(context, Shade(color, 1.2), x + w * 0.35, y + 0.6, w * 0.55, d * 0.55 - 0.6);
+                Shadow(context, x + 0.8, y + 0.5, w * 0.24, 1.9, 1.1);
+                Box(context, x + 0.8, y + 0.5, w * 0.24, 1.9, 1.1, Hex("#CBD5E1"), Hex("#64748B"));
+                Sign(context, P(x + w * 0.5, y + d * 0.32), type.Symbol, sign, Colors.White);
+                Sign(context, P(x + w * 0.72, y + d * 0.32), type.Symbol, sign, Colors.White);
+                return;
+            }
+            case "screen":
+                Flat(context, Hex("#CFCBC0"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                Shadow(context, x + 0.6, y + 0.5, w - 1.2, 0.5, 1.8);
+                Box(context, x + 0.6, y + 0.5, w - 1.2, 0.5, 1.8, color, Shade(color, 1.4));
+                Fill(context, Hex("#3F9B4B"), P(x + 0.9, y + 1, 1.65), P(x + w - 0.9, y + 1, 1.65), P(x + w - 0.9, y + 1, 0.3), P(x + 0.9, y + 1, 0.3));
+                context.DrawLine(new Pen(Brush(Colors.White), Math.Max(1, _zoom * 0.06)), P(x + w / 2, y + 1, 1.65), P(x + w / 2, y + 1, 0.3));
+                // People in front of it
+                for (int i = 0; i < 14; i++)
+                    context.DrawEllipse(Brush(Hex(new[] { "#DC2626", "#F8FAFC", "#2563EB", "#FBBF24" }[i % 4])), null, P(x + 0.9 + i % 7 * (w - 1.8) / 6, y + 1.7 + i / 7 * 0.6), 0.14 * _zoom, 0.14 * _zoom);
                 return;
             case "enclosure":
                 Flat(context, Hex("#A8D07A"), x + 0.2, y + 0.2, w - 0.4, d - 0.4);

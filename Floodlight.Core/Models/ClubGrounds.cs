@@ -12,6 +12,8 @@ public class GroundsLevel
     public long Upkeep { get; set; }
     public int Spaces { get; set; }
     public double Value { get; set; }
+    // For buildings that do more than one thing, by the name of the effect
+    public Dictionary<string, double> Effects { get; set; } = new();
 }
 
 public class GroundsSales
@@ -28,6 +30,8 @@ public class GroundsType
     // One or two sentences for the player
     public Dictionary<string, string> About { get; set; } = new();
     public string Symbol { get; set; } = "";
+    // List in which it can be built: fans, club, leisure or landscape
+    public string Group { get; set; } = "";
     public string Color { get; set; } = "#9CA3AF";
     // Kind of drawing on the map, floors = height
     public string Look { get; set; } = "hall";
@@ -46,6 +50,10 @@ public class GroundsType
         ? text : About.GetValueOrDefault("en", "");
     public string Name => Names.TryGetValue(Strings.Culture?.TwoLetterISOLanguageName ?? "en", out var name)
         ? name : Names.GetValueOrDefault("en", Id);
+    public Dictionary<string, double> GetEffects(GroundsLevel level) =>
+        Effect == "" ? level.Effects : new Dictionary<string, double>(level.Effects) { [Effect] = level.Value };
+    /// <summary>Drawn tile by tile, see ClubGrounds.Roads.</summary>
+    public bool IsRoad => Look is "road" or "path";
     public bool IsParking => Levels.Any(l => l.Spaces > 0);
 }
 
@@ -134,6 +142,8 @@ public class ClubGrounds
     public List<GroundsBuilding> Buildings { get; set; } = new();
     // Tiles whose trees were cut down, y * tiles per side + x
     public List<int> Cleared { get; set; } = new();
+    // Own roads and footpaths: tile as in Cleared, with the kind
+    public Dictionary<int, string> Roads { get; set; } = new();
     // City parcels whose old houses are being pulled down, with the last day of it
     public Dictionary<int, DateTime> Demolitions { get; set; } = new();
     // Euros per car

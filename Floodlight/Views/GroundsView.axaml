@@ -9,6 +9,7 @@
 
     <UserControl.Resources>
         <converters:StringToColorConverter x:Key="StringToColorConverter" />
+        <converters:StringEqualsConverter x:Key="StringEqualsConverter" />
     </UserControl.Resources>
 
     <UserControl.Styles>
@@ -44,6 +45,14 @@
         <Style Selector="Button.Tab.active">
             <Setter Property="Background" Value="{DynamicResource StyleAccent}" />
             <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.Group">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="8,3" />
+            <Setter Property="Background" Value="{DynamicResource StyleField}" />
+        </Style>
+        <Style Selector="Button.Group.active">
+            <Setter Property="Background" Value="{DynamicResource StyleAccent}" />
         </Style>
         <Style Selector="Button.Action">
             <Setter Property="Background" Value="{DynamicResource StyleAccent}" />
@@ -122,25 +131,37 @@
                                 <Button Content="{Binding WishesTitle}" Command="{Binding ShowWishesCommand}" Classes="Tab" Classes.active="{Binding IsWishesTab}" />
                             </StackPanel>
                         </Border>
-                        <ListBox Grid.Row="1" ItemsSource="{Binding Types}" SelectedItem="{Binding SelectedType}" IsVisible="{Binding IsTypesTab}" Background="{DynamicResource StylePanel}">
-                            <ListBox.Styles>
-                                <Style Selector="ListBoxItem"><Setter Property="Padding" Value="10,4" /><Setter Property="Foreground" Value="{DynamicResource StyleText}" /></Style>
-                                <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource StyleField}" /><Setter Property="Foreground" Value="{DynamicResource StyleText}" /></Style>
-                                <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource StyleSelection}" /><Setter Property="Foreground" Value="{DynamicResource StyleText}" /></Style>
-                            </ListBox.Styles>
-                            <ListBox.ItemTemplate>
-                                <DataTemplate x:DataType="vm:GroundsTypeRow">
-                                    <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto">
-                                        <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
-                                        <TextBlock Grid.Column="1" Text="{Binding CountText}" Classes="Cell" />
-                                        <StackPanel Grid.Row="1" Grid.ColumnSpan="2">
-                                            <TextBlock Text="{Binding Info}" FontSize="12" />
-                                            <TextBlock Text="{Binding Effect}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" TextWrapping="Wrap" />
-                                        </StackPanel>
-                                    </Grid>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
+                        <DockPanel Grid.Row="1" IsVisible="{Binding IsTypesTab}">
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="4" Margin="10,6">
+                                <Button Content="{l:Tr 'Fans'}" Command="{Binding ShowGroupCommand}" CommandParameter="fans" Classes="Tab Group"
+                                        Classes.active="{Binding Group, Converter={StaticResource StringEqualsConverter}, ConverterParameter=fans}" />
+                                <Button Content="{l:Tr 'Club'}" Command="{Binding ShowGroupCommand}" CommandParameter="club" Classes="Tab Group"
+                                        Classes.active="{Binding Group, Converter={StaticResource StringEqualsConverter}, ConverterParameter=club}" />
+                                <Button Content="{l:Tr 'Living and leisure'}" Command="{Binding ShowGroupCommand}" CommandParameter="leisure" Classes="Tab Group"
+                                        Classes.active="{Binding Group, Converter={StaticResource StringEqualsConverter}, ConverterParameter=leisure}" />
+                                <Button Content="{l:Tr 'Landscape'}" Command="{Binding ShowGroupCommand}" CommandParameter="landscape" Classes="Tab Group"
+                                        Classes.active="{Binding Group, Converter={StaticResource StringEqualsConverter}, ConverterParameter=landscape}" />
+                            </StackPanel>
+                            <ListBox ItemsSource="{Binding Types}" SelectedItem="{Binding SelectedType}" Background="{DynamicResource StylePanel}">
+                                <ListBox.Styles>
+                                    <Style Selector="ListBoxItem"><Setter Property="Padding" Value="10,4" /><Setter Property="Foreground" Value="{DynamicResource StyleText}" /></Style>
+                                    <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource StyleField}" /><Setter Property="Foreground" Value="{DynamicResource StyleText}" /></Style>
+                                    <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource StyleSelection}" /><Setter Property="Foreground" Value="{DynamicResource StyleText}" /></Style>
+                                </ListBox.Styles>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:GroundsTypeRow">
+                                        <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto">
+                                            <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
+                                            <TextBlock Grid.Column="1" Text="{Binding CountText}" Classes="Cell" />
+                                            <StackPanel Grid.Row="1" Grid.ColumnSpan="2">
+                                                <TextBlock Text="{Binding Info}" FontSize="12" />
+                                                <TextBlock Text="{Binding Effect}" FontSize="12" Foreground="{DynamicResource StyleSoftText}" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
                         <ListBox Grid.Row="1" ItemsSource="{Binding Owned}" SelectedItem="{Binding SelectedOwned}" Background="{DynamicResource StylePanel}" IsVisible="{Binding IsOwnedTab}">
                             <ListBox.Styles>
                                 <Style Selector="ListBoxItem"><Setter Property="Padding" Value="10,4" /><Setter Property="Foreground" Value="{DynamicResource StyleText}" /></Style>

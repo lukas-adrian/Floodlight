@@ -116,7 +116,7 @@ public class CareerService
         }
         if (_gameWorld.Youth is { } youth && youth.TeamId == team.Id) state.FormerYouth[team.Id] = youth;
         (_gameWorld.HomeGround, _gameWorld.Youth) = (null, null);
-        team.GroundsAttraction = 0;
+        team.GroundsAttraction = team.GroundsTraining = team.GroundsSafety = team.GroundsTrust = 0;
         state.LeaveClub();
         _boards.Dismiss(team, today);
         // The Sunday is already over

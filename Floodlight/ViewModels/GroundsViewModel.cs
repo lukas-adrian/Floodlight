@@ -77,6 +77,20 @@ public partial class GroundsViewModel : ViewModelBase
     [ObservableProperty] private string _wishesTitle = string.Empty;
     [ObservableProperty] private string _wishesText = string.Empty;
     public bool IsTypesTab => !IsOwnedTab && !IsWishesTab;
+
+    // Part of the list of buildings. Kinds without a group are with the club
+    private static readonly string[] Groups = ["fans", "club", "leisure", "landscape"];
+    [ObservableProperty] private string _group = Groups[0];
+    private static string GetGroup(GroundsType type) => Groups.Contains(type.Group) ? type.Group : "club";
+
+    [RelayCommand]
+    private void ShowGroup(string group)
+    {
+        Group = group;
+        _tile = null;
+        SelectedType = null;
+        Refresh();
+    }
     [ObservableProperty] private string _ownedTitle = string.Empty;
     // The map moves to the selected building
     private bool _isCentering;
@@ -142,8 +156,10 @@ public partial class GroundsViewModel : ViewModelBase
         if (_isRefreshing || value == null) return;
         Message = string.Empty;
         ShowTypes();
-        SelectedType = Types.Where(t => value.Wish.Wish.Buildings.ContainsKey(t.Type.Id))
-            .OrderBy(t => t.Type.Max > 0 && Manager.Data.Buildings.Count(b => b.Type == t.Type.Id) >= t.Type.Max).ThenBy(t => t.Type.Levels[0].Cost).FirstOrDefault();
+        var type = Manager.Catalog.Buildings.Where(b => value.Wish.Wish.Buildings.ContainsKey(b.Id))
+            .OrderBy(b => b.Max > 0 && Manager.Data.Buildings.Count(o => o.Type == b.Id) >= b.Max).ThenBy(b => b.Levels[0].Cost).First();
+        ShowGroup(GetGroup(type));
+        SelectedType = Types.FirstOrDefault(t => t.Type.Id == type.Id);
     }
 
     private void ShowFanWishes()
@@ -233,8 +249,23 @@ public partial class GroundsViewModel : ViewModelBase
             _showStadium();
             return;
         }
+        if (SelectedType?.Type is { IsRoad: true } road && _tile is { } start)
+        {
+            DrawRoad(road, start, GroundsManager.GetPlace(road, x, y));
+            return;
+        }
         _tile = SelectedType is { } row ? GroundsManager.GetPlace(row.Type, x, y) : (x, y);
         Refresh();
+    }
+
+    /// <summary>The second click. The next piece can start where this one ends.</summary>
+    private void DrawRoad(GroundsType road, (int X, int Y) from, (int X, int Y) to)
+    {
+        var plan = Manager.PlanRoad(road, from, to);
+        string obstacle = Manager.BuildRoad(road, plan);
+        bool isWide = Math.Abs(to.X - from.X) >= Math.Abs(to.Y - from.Y);
+        if (obstacle == "") _tile = plan.Removes ? null : isWide ? (to.X, from.Y) : (from.X, to.Y);
+        Finish(obstacle, plan.Removes ? Tr.F($"{road.Name}: {plan.Tiles.Count} tiles removed.") : Tr.F($"{road.Name}: {plan.Tiles.Count} tiles for {Money(plan.Cost)}."));
     }
 
     // -----------------------------------------------------------------------
@@ -251,17 +282,21 @@ public partial class GroundsViewModel : ViewModelBase
         if (level.Upkeep > 0) parts.Add(Tr.F($"upkeep {Money(Manager.Scale(level.Upkeep))}"));
         if (type.Sales != null) parts.Add(Tr.F($"sells to {type.Sales.Guests:N0} visitors per match"));
         if (type.Improves) parts.Add(Tr.T("houses next to it earn 10 % more"));
-        string effect = type.Effect switch
-        {
-            "visitors"   => Tr.F($"{level.Value:0.#} % more visitors"),
-            "youth"      => Tr.F($"juniors improve by {level.Value:0.00} more per year"),
-            "healing"    => Tr.T("injured players recover faster"),
-            "condition"  => Tr.F($"fitness of the team +{level.Value:0.00} per day"),
-            "freshness"  => Tr.F($"freshness of the team +{level.Value:0.0} per day"),
-            "attraction" => Tr.F($"good name of the club +{level.Value:0.0}"),
-            _            => ""
-        };
-        if (effect != "") parts.Add(effect);
+        foreach (var (name, value) in type.GetEffects(level))
+            parts.Add(name switch
+            {
+                "visitors"   => Tr.F($"{value:0.#} % more visitors"),
+                "youth"      => Tr.F($"juniors improve by {value:0.00} more per year"),
+                "healing"    => Tr.T("injured players recover faster"),
+                "condition"  => Tr.F($"fitness of the team +{value:0.00} per day"),
+                "freshness"  => Tr.F($"freshness of the team +{value:0.0} per day"),
+                "training"   => Tr.F($"{value:0.#} % more progress in the training"),
+                "injuries"   => value < 0 ? Tr.F($"{-value:0.#} % more injuries in the training") : Tr.F($"{value:0.#} % fewer injuries in the training"),
+                "motivation" => Tr.F($"motivation of the team +{value:0.00} per day"),
+                "trust"      => Tr.T("the board is in a better mood after every match"),
+                "attraction" => Tr.F($"good name of the club +{value:0.0}"),
+                _            => name
+            });
         return string.Join(", ", parts);
     }
 
@@ -277,9 +312,14 @@ public partial class GroundsViewModel : ViewModelBase
 
         string? selected = SelectedType?.Type.Id;
         Types.Clear();
-        foreach (var type in Manager.Catalog.Buildings)
+        foreach (var type in Manager.Catalog.Buildings.Where(b => GetGroup(b) == Group))
         {
-            int count = data.Buildings.Count(b => b.Type == type.Id);
+            int count = type.IsRoad ? data.Roads.Values.Count(r => r == type.Id) : data.Buildings.Count(b => b.Type == type.Id);
+            if (type.IsRoad)
+            {
+                Types.Add(new GroundsTypeRow(type, $"{type.Symbol} {type.Name}", Tr.F($"{Money(Manager.Scale(type.Levels[0].Cost * 10))} for 10 tiles, ready at once"), "", count > 0 ? count.ToString() : ""));
+                continue;
+            }
             Types.Add(new GroundsTypeRow(type, $"{type.Symbol} {type.Name}",
                 Tr.F($"{type.Width} x {type.Height}, {Money(Manager.Scale(type.Levels[0].Cost))}, {type.Levels[0].Weeks} wks")
                 + (type.Levels.Count > 1 ? Tr.F($", {type.Levels.Count} levels") : ""),
@@ -325,6 +365,11 @@ public partial class GroundsViewModel : ViewModelBase
         {
             var type = row.Type;
             Title = row.Name;
+            if (type.IsRoad)
+            {
+                Details = _tile == null ? type.Description : Tr.T("Now click on the end of this piece.");
+                return;
+            }
             if (_tile is not { } place)
             {
                 Details = $"{type.Description}\n{Tr.T("Click on the map where it should stand.")}".Trim();
@@ -371,6 +416,12 @@ public partial class GroundsViewModel : ViewModelBase
             {
                 Title = Tr.T("Demolition");
                 Details = Tr.F($"The old houses are still being pulled down, until {end:dd.MM.yyyy}.");
+                return;
+            }
+            if (Manager.GetRoad(tile.X, tile.Y) is { } own && Manager.Catalog.Buildings.Find(b => b.Id == own) is { } ownRoad)
+            {
+                Title = $"{ownRoad.Symbol} {ownRoad.Name}";
+                Details = Tr.T("To remove it, choose it in the list on the right and click on its start and its end.");
                 return;
             }
             Title = Tr.T("Free land");

@@ -49,6 +49,10 @@ public class Team
     [NotMapped] public double FanBase { get; set; }
     // Only the managed team: a nice clubhouse impresses players, see GroundsManager
     [NotMapped] public double GroundsAttraction { get; set; }
+    // Percent more progress and fewer injuries in the training, and trust of the board per match
+    [NotMapped] public double GroundsTraining { get; set; }
+    [NotMapped] public double GroundsSafety { get; set; }
+    [NotMapped] public double GroundsTrust { get; set; }
     // Of the association in the running season, see LicenceService
     [NotMapped] public int PointsDeduction { get; set; }
 
