@@ -27,19 +27,7 @@ namespace Floodlight.Core.Services
         {
             var formations = new List<Formation>();
             
-            // Path to JSON files
-            string formationsPath = Path.Combine(AppContext.BaseDirectory, "Data", "Formations");
-            
-            // Fallback for development if running from bin
-            if (!Directory.Exists(formationsPath))
-            {
-                formationsPath = Path.Combine(AppContext.BaseDirectory, "../../../Floodlight/Data/Formations");
-                // Or try the absolute path you provided earlier if needed
-                if (!Directory.Exists(formationsPath))
-                {
-                    formationsPath = PathService.FormationsFolderPath;
-                }
-            }
+            string formationsPath = PathService.FormationsFolderPath;
 
             if (Directory.Exists(formationsPath))
             {

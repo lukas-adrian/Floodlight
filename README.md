@@ -47,7 +47,7 @@ Die Aufstellung im Stil „90er“, mit Pixelschrift und erfundener Bandenwerbun
 - Bildschirm mit mindestens 1600 × 900 Punkten
 
 ## Portable Fassung
-ZIP entpacken und `Floodlight.Desktop.exe` starten. Es muss nichts installiert werden, .NET ist enthalten.
+ZIP entpacken und `Floodlight.exe` starten. Es muss nichts installiert werden, .NET ist enthalten.
 
 Für Linux (64 Bit) gibt es eine eigene Fassung als `tar.gz`. Der Ton läuft über PulseAudio oder PipeWire und ist noch kaum getestet. Unter Pop!_OS startet sie, mehr ist noch nicht getestet.
 
@@ -55,7 +55,7 @@ Die 3D-Ansicht des Stadions ist freiwillig und kommt als eigenes Paket. Es wird 
 
 Alles Eigene liegt im Unterordner `Data\User`: Spielstände, Einstellungen, Datenbanken, Wappen, Töne, Formationen und Stile. Der Ordner des Spiels darf deshalb nicht unter „Programme“ liegen.
 
-Bei einer neuen Version das Paket über den alten Ordner entpacken und alles überschreiben. `Data\User` bleibt dabei erhalten. Dateien aus älteren Fassungen (zum Beispiel `Data\Saves`) zieht das Spiel beim ersten Start selbst dorthin um.
+Bei einer neuen Version im alten Ordner alles löschen außer `Data` und `Stadium3D`, dann das neue Paket darüber entpacken und alles überschreiben. `Data\User` bleibt dabei erhalten. Dateien aus älteren Fassungen (zum Beispiel `Data\Saves`) zieht das Spiel beim ersten Start selbst dorthin um.
 
 ## Selbst bauen
 Benötigt wird das .NET SDK 10 oder neuer.

@@ -17,7 +17,9 @@ Add-Type -AssemblyName System.Formats.Tar
 $root = $PSScriptRoot
 $output = Join-Path $root 'Portable'
 $version = ([xml](Get-Content (Join-Path $root 'Floodlight/Floodlight.csproj'))).SelectSingleNode('//Version').InnerText
-$programs = 'Floodlight.Desktop', 'Floodlight.Editor', 'Floodlight.StyleEditor'
+# What the player sees in the main folder. Everything else goes into the folder of the libraries
+$programs = [ordered]@{ 'Floodlight.Desktop' = 'Floodlight'; 'Floodlight.Editor' = 'Datenbank-Editor'; 'Floodlight.StyleEditor' = 'Stil-Editor' }
+$libraries = 'Programm'
 
 function Copy-DataFile([string]$relative, [string]$target) {
     $destination = Join-Path $target $relative
@@ -52,6 +54,20 @@ function Copy-Data([string]$target) {
     }
 }
 
+# The start program of .NET contains the name of its DLL. With a path there it starts from another folder
+function New-Starter([string]$name, [string]$title, [string]$target) {
+    $extension = $Linux ? '' : '.exe'
+    $bytes = [IO.File]::ReadAllBytes((Join-Path $target "$libraries/$name$extension"))
+    $text = [Text.Encoding]::Latin1.GetString($bytes)
+    $position = $text.IndexOf("$name.dll`0", [StringComparison]::Ordinal)
+    if ($position -lt 0 -or $text.IndexOf("$name.dll`0", $position + 1, [StringComparison]::Ordinal) -ge 0) { throw "$name`: the place for the path was not found." }
+    $path = [Text.Encoding]::UTF8.GetBytes($libraries + ($Linux ? '/' : '\') + "$name.dll`0")
+    # Only over the empty bytes that .NET keeps free for it
+    for ($i = $position + "$name.dll".Length; $i -lt $position + $path.Length; $i++) { if ($bytes[$i] -ne 0) { throw "$name`: no room for the path." } }
+    $path.CopyTo($bytes, $position)
+    [IO.File]::WriteAllBytes((Join-Path $target "$title$extension"), $bytes)
+}
+
 function New-Zip([string]$folder, [string]$zip, [bool]$withFolder) {
     if (Test-Path $zip) { Remove-Item $zip }
     [IO.Compression.ZipFile]::CreateFromDirectory($folder, $zip, 'Optimal', $withFolder)
@@ -68,7 +84,7 @@ function New-TarGz([string]$folder, [string]$archive) {
             $path = (Split-Path $folder -Leaf) + '/' + [IO.Path]::GetRelativePath($folder, $item.FullName).Replace('\', '/')
             $entry = [Formats.Tar.PaxTarEntry]::new([Formats.Tar.TarEntryType]::RegularFile, $path)
             # rwxr-xr-x for the programs, rw-r--r-- for the rest
-            $entry.Mode = [IO.UnixFileMode]($item.Name -in ($programs + 'Floodlight.Stadium3D') ? 493 : 420)
+            $entry.Mode = [IO.UnixFileMode]($item.Name -in (@($programs.Keys) + @($programs.Values) + 'Floodlight.Stadium3D') ? 493 : 420)
             $entry.ModificationTime = $item.LastWriteTimeUtc
             $entry.DataStream = $item.OpenRead()
             $tar.WriteEntry($entry)
@@ -126,14 +142,15 @@ if (Test-Path $target) {
     if ((Test-Path (Join-Path $target 'Data/User')) -or (Test-Path (Join-Path $target 'Data/Saves'))) { throw "$target contains saves. Move them away or delete the folder first." }
     Remove-Item -Recurse -Force $target
 }
-foreach ($program in $programs) {
+foreach ($program in $programs.Keys) {
     Write-Host $program
     dotnet publish (Join-Path $root $program) -c Release -r ($Linux ? 'linux-x64' : 'win-x64') --self-contained true `
-        -p:Platform=x64 -p:DebugType=none -p:DebugSymbols=false -o $target -v q --nologo -clp:ErrorsOnly
+        -p:Platform=x64 -p:DebugType=none -p:DebugSymbols=false -o (Join-Path $target $libraries) -v q --nologo -clp:ErrorsOnly
     if ($LASTEXITCODE -ne 0) { throw "$program could not be built." }
+    New-Starter $program $programs[$program] $target
 }
 # Only for looking for mistakes, 100 MB from the drawing library
-Get-ChildItem $target -Filter *.pdb | Remove-Item
+Get-ChildItem (Join-Path $target $libraries) -Filter *.pdb | Remove-Item
 Copy-Data $target
 Copy-Item (Join-Path $root 'LICENSE.md') $target
 
@@ -141,18 +158,21 @@ $warning = $Private ? "`r`nPRIVATE TESTFASSUNG mit echten Namen und Bildern. Bit
 $readme = @"
 Floodlight $version
 $warning
-Start: Floodlight.Desktop.exe
+Start: Floodlight.exe
 Es muss nichts installiert werden.
 
 Den ganzen Ordner entpacken, nicht aus der ZIP-Datei starten. Er darf nicht in "Programme" liegen,
 weil das Spiel in den Unterordner Data\User schreibt.
 Dort liegt alles Eigene: Spielstände, Einstellungen, Datenbanken, Wappen, Töne, Formationen und Stile.
-Neue Version: einfach über den alten Ordner entpacken und alles überschreiben. Data\User bleibt dabei erhalten.
+
+Neue Version einspielen: im alten Ordner alles löschen außer "Data" und "Stadium3D" (falls vorhanden),
+dann die neue ZIP darüber entpacken und "Ersetzen" wählen. Data\User bleibt dabei erhalten.
 
 3D-Ansicht des Stadions (freiwillig): die Extra-ZIP "3D-Stadion" in diesen Ordner entpacken und neu starten.
 Dann erscheint der Knopf "3D-Ansicht" auf der Stadionseite.
 
-Floodlight.Editor.exe: Datenbanken bearbeiten. Floodlight.StyleEditor.exe: Aussehen ändern.
+Datenbank-Editor.exe: Datenbanken bearbeiten. Stil-Editor.exe: Aussehen ändern.
+Der Ordner "Programm" wird gebraucht, dort muss man nichts anklicken.
 Mitwirkende und Lizenzen der Töne stehen im Hauptmenü.
 Lizenz des Spiels: LICENSE.md. Weitergeben ist erlaubt, verkaufen nicht.
 "@
@@ -161,15 +181,16 @@ if ($Linux) {
 Floodlight $version für Linux (64 Bit, x86). Noch ein Versuch, bisher kaum getestet.
 $warning
 Entpacken:  tar xzf $name.tar.gz
-Starten:    cd $name && ./Floodlight.Desktop
+Starten:    cd $name && ./Floodlight
 
 Es muss nichts installiert werden. Der Ton braucht PulseAudio oder PipeWire, das haben fast alle Systeme schon.
 Ohne Ton fehlt meist die Datei libpulse-simple.so.0 (Paket libpulse0).
 3D-Ansicht des Stadions (freiwillig): das Extra-Paket "3D-Stadion-linux" in diesen Ordner entpacken.
 Alles Eigene (Spielstände, Einstellungen, Datenbanken, Stile) liegt in Data/User.
-Neue Version: einfach über den alten Ordner entpacken und alles überschreiben. Data/User bleibt dabei erhalten.
+Neue Version einspielen: im alten Ordner alles löschen außer "Data" und "Stadium3D" (falls vorhanden),
+dann das neue Paket darüber entpacken. Data/User bleibt dabei erhalten.
 
-Floodlight.Editor: Datenbanken bearbeiten. Floodlight.StyleEditor: Aussehen ändern.
+Datenbank-Editor: Datenbanken bearbeiten. Stil-Editor: Aussehen ändern.
 "@
 }
 Set-Content (Join-Path $target 'LIESMICH.txt') $readme

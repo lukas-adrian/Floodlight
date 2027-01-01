@@ -27,8 +27,13 @@ public static class StadiumViewer
     /// <summary>The finished program next to the game, or the Godot project during the development. null = not there.</summary>
     internal static (string Path, string[] Arguments)? Find(string gameFolder)
     {
-        string finished = Path.Combine(gameFolder, Folder, Program);
-        if (File.Exists(finished)) return (finished, []);
+        // The portable version has its libraries in a folder of their own, the 3D view lies beside that folder
+        foreach (string? place in new[] { gameFolder, Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(gameFolder)) })
+        {
+            if (place == null) continue;
+            string finished = Path.Combine(place, Folder, Program);
+            if (File.Exists(finished)) return (finished, []);
+        }
         for (var folder = new DirectoryInfo(gameFolder); folder != null; folder = folder.Parent)
         {
             string project = Path.Combine(folder.FullName, Project);
