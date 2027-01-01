@@ -192,6 +192,15 @@ public partial class GroundsViewModel : ViewModelBase
         Refresh();
     }
 
+    /// <summary>Like the button above the map, but the marked land stays.</summary>
+    [RelayCommand]
+    private void StartMarking()
+    {
+        IsBuyingLand = true;
+        Refresh();
+    }
+    public bool CanMark => _land != null && !IsBuyingLand;
+
     [RelayCommand]
     private void MarkLand((int From, int To) area)
     {
@@ -319,7 +328,7 @@ public partial class GroundsViewModel : ViewModelBase
     {
         if (x < 0 || y < 0 || x >= GroundsManager.MapSize || y >= GroundsManager.MapSize) return;
         Message = string.Empty;
-        if (SelectedType == null && GroundsManager.GetParcel(x, y) == GroundsManager.StadiumParcel)
+        if (SelectedType == null && GroundsManager.IsStadium(x, y))
         {
             _showStadium();
             return;
@@ -414,6 +423,7 @@ public partial class GroundsViewModel : ViewModelBase
         SelectedType = Types.FirstOrDefault(t => t.Type.Id == selected);
 
         _land = _area is { } area ? Manager.PlanLand(area.From, area.To) : null;
+        OnPropertyChanged(nameof(CanMark));
         ShowParking();
         _allHints = Manager.GetHints();
         Hints = AreHintsVisible ? _allHints : [];
@@ -484,7 +494,8 @@ public partial class GroundsViewModel : ViewModelBase
         if (IsBuyingLand)
         {
             Title = Tr.T("Buy land");
-            Details = Tr.T("Drag over the land you want to have, a single square is enough. Over your own empty land you can sell it. The right mouse button moves the map.");
+            Details = Tr.T("Drag over the land you want to have, a single square is enough. Over your own empty land you can sell it. The right mouse button moves the map.")
+                + "\n" + Tr.F($"One square costs: meadow {Money(Manager.GetLandCost(GroundsTerrain.Meadow))}, forest {Money(Manager.GetLandCost(GroundsTerrain.Forest))}, with houses {Money(Manager.GetLandCost(GroundsTerrain.City))}.");
             return;
         }
         if (_tile is not { } tile)
@@ -528,7 +539,7 @@ public partial class GroundsViewModel : ViewModelBase
 
     private void ShowLand(LandPlan land)
     {
-        var terrains = land.Squares.Select(GroundsManager.GetSquarePlace).Select(p => Manager.GetTerrain(GroundsManager.GetParcel(p.X, p.Y))).Distinct().ToList();
+        var terrains = land.Squares.Select(Manager.GetTerrain).Distinct().ToList();
         bool isForest = terrains.Contains(GroundsTerrain.Forest), isCity = terrains.Contains(GroundsTerrain.City);
         if (land.IsSale)
         {
@@ -546,7 +557,7 @@ public partial class GroundsViewModel : ViewModelBase
         Details = Tr.F($"{land.Squares.Count} squares. A kiosk needs one. The more land you have, the more expensive it gets.")
             + (isForest ? "\n" + Tr.T("Cheaper, but trees have to be cut down for every building. Houses at the edge of the forest earn 10 % more.") : "")
             + (isCity ? "\n" + Tr.F($"People live here, so it is very expensive. The price includes new homes for them and the demolition. After {Manager.Catalog.CityWeeks} weeks you can build.") : "")
-            + (IsBuyingLand ? "" : "\n" + Tr.T("For a bigger area use \"Buy land\" above the map."))
+            + (IsBuyingLand ? "" : "\n" + Tr.T("Drag from here to mark a bigger area."))
             + (land.Obstacle != "" ? "\n" + land.Obstacle : "");
         if (land.Obstacle == "") LandText = Tr.F($"Buy ({Money(land.Cost)})");
     }

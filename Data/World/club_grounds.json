@@ -1,7 +1,4 @@
 // Buildings on the club grounds. Made to be changed by hand.
-// map:           5 x 5 parcels of 20 x 20 tiles, north is on top. S = stadium, M = meadow, F = forest, C = city (expensive, the houses have to go first).
-//                Half of the clubs get the map mirrored. The nine parcels in the middle should stay meadows, old saves need them.
-//                A road of 2 tiles runs between the parcels, so 18 x 18 tiles of a parcel can be used.
 // Land is sold in squares of 3 x 3 tiles, in the city only 2 x 2 squares together.
 // landPerTile:   price of a meadow, forest costs 30 % less. cityFactor: a city parcel costs so many times as much, cityWeeks: until the houses are gone. clearing: to cut down one tile of trees
 // width, height: tiles on the map, one tile is about 10 metres. At most 18. They stay the same at every level.
@@ -29,12 +26,6 @@
   "clearing": 4000,
   "cityFactor": 4,
   "cityWeeks": 12,
-  "map": [
-    "CCCCF",
-    "FMMMF",
-    "MMSMM",
-    "FMMMC",
-    "FFMCC" ],
   "wageShare": 0.6,
   "jobs": {
     "guard": { "pay": 26000, "names": { "en": "Guards", "de": "Wächter" } },

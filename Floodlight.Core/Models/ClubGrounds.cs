@@ -109,8 +109,6 @@ public class GroundsCatalog
     // City land compared to a meadow, with the demolition of the houses, and how long that takes
     public double CityFactor { get; set; } = 4;
     public int CityWeeks { get; set; } = 12;
-    // One letter for every parcel, see GroundsManager.GetTerrain
-    public List<string> Map { get; set; } = new();
     // Part of the upkeep that is paid to the staff
     public double WageShare { get; set; } = 0.6;
     public Dictionary<string, GroundsJob> Jobs { get; set; } = new();
@@ -158,7 +156,7 @@ public class ClubGrounds
     public int Map { get; set; }
     // Land of the club in squares of 3 x 3 tiles, see GroundsManager.GetSquare
     public List<int> Land { get; set; } = new();
-    // Whole parcels, row by row. Only the start and saves from before the squares, they become Land
+    // Whole parcels, row by row. Only in saves from before the squares, they become Land
     public List<int> Parcels { get; set; } = new();
     public List<GroundsBuilding> Buildings { get; set; } = new();
     // Tiles whose trees were cut down, y * tiles per side + x

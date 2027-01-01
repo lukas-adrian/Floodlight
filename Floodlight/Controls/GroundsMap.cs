@@ -27,6 +27,9 @@ public class GroundsMap : Control
     private const double LeanX = 0.25;
     private const double LeanY = 0.75;
     private const double MaxZoom = 44;
+    private const double PriceZoom = 6;
+    // Further away only the colours can be seen
+    private const double FarZoom = 7;
     private const double StartZoom = 15;
     // From this zoom on windows, cars and other small things are drawn
     private const double DetailZoom = 11;
@@ -183,9 +186,11 @@ public class GroundsMap : Control
             MoveTo(e.GetPosition(this));
             return;
         }
-        if (IsBuyingLand && !e.GetCurrentPoint(this).Properties.IsRightButtonPressed)
+        int square = GetSquare(e.GetPosition(this));
+        // Also without the button: pull the marked land bigger
+        bool isOnMarked = Selection is { Plan: null, Land: { } land } && land.Squares.Contains(square);
+        if ((IsBuyingLand || isOnMarked) && !e.GetCurrentPoint(this).Properties.IsRightButtonPressed)
         {
-            int square = GetSquare(e.GetPosition(this));
             _area = (square, square);
             e.Pointer.Capture(this);
             InvalidateVisual();
@@ -406,7 +411,7 @@ public class GroundsMap : Control
     /// <summary>Trees of one row, all of one colour are drawn at once.</summary>
     private void Trees(DrawingContext context, IEnumerable<TreeSpot> spots)
     {
-        int corners = _zoom < DetailZoom ? 7 : _zoom < 25 ? 10 : 18;
+        int corners = _zoom < FarZoom ? 4 : _zoom < DetailZoom ? 7 : _zoom < 25 ? 10 : 18;
         Point[] Round(Point middle, double width, double height)
         {
             var points = new Point[corners];
@@ -417,10 +422,10 @@ public class GroundsMap : Control
         List<Point[]>[] crowns = [new(), new(), new()], lights = [new(), new(), new()];
         foreach (var tree in spots)
         {
-            double r = tree.Size * 0.55 * _zoom;
+            double r = tree.Size * (_zoom < FarZoom ? 0.85 : 0.55) * _zoom;
             var top = P(tree.X, tree.Y, tree.Size * 0.7);
-            shadows.Add(Round(P(tree.X + 0.25, tree.Y + 0.1), r, r * 0.7));
-            crowns[tree.Kind % 3].Add(Round(top, r, r));
+            if (_zoom >= FarZoom) shadows.Add(Round(P(tree.X + 0.25, tree.Y + 0.1), r, r * 0.7));
+            crowns[(_zoom < FarZoom ? tree.Kind / 3 : tree.Kind) % 3].Add(Round(top, r, r));
             if (_zoom >= DetailZoom) lights[tree.Kind % 3].Add(Round(top - new Point(r * 0.25, r * 0.3), r * 0.55, r * 0.5));
         }
         FillAll(context, Color.FromArgb(50, 0, 0, 0), shadows);
@@ -460,7 +465,7 @@ public class GroundsMap : Control
         context.DrawRectangle(Brush(Hex("#7FA36B")), null, new Rect(Bounds.Size));
         if (Manager is not { } manager || _zoom <= 0) return;
 
-        for (int parcel = 0; parcel < GroundsManager.ParcelCount; parcel++) DrawGround(context, manager, parcel);
+        DrawGround(context, manager);
         DrawRoads(context, manager);
         DrawOwnRoads(context, manager);
 
@@ -476,23 +481,23 @@ public class GroundsMap : Control
         var trees = GetTrees(manager);
         for (int y = Math.Max(0, (int)first.Y - 1); y < Math.Min(GroundsManager.MapSize, last.Y + 2); y++)
         {
-            var row = trees[y].Where(t => t.X > first.X - 2 && t.X < last.X + 2).ToList();
+            // Far away a third of them is enough, but bigger
+            var row = trees[y].Where(t => t.X > first.X - 2 && t.X < last.X + 2 && (_zoom >= FarZoom || t.Kind % 3 == 0)).ToList();
             // In front of a building that ends in this row
             if (row.Count > 0) things.Add((y + 0.5, 0, () => Trees(context, row)));
         }
-        for (int parcel = 0; parcel < GroundsManager.ParcelCount; parcel++)
-            if (manager.GetTerrain(parcel) == GroundsTerrain.City) AddCity(context, manager, parcel, things);
-        const double stadium = GroundsManager.StadiumParcel % GroundsManager.ParcelsPerRow * GroundsManager.ParcelSize;
-        things.Add((stadium + GroundsManager.ParcelSize - 1, stadium, () => DrawStadium(context, stadium + GroundsManager.ParcelSize / 2.0 + 0.6, stadium + GroundsManager.ParcelSize / 2.0 + 0.5)));
+        foreach (var house in manager.Landscape.Houses) AddHouse(context, manager, house, things);
+        const double middle = GroundsManager.MapSize / 2.0;
+        things.Add((GroundsManager.StadiumPlace + GroundsManager.StadiumSize, GroundsManager.StadiumPlace, () => DrawStadium(context, middle + 0.6, middle + 0.5)));
         foreach (var thing in things.OrderBy(t => t.Front).ThenBy(t => t.X)) thing.Draw();
 
-        DrawPrices(context, manager);
+        DrawDemolitions(context, manager);
         DrawSelection(context, manager);
         DrawHints(context, manager);
         DrawMiniMap(context, manager);
     }
 
-    private const double MiniSize = 150;
+    private const double MiniSize = 190;
 
     /// <summary>Place of the small map, null while the whole map can be seen anyway.</summary>
     private Rect? GetMiniMap() => _zoom * GroundsManager.MapSize <= Math.Max(Bounds.Width, Bounds.Height) ? null
@@ -513,16 +518,12 @@ public class GroundsMap : Control
         const double scale = MiniSize / GroundsManager.MapSize;
         void Part(Color color, double x, double y, double width, double height) =>
             context.DrawRectangle(Brush(color), null, new Rect(mini.X + x * scale, mini.Y + y * scale, width * scale, height * scale));
-        const int size = GroundsManager.ParcelSize, square = GroundsManager.SquareSize;
-        context.DrawRectangle(Brush(Hex("#6B7078")), new Pen(Brush(Colors.White), 2), mini.Inflate(1));
-        for (int parcel = 0; parcel < GroundsManager.ParcelCount; parcel++)
-        {
-            Part(Hex(manager.GetTerrain(parcel) switch { GroundsTerrain.City => "#B5B1A4", GroundsTerrain.Forest => "#4F7D43", GroundsTerrain.Stadium => "#D6D3CB", _ => "#A9BC7A" }),
-                parcel % GroundsManager.ParcelsPerRow * size + 0.7, parcel / GroundsManager.ParcelsPerRow * size + 0.7, size - 1.4, size - 1.4);
-            if (parcel == GroundsManager.StadiumParcel) continue;
-            foreach (int owned in manager.GetOwnedSquares(parcel))
-                if (GroundsManager.GetSquarePlace(owned) is var (x, y)) Part(Hex("#86D36A"), x, y, square, square);
-        }
+        const int square = GroundsManager.SquareSize;
+        context.DrawRectangle(Brush(Hex("#A9BC7A")), new Pen(Brush(Colors.White), 2), mini.Inflate(1));
+        for (int row = 0; row < GroundsManager.SquaresPerRow; row++)
+            foreach (var (from, count, color) in GetRuns(row, 0, GroundsManager.SquaresPerRow - 1, s => manager.Landscape.IsRoad(s) ? "#6B7078" : manager.OwnsSquare(s) ? "#86D36A"
+                : manager.GetTerrain(s) switch { GroundsTerrain.City => "#B5B1A4", GroundsTerrain.Forest => "#4F7D43", GroundsTerrain.Stadium => "#D6D3CB", _ => "" }))
+                if (color != "") Part(Hex(color), from * square, row * square, count * square, square);
         foreach (var building in manager.Data.Buildings)
         {
             var (width, height) = manager.GetSize(building);
@@ -567,76 +568,110 @@ public class GroundsMap : Control
         }
     }
 
-    private void DrawGround(DrawingContext context, GroundsManager manager, int parcel)
+    /// <summary>Neighbours in a row that look the same are drawn at once.</summary>
+    private static IEnumerable<(int From, int Count, string Color)> GetRuns(int row, int first, int last, Func<int, string> getColor)
     {
-        const int size = GroundsManager.ParcelSize;
-        double x = parcel % GroundsManager.ParcelsPerRow * size, y = parcel / GroundsManager.ParcelsPerRow * size;
-        if (!IsInView(x, y, size, size, 0)) return;
-        bool isOwned = manager.OwnsAll(parcel), isStadium = parcel == GroundsManager.StadiumParcel;
-        Color GetColor(bool owned) => Hex(manager.GetTerrain(parcel) switch
+        int from = first;
+        string color = getColor(row * GroundsManager.SquaresPerRow + first);
+        for (int column = first + 1; column <= last; column++)
         {
-            GroundsTerrain.City    => owned ? "#8CCB72" : "#C4C1B4",
-            GroundsTerrain.Stadium => "#B9B6AE",
-            GroundsTerrain.Forest  => owned ? "#7FBF68" : "#6A9A58",
-            _                      => owned ? "#8CCB72" : "#B3C583"
-        });
-        var color = GetColor(isOwned);
-        Flat(context, color, x, y, size, size);
-        if (manager.GetTerrain(parcel) == GroundsTerrain.Meadow && !isOwned)
-            // Fields of the farmers
-            for (int i = 0; i < 4; i++)
-                Flat(context, Shade(color, manager.GetNoise(parcel, i, 5) % 2 == 0 ? 0.95 : 1.1), x + 1 + i % 2 * 9, y + 1 + i / 2 * 9, 8.6, 8.6);
-        if (isStadium) return;
-        const int square = GroundsManager.SquareSize;
-        // Tiles help to place a building, squares to buy land
-        var pen = new Pen(Brush(Color.FromArgb(70, 60, 110, 60)), 1);
-        bool hasTiles = Selection?.Plan != null && _zoom >= 9;
-        foreach (int owned in manager.GetOwnedSquares(parcel))
-        {
-            var (left, top) = GroundsManager.GetSquarePlace(owned);
-            bool isDemolition = manager.GetDemolitionEnd(owned) != null;
-            if (!isOwned || isDemolition) Flat(context, isDemolition ? Hex("#CDBB94") : GetColor(true), left, top, square, square);
-            for (int i = 0; i <= square && hasTiles; i++)
-            {
-                context.DrawLine(pen, P(left + i, top), P(left + i, top + square));
-                context.DrawLine(pen, P(left, top + i), P(left + square, top + i));
-            }
+            string next = getColor(row * GroundsManager.SquaresPerRow + column);
+            if (next == color) continue;
+            yield return (from, column - from, color);
+            (from, color) = (column, next);
         }
-        if (!IsBuyingLand) return;
-        for (int i = 1; i < size; i += square)
-        {
-            context.DrawLine(pen, P(x + i, y + 1), P(x + i, y + size - 1));
-            context.DrawLine(pen, P(x + 1, y + i), P(x + size - 1, y + i));
-        }
+        yield return (from, last - from + 1, color);
     }
 
+    /// <summary>First and last squares that can be seen.</summary>
+    private (int Left, int Top, int Right, int Bottom) GetView()
+    {
+        int Get(double value) => (int)Math.Clamp(value / _zoom / GroundsManager.SquareSize, 0, GroundsManager.SquaresPerRow - 1);
+        return (Get(-_offset.X), Get(-_offset.Y), Get(Bounds.Width - _offset.X), Get(Bounds.Height - _offset.Y));
+    }
+
+    private void DrawGround(DrawingContext context, GroundsManager manager)
+    {
+        const int square = GroundsManager.SquareSize;
+        var (left, top, right, bottom) = GetView();
+        string GetColor(int s)
+        {
+            if (manager.GetDemolitionEnd(s) != null) return "#CDBB94";
+            var terrain = manager.GetTerrain(s);
+            if (manager.OwnsSquare(s)) return terrain == GroundsTerrain.Forest ? "#7FBF68" : "#8CCB72";
+            if (terrain == GroundsTerrain.Stadium) return "#B9B6AE";
+            if (terrain == GroundsTerrain.Forest) return "#7C9F62";
+            if (terrain == GroundsTerrain.City) return "#BFC2A4";
+            // Fields of the farmers, no two of them have the same size
+            int column = s % GroundsManager.SquaresPerRow, row = s / GroundsManager.SquaresPerRow, strip = (row + manager.GetNoise(column / 17, 3, 6) % 4) / 4;
+            return (manager.GetNoise((column + manager.GetNoise(strip, 1, 6) % 9) / (5 + manager.GetNoise(strip, 2, 6) % 5), strip, 5) % 4) switch { 0 => "#AABB7C", 1 => "#BACB90", 2 => "#B3C583", _ => "#AFC07E" };
+        }
+        // A little bigger, otherwise there are gaps
+        double more = 0.6 / _zoom;
+        for (int row = top; row <= bottom; row++)
+            foreach (var (from, count, color) in GetRuns(row, left, right, GetColor))
+                Flat(context, Hex(color), from * square, row * square, count * square + more, square + more);
+
+        // Tiles help to place a building, squares to buy land
+        var pen = new Pen(Brush(Color.FromArgb(70, 60, 110, 60)), 1);
+        var border = new Pen(Brush(Hex("#3F7D32")), Math.Max(1.5, _zoom * 0.12));
+        bool hasTiles = Selection?.Plan != null && _zoom >= 9;
+        foreach (int owned in manager.Land)
+        {
+            int column = owned % GroundsManager.SquaresPerRow, row = owned / GroundsManager.SquaresPerRow;
+            if (column < left || column > right || row < top || row > bottom) continue;
+            int x = column * square, y = row * square;
+            for (int i = 0; i < square && hasTiles; i++)
+            {
+                context.DrawLine(pen, P(x + i, y), P(x + i, y + square));
+                context.DrawLine(pen, P(x, y + i), P(x + square, y + i));
+            }
+            // Where the land of the club ends
+            if (!manager.OwnsSquare(owned - 1)) context.DrawLine(border, P(x, y), P(x, y + square));
+            if (!manager.OwnsSquare(owned + 1)) context.DrawLine(border, P(x + square, y), P(x + square, y + square));
+            if (!manager.OwnsSquare(owned - GroundsManager.SquaresPerRow)) context.DrawLine(border, P(x, y), P(x + square, y));
+            if (!manager.OwnsSquare(owned + GroundsManager.SquaresPerRow)) context.DrawLine(border, P(x, y + square), P(x + square, y + square));
+        }
+        if (!IsBuyingLand || _zoom < FarZoom) return;
+        for (int column = left; column <= right + 1; column++) context.DrawLine(pen, P(column * square, top * square), P(column * square, (bottom + 1) * square));
+        for (int row = top; row <= bottom + 1; row++) context.DrawLine(pen, P(left * square, row * square), P((right + 1) * square, row * square));
+    }
+
+    /// <summary>Public roads go from the middle of a square to the middle of the next one.</summary>
     private void DrawRoads(DrawingContext context, GroundsManager manager)
     {
-        const int size = GroundsManager.ParcelSize, count = GroundsManager.ParcelsPerRow;
-        var pavement = new List<Rect>();
-        var asphalt = new List<Rect>();
+        const double square = GroundsManager.SquareSize, half = square / 2;
+        const int last = GroundsManager.SquaresPerRow - 1;
+        var (left, top, right, bottom) = GetView();
+        var land = manager.Landscape;
+        var parts = new List<(double X, double Y, double Right, double Bottom)>();
         var lines = new List<(Point From, Point To)>();
-        for (int column = 0; column <= count; column++)
-            for (int row = 0; row <= count; row++)
+        var ends = new List<Point>();
+        for (int row = Math.Max(0, top - 1); row <= Math.Min(last, bottom + 1); row++)
+            for (int column = Math.Max(0, left - 1); column <= Math.Min(last, right + 1); column++)
             {
-                // At the edge of the map the road goes on, otherwise it reaches to the middle of the crossing
-                if (row < count && manager.HasVerticalRoad(column, row))
-                {
-                    double top = row == 0 ? 0 : row * size - 1, bottom = row == count - 1 ? count * size : (row + 1) * size + 1;
-                    pavement.Add(new Rect(column * size - 1, top, 2, bottom - top));
-                    asphalt.Add(new Rect(column * size - 0.7, row == 0 ? 0 : top + 0.3, 1.4, bottom - top - (row == 0 ? 0 : 0.3) - (row == count - 1 ? 0 : 0.3)));
-                    lines.Add((P(column * size, row * size + 1.2), P(column * size, (row + 1) * size - 1.2)));
-                }
-                if (column < count && manager.HasHorizontalRoad(column, row))
-                {
-                    double left = column == 0 ? 0 : column * size - 1, right = column == count - 1 ? count * size : (column + 1) * size + 1;
-                    pavement.Add(new Rect(left, row * size - 1, right - left, 2));
-                    asphalt.Add(new Rect(column == 0 ? 0 : left + 0.3, row * size - 0.7, right - left - (column == 0 ? 0 : 0.3) - (column == count - 1 ? 0 : 0.3), 1.4));
-                    lines.Add((P(column * size + 1.2, row * size), P((column + 1) * size - 1.2, row * size)));
-                }
+                if (!land.IsRoad(column, row)) continue;
+                double x = column * square + half, y = row * square + half;
+                bool isLeft = land.IsRoad(column - 1, row), isRight = land.IsRoad(column + 1, row), isUp = land.IsRoad(column, row - 1), isDown = land.IsRoad(column, row + 1);
+                ends.Add(new Point(x, y));
+                if (isRight) parts.Add((x, y, x + square, y));
+                if (isDown) parts.Add((x, y, x, y + square));
+                // At the edge of the map the road goes on
+                if (column == 0 && isRight && !isUp && !isDown) parts.Add((0, y, x, y));
+                if (column == last && isLeft && !isUp && !isDown) parts.Add((x, y, x + half, y));
+                if (row == 0 && isDown && !isLeft && !isRight) parts.Add((x, 0, x, y));
+                if (row == last && isUp && !isLeft && !isRight) parts.Add((x, y, x, y + half));
+                // No line in the bends and at the crossings
+                if (isLeft && isRight && !isUp && !isDown) lines.Add((P(x - half, y), P(x + half, y)));
+                if (isUp && isDown && !isLeft && !isRight) lines.Add((P(x, y - half), P(x, y + half)));
             }
-        foreach (var r in pavement) Flat(context, Hex("#CFCBC0"), r.X, r.Y, r.Width, r.Height);
-        foreach (var r in asphalt) Flat(context, Hex("#6B7078"), r.X, r.Y, r.Width, r.Height);
+        foreach (var (color, width) in new[] { ("#CFCBC0", 1.0), ("#6B7078", 0.7) })
+        {
+            foreach (var p in parts) Flat(context, Hex(color), p.X - (p.X == p.Right ? width : 0), p.Y - (p.Y == p.Bottom ? width : 0),
+                p.Right - p.X + (p.X == p.Right ? 2 * width : 0), p.Bottom - p.Y + (p.Y == p.Bottom ? 2 * width : 0));
+            foreach (var end in ends) context.DrawEllipse(Brush(Hex(color)), null, P(end.X, end.Y), width * _zoom, width * _zoom);
+        }
+        if (_zoom < FarZoom) return;
         var pen = new Pen(Brush(Colors.White), Math.Max(0.6, _zoom * 0.07), new DashStyle([6, 6], 0));
         foreach (var (from, to) in lines) context.DrawLine(pen, from, to);
     }
@@ -644,7 +679,6 @@ public class GroundsMap : Control
     /// <summary>Roads and footpaths of the player, every tile reaches to its neighbours and to the big roads.</summary>
     private void DrawOwnRoads(DrawingContext context, GroundsManager manager)
     {
-        const int size = GroundsManager.ParcelSize;
         foreach (var (tile, id) in manager.Data.Roads)
         {
             int x = tile % GroundsManager.MapSize, y = tile / GroundsManager.MapSize;
@@ -655,8 +689,10 @@ public class GroundsMap : Control
             double Reach(int dx, int dy)
             {
                 int i = x + dx, j = y + dy;
-                if (i % size is 0 or size - 1 || j % size is 0 or size - 1) return 0.35;
-                return manager.GetRoad(i, j) != null ? 0 : -gap;
+                if (manager.GetRoad(i, j) != null) return 0;
+                // Only an end meets the big road, not every tile next to it
+                bool isEnd = manager.GetRoad(x - dx, y - dy) != null || manager.GetRoad(x + dy, y + dx) == null && manager.GetRoad(x - dy, y - dx) == null;
+                return isEnd && manager.IsPublicRoad(i, j) ? 0.85 : -gap;
             }
             double left = Reach(-1, 0), right = Reach(1, 0), top = Reach(0, -1), bottom = Reach(0, 1);
             if (isRoad) Flat(context, Hex("#CFCBC0"), x, y, 1, 1);
@@ -666,72 +702,88 @@ public class GroundsMap : Control
         }
     }
 
-    private void AddCity(DrawingContext context, GroundsManager manager, int parcel, List<(double, double, Action)> things)
+    private void AddHouse(DrawingContext context, GroundsManager manager, GroundsHouse house, List<(double, double, Action)> things)
     {
-        const int size = GroundsManager.ParcelSize, block = 6;
-        int left = parcel % GroundsManager.ParcelsPerRow * size + 1, top = parcel / GroundsManager.ParcelsPerRow * size + 1;
-        string[] roofs = ["#B4533C", "#8F4A3A", "#6B6F78", "#A9683F"], walls = ["#F1E6CF", "#E7D3B1", "#DDE3E8", "#F3EFE6"];
-        for (int i = 0; i < 9; i++)
+        double x = house.Square % GroundsManager.SquaresPerRow * GroundsManager.SquareSize, y = house.Square / GroundsManager.SquaresPerRow * GroundsManager.SquareSize;
+        int block = house.Size * GroundsManager.SquareSize, n = house.Kind;
+        if (!IsInView(x, y, block, block)) return;
+        bool isDemolition = manager.GetDemolitionEnd(house.Square) != null;
+        if (!isDemolition && GroundsLandscape.GetSquares(house).Any(manager.OwnsSquare)) return;
+        // Some of the houses are still there
+        if (isDemolition && n % 2 == 0)
         {
-            double x = left + i % 3 * block, y = top + i / 3 * block;
-            if (!IsInView(x, y, block, block)) continue;
-            // Whole blocks belong to somebody, never a part of one
-            int square = GroundsManager.GetSquare((int)x, (int)y);
-            bool isDemolition = manager.GetDemolitionEnd(square) != null;
-            if (manager.OwnsSquare(square) && !isDemolition) continue;
-            // Some of the houses are still there
-            if (isDemolition && i % 2 == 0)
+            things.Add((y + block, x, () => DrawSite(context, x + 0.3, y + 0.3, block - 0.6, block - 0.6, true, 0)));
+            return;
+        }
+        string[] roofs = ["#B4533C", "#8F4A3A", "#6B6F78", "#A9683F"], walls = ["#F1E6CF", "#E7D3B1", "#DDE3E8", "#F3EFE6"];
+        Color roof = Hex(roofs[n % 4]), wall = Hex(walls[n / 4 % 4]);
+        if (house.Size == 1)
+        {
+            things.Add((y, x, () => Flat(context, Hex(n > 90 ? "#8DBB74" : "#A9C78B"), x + 0.2, y + 0.2, 2.6, 2.6)));
+            if (_zoom < FarZoom)
             {
-                things.Add((y + block, x, () => DrawSite(context, x + 0.3, y + 0.3, block - 0.6, block - 0.6, true, 0)));
-                continue;
+                if (n <= 90) things.Add((y + 2.4, x, () => Flat(context, roof, x + 0.4, y + 0.5, 2.1, 1.7)));
+                return;
             }
-            int n = manager.GetNoise((int)x, (int)y, 7);
-            Color roof = Hex(roofs[n % 4]), wall = Hex(walls[n / 4 % 4]);
-            if (n < 28)
+            if (n <= 90) things.Add((y + 2.5, x, () => House(context, x + 0.5, y + 0.9, n % 3 == 0 ? 1.7 : 2.1, 1.5, n < 20 ? 1.3 : 0.7, 0.6, wall, roof)));
+            if (n > 90 || n % 3 == 0) things.Add((y + 2.6, x + 2.4, () => Tree(context, x + 2.5, y + 2.2, 1, n)));
+            if (n > 90) things.Add((y + 1.2, x + 0.9, () => Tree(context, x + 0.9, y + 1.1, 1.2, n + 1)));
+            return;
+        }
+        if (_zoom < FarZoom)
+        {
+            things.Add((y + 5, x, () =>
             {
-                int floors = 4 + n % 5;
-                things.Add((y + 5, x, () =>
-                {
-                    Shadow(context, x + 0.8, y + 1, 4, 4, floors * FloorHeight);
-                    Box(context, x + 0.8, y + 1, 4, 4, floors * FloorHeight, wall, Hex("#A8A6A0"));
-                    Windows(context, x + 0.8, y + 1, 4, 4, floors, Hex("#6F8FA6"));
-                }));
-            }
-            else if (n > 90)
+                Flat(context, Hex(n > 90 ? "#8DBB74" : "#A9C78B"), x + 0.3, y + 0.3, 5.4, 5.4);
+                if (n < 28) Flat(context, Hex("#A8A6A0"), x + 0.5, y + 0.3, 4, 4);
+                if (n is < 28 or > 90) return;
+                Flat(context, roof, x + 0.5, y + 0.6, 2.1, 1.8);
+                Flat(context, Shade(roof, 1.1), x + 3.2, y + 0.6, 2.1, 1.8);
+                Flat(context, Shade(roof, 0.9), x + 0.5, y + 3.2, n % 2 == 0 ? 4.8 : 2.1, 1.8);
+            }));
+            return;
+        }
+        if (n < 28)
+        {
+            int floors = 4 + n % 5;
+            things.Add((y + 5, x, () =>
             {
-                things.Add((y, x, () => Flat(context, Hex("#8DBB74"), x + 0.4, y + 0.4, 5.2, 5.2)));
-                for (int t = 0; t < 6; t++)
-                {
-                    double tx = x + 1 + t % 3 * 1.8, ty = y + 1.4 + t / 3 * 2.4;
-                    int kind = n + t;
-                    things.Add((ty, tx, () => Tree(context, tx, ty, 1.1, kind)));
-                }
-            }
-            else
+                Shadow(context, x + 0.8, y + 1, 4, 4, floors * FloorHeight);
+                Box(context, x + 0.8, y + 1, 4, 4, floors * FloorHeight, wall, Hex("#A8A6A0"));
+                Windows(context, x + 0.8, y + 1, 4, 4, floors, Hex("#6F8FA6"));
+            }));
+        }
+        else if (n > 90)
+        {
+            things.Add((y, x, () => Flat(context, Hex("#8DBB74"), x + 0.4, y + 0.4, 5.2, 5.2)));
+            for (int t = 0; t < 6; t++)
             {
-                // Gardens with two rows of houses
-                things.Add((y, x, () => Flat(context, Hex("#A9C78B"), x + 0.3, y + 0.3, 5.4, 5.4)));
-                things.Add((y + 2.4, x, () => House(context, x + 0.6, y + 0.8, 2.1, 1.6, 0.7, 0.6, wall, roof)));
-                things.Add((y + 2.4, x + 3, () => House(context, x + 3.3, y + 0.8, 2.1, 1.6, 0.7, 0.6, Shade(wall, 0.95), Shade(roof, 1.1))));
-                things.Add((y + 5.2, x, () => House(context, x + 0.6, y + 3.6, n % 2 == 0 ? 4.8 : 2.1, 1.6, 0.7, 0.6, Shade(wall, 1.05), Shade(roof, 0.9))));
-                if (n % 2 == 1) things.Add((y + 5, x + 4.4, () => Tree(context, x + 4.4, y + 4.6, 1.2, n)));
+                double tx = x + 1 + t % 3 * 1.8, ty = y + 1.4 + t / 3 * 2.4;
+                int kind = n + t;
+                things.Add((ty, tx, () => Tree(context, tx, ty, 1.1, kind)));
             }
+        }
+        else
+        {
+            // Gardens with two rows of houses
+            things.Add((y, x, () => Flat(context, Hex("#A9C78B"), x + 0.3, y + 0.3, 5.4, 5.4)));
+            things.Add((y + 2.4, x, () => House(context, x + 0.6, y + 0.8, 2.1, 1.6, 0.7, 0.6, wall, roof)));
+            things.Add((y + 2.4, x + 3, () => House(context, x + 3.3, y + 0.8, 2.1, 1.6, 0.7, 0.6, Shade(wall, 0.95), Shade(roof, 1.1))));
+            things.Add((y + 5.2, x, () => House(context, x + 0.6, y + 3.6, n % 2 == 0 ? 4.8 : 2.1, 1.6, 0.7, 0.6, Shade(wall, 1.05), Shade(roof, 0.9))));
+            if (n % 2 == 1) things.Add((y + 5, x + 4.4, () => Tree(context, x + 4.4, y + 4.6, 1.2, n)));
         }
     }
 
-    /// <summary>Price on the land that can be bought.</summary>
-    private void DrawPrices(DrawingContext context, GroundsManager manager)
+    /// <summary>When the old houses on the new land are gone.</summary>
+    private void DrawDemolitions(DrawingContext context, GroundsManager manager)
     {
-        const int size = GroundsManager.ParcelSize;
-        for (int parcel = 0; parcel < GroundsManager.ParcelCount; parcel++)
+        // No room for so many signs
+        if (_zoom < PriceZoom) return;
+        foreach (var group in manager.Data.Demolitions.GroupBy(d => d.Value))
         {
-            // The marked land has its own price
-            if (IsBuyingLand && (_area != null || Selection?.Land != null)) return;
-            var ends = manager.GetOwnedSquares(parcel).Select(manager.GetDemolitionEnd).OfType<DateTime>().ToList();
-            DateTime? end = ends.Count > 0 ? ends.Max() : null;
-            if (end == null && !manager.IsForSale(parcel)) continue;
-            var middle = P((parcel % GroundsManager.ParcelsPerRow + 0.5) * size, (parcel / GroundsManager.ParcelsPerRow + 0.5) * size);
-            Sign(context, middle, end != null ? $"{Tr.T("Demolition")}\n{end:dd.MM.yyyy}" : $"{Tr.T("To buy")}\n{FinanceViewModel.FormatMoney(manager.GetLandCost(parcel))} {Tr.T("per square")}", Math.Clamp(_zoom * 0.9, 10, 14), Hex("#3F3F46"), Color.FromArgb(215, 255, 251, 235));
+            var places = group.Select(d => GroundsManager.GetSquarePlace(d.Key)).ToList();
+            Sign(context, P(places.Average(p => p.X) + GroundsManager.SquareSize / 2.0, places.Average(p => p.Y) + GroundsManager.SquareSize / 2.0),
+                $"{Tr.T("Demolition")}\n{group.Key:dd.MM.yyyy}", Math.Clamp(_zoom * 0.9, 10, 14), Hex("#3F3F46"), Color.FromArgb(215, 255, 251, 235));
         }
     }
 
