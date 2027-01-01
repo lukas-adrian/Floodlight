@@ -102,6 +102,10 @@ public partial class PlayerCardViewModel : ViewModelBase
     public static string GetSideText(Player player) => string.Join(", ", SidePositions.Get(player).Select(Tr.Short)
         .Concat(player.PositionProgress.Where(p => p.Value is >= 1 and < 100).Select(p => $"{Tr.Short(p.Key)} {p.Value:0} %")));
 
+    /// <summary>Matches on other positions on the way to a new main position, empty if there are none.</summary>
+    public static string GetChangeText(Player player, DateTime date) => string.Join(", ", player.PositionMatches.Where(p => p.Value >= 1).OrderByDescending(p => p.Value)
+        .Select(p => Tr.F($"{Tr.Short(p.Key)} {Math.Floor(p.Value):0} of {PositionChange.GetNeeded(player, date)} matches")));
+
     public string RatingTooltip => Player == null ? "" : Tr.F($"Condition {Player.Condition:0}, freshness {Player.Freshness:0}, form {Player.Form:0}, motivation {Player.Motivation:0}");
 
     public string EmptyText => IsOnPitch ? $"{Tr.Short(ZonePosition)}: {Tr.T("empty")}" : Tr.T("(Empty Bench Slot)");

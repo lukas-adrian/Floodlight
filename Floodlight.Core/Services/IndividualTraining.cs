@@ -179,9 +179,12 @@ public static class IndividualTraining
             if (plan.Players.TryGetValue(id, out var training)) training.PlaysWithYouth = false;
         // Who plays where he wants to play later learns it there too. The last step is always done in training
         foreach (var slot in squad.PitchPlayers.Where(p => p.MinutesPlayed > 0))
+        {
+            PositionChange.AddMatch(slot.Player, slot.AssignedPosition, slot.MinutesPlayed);
             if (plan.Players.TryGetValue(slot.Player.Id, out var learner) && learner.NewPosition == slot.AssignedPosition)
                 LearnPosition(slot.Player, learner, Math.Min(PositionMatch * GetPositionEase(slot.Player, slot.AssignedPosition) * Math.Min(1, slot.MinutesPlayed / 90.0),
                     Math.Max(0, 99.9 - slot.Player.PositionProgress.GetValueOrDefault(slot.AssignedPosition))));
+        }
     }
 
     /// <summary>Sunday: match of the youth, then the extra shifts are over. Returns who has played.</summary>

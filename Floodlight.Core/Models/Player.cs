@@ -159,6 +159,9 @@ public class Player : INotifyPropertyChanged
     // Positions he learns or has learned, in percent, stored with the transfer state
     [NotMapped]
     public Dictionary<Position, double> PositionProgress { get; set; } = new();
+    // Matches on positions that are not his own one, see PositionChange, stored with the transfer state
+    [NotMapped]
+    public Dictionary<Position, double> PositionMatches { get; set; } = new();
     [NotMapped]
     public double MatchRating => CalculateMatchRating(this.Position);
 

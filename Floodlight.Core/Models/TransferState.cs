@@ -87,6 +87,8 @@ public class TransferState
     public Dictionary<int, SetPieceRecord> SetPieces { get; set; } = new();
     // Player id, then position and progress in percent
     public Dictionary<int, Dictionary<Position, double>> LearnedPositions { get; set; } = new();
+    // Player id, then matches on other positions
+    public Dictionary<int, Dictionary<Position, double>> PositionMatches { get; set; } = new();
 
     // Budget of the managed team for the running season
     public FinancePlan? FinancePlan { get; set; }

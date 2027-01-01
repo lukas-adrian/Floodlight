@@ -127,6 +127,7 @@ public partial class PlayerDetailViewModel : ViewModelBase
             new(Tr.T("Born"), player.DateOfBirth.ToString("dd.MM.yyyy")),
             new(Tr.T("Nationality"), nation),
             new(Tr.T("Other positions"), PlayerCardViewModel.GetSideText(player) is { Length: > 0 } side ? side : "-"),
+            .. PlayerCardViewModel.GetChangeText(player, today) is { Length: > 0 } change ? new DetailRow[] { new(Tr.T("Change of position"), change) } : [],
             new(Tr.T("Foot"), Tr.Name(player.StrongFoot, "_Long")),
             new(Tr.T("Shirt number"), player.ClubJerseyNumber.ToString()),
             new(Tr.T("Talent"), Tr.Name(Talents[Math.Clamp(player.Talent, 0, Talents.Length - 1)])),

@@ -1284,6 +1284,33 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         ]);
     }
 
+    /// <summary>A player who has played on another position for a long time.</summary>
+    private async Task AskAboutPositions(DateTime date)
+    {
+        foreach (var player in _team.Players.ToList())
+        {
+            if (PositionChange.GetReady(player, date) is not { } position) continue;
+            string name = player.ShortName, before = Tr.Name(player.Position, "_Long"), after = Tr.Name(position, "_Long");
+            await AskManager(date, Tr.T("New main position"),
+                Tr.F($"{name} has played in a new role for a long time and feels at home there. Main position so far: {before}. New: {after}. Shall he change? He can still play his old position."),
+            [
+                new(Tr.T("Yes, that is his position now"), () =>
+                {
+                    PositionChange.Change(player, position);
+                    _formationViewModel.OnActivated();
+                    string text = Tr.F($"{name} has a new main position: {after}.");
+                    _gameWorld.TransferState.TeamNews.Insert(0, new PlayerNews(date, player.Id, text, true));
+                    return (text, Tr.F($"Full strength as {Tr.Short(position)}, his old position is now one of his other positions."));
+                }),
+                new(Tr.T("No, not yet"), () =>
+                {
+                    PositionChange.Refuse(player, position, date);
+                    return (Tr.F($"{name} keeps his main position."), Tr.T("If he goes on playing in the new role, he will ask again after some matches."));
+                })
+            ]);
+        }
+    }
+
     /// <summary>Negotiations of this day, the week goes on when they are over.</summary>
     private async Task HoldAppointments(DateTime date)
     {
@@ -1291,6 +1318,7 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         var house = _stadiumManager.House;
         house.Authority = _career.Career.Skills.GetEffect(ManagerSkill.Authority);
         foreach (var report in house.RunDay(date, Random.Shared)) await AskAboutBreach(house, report);
+        await AskAboutPositions(date);
         _trainingDetailViewModel.House?.Refresh();
         UpdateTrainingBadge();
         bool isMatchDay = _simulateWeekViewModel.Week.Any(d => d.Date.Date == date.Date && d.IsMatchDay);

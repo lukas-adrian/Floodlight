@@ -161,11 +161,12 @@ public class SaveGameService
 
         WriteRows(context, """
             UPDATE Players SET Form = @p1, Motivation = @p2, Condition = @p3, Freshness = @p4, InjuryDaysRemaining = @p5,
-                WageEur = @p6, ContractValidUntil = @p7, TeamId = @p8, MainSkill = @p9, ClubJerseyNumber = @p10
+                WageEur = @p6, ContractValidUntil = @p7, TeamId = @p8, MainSkill = @p9, ClubJerseyNumber = @p10,
+                Position = @p11, SidePosition = @p12
             WHERE Id = @p0
             """, gameWorld.Players.Values, p =>
             [p.Id, p.Form, p.Motivation, p.Condition, p.Freshness, p.InjuryDaysRemaining,
-             p.WageEur, p.ContractValidUntil, p.TeamId, p.MainSkill, p.ClubJerseyNumber]);
+             p.WageEur, p.ContractValidUntil, p.TeamId, p.MainSkill, p.ClubJerseyNumber, (int)p.Position, (int?)p.SidePosition]);
 
         // Retired or released. Teams that are not loaded keep their players
         var gone = saved.Where(p => p.Value.HasValue && gameWorld.Teams.ContainsKey(p.Value.Value)
@@ -399,6 +400,7 @@ public class SaveGameService
         gameWorld.TransferState.FanBases = gameWorld.Teams.Values.Where(t => t.FanBase > 0).ToDictionary(t => t.Id, t => t.FanBase);
         gameWorld.TransferState.SetPieces = gameWorld.Players.Values.Where(p => !p.SetPieces.IsEmpty).ToDictionary(p => p.Id, p => p.SetPieces);
         gameWorld.TransferState.LearnedPositions = gameWorld.Players.Values.Where(p => p.PositionProgress.Count > 0).ToDictionary(p => p.Id, p => p.PositionProgress);
+        gameWorld.TransferState.PositionMatches = gameWorld.Players.Values.Where(p => p.PositionMatches.Count > 0).ToDictionary(p => p.Id, p => p.PositionMatches);
         _queue.Add(() => context.TransferStates.ExecuteDelete());
         WriteRows(context, "INSERT INTO TransferStates (Json) VALUES (@p0)", [gameWorld.TransferState], s => [JsonSerializer.Serialize(s)]);
         _queue.Add(() => context.HumorStates.ExecuteDelete());
@@ -427,6 +429,8 @@ public class SaveGameService
             if (gameWorld.Players.TryGetValue(id, out var player)) player.SetPieces = record;
         foreach (var (id, positions) in gameWorld.TransferState.LearnedPositions)
             if (gameWorld.Players.TryGetValue(id, out var player)) player.PositionProgress = positions;
+        foreach (var (id, matches) in gameWorld.TransferState.PositionMatches)
+            if (gameWorld.Players.TryGetValue(id, out var player)) player.PositionMatches = matches;
         if (context.HumorStates.AsNoTracking().FirstOrDefault() is { } humor)
             gameWorld.HumorState = JsonSerializer.Deserialize<HumorState>(humor.Json)!;
         if (context.YouthStates.AsNoTracking().FirstOrDefault() is { } youth)
