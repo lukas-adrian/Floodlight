@@ -1012,6 +1012,7 @@ public class StadiumManager
                     visitors.Income + (long)(money.Sales + money.Around), visitors.Weather, visitors.IsTopMatch, visitors.Cars, visitors.Spaces));
                 DamagePitch(day);
                 Fans.CloseMatch(day);
+                Grounds.CloseMatch(day, Random.Shared);
                 Shop.CloseMatch(day, money.Shop);
             }
             foreach (var show in _stadium.Events.Where(e => e.Date.Date <= day).ToList()) Hold(show, day);

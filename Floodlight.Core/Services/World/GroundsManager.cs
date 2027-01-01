@@ -10,6 +10,12 @@ public enum GroundsHintKind { Construction, Tight, Bad }
 /// <summary>Something the player should see on the map. Without a building it belongs to the stadium.</summary>
 public record GroundsHint(GroundsBuilding? Building, GroundsHintKind Kind, string Symbol, string Text, string Reason);
 
+/// <summary>Wish of the fans, Served = part of those who want it and get it, 1 = all.</summary>
+public record FanWish(GroundsWish Wish, double Served)
+{
+    public bool IsDone => Served >= 1;
+}
+
 /// <summary>Club grounds of the managed team: land, buildings, rents, matchday sales and parking.</summary>
 public class GroundsManager
 {
@@ -45,6 +51,7 @@ public class GroundsManager
     // Percent
     private const double MaxVisitorBonus = 5;
     private const double DemolitionShare = 0.1;
+    private const double GoodCondition = 85;
 
     private readonly StadiumManager _stadium;
     private readonly Team _team;
@@ -288,6 +295,45 @@ public class GroundsManager
         return sales * _stadium.GetUsualPrice() + match.Cars * Data.ParkingFee;
     }
 
+    // --- Wishes of the fans ---
+
+    // Mood after a home match if all wishes are fulfilled. Nothing is taken away if they are not
+    private const double WishMood = 1.5;
+    private const double ComplaintChance = 0.35;
+
+    /// <summary>What the crowd of the last home match asks for, the worst first.</summary>
+    public List<FanWish> GetWishes()
+    {
+        double visitors = _stadium.Stadium.History.FirstOrDefault()?.Visitors is > 0 and var last ? last : Math.Min(_stadium.GetUsedCapacity(), _stadium.GetUsualVisitors());
+        var finished = GetFinished().ToList();
+        var wishes = new List<FanWish>();
+        foreach (var wish in Catalog.Wishes.Where(w => visitors >= w.From && Catalog.Buildings.Any(b => w.Buildings.ContainsKey(b.Id))))
+        {
+            bool isParking = Catalog.Buildings.Any(b => b.IsParking && wish.Buildings.ContainsKey(b.Id));
+            double wanted = visitors * (isParking ? GetCarShare() : wish.Share);
+            double served = finished.Where(b => wish.Buildings.ContainsKey(b.Type.Id))
+                .Sum(b => b.Type.IsParking ? b.Level.Spaces * PeoplePerCar : wish.Buildings[b.Type.Id]);
+            if (_stadium.Stadium.Has(StadiumFeature.Catering)) served += visitors * wish.Catering;
+            wishes.Add(new FanWish(wish, wanted <= 0 ? 1 : Math.Min(1, served / wanted)));
+        }
+        return wishes.OrderBy(w => w.Served).ToList();
+    }
+
+    /// <summary>Percent more mood after every home match.</summary>
+    public double GetWishMood(List<FanWish> wishes) => wishes.Count == 0 ? 0 : WishMood * wishes.Average(w => w.Served);
+
+    public static double MaxWishMood => WishMood;
+
+    /// <summary>After a home match: good service makes happy, and now and then somebody complains.</summary>
+    public void CloseMatch(DateTime day, Random random)
+    {
+        var wishes = GetWishes();
+        _stadium.ChangeFanMood(GetWishMood(wishes));
+        var open = wishes.Where(w => !w.IsDone).ToList();
+        if (open.Count > 0 && random.NextDouble() < ComplaintChance && open[random.Next(open.Count)] is var wish)
+            _stadium.Stadium.AddNews(day, Tr.F($"A fan says: \"{wish.Wish.GetText(wish.Served)}\""));
+    }
+
     // --- Hints for the map ---
 
     // From this share on a car park is called almost full
@@ -359,6 +405,13 @@ public class GroundsManager
         if (healing > 0)
             foreach (var player in _team.Players.Where(p => p.InjuryDaysRemaining > 1 && random.NextDouble() < healing))
                 player.InjuryDaysRemaining--;
+        // Only up to a good level, the training does the rest
+        double condition = GetEffect("condition"), freshness = GetEffect("freshness");
+        foreach (var player in _team.Players.Where(p => p.InjuryDaysRemaining == 0))
+        {
+            if (player.Condition < GoodCondition) player.Condition = Math.Min(GoodCondition, player.Condition + condition);
+            if (player.Freshness < 100) player.Freshness = Math.Min(100, player.Freshness + freshness);
+        }
         return GetResult() / 365.0;
     }
 

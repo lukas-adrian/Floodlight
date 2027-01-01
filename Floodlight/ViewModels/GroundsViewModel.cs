@@ -18,6 +18,9 @@ public record GroundsTypeRow(GroundsType Type, string Name, string Info, string 
 /// <summary>Building that already stands on the grounds.</summary>
 public record OwnedBuildingRow(GroundsBuilding Building, string Name, string Info, string Result, string ResultColor);
 
+/// <summary>What the fans ask for. Percent = how many of them get it.</summary>
+public record FanWishRow(FanWish Wish, string Text, string Help, double Percent, string Color);
+
 /// <summary>Map of the club grounds with the stadium in the middle. Click a building in the list, then a place on the map.</summary>
 public partial class GroundsViewModel : ViewModelBase
 {
@@ -61,7 +64,19 @@ public partial class GroundsViewModel : ViewModelBase
     // Second tab: what is already there
     public ObservableCollection<OwnedBuildingRow> Owned { get; } = new();
     [ObservableProperty] private OwnedBuildingRow? _selectedOwned;
-    [ObservableProperty] private bool _isOwnedTab;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsTypesTab))]
+    private bool _isOwnedTab;
+
+    // Third tab: what the fans say
+    public ObservableCollection<FanWishRow> Wishes { get; } = new();
+    [ObservableProperty] private FanWishRow? _selectedWish;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsTypesTab))]
+    private bool _isWishesTab;
+    [ObservableProperty] private string _wishesTitle = string.Empty;
+    [ObservableProperty] private string _wishesText = string.Empty;
+    public bool IsTypesTab => !IsOwnedTab && !IsWishesTab;
     [ObservableProperty] private string _ownedTitle = string.Empty;
     // The map moves to the selected building
     private bool _isCentering;
@@ -112,10 +127,41 @@ public partial class GroundsViewModel : ViewModelBase
         Refresh();
     }
 
-    [RelayCommand] private void ShowOwned() => IsOwnedTab = true;
+    [RelayCommand]
+    private void ShowOwned() => (IsWishesTab, IsOwnedTab) = (false, true);
 
     [RelayCommand]
-    private void ShowTypes() => IsOwnedTab = false;
+    private void ShowTypes() => (IsWishesTab, IsOwnedTab) = (false, false);
+
+    [RelayCommand]
+    private void ShowWishes() => (IsOwnedTab, IsWishesTab) = (false, true);
+
+    /// <summary>A wish leads to the building that helps.</summary>
+    partial void OnSelectedWishChanged(FanWishRow? value)
+    {
+        if (_isRefreshing || value == null) return;
+        Message = string.Empty;
+        ShowTypes();
+        SelectedType = Types.Where(t => value.Wish.Wish.Buildings.ContainsKey(t.Type.Id))
+            .OrderBy(t => t.Type.Max > 0 && Manager.Data.Buildings.Count(b => b.Type == t.Type.Id) >= t.Type.Max).ThenBy(t => t.Type.Levels[0].Cost).FirstOrDefault();
+    }
+
+    private void ShowFanWishes()
+    {
+        var wishes = Manager.GetWishes();
+        Wishes.Clear();
+        foreach (var wish in wishes)
+        {
+            var names = Manager.Catalog.Buildings.Where(b => wish.Wish.Buildings.ContainsKey(b.Id)).Select(b => b.Name).ToList();
+            if (wish.Wish.Catering > 0) names.Add(Tr.T("Catering in the stadium"));
+            int percent = wish.IsDone ? 100 : (int)Math.Min(99, wish.Served * 100);
+            Wishes.Add(new FanWishRow(wish, $"{wish.Wish.Symbol} {wish.Wish.GetText(wish.Served)}", wish.IsDone ? "" : Tr.F($"Helps: {string.Join(", ", names)}"),
+                percent, wish.IsDone ? Good : wish.Served >= 0.5 ? StyleTheme.Warn : Bad));
+        }
+        SelectedWish = null;
+        WishesTitle = Tr.F($"Fans' wishes ({wishes.Count(w => !w.IsDone)})");
+        WishesText = Tr.F($"Mood after every home match: +{Manager.GetWishMood(wishes):0.0} % of at most {GroundsManager.MaxWishMood:0.0} %. Click a wish to build.");
+    }
 
     partial void OnSelectedOwnedChanged(OwnedBuildingRow? value)
     {
@@ -210,6 +256,8 @@ public partial class GroundsViewModel : ViewModelBase
             "visitors"   => Tr.F($"{level.Value:0.#} % more visitors"),
             "youth"      => Tr.F($"juniors improve by {level.Value:0.00} more per year"),
             "healing"    => Tr.T("injured players recover faster"),
+            "condition"  => Tr.F($"fitness of the team +{level.Value:0.00} per day"),
+            "freshness"  => Tr.F($"freshness of the team +{level.Value:0.0} per day"),
             "attraction" => Tr.F($"good name of the club +{level.Value:0.0}"),
             _            => ""
         };
@@ -245,6 +293,7 @@ public partial class GroundsViewModel : ViewModelBase
         HintsText = AreHintsVisible ? Tr.T("Hide hints") : Tr.F($"Show hints ({_allHints.Count})");
         if (_tile != null || SelectedType != null) _stadiumHint = null;
         ShowOwnedBuildings();
+        ShowFanWishes();
         ShowDetails();
         CarShare = Math.Max(20, ParkingShare);
         Selection = new GroundsSelection(SelectedBuilding, SelectedType == null && SelectedBuilding == null && _tile is { } t && !Manager.IsOwned(t.X, t.Y)

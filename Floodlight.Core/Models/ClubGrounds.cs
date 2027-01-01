@@ -49,6 +49,31 @@ public class GroundsType
     public bool IsParking => Levels.Any(l => l.Spaces > 0);
 }
 
+/// <summary>Something the fans ask for, more buildings of these kinds make them happy.</summary>
+public class GroundsWish
+{
+    public string Id { get; set; } = "";
+    public string Symbol { get; set; } = "";
+    // Smaller crowds do not ask for it
+    public int From { get; set; }
+    // Part of the visitors who want it
+    public double Share { get; set; }
+    // Part of the visitors who get it inside the stadium, if there is catering
+    public double Catering { get; set; }
+    // Kind of building and the guests one of them serves
+    public Dictionary<string, int> Buildings { get; set; } = new();
+    public Dictionary<string, string> Missing { get; set; } = new();
+    public Dictionary<string, string> Few { get; set; } = new();
+    public Dictionary<string, string> Good { get; set; } = new();
+
+    /// <summary>What a fan says about it, 1 = everybody is served.</summary>
+    public string GetText(double served)
+    {
+        var texts = served >= 1 ? Good : served > 0 ? Few : Missing;
+        return texts.TryGetValue(Strings.Culture?.TwoLetterISOLanguageName ?? "en", out var text) ? text : texts.GetValueOrDefault("en", "");
+    }
+}
+
 /// <summary>All buildings, read from club_grounds.json. Made to be changed by hand.</summary>
 public class GroundsCatalog
 {
@@ -66,6 +91,7 @@ public class GroundsCatalog
     // One letter for every parcel, see GroundsManager.GetTerrain
     public List<string> Map { get; set; } = new();
     public List<GroundsType> Buildings { get; set; } = new();
+    public List<GroundsWish> Wishes { get; set; } = new();
 
     // Reason why the file could not be read, otherwise empty
     public string Error { get; private set; } = "";
