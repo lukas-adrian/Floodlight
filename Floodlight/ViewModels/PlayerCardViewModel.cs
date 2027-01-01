@@ -39,6 +39,9 @@ public partial class PlayerCardViewModel : ViewModelBase
         _ => "#2ECC71"
     };
 
+    // Of the next match, only bans in it are shown. Set by FormationViewModel
+    public Competition Competition { get; set; } = Competition.League;
+
     /// <summary>Short text for injured, banned and booked players.</summary>
     public string StatusText
     {
@@ -47,7 +50,7 @@ public partial class PlayerCardViewModel : ViewModelBase
             if (Player == null) return string.Empty;
             if (MatchInfo is { } info) return info.Status;
             if (Player.InjuryDaysRemaining > 0) return Tr.F($"INJ {Player.InjuryDaysRemaining}");
-            int banned = Player.Bans.Sum(b => b.Matches);
+            int banned = PlayerAvailability.GetBanned(Player, Competition);
             return banned > 0 ? Tr.F($"BAN {banned}") : string.Empty;
         }
     }
@@ -55,7 +58,7 @@ public partial class PlayerCardViewModel : ViewModelBase
     public bool IsInjured => Player != null && (MatchInfo is { } info ? info.Status == Tr.T("INJ") : Player.InjuryDaysRemaining > 0);
     // Yellow card yellow, everything that keeps a player away red
     public string StatusColor => MatchInfo?.Status == Tr.T("YEL") ? "#B7950B" : "#C0392B";
-    public string? StatusTooltip => Player != null && PlayerAvailability.GetText(Player) is { Length: > 0 } text ? text : null;
+    public string? StatusTooltip => Player != null && PlayerAvailability.GetText(Player, Competition) is { Length: > 0 } text ? text : null;
 
     public string FormText => Player?.Form.ToString("0") ?? "";
     public string MotivationText => Player?.Motivation.ToString("0") ?? "";

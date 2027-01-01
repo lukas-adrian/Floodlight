@@ -142,6 +142,13 @@ public class WorldSeason
 
     public Team GetTeam(int id) => _teams[id];
 
+    /// <summary>A ban in a cup does not matter any more when the club is out.</summary>
+    public bool IsServed(Player player, PlayerBan ban) =>
+        ban.Matches <= 0 || Cups.FirstOrDefault(c => c.Name == ban.Competition)?.IsOut(player.TeamId ?? 0) == true;
+
+    /// <summary>Injury and all bans that still matter.</summary>
+    public string GetStatus(Player player) => PlayerAvailability.GetText(player, b => !IsServed(player, b));
+
     /// <summary>True when the team has no more matches. A new cup round is always drawn at once.</summary>
     public bool IsFinishedFor(Team team) =>
         Get(team.League).IsFinished && GetCupFixtures(team).All(f => f.Match.IsPlayed);

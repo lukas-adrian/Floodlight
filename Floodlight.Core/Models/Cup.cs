@@ -131,6 +131,17 @@ public class Cup
 
     [JsonIgnore] public bool IsFinished => WinnerId.HasValue;
 
+    /// <summary>True if the team has lost or never was in the cup.</summary>
+    public bool IsOut(int teamId)
+    {
+        var last = Rounds.LastOrDefault(r => r.IsDrawn && !r.IsLeaguePhase);
+        // Teams that join later are not out
+        return last != null && !last.ByeIds.Contains(teamId)
+            && Rounds.Skip(Rounds.IndexOf(last) + 1).All(r => !r.EntryIds.Contains(teamId))
+            && Enumerable.Range(0, last.Legs[0].Count).All(i => !last.Legs[0][i].Involves(teamId)
+                || last.GetWinner(i) is { } winner && winner != teamId);
+    }
+
     /// <summary>The only match of a supercup is known without a draw.</summary>
     public bool HasDraw(CupRound round) => !round.IsLeaguePhase && !(IsSupercup && round.Places == 1);
 

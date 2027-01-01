@@ -14,10 +14,16 @@ public static class PlayerAvailability
     public static bool IsAvailable(Player player, Competition competition) =>
         player.InjuryDaysRemaining == 0 && !player.Bans.Any(b => b.Matches > 0 && b.Competition == competition.Name);
 
+    /// <summary>Matches the player misses in this competition.</summary>
+    public static int GetBanned(Player player, Competition competition) => player.Bans.Where(b => b.Competition == competition.Name).Sum(b => b.Matches);
+
+    /// <summary>What keeps the player out of a match of this competition.</summary>
+    public static string GetText(Player player, Competition competition) => GetText(player, b => b.Competition == competition.Name);
+
     /// <summary>Empty for a player without injury and ban.</summary>
-    public static string GetText(Player player)
+    public static string GetText(Player player, Func<PlayerBan, bool> counts)
     {
-        var parts = player.Bans.Where(b => b.Matches > 0).Select(b => Tr.F($"Banned for {b.Matches} ({Tr.T(b.Competition)})"));
+        var parts = player.Bans.Where(b => b.Matches > 0 && counts(b)).Select(b => Tr.F($"Banned for {b.Matches} ({Tr.T(b.Competition)})"));
         if (player.InjuryDaysRemaining > 0) parts = parts.Prepend(Tr.F($"Injured, {player.InjuryDaysRemaining} days"));
         return string.Join(", ", parts);
     }

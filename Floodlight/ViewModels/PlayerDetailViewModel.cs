@@ -121,7 +121,7 @@ public partial class PlayerDetailViewModel : ViewModelBase
             new(Tr.T("Motivation"), player.Motivation, player.Motivation.ToString("0"))
         ];
 
-        string status = PlayerAvailability.GetText(player);
+        string status = world.GetStatus(player);
         Personal =
         [
             new(Tr.T("Born"), player.DateOfBirth.ToString("dd.MM.yyyy")),

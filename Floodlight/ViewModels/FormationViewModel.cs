@@ -23,7 +23,7 @@ namespace Floodlight.ViewModels;
 using Floodlight.Core.Services;
 
 /// <summary>Injured or banned player who is still in the lineup or on the bench.</summary>
-public record UnavailablePlayer(Player Player, bool IsOnPitch);
+public record UnavailablePlayer(Player Player, bool IsOnPitch, string Reason);
 
 /// <summary>One line of the news beside the pitch. A click leads to the page or the player.</summary>
 public record NewsRow(string Text, string Color, ICommand OpenCommand, string DateText = "");
@@ -155,7 +155,20 @@ public partial class FormationViewModel : ViewModelBase, IRecipient<LanguageChan
     [ObservableProperty] private List<NewsRow> _news = [];
 
     // Decides who is banned in the next match
-    public Competition NextCompetition { get; set; } = Competition.League;
+    private Competition _nextCompetition = Competition.League;
+    public Competition NextCompetition
+    {
+        get => _nextCompetition;
+        set
+        {
+            _nextCompetition = value;
+            foreach (var card in PitchSlots.Concat(BenchSlots.OfType<PlayerCardViewModel>()).Concat(ReservePlayers))
+            {
+                card.Competition = value;
+                card.RefreshStatus();
+            }
+        }
+    }
 
     // Tactics and team talk, only set in the match pause
     public MatchTeamViewModel? MatchPanel { get; protected init; }
@@ -376,6 +389,8 @@ public partial class FormationViewModel : ViewModelBase, IRecipient<LanguageChan
 
     private bool CanPlay(Player player) => PlayerAvailability.IsAvailable(player, NextCompetition);
 
+    private string GetReason(Player player) => PlayerAvailability.GetText(player, NextCompetition);
+
     private IEnumerable<PlayerCardViewModel> MatchSlots => PitchSlots.Concat(BenchSlots.OfType<PlayerCardViewModel>().Take(BenchCutoffIndex));
 
     /// <summary>Takes injured and banned players out of the lineup and fills all empty places. Only when the manager asks for it.</summary>
@@ -389,18 +404,18 @@ public partial class FormationViewModel : ViewModelBase, IRecipient<LanguageChan
 
     /// <summary>Everybody in the lineup and on the bench who cannot play in the next match.</summary>
     public List<UnavailablePlayer> GetUnavailable() =>
-        MatchSlots.Where(s => s.Player != null && !CanPlay(s.Player)).Select(s => new UnavailablePlayer(s.Player!, s.IsOnPitch)).ToList();
+        MatchSlots.Where(s => s.Player != null && !CanPlay(s.Player)).Select(s => new UnavailablePlayer(s.Player!, s.IsOnPitch, GetReason(s.Player!))).ToList();
 
     /// <summary>Places on the pitch without a player who can play, as text for the question before the match.</summary>
     public List<string> GetGaps() => PitchSlots.Where(s => s.Player == null || !CanPlay(s.Player))
-        .Select(s => $"{Tr.Name(TacticalZoneMapper.ToPosition(s.Zone), "_Long")}: {(s.Player == null ? Tr.T("empty") : $"{s.Player.ShortName}, {PlayerAvailability.GetText(s.Player)}")}").ToList();
+        .Select(s => $"{Tr.Name(TacticalZoneMapper.ToPosition(s.Zone), "_Long")}: {(s.Player == null ? Tr.T("empty") : $"{s.Player.ShortName}, {GetReason(s.Player)}")}").ToList();
 
     /// <summary>Warns before the match, so there is time to choose the substitute.</summary>
     public void UpdateUnavailable()
     {
         var missing = MatchSlots.Where(s => s.Player != null && !CanPlay(s.Player));
         UnavailableText = string.Join("\n", missing.Select(s =>
-            $"{s.Player!.ShortName} ({(s.IsOnPitch ? Tr.Short(TacticalZoneMapper.ToPosition(s.Zone)) : Tr.T("Bench"))}): {PlayerAvailability.GetText(s.Player)}"));
+            $"{s.Player!.ShortName} ({(s.IsOnPitch ? Tr.Short(TacticalZoneMapper.ToPosition(s.Zone)) : Tr.T("Bench"))}): {GetReason(s.Player)}"));
     }
 
     /// <summary>Clears pitch and bench and puts the strongest available players on them. The bonus prefers some of them.</summary>
@@ -552,7 +567,7 @@ public partial class FormationViewModel : ViewModelBase, IRecipient<LanguageChan
         ReservePlayers.Clear();
         foreach (var player in unassignedPlayers)
         {
-            ReservePlayers.Add(new PlayerCardViewModel(player) { Location = DropZone.PlayerList });
+            ReservePlayers.Add(new PlayerCardViewModel(player) { Location = DropZone.PlayerList, Competition = NextCompetition });
         }
     }
 
@@ -631,7 +646,7 @@ public partial class FormationViewModel : ViewModelBase, IRecipient<LanguageChan
         BenchSlots.Clear();
         for (int i = 0; i < 12; i++)
         {
-            var vm = new PlayerCardViewModel(null) { Location = DropZone.BenchArea };
+            var vm = new PlayerCardViewModel(null) { Location = DropZone.BenchArea, Competition = NextCompetition };
             if (i < benchPlayersToAssign.Count) vm.Player = benchPlayersToAssign[i];
             BenchSlots.Add(vm);
         }
@@ -674,7 +689,7 @@ public partial class FormationViewModel : ViewModelBase, IRecipient<LanguageChan
         for (int i = existingSlots.Count; i < newSlots.Count; i++)
         {
             var slot = newSlots[i];
-            var vm = new PlayerCardViewModel(null, slot) { Location = location };
+            var vm = new PlayerCardViewModel(null, slot) { Location = location, Competition = NextCompetition };
             
             if (i < availablePlayers.Count)
             {
@@ -880,7 +895,7 @@ public partial class FormationViewModel : ViewModelBase, IRecipient<LanguageChan
             // Recreate slots from save data
             foreach (var slotData in save.PitchSlots)
             {
-                var vm = new PlayerCardViewModel(null) { Location = DropZone.Pitch };
+                var vm = new PlayerCardViewModel(null) { Location = DropZone.Pitch, Competition = NextCompetition };
                 vm.Position = GetSavedPosition(slotData);
                 
                 var newZone = DetermineZone(vm.Position);
@@ -914,7 +929,7 @@ public partial class FormationViewModel : ViewModelBase, IRecipient<LanguageChan
         BenchSlots.Clear();
         for (var i = 0; i < 12; i++)
         {
-            var vm = new PlayerCardViewModel(null) { Location = DropZone.BenchArea };
+            var vm = new PlayerCardViewModel(null) { Location = DropZone.BenchArea, Competition = NextCompetition };
             if (i < save.BenchPlayerIds.Count)
             {
                 var id = save.BenchPlayerIds[i];

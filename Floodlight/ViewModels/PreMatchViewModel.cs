@@ -94,6 +94,9 @@ public partial class PreMatchViewModel : ViewModelBase
     private bool _isTalk;
     public bool IsPreview => !IsTalk;
 
+    [RelayCommand]
+    private void ShowPreview() => IsTalk = false;
+
     // Injured and banned players who were taken out of the lineup, with their substitutes
     public ObservableCollection<ReplacedRow> Replaced { get; } = new();
     public bool HasReplaced => Replaced.Count > 0;
@@ -103,7 +106,7 @@ public partial class PreMatchViewModel : ViewModelBase
         Replaced.Clear();
         // The bench is less important
         foreach (var player in players.OrderByDescending(p => p.IsOnPitch))
-            Replaced.Add(new ReplacedRow(player.Player.ShortName, PlayerAvailability.GetText(player.Player),
+            Replaced.Add(new ReplacedRow(player.Player.ShortName, player.Reason,
                 player.IsOnPitch ? Tr.T("still in the lineup") : Tr.T("still on the bench")));
         OnPropertyChanged(nameof(HasReplaced));
     }

@@ -193,7 +193,7 @@ public class PlayerCare
     private const double AppealWon = 0.35, AppealLost = 0.1;
     private const double AppealCost = 0.004;
 
-    public static PlayerBan? GetLongestBan(Player player) => player.Bans.Where(b => b.Matches > 0).MaxBy(b => b.Matches);
+    public PlayerBan? GetLongestBan(Player player) => player.Bans.Where(b => !_season.IsServed(player, b)).MaxBy(b => b.Matches);
 
     public static long GetAppealCost(Player player) => GetAmount(player, AppealCost);
 

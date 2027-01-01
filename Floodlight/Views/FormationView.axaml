@@ -423,8 +423,8 @@
                 <!-- Formation, helpers and set pieces. On a match day also back to the opponents or on to the talk -->
                 <Border Grid.Row="1" Classes="ManagementArea" Margin="10" Padding="8,4" IsVisible="{Binding !IsMatchMode}">
                     <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto" HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <Button Content="◀" Command="{Binding BackToMatchCommand}" ToolTip.Tip="{l:Tr 'Back to the match preview'}" Background="#6B7280" Foreground="White"
-                                Padding="12,8" FontSize="18" CornerRadius="5" Margin="0,0,5,0" IsVisible="{Binding IsMatchDay}" />
+                        <Button Content="{l:Tr '◀ Opponent'}" Command="{Binding BackToMatchCommand}" ToolTip.Tip="{l:Tr 'Back to the match preview'}" Background="#6B7280" Foreground="White"
+                                Padding="8,9" CornerRadius="5" Margin="0,0,5,0" IsVisible="{Binding IsMatchDay}" />
                         <Button x:Name="FormationButton" Grid.Column="1" Classes="BenchBtn" Padding="8,9" MaxWidth="170" ToolTip.Tip="{Binding FormationText}">
                             <DockPanel>
                                 <TextBlock DockPanel.Dock="Right" Text=" ▾" />

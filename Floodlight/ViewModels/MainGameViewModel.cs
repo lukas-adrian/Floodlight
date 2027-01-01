@@ -361,7 +361,13 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         };
         _simulateWeekViewModel.EventFinished = news => ShowEventResult(news, Tr.T("Your event"));
         _trainingDetailViewModel.OnNews = text => _humorNews.Add(new HumorNews(_gameWorld.CurrentDate.Date, text, ""));
-        _formationViewModel.OnBackToMatch = () => CurrentView = _preMatchViewModel!;
+        _formationViewModel.OnBackToMatch = () =>
+        {
+            // The lineup may have been changed, and after the talk this would still show the talk
+            _preMatchViewModel!.SetUnavailable(_formationViewModel.GetUnavailable());
+            _preMatchViewModel.IsTalk = false;
+            CurrentView = _preMatchViewModel;
+        };
         _formationViewModel.OnContinueToMatch = ShowTalk;
         _formationViewModel.OnLineupChanged = UpdateRoles;
         _formationViewModel.OnShowTactics = ShowTacticWindow;
@@ -536,7 +542,7 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
                 ? new(Tr.F($"Promise a post after the career ({problem})"), IsEnabled: false)
                 : new(Tr.T("Promise a post after the career"), () => ShowCare(staff.Promise(player, today), Tr.F($"Talk to {player.ShortName}")))
         ];
-        int banned = PlayerCare.GetLongestBan(player)?.Matches ?? 0;
+        int banned = _playerCare.GetLongestBan(player)?.Matches ?? 0;
         List<PlayerMenuEntry> appeal = banned == 0 ? [] :
             [new(!_playerCare.CanAppeal(player, today) ? Tr.T("Appeal against the ban (not possible)")
                     : Tr.F($"Appeal against the ban ({FinanceViewModel.FormatMoney(PlayerCare.GetAppealCost(player))})"),

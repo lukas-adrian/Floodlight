@@ -77,7 +77,10 @@
             <Button Content="{l:Tr 'To the lineup ▶'}" Command="{Binding ChangeLineupCommand}" IsVisible="{Binding IsPreview}"
                     Classes="Step" Background="#27ae60" HorizontalAlignment="Right" />
             <Grid ColumnDefinitions="Auto, *, Auto" IsVisible="{Binding IsTalk}">
-                <Button Content="{l:Tr '◀ Lineup'}" Command="{Binding ChangeLineupCommand}" Classes="Step" Background="#6B7280" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button Content="{l:Tr '◀ Opponent'}" Command="{Binding ShowPreviewCommand}" Classes="Step" Background="#6B7280" />
+                    <Button Content="{l:Tr '◀ Lineup'}" Command="{Binding ChangeLineupCommand}" Classes="Step" Background="#6B7280" />
+                </StackPanel>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10">
                     <Button Content="{l:Tr 'Simulate ▶▶'}" Command="{Binding SimulateMatchCommand}" ToolTip.Tip="{l:Tr 'Shows only the result. The assistant coach substitutes.'}" Classes="Step" Background="#6B7280" />
                     <Button Content="{l:Tr 'Kick-off ▶'}" Command="{Binding StartMatchCommand}" Classes="Step" Background="#27ae60" />

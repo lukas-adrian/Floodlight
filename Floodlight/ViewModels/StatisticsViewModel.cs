@@ -525,7 +525,7 @@ public partial class StatisticsViewModel : ViewModelBase
                 fixture.Round.Dates[fixture.Leg], fixture.Round.IsNeutral), $"{cup.Name}, {fixture.Round.GetName(fixture.Leg)}"));
         CupStatus = cup.WinnerId is { } winner ? Tr.F($"Winner: {_world.GetTeam(winner).Name}")
             : !cup.Tiers.ContainsKey(_team.Id) ? Tr.F($"{_team.Name} does not take part")
-            : IsOut(cup, _team.Id) ? Tr.F($"{_team.Name} is out") : Tr.F($"{_team.Name} is still in the cup");
+            : cup.IsOut(_team.Id) ? Tr.F($"{_team.Name} is out") : Tr.F($"{_team.Name} is still in the cup");
 
         var names = _archive.GetPlayerNames(cup.PlayerStats.Select(s => s.PlayerId));
         _players = cup.PlayerStats.Select(s => new ArchivedPlayer(names.GetValueOrDefault(s.PlayerId, "?"), _world.GetTeam(s.TeamId).Name,
@@ -536,17 +536,6 @@ public partial class StatisticsViewModel : ViewModelBase
             (Func<List<MatchdayRow>>)(() => MatchdayRow.Build(_world, l.Round, l.Leg, _team.Id)), (CupRound?)l.Round)).ToList();
         int next = cup.GetNextLeg() is { } open ? legs.FindIndex(l => l.Round == open.Round && l.Leg == open.Leg) : legs.Count - 1;
         _matchdayIndex = Math.Max(0, next);
-    }
-
-    /// <summary>True if the team was in the cup and has lost.</summary>
-    public static bool IsOut(Cup cup, int teamId)
-    {
-        var last = cup.Rounds.LastOrDefault(r => r.IsDrawn && !r.IsLeaguePhase);
-        // Teams that join later are not out
-        return last != null && !last.ByeIds.Contains(teamId)
-            && cup.Rounds.Skip(cup.Rounds.IndexOf(last) + 1).All(r => !r.EntryIds.Contains(teamId))
-            && Enumerable.Range(0, last.Legs[0].Count).All(i => !last.Legs[0][i].Involves(teamId)
-                || last.GetWinner(i) is { } winner && winner != teamId);
     }
 
     private static string Format(DateTime date) => date.ToString("ddd, dd.MM.yyyy", Strings.Culture ?? CultureInfo.CurrentUICulture);

@@ -189,7 +189,7 @@ public partial class SquadViewModel : ViewModelBase
     private string GetNation(Player player) =>
         player.NationalityId is { } id ? _gameWorld.Countries.GetValueOrDefault(id)?.Name ?? "-" : "-";
 
-    private static string GetStatus(Player player) => PlayerAvailability.GetText(player);
+    private string GetStatus(Player player) => _world.GetStatus(player);
 
     private record Stats(int Matches, int Goals, int Assists, int Yellow, int Red, double? Rating);
 
