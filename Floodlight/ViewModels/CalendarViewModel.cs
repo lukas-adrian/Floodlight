@@ -146,7 +146,16 @@ public partial class CalendarViewModel : ViewModelBase
         var texts = _gameWorld.TransferState.Appointments.Where(a => _gameWorld.Players.ContainsKey(a.PlayerId))
             .ToDictionary(a => a.Date.Date, a => TransferViewModel.GetText(a, _gameWorld.Players[a.PlayerId]));
         foreach (var day in Months.SelectMany(m => m.Days)) 
-            day.AppointmentText = string.Join("\n", GetStadiumEvents(day.Date).Prepend(texts.GetValueOrDefault(day.Date.Date, "")).Where(t => t != ""));
+            day.AppointmentText = string.Join("\n", (day.IsPlaceholder ? [] : GetNotes(day.Date)).Prepend(texts.GetValueOrDefault(day.Date.Date, "")).Where(t => t != ""));
+    }
+
+    /// <summary>Start and end of the transfer window and the events in the own stadium on this day.</summary>
+    public IEnumerable<string> GetNotes(DateTime date)
+    {
+        if (!TransferMarket.IsOpen(date)) return GetStadiumEvents(date);
+        string window = !TransferMarket.IsOpen(date.AddDays(-1)) ? Tr.T("Transfer window opens")
+            : !TransferMarket.IsOpen(date.AddDays(1)) ? Tr.T("Transfer window: last day") : "";
+        return window == "" ? GetStadiumEvents(date) : GetStadiumEvents(date).Prepend(window);
     }
 
     /// <summary>Names of the booked events in the own stadium on this day.</summary>

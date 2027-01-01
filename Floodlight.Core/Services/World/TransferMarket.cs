@@ -45,6 +45,19 @@ public class TransferMarket
     /// <summary>July and August, then January.</summary>
     public static bool IsOpen(DateTime today) => today.Month is 7 or 8 or 1;
 
+    /// <summary>Last day of the open window, otherwise first day of the next one.</summary>
+    public static DateTime GetNextChange(DateTime today)
+    {
+        var day = today.Date;
+        if (!IsOpen(day))
+        {
+            while (!IsOpen(day)) day = day.AddDays(1);
+            return day;
+        }
+        while (IsOpen(day.AddDays(1))) day = day.AddDays(1);
+        return day;
+    }
+
     // -----------------------------------------------------------------------
     // Club of the player
     // -----------------------------------------------------------------------

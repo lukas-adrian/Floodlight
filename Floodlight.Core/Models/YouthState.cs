@@ -19,6 +19,8 @@ public class YouthPlayer
     public double Skill { get; set; }
     // 0 (none) to 4 (mega talent)
     public int Talent { get; set; }
+    // Highest full strength the news have told about. 0 = not known yet
+    public int ToldSkill { get; set; }
 
     public int GetAge(DateTime today) =>
         today.Year - DateOfBirth.Year - (DateOfBirth.AddYears(today.Year - DateOfBirth.Year) > today ? 1 : 0);
@@ -37,6 +39,8 @@ public class YouthState
     public List<YouthPlayer> Players { get; set; } = new();
     public int NextId { get; set; } = 1;
     public DateTime LastDay { get; set; }
+    // The latest first
+    public List<TransferNews> News { get; set; } = new();
 
     // Founded by the player, not in reserve_teams.json
     public int? FoundedTeamId { get; set; }

@@ -1160,10 +1160,20 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         if (ending.Count == 1) Add(Tr.F($"The contract of {ending[0].ShortName} ends in summer"), bad, Page("SQUAD"));
         else if (ending.Count > 1) Add(Tr.F($"{ending.Count} contracts end in summer"), bad, Page("SQUAD"));
 
+        // Open: always, near its end in red. Closed: only when it opens soon
+        const int windowDays = 14;
+        var change = TransferMarket.GetNextChange(today);
+        int daysLeft = (change - today).Days;
+        if (TransferMarket.IsOpen(today))
+            Add(Tr.F($"The transfer window is open until {change:dd.MM.}"), daysLeft < windowDays ? bad : plain, Page("TRANSFERS"));
+        else if (daysLeft <= windowDays)
+            Add(Tr.F($"The transfer window opens on {change:dd.MM.}"), plain, Page("TRANSFERS"));
+
         const int maxDays = 21, maxRows = 15;
         var events = state.TeamNews.Select(n => (n.Date, n.Text, Color: n.IsGood ? good : bad,
                 Command: (ICommand)new RelayCommand(() => { if (_gameWorld.Players.TryGetValue(n.PlayerId, out var player)) ShowPlayerDetails(player); })))
             .Concat(state.News.Select(n => (n.Date, n.Text, Color: plain, Command: (ICommand)Page("TRANSFERS"))))
+            .Concat(_youth.State.News.Select(n => (n.Date, n.Text, Color: plain, Command: (ICommand)Page("YOUTH"))))
             .Concat(_stadiumManager.Stadium.News.Select(n => (n.Date, n.Text, Color: plain, Command: (ICommand)Page("STADIUM"))));
         // An open request is already above
         var shown = rows.Select(r => r.Text).ToHashSet();

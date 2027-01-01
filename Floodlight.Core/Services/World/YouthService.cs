@@ -75,7 +75,8 @@ public class YouthService
         {
             Id = state.NextId++, FullName = player.FullName, ShortName = player.ShortName, DateOfBirth = player.DateOfBirth,
             NationalityId = player.NationalityId, Position = position, StrongFoot = player.StrongFoot,
-            HairColor = player.HairColor, HairStyle = player.HairStyle, Skill = player.MainSkill, Talent = player.Talent
+            HairColor = player.HairColor, HairStyle = player.HairStyle, Skill = player.MainSkill, Talent = player.Talent,
+            ToldSkill = (int)player.MainSkill
         });
     }
 
@@ -86,6 +87,7 @@ public class YouthService
         AddJunior(State, _random.Next(15, 17), today);
         var junior = State.Players[^1];
         junior.Talent = Math.Max(junior.Talent, _random.NextDouble() < 0.3 ? 5 : 4);
+        AddNews(today, Tr.F($"Youth: The scouts have discovered {junior.ShortName} ({Tr.Short(junior.Position)}, {junior.GetAge(today)})."));
         return junior;
     }
 
@@ -129,17 +131,40 @@ public class YouthService
         foreach (var player in State.Players)
             player.Skill = Math.Clamp(player.Skill + GetGrowth(player) * years + (_random.NextDouble() - 0.5) * years, 1.0, 12.0);
         State.LastDay = today.Date;
+        TellProgress(today);
 
         if (State.UpgradeUntil is { } ready && ready <= today)
         {
             State.UpgradeUntil = null;
             State.Level++;
-            _gameWorld.TransferState.AddNews(today, Tr.F($"The youth academy has reached level {State.Level}."));
+            AddNews(today, Tr.F($"The youth academy has reached level {State.Level}."));
         }
         // Early enough to decide
         if (today.Month == 5 && today.Day <= 7 && GetLeaving(new DateTime(today.Year, 7, 1)) is { Count: > 0 } leaving)
-            _gameWorld.TransferState.AddNews(today,
+            AddNews(today,
                 Tr.F($"Too old for the youth team on July 1st: {string.Join(", ", leaving.Select(p => p.ShortName))}."));
+    }
+
+    private const int MaxNews = 30;
+
+    private void AddNews(DateTime date, string text)
+    {
+        State.News.Insert(0, new TransferNews(date, text));
+        if (State.News.Count > MaxNews) State.News.RemoveRange(MaxNews, State.News.Count - MaxNews);
+    }
+
+    /// <summary>Only full points of strength, and each of them once. Otherwise there would be news every week.</summary>
+    private void TellProgress(DateTime today)
+    {
+        foreach (var junior in State.Players)
+        {
+            int skill = (int)junior.Skill;
+            if (skill <= junior.ToldSkill) continue;
+            // Saved before there were these news
+            if (junior.ToldSkill > 0)
+                AddNews(today, Tr.F($"Youth: {junior.ShortName} ({Tr.Short(junior.Position)}, {junior.GetAge(today)}) has improved to strength {skill}."));
+            junior.ToldSkill = skill;
+        }
     }
 
     public List<YouthPlayer> GetLeaving(DateTime summer) => State.Players.Where(p => p.GetAge(summer) >= AdultAge).ToList();
@@ -252,7 +277,7 @@ public class YouthService
         State.IsFounding = false;
         if (GetFoundingObstacle() is { Length: > 0 } obstacle)
         {
-            _gameWorld.TransferState.AddNews(today, Tr.F($"The second team could not start. {obstacle}"));
+            AddNews(today, Tr.F($"The second team could not start. {obstacle}"));
             return;
         }
         int lowest = GetLowestTier();
@@ -277,7 +302,7 @@ public class YouthService
             _gameWorld.Players.Add(player.Id, player);
         }
         PlayerMarket.Initialize([last], today, _random);
-        _gameWorld.TransferState.AddNews(today, Tr.F($"{last.Name} starts in {last.League.Name}."));
+        AddNews(today, Tr.F($"{last.Name} starts in {last.League.Name}."));
     }
 
     /// <summary>
@@ -300,13 +325,18 @@ public class YouthService
             }
         }
         if (left.Count > 0)
-            _gameWorld.TransferState.AddNews(today, Tr.F($"Left the youth team without a contract: {string.Join(", ", left.Select(p => p.ShortName))}."));
+            AddNews(today, Tr.F($"Left the youth team without a contract: {string.Join(", ", left.Select(p => p.ShortName))}."));
 
         int count = Math.Min(MaxPlayers - State.Players.Count, NormalLevel + State.Level);
         for (int i = 0; i < count; i++) AddJunior(State, 15, today);
-        if (count > 0) _gameWorld.TransferState.AddNews(today, Tr.F($"{count} new juniors have joined the youth team."));
+        if (count > 0)
+        {
+            AddNews(today, Tr.F($"{count} new juniors have joined the youth team."));
+            var best = State.Players.TakeLast(count).OrderByDescending(p => p.Talent).ThenByDescending(p => p.Skill).First();
+            AddNews(today, Tr.F($"Youth: The most promising new junior is {best.ShortName} ({Tr.Short(best.Position)}, {best.GetAge(today)})."));
+        }
         foreach (var partner in _season.Finances.Stadium?.Partners.GetYouthPartners() ?? [])
             if (FindTalent(today) is { } talent)
-                _gameWorld.TransferState.AddNews(today, Tr.F($"{talent.ShortName} comes from {partner.Name} to the youth team."));
+                AddNews(today, Tr.F($"{talent.ShortName} comes from {partner.Name} to the youth team."));
     }
 }

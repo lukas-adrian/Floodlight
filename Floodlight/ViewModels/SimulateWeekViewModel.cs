@@ -334,7 +334,7 @@ public partial class SimulateWeekViewModel : ViewModelBase
     {
         var results = new List<string>();
         if (_calendarViewModel == null) return results;
-        results.AddRange(_calendarViewModel.GetStadiumEvents(date));
+        results.AddRange(_calendarViewModel.GetNotes(date));
 
         foreach (var month in _calendarViewModel.Months)
         {
