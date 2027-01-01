@@ -121,6 +121,8 @@ public partial class PreMatchViewModel : ViewModelBase
     public List<FormRow> AwayForm { get; init; } = new();
     public bool HasForm => HomeForm.Count + AwayForm.Count > 0;
 
+    public OpponentPreview? Opponent { get; init; }
+
     // Attack first, goalkeeper last
     public List<List<ProbablePlayer>> ProbableLines { get; init; } = new();
     public string ProbableTitle { get; init; } = "";

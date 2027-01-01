@@ -75,7 +75,8 @@ public static class TeamComparison
         GetMatches(team, world).Where(m => m.Opponent.Id == opponent.Id).OrderBy(m => m.Date).LastOrDefault() is { Opponent: not null } last
         && (last.Home != last.Away ? last.Home - last.Away : last.Penalties) * (last.IsHome ? 1 : -1) < 0;
 
-    private static List<(DateTime Date, bool IsHome, Team Opponent, int Home, int Away, int Penalties)> GetMatches(Team team, WorldSeason world)
+    /// <summary>All played matches of this season in league and cups, not in order.</summary>
+    public static List<(DateTime Date, bool IsHome, Team Opponent, int Home, int Away, int Penalties)> GetMatches(Team team, WorldSeason world)
     {
         var matches = new List<(DateTime Date, bool IsHome, Team Opponent, int Home, int Away, int Penalties)>();
         if (world.Leagues.FirstOrDefault(l => l.League.Id == team.League.Id) is { } season)

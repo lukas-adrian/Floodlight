@@ -11,7 +11,7 @@
     <UserControl.Resources>
         <converters:StringToColorConverter x:Key="StringToColorConverter" />
         <DataTemplate x:Key="FormTemplate" x:DataType="vm:FormRow">
-            <Border Background="{Binding Color, Converter={StaticResource StringToColorConverter}}" CornerRadius="5" Width="36" Padding="0,3" ToolTip.Tip="{Binding Details}">
+            <Border Background="{Binding Color, Converter={StaticResource StringToColorConverter}}" CornerRadius="5" Width="30" Padding="0,3" ToolTip.Tip="{Binding Details}">
                 <TextBlock Text="{Binding ResultText}" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
             </Border>
         </DataTemplate>
@@ -55,7 +55,7 @@
         </Style>
     </UserControl.Styles>
 
-    <DockPanel Margin="20" MaxWidth="1400" TextElement.Foreground="{DynamicResource StyleText}">
+    <DockPanel Margin="20" MaxWidth="1560" TextElement.Foreground="{DynamicResource StyleText}">
         <!-- Who plays against whom -->
         <Border DockPanel.Dock="Top" Background="{DynamicResource StylePanel}" Padding="15,10" CornerRadius="{DynamicResource StyleCorners}" Margin="8,0">
             <StackPanel Spacing="6">
@@ -87,7 +87,7 @@
 
         <Panel Margin="0,10">
         <!-- Step 1: the opponents -->
-        <Grid ColumnDefinitions="*, 560" IsVisible="{Binding IsPreview}">
+        <Grid ColumnDefinitions="*, 400, 556" IsVisible="{Binding IsPreview}">
             <StackPanel>
             <Border Classes="Box">
                 <StackPanel>
@@ -96,7 +96,7 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:CompareRow">
                                 <Border Classes="Row">
-                                    <Grid ColumnDefinitions="*, 170, *">
+                                    <Grid ColumnDefinitions="*, 150, *">
                                         <TextBlock Text="{Binding First}" Classes="Cell" Classes.better="{Binding IsFirstBetter}" HorizontalAlignment="Right" />
                                         <TextBlock Grid.Column="1" Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
                                         <TextBlock Grid.Column="2" Text="{Binding Second}" Classes="Cell" Classes.better="{Binding IsSecondBetter}" />
@@ -105,13 +105,13 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <Grid ColumnDefinitions="*, 170, *" Margin="12,8" IsVisible="{Binding HasForm}">
+                    <Grid ColumnDefinitions="*, 150, *" Margin="12,8" IsVisible="{Binding HasForm}">
                         <ItemsControl Grid.Column="0" ItemsSource="{Binding HomeForm}" ItemTemplate="{StaticResource FormTemplate}" HorizontalAlignment="Right">
-                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="5" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="3" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                             </ItemsControl>
                         <TextBlock Grid.Column="1" Text="{l:Tr 'Last matches'}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
                         <ItemsControl Grid.Column="2" ItemsSource="{Binding AwayForm}" ItemTemplate="{StaticResource FormTemplate}" HorizontalAlignment="Left">
-                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="5" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="3" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                             </ItemsControl>
                     </Grid>
                 </StackPanel>
@@ -158,7 +158,66 @@
             </Border>
             </StackPanel>
 
-            <StackPanel Grid.Column="1">
+            <!-- All about the opponent -->
+            <Border Grid.Column="1" Classes="Box" DataContext="{Binding Opponent}" x:DataType="vm:OpponentPreview">
+                <StackPanel>
+                    <Border Classes="BoxTitle"><TextBlock Text="{Binding Title}" Classes="Title" TextTrimming="CharacterEllipsis" /></Border>
+                    <ItemsControl ItemsSource="{Binding Facts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetailRow">
+                                <Border Classes="Row">
+                                    <Grid ColumnDefinitions="Auto, *">
+                                        <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" VerticalAlignment="Top" Margin="0,0,10,0" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="13" FontWeight="Bold" TextWrapping="Wrap" TextAlignment="Right" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Margin="12,10,12,8" IsVisible="{Binding HasMatches}">
+                        <TextBlock Text="{l:Tr 'Last matches'}" Classes="Head" Margin="0,0,0,3" />
+                        <ItemsControl ItemsSource="{Binding Matches}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OpponentMatchRow">
+                                    <Grid ColumnDefinitions="48, *, 70, 40" Margin="0,2" Background="Transparent" l:PlayerMenu.Club="{Binding Club}">
+                                        <TextBlock Text="{Binding Date}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Club.Name}" Classes="Cell" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Place}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                                        <Border Grid.Column="3" Background="{Binding Color, Converter={StaticResource StringToColorConverter}}" CornerRadius="5" Padding="0,2">
+                                            <TextBlock Text="{Binding ResultText}" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <StackPanel Margin="0,4,0,10" IsVisible="{Binding HasTable}">
+                        <Grid ColumnDefinitions="32, *, 36, 42, 36" Margin="12,0,12,3">
+                            <TextBlock Grid.ColumnSpan="2" Text="{Binding TableTitle}" Classes="Head" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Grid.Column="2" Text="{l:Tr 'P'}" Classes="Head" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Column="3" Text="{l:Tr 'GD'}" Classes="Head" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Column="4" Text="{l:Tr 'Pts'}" Classes="Head" HorizontalAlignment="Right" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding Table}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OpponentTableRow">
+                                    <Border Background="{Binding Background, Converter={StaticResource StringToColorConverter}}" Padding="12,3" l:PlayerMenu.Club="{Binding Club}">
+                                        <Grid ColumnDefinitions="32, *, 36, 42, 36">
+                                            <TextBlock Text="{Binding Place}" Classes="Cell" Classes.total="{Binding IsOpponent}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Club.Name}" Classes="Cell" Classes.total="{Binding IsOpponent}" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Played}" Classes="Cell" Classes.total="{Binding IsOpponent}" HorizontalAlignment="Right" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Difference}" Classes="Cell" Classes.total="{Binding IsOpponent}" HorizontalAlignment="Right" />
+                                            <TextBlock Grid.Column="4" Text="{Binding Points}" Classes="Cell" Classes.total="{Binding IsOpponent}" HorizontalAlignment="Right" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Column="2">
                 <Border Classes="Box">
                     <StackPanel>
                         <Border Classes="BoxTitle"><TextBlock Text="{l:Tr 'Match Preview'}" Classes="Title" /></Border>

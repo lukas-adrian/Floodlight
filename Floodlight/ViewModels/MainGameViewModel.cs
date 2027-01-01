@@ -604,6 +604,7 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
             MatchSimulation = simulation,
             Facts = GetMatchFacts(home, away, cupFixture),
             Rows = [.. TeamComparison.Build(home, away, _world, today), .. TeamComparison.BuildFitness(home, away, competition)],
+            Opponent = new OpponentPreview(opponent, _team, isNeutral ? null : !isHome, competition, _world, _archive),
             HomeForm = TeamComparison.GetForm(home, _world),
             AwayForm = TeamComparison.GetForm(away, _world),
             ProbableLines = PreMatchViewModel.GuessLineup(_opponentSquad, today, _stadiumManager.Staff.GetQuality(StaffPost.Scout)),
