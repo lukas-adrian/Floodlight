@@ -17,12 +17,15 @@
                     <ItemsControl ItemsSource="{Binding Rows}" Margin="0,4">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:ReviewRow">
+                                <Panel>
+                                <Border Background="{DynamicResource StyleAccent}" Opacity="0.3" IsVisible="{Binding IsNext}" />
                                 <Grid ColumnDefinitions="*, Auto" Margin="10,3">
                                     <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="13"
                                                TextTrimming="CharacterEllipsis" />
                                     <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="13" FontWeight="Bold"
                                                Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
                                 </Grid>
+                                </Panel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
@@ -53,7 +56,9 @@
                 <ItemsControl Grid.Column="2" ItemsSource="{Binding RightSections}" ItemTemplate="{StaticResource SectionTemplate}" />
             </Grid>
         </ScrollViewer>
-        <Button Grid.Row="2" Content="{Binding ContinueText}" Command="{Binding ContinueCommand}"
+        <Button Grid.Row="2" Content="{l:Tr 'Show all'}" Command="{Binding ShowAllCommand}" IsVisible="{Binding IsRevealing}"
+                HorizontalAlignment="Right" Margin="10" Padding="24,10" FontSize="15" Background="#6B7280" Foreground="White" />
+        <Button Grid.Row="2" Content="{Binding ContinueText}" Command="{Binding ContinueCommand}" IsVisible="{Binding !IsRevealing}"
                 HorizontalAlignment="Right" Margin="10" Padding="24,10" FontSize="15" FontWeight="Bold"
                 Background="{DynamicResource StyleAccent}" Foreground="{DynamicResource StyleAccentText}" />
     </Grid>

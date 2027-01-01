@@ -192,6 +192,7 @@
                                                     Command="{Binding #Root.((vm:TransferViewModel)DataContext).AskForMoreCommand}" CommandParameter="{Binding .}" />
                                             <Button Content="{l:Tr 'Decline'}" Classes="Action"
                                                     Command="{Binding #Root.((vm:TransferViewModel)DataContext).DeclineCommand}" CommandParameter="{Binding .}" />
+                                            <TextBlock Text="{Binding ListedText}" Classes="Cell" FontWeight="Bold" Foreground="{DynamicResource StyleGood}" />
                                         </StackPanel>
                                     </StackPanel>
                                 </Border>

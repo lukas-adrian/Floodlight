@@ -980,7 +980,8 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
                 .Select(p => Tr.F($"{p.ShortName} injured, {p.InjuryDaysRemaining} days")));
         if (settings.StopOnOffer)
             reasons.AddRange(_gameWorld.TransferState.Offers.Where(o => !_knownOffers.Contains(o))
-                .Select(o => Tr.F($"{_gameWorld.Teams[o.TeamId].Name} makes an offer for {_gameWorld.Players[o.PlayerId].ShortName}: {FinanceViewModel.FormatMoney(o.Fee)}")));
+                .Select(o => Tr.F($"{_gameWorld.Teams[o.TeamId].Name} makes an offer for {_gameWorld.Players[o.PlayerId].ShortName}: {FinanceViewModel.FormatMoney(o.Fee)}")
+                    + $" {OfferRow.GetListedText(o, _gameWorld.Players[o.PlayerId])}".TrimEnd()));
         if (settings.StopOnStadiumRequest)
             reasons.AddRange(_stadiumManager.Stadium.EventRequests.Where(r => !_knownRequests.Contains(r))
                 .Select(r => Tr.F($"{r.Name} would like to rent the stadium on {r.Date:dd.MM.yyyy}.")));
@@ -1201,7 +1202,8 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
 
         foreach (var offer in state.Offers)
             if (_gameWorld.Teams.TryGetValue(offer.TeamId, out var club) && _gameWorld.Players.TryGetValue(offer.PlayerId, out var player))
-                Add(Tr.F($"{club.Name} makes an offer for {player.ShortName}: {FinanceViewModel.FormatMoney(offer.Fee)}"), open, Page("TRANSFERS"));
+                Add(Tr.F($"{club.Name} makes an offer for {player.ShortName}: {FinanceViewModel.FormatMoney(offer.Fee)}")
+                    + $" {OfferRow.GetListedText(offer, player)}".TrimEnd(), open, Page("TRANSFERS"));
         foreach (var request in _stadiumManager.Stadium.EventRequests)
             Add(Tr.F($"{request.Name} would like to rent the stadium on {request.Date:dd.MM.yyyy}."), open, Page("STADIUM"));
         if (_stadiumManager.House.Data.Reports.Count(r => r.Reaction == null) is > 0 and var reports)
@@ -1642,6 +1644,7 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
     {
         OnPropertyChanged(nameof(SeasonReview));
         CurrentView = review;
+        review.Start();
     }
 
     /// <summary>Writes an autosave if enough weeks have passed since the last save.</summary>

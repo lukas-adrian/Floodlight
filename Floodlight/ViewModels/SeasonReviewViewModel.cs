@@ -3,6 +3,7 @@ using Floodlight.Core.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Floodlight.Core.Models;
@@ -14,9 +15,15 @@ namespace Floodlight.ViewModels;
 public record NewSeasonMessage(Team Team);
 
 /// <summary>One line of the review: name on the left, value on the right.</summary>
-public record ReviewRow(string Name, string Value, string Color)
+public partial class ReviewRow(string name, string value, string color) : ObservableObject
 {
     public ReviewRow(string name, string value) : this(name, value, Neutral) { }
+
+    public string Name { get; } = name;
+    [ObservableProperty] private string _value = value;
+    [ObservableProperty] private string _color = color;
+    // This player is the next one
+    [ObservableProperty] private bool _isNext;
 
     public static string Neutral => StyleTheme.Text;
     public static string Good => StyleTheme.Good;
@@ -29,7 +36,13 @@ public record ReviewSection(string Title, List<ReviewRow> Rows);
 /// <summary>What happened in the summer or in the winter break. Shown instead of the lineup screen.</summary>
 public partial class SeasonReviewViewModel : ViewModelBase
 {
+    // Time to hope before every player
+    private static readonly TimeSpan Pace = TimeSpan.FromMilliseconds(900);
+
     private readonly Action _onContinue;
+    // New strengths that are still hidden, one player after the other
+    private readonly Queue<(ReviewRow Row, SkillChange Change)> _hidden;
+    private readonly DispatcherTimer _timer = new() { Interval = Pace };
 
     public string Title { get; }
     public string Subtitle { get; }
@@ -42,9 +55,10 @@ public partial class SeasonReviewViewModel : ViewModelBase
     public SeasonAwardsViewModel? Awards { get; private init; }
     // The honours are shown first, then the review
     [ObservableProperty] private bool _isAwardsVisible;
+    [ObservableProperty] private bool _isRevealing;
 
     private SeasonReviewViewModel(string title, string subtitle, string continueText, List<ReviewSection> left,
-        List<ReviewSection> middle, List<ReviewSection> right, Action onContinue)
+        List<ReviewSection> middle, List<ReviewSection> right, List<(ReviewRow Row, SkillChange Change)> skills, Action onContinue)
     {
         Title = title;
         Subtitle = subtitle;
@@ -53,22 +67,65 @@ public partial class SeasonReviewViewModel : ViewModelBase
         MiddleSections = middle;
         RightSections = right;
         _onContinue = onContinue;
+        _hidden = new(skills);
+        IsRevealing = skills.Count > 0;
+        _timer.Tick += (_, _) => RevealNext();
+    }
+
+    /// <summary>Starts with the first player as soon as the review can be seen.</summary>
+    public void Start()
+    {
+        if (IsAwardsVisible || _hidden.Count == 0) return;
+        _hidden.Peek().Row.IsNext = true;
+        _timer.Start();
+    }
+
+    private void RevealNext()
+    {
+        if (_hidden.TryDequeue(out var skill))
+        {
+            double difference = skill.Change.Difference;
+            skill.Row.Value = difference == 0 ? Tr.F($"{skill.Change.After:F1}  (unchanged)")
+                : $"{skill.Change.Before:F1} > {skill.Change.After:F1}  ({difference:+0.0;-0.0})";
+            skill.Row.Color = difference > 0 ? ReviewRow.Good : difference < 0 ? ReviewRow.Bad : ReviewRow.Neutral;
+            skill.Row.IsNext = false;
+        }
+        if (_hidden.TryPeek(out var next)) next.Row.IsNext = true;
+        else
+        {
+            _timer.Stop();
+            IsRevealing = false;
+        }
     }
 
     [RelayCommand]
-    private void ShowReview() => IsAwardsVisible = false;
+    private void ShowAll()
+    {
+        while (IsRevealing) RevealNext();
+    }
+
+    [RelayCommand]
+    private void ShowReview()
+    {
+        IsAwardsVisible = false;
+        Start();
+    }
 
     [RelayCommand]
     private void Continue() => _onContinue();
 
     public static SeasonReviewViewModel ForWinter(Team team, List<SkillChange> changes, Action onContinue)
     {
-        var rows = GetSkillRows(team, changes);
+        // Also those who stay the same, otherwise the list would already tell who has changed
+        var known = changes.Where(c => c.Team.Id == team.Id).ToList();
+        var skills = GetSkillRows(team, known.Concat(team.Players.Except(known.Select(c => c.Player))
+            .Select(p => new SkillChange(p, team, p.MainSkill, p.MainSkill))));
+        var rows = skills.Select(s => s.Row).ToList();
         int half = (rows.Count + 1) / 2;
         return new SeasonReviewViewModel(Tr.T("Winter break"), Tr.F($"New strength of your players - {team.Name}"), Tr.T("Continue"),
             [new ReviewSection(Tr.T("Players"), rows.Take(half).ToList())],
             [new ReviewSection(Tr.T("Players"), rows.Skip(half).ToList())],
-            [], onContinue);
+            [], skills, onContinue);
     }
 
     /// <summary>league and table = where the team played, it may be in another league by now.</summary>
@@ -96,11 +153,11 @@ public partial class SeasonReviewViewModel : ViewModelBase
         var young = report.Youth.Where(y => y.Team.Id == team.Id)
             .Select(y => new ReviewRow(y.Player.FullName, $"{Tr.Short(y.Player.Position)}, {y.Player.MainSkill:F1}", ReviewRow.Good));
         var ended = report.ContractsEnded.Select(p => new ReviewRow(p.FullName, Tr.T("Contract ended"), ReviewRow.Bad));
+        var skills = GetSkillRows(team, report.SkillChanges.Where(c => report.Retired.All(r => r.Player != c.Player)));
         var middle = new List<ReviewSection>
         {
             new(Tr.T("Leaving and new players"), retired.Concat(ended).Concat(young).ToList()),
-            new(Tr.T("Strength"), GetSkillRows(team, report.SkillChanges
-                .Where(c => report.Retired.All(r => r.Player != c.Player)).ToList()))
+            new(Tr.T("Strength"), skills.Select(s => s.Row).ToList())
         };
 
         var right = new List<ReviewSection>
@@ -121,7 +178,7 @@ public partial class SeasonReviewViewModel : ViewModelBase
 
         return new SeasonReviewViewModel(Tr.F($"End of the season {report.Year}/{(report.Year + 1) % 100:00}"),
             Tr.F($"{team.Name}: {fate}Place {place} with {myEntry.Points} points and {myEntry.GoalsFor}:{myEntry.GoalsAgainst} goals"),
-            Tr.T("New season"), left, middle, right, onContinue)
+            Tr.T("New season"), left, middle, right, skills, onContinue)
         {
             Awards = new SeasonAwardsViewModel(team, league, place, report),
             IsAwardsVisible = true
@@ -139,10 +196,10 @@ public partial class SeasonReviewViewModel : ViewModelBase
         return rows;
     }
 
-    private static List<ReviewRow> GetSkillRows(Team team, List<SkillChange> changes) => changes
+    // In the order of the positions, so nobody knows what comes next
+    private static List<(ReviewRow Row, SkillChange Change)> GetSkillRows(Team team, IEnumerable<SkillChange> changes) => changes
         .Where(c => c.Team.Id == team.Id)
-        .OrderByDescending(c => c.Difference)
-        .Select(c => new ReviewRow(c.Player.ShortName, $"{c.Before:F1} > {c.After:F1}  ({c.Difference:+0.0;-0.0})",
-            c.Difference > 0 ? ReviewRow.Good : ReviewRow.Bad))
+        .OrderBy(c => c.Player.Position).ThenBy(c => c.Player.ShortName)
+        .Select(c => (new ReviewRow($"{Tr.Short(c.Player.Position)}  {c.Player.ShortName}", $"{c.Before:F1} > ?"), c))
         .ToList();
 }

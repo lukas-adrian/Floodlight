@@ -39,6 +39,12 @@ public record TalentChoice(int Talent)
 public record OfferRow(TransferOffer Offer, Player Player, string Text, string ValidText, string ValueText = "")
 {
     public bool CanAskForMore => !Offer.IsFinal;
+    public string ListedText => GetListedText(Offer, Player);
+
+    /// <summary>Reminds the manager that the own club has asked for this offer, otherwise empty.</summary>
+    public static string GetListedText(TransferOffer offer, Player player) => offer.IsLoan
+        ? player.Terms.IsForLoan ? Tr.T("You have put him up for loan.") : ""
+        : player.Terms.IsForSale ? Tr.T("You have put him up for sale.") : "";
 }
 
 public record AppointmentRow(Appointment Appointment, Player Player, string DateText, string Text)
@@ -80,7 +86,7 @@ public partial class TransferViewModel : ViewModelBase
     // The market has a second line of filters
     public PagedList<TransferRow> Market { get; } = new(RowsPerPage - 2);
     public PagedList<TransferRow> Watchlist { get; } = new(RowsPerPage);
-    public PagedList<OfferRow> Offers { get; } = new(10);
+    public PagedList<OfferRow> Offers { get; } = new(8);
     public PagedList<AppointmentRow> Appointments { get; } = new(RowsPerPage);
     public PagedList<string> News { get; } = new(12);
     public PagedList<string> Latest { get; } = new(24);
