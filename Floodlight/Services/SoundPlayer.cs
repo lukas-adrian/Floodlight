@@ -153,6 +153,9 @@ public static class SoundPlayer
 
     public static void NextSong() => Do(m => m.Skip(SoundChannel.Music));
 
+    // Counts the matches that were left: a sound that is still being converted must not start afterwards
+    private static volatile int _visit;
+
     public static void StartMatch(Team home)
     {
         var files = SoundLibrary.Get(home, SoundKind.Stadium);
@@ -173,22 +176,26 @@ public static class SoundPlayer
         m.SetLoop(SoundChannel.Stadium, []);
     });
 
-    /// <summary>The match was left before its end.</summary>
-    public static void LeaveMatch() => Do(m =>
+    /// <summary>Another page than the match and its report. The song after the match ends there too.</summary>
+    public static void LeaveMatch()
     {
-        if (!m.IsMatch) return;
-        m.IsMatch = false;
-        m.SetLoop(SoundChannel.Stadium, []);
-        m.Stop(SoundChannel.Fans);
-        m.Stop(SoundChannel.Event);
-    });
+        _visit++;
+        Do(m =>
+        {
+            if (m.IsMatch) m.SetLoop(SoundChannel.Stadium, []);
+            m.IsMatch = false;
+            m.Stop(SoundChannel.Fans);
+            m.Stop(SoundChannel.Event);
+        });
+    }
 
     public static void Play(IEnumerable<SoundCue> cues)
     {
+        int visit = _visit;
         foreach (var cue in cues)
             Prepare([cue.Path], list => Do(m =>
             {
-                if (list.Count == 0) return;
+                if (list.Count == 0 || visit != _visit) return;
                 bool isSong = cue.Kind is SoundKind.Chant or SoundKind.Entrance or SoundKind.Victory or SoundKind.Defeat;
                 // Nobody starts to sing in the middle of another song or while everybody cheers
                 if (cue.Kind == SoundKind.Chant && (m.IsPlaying(SoundChannel.Fans) || m.IsPlaying(SoundChannel.Event))) return;

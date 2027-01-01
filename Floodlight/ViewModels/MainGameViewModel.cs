@@ -1775,6 +1775,7 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
 
     partial void OnCurrentViewChanged(ViewModelBase value)
     {
+        if (!IsMatchSimulationActive && !IsPostMatchActive) SoundPlayer.LeaveMatch();
         UpdateOverview();
         OnPropertyChanged(nameof(IsFormationActive));
         OnPropertyChanged(nameof(IsTacticsActive));
