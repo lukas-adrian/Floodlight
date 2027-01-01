@@ -39,7 +39,7 @@ public class GroundsType
     // One or two sentences for the player
     public Dictionary<string, string> About { get; set; } = new();
     public string Symbol { get; set; } = "";
-    // List in which it can be built: fans, club, leisure or landscape
+    // List in which it can be built: fans, club, leisure, landscape or sights
     public string Group { get; set; } = "";
     public string Color { get; set; } = "#9CA3AF";
     // Kind of drawing on the map, floors = height
@@ -63,6 +63,8 @@ public class GroundsType
         ? name : Names.GetValueOrDefault("en", Id);
     public Dictionary<string, double> GetEffects(GroundsLevel level) =>
         Effect == "" ? level.Effects : new Dictionary<string, double>(level.Effects) { [Effect] = level.Value };
+    /// <summary>Trees and flowers, nobody has to wait for them.</summary>
+    public bool IsInstant => Levels.Count > 0 && Levels[0].Weeks == 0;
     /// <summary>Drawn tile by tile, see ClubGrounds.Roads.</summary>
     public bool IsRoad => Look is "road" or "path";
     public bool IsParking => Levels.Any(l => l.Spaces > 0);

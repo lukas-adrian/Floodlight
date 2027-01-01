@@ -798,8 +798,12 @@ public class GroundsMap : Control
     private static double GetHeight(GroundsType type, int level) => level == 0 ? 0 : type.Look switch
     {
         "parking"                          => (GetDecks(level) - 1) * 0.6,
-        "park" or "enclosure" or "pitch" or "pool" or "lake" or "trees" or "flowers" or "runway" => 0,
-        "tent" or "carousel" or "kiosk" or "monument" or "screen" => 1.4,
+        "park" or "enclosure" or "pitch" or "pool" or "lake" or "trees" or "flowers" or "runway" or "orchard" or "conifers" or "palms" or "bushes" or "lawn" or "hill" or "fountain" or "rocks" => 0,
+        "pagoda"                           => Math.Max(1, type.Floors) * 0.9,
+        "tv_tower"                         => 7,
+        "castle"                           => 2.2,
+        "arch"                             => 1.8,
+        "tent" or "carousel" or "kiosk" or "monument" or "screen" or "statue" => 1.4,
         "canopy"                           => 0.9,
         "house"                            => 0.9 + GetFloors(type, level) * FloorHeight,
         _                                  => GetFloors(type, level) * FloorHeight
@@ -868,7 +872,8 @@ public class GroundsMap : Control
                 return;
             case "trees":
                 Flat(context, Hex("#7CC464"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
-                foreach (var (tx, ty) in new[] { (0.25, 0.25), (0.7, 0.2), (0.48, 0.5), (0.2, 0.75), (0.78, 0.72) })
+                // A forest has more of them
+                foreach (var (tx, ty) in GetSpots(w, d))
                     Tree(context, x + w * tx, y + d * ty, 1.3, manager.GetNoise((int)(x + tx * 10), (int)(y + ty * 10), 4));
                 return;
             case "flowers":
@@ -914,6 +919,171 @@ public class GroundsMap : Control
                 for (int i = 0; i < 14; i++)
                     context.DrawEllipse(Brush(Hex(new[] { "#DC2626", "#F8FAFC", "#2563EB", "#FBBF24" }[i % 4])), null, P(x + 0.9 + i % 7 * (w - 1.8) / 6, y + 1.7 + i / 7 * 0.6), 0.14 * _zoom, 0.14 * _zoom);
                 return;
+            case "orchard":
+                Flat(context, Hex("#7CC464"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                foreach (var (tx, ty) in GetSpots(w, d))
+                {
+                    Tree(context, x + w * tx, y + d * ty, 1.2, 10);
+                    for (int i = 0; i < 5; i++)
+                        context.DrawEllipse(Brush(color), null, P(x + w * tx + Math.Cos(i * 1.3) * 0.25, y + d * ty + Math.Sin(i * 1.3) * 0.22, 0.5), 0.07 * _zoom, 0.07 * _zoom);
+                }
+                return;
+            case "conifers":
+                Flat(context, Hex("#74B85E"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                foreach (var (tx, ty) in GetSpots(w, d))
+                {
+                    double cx = x + w * tx, cy = y + d * ty + 0.3;
+                    Shadow(context, cx - 0.25, cy - 0.25, 0.5, 0.4, 0.9);
+                    for (int i = 0; i < 3; i++)
+                        Fill(context, Shade(color, 1 + i * 0.12), P(cx - 0.5 + i * 0.12, cy, i * 0.45), P(cx + 0.5 - i * 0.12, cy, i * 0.45), P(cx, cy, 0.8 + i * 0.45));
+                }
+                return;
+            case "palms":
+                Flat(context, Hex("#E9D8A6"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                foreach (var (tx, ty) in new[] { (0.3, 0.35), (0.75, 0.4), (0.5, 0.8) })
+                {
+                    double cx = x + w * tx, cy = y + d * ty;
+                    Shadow(context, cx - 0.3, cy - 0.2, 0.6, 0.4, 0.8);
+                    context.DrawLine(new Pen(Brush(Hex("#8B5E34")), Math.Max(1, _zoom * 0.12)), P(cx, cy), P(cx + 0.1, cy, 1.1));
+                    for (int i = 0; i < 7; i++)
+                    {
+                        double a = i * 2 * Math.PI / 7;
+                        context.DrawLine(new Pen(Brush(Shade(color, i % 2 == 0 ? 1 : 0.8)), Math.Max(1, _zoom * 0.16), lineCap: PenLineCap.Round), P(cx + 0.1, cy, 1.1), P(cx + 0.1, cy, 1.1) + new Point(Math.Cos(a) * 0.6 * _zoom, (Math.Sin(a) * 0.35 + 0.12) * _zoom));
+                    }
+                }
+                return;
+            case "bushes":
+                Flat(context, Hex("#8FD17A"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                foreach (var (tx, ty) in new[] { (0.2, 0.25), (0.5, 0.2), (0.8, 0.28), (0.3, 0.55), (0.68, 0.55), (0.2, 0.82), (0.52, 0.85), (0.82, 0.8) })
+                {
+                    var at = P(x + w * tx, y + d * ty);
+                    context.DrawEllipse(Brush(Shade(color, 0.7)), null, at + new Point(0.06 * _zoom, 0.08 * _zoom), 0.38 * _zoom, 0.28 * _zoom);
+                    context.DrawEllipse(Brush(Shade(color, 1.1)), null, at, 0.36 * _zoom, 0.27 * _zoom);
+                }
+                return;
+            case "lawn":
+                for (int i = 0; i < 6; i++) Flat(context, Shade(color, i % 2 == 0 ? 1 : 1.12), x + 0.1 + (w - 0.2) * i / 6, y + 0.1, (w - 0.2) / 6, d - 0.2);
+                // Blankets
+                Flat(context, Hex("#EF4444"), x + w * 0.2, y + d * 0.3, 0.6, 0.45);
+                Flat(context, Hex("#3B82F6"), x + w * 0.62, y + d * 0.6, 0.6, 0.45);
+                if (w > 3) Sign(context, P(x + w * 0.55, y + d * 0.35), type.Symbol, sign * 0.7, Colors.Black);
+                return;
+            case "hill":
+                Flat(context, Hex("#8CCB72"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                for (int i = 0; i < 6; i++)
+                    context.DrawEllipse(Brush(Shade(i < 4 ? color : Hex("#B8B2A6"), 0.8 + i * 0.09)), null, P(x + w / 2, y + d / 2 + 0.6, i * 0.5), w * (0.46 - i * 0.07) * _zoom, d * (0.4 - i * 0.06) * _zoom);
+                // The way up
+                context.DrawLine(new Pen(Brush(Hex("#E2D3AC")), Math.Max(1, _zoom * 0.2)), P(x + w * 0.35, y + d - 0.6), P(x + w * 0.58, y + d * 0.72, 0.8));
+                context.DrawLine(new Pen(Brush(Hex("#E2D3AC")), Math.Max(1, _zoom * 0.2)), P(x + w * 0.58, y + d * 0.72, 0.8), P(x + w * 0.5, y + d / 2 + 0.6, 2.5));
+                return;
+            case "fountain":
+                Flat(context, Hex("#CFCBC0"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                context.DrawEllipse(Brush(Hex("#A8A29E")), null, P(x + w / 2, y + d / 2), 1.1 * _zoom, 0.95 * _zoom);
+                context.DrawEllipse(Brush(color), null, P(x + w / 2, y + d / 2, 0.1), 0.95 * _zoom, 0.8 * _zoom);
+                context.DrawEllipse(Brush(Hex("#D6D3D1")), null, P(x + w / 2, y + d / 2, 0.3), 0.4 * _zoom, 0.32 * _zoom);
+                for (int i = 0; i < 5; i++)
+                    context.DrawLine(new Pen(Brush(Colors.White), Math.Max(1, _zoom * 0.07)), P(x + w / 2, y + d / 2, 0.9), P(x + w / 2 + (i - 2) * 0.3, y + d / 2 + 0.1, 0.25));
+                return;
+            case "rocks":
+                Flat(context, Hex("#8FD17A"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                if (type.Floors > 1)
+                {
+                    // One big stone
+                    Shadow(context, x + w / 2 - 0.4, y + d / 2 - 0.2, 0.9, 0.7, 1.4);
+                    Fill(context, color, P(x + w / 2 - 0.65, y + d / 2 + 0.5), P(x + w / 2 + 0.65, y + d / 2 + 0.5), P(x + w / 2 + 0.5, y + d / 2 + 0.5, 1.2), P(x + w / 2, y + d / 2 + 0.5, 1.9), P(x + w / 2 - 0.5, y + d / 2 + 0.5, 1.1));
+                    Fill(context, Shade(color, 0.75), P(x + w / 2 + 0.15, y + d / 2 + 0.5), P(x + w / 2 + 0.65, y + d / 2 + 0.5), P(x + w / 2 + 0.5, y + d / 2 + 0.5, 1.2), P(x + w / 2, y + d / 2 + 0.5, 1.9));
+                    return;
+                }
+                foreach (var (tx, ty, r) in new[] { (0.35, 0.4, 0.6), (0.7, 0.55, 0.45), (0.4, 0.78, 0.35) })
+                {
+                    double cx = x + w * tx, cy = y + d * ty;
+                    Shadow(context, cx - r * 0.7, cy - r * 0.5, r * 1.4, r, 0.4);
+                    Fill(context, color, P(cx - r, cy + r * 0.5), P(cx + r, cy + r * 0.5), P(cx + r * 0.8, cy, r * 0.7), P(cx + r * 0.1, cy, r * 1.2), P(cx - r * 0.7, cy, r * 0.8));
+                    Fill(context, Shade(color, 0.75), P(cx + r * 0.2, cy + r * 0.5), P(cx + r, cy + r * 0.5), P(cx + r * 0.8, cy, r * 0.7), P(cx + r * 0.1, cy, r * 1.2));
+                }
+                return;
+            case "pagoda":
+            {
+                Flat(context, Hex("#D9D2C0"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                Shadow(context, x + 0.7, y + 0.7, w - 1.4, d - 1.4, height);
+                // Every floor is smaller and has its own sloping roof
+                double step = Math.Min(w, d) * 0.3 / floors;
+                for (int i = 0; i < floors; i++)
+                {
+                    double inset = 0.75 + i * step, z = i * 0.9, low = z + 0.45, high = z + 0.9;
+                    Box(context, x + inset, y + inset, w - 2 * inset, d - 2 * inset, 0.55, Hex("#F5E6C8"), Shade(color, 0.9), z);
+                    double l = x + inset - 0.45, r = x + w - inset + 0.45, t = y + inset - 0.45, f = y + d - inset + 0.45;
+                    // The last roof ends in a ridge
+                    double run = i == floors - 1 ? (Math.Min(r - l, f - t) - 0.3) / 2 : 0.45 + step;
+                    Fill(context, Shade(color, 1.05), P(l, t, low), P(r, t, low), P(r - run, t + run, high), P(l + run, t + run, high));
+                    Fill(context, Shade(color, 1.2), P(l, t, low), P(l, f, low), P(l + run, f - run, high), P(l + run, t + run, high));
+                    Fill(context, Shade(color, 0.7), P(r, t, low), P(r, f, low), P(r - run, f - run, high), P(r - run, t + run, high));
+                    Fill(context, color, P(l, f, low), P(r, f, low), P(r - run, f - run, high), P(l + run, f - run, high));
+                    Flat(context, Shade(color, 0.85), l + run, t + run, r - l - 2 * run, f - t - 2 * run, high);
+                    context.DrawLine(new Pen(Brush(Hex("#FCD34D")), Math.Max(1, _zoom * 0.07)), P(l, f, low), P(r, f, low));
+                }
+                return;
+            }
+            case "tv_tower":
+                Flat(context, Hex("#CFCBC0"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                Box(context, x + 1.5, y + 2.2, w - 3, d - 3.4, 0.7, Hex("#E5E7EB"), Hex("#94A3B8"));
+                Shadow(context, x + w / 2 - 0.3, y + d / 2, 0.6, 0.6, 4);
+                Box(context, x + w / 2 - 0.3, y + d / 2, 0.6, 0.6, 4.6, Hex("#E2E8F0"), color, 0.7);
+                Box(context, x + w / 2 - 1, y + d / 2 - 0.6, 2, 1.8, 0.7, Hex("#64748B"), Hex("#E2E8F0"), 4.3);
+                Box(context, x + w / 2 - 0.12, y + d / 2 + 0.2, 0.24, 0.24, 1.8, Hex("#EF4444"), Hex("#EF4444"), 5);
+                return;
+            case "castle":
+            {
+                Flat(context, Hex("#9CCB7E"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                Flat(context, Hex("#D9D2C0"), x + 1.2, y + 1.2, w - 2.4, d - 2.4);
+                var roof = Hex(type.Id == "castle" ? "#57534E" : "#1E5FA8");
+                void Tower(double tx, double ty)
+                {
+                    Shadow(context, tx, ty, 1.5, 1.5, 2.2);
+                    Box(context, tx, ty, 1.5, 1.5, 2, color, Shade(color, 1.2));
+                    Point tip = P(tx + 0.75, ty + 0.75, 3.4);
+                    Fill(context, Shade(roof, 0.8), P(tx + 1.6, ty - 0.1, 2), P(tx + 1.6, ty + 1.6, 2), tip);
+                    Fill(context, roof, P(tx - 0.1, ty + 1.6, 2), P(tx + 1.6, ty + 1.6, 2), tip);
+                }
+                Box(context, x + 1.3, y + 1, w - 2.6, 0.6, 1.2, Shade(color, 0.95), Shade(color, 1.2));
+                Tower(x + 0.6, y + 0.6);
+                Tower(x + w - 2.1, y + 0.6);
+                // The main house in the yard
+                Shadow(context, x + w * 0.3, y + d * 0.32, w * 0.4, d * 0.26, 1.6);
+                House(context, x + w * 0.3, y + d * 0.32, w * 0.4, d * 0.26, 1.5, 0.8, Shade(color, 1.25), roof);
+                Box(context, x + 0.9, y + 1.6, 0.6, d - 3.2, 1.2, Shade(color, 0.9), Shade(color, 1.2));
+                Box(context, x + w - 1.5, y + 1.6, 0.6, d - 3.2, 1.2, Shade(color, 0.9), Shade(color, 1.2));
+                Box(context, x + 1.3, y + d - 1.9, w - 2.6, 0.6, 1.2, color, Shade(color, 1.2));
+                Fill(context, Hex("#5B3A1E"), P(x + w / 2 - 0.6, y + d - 1.3), P(x + w / 2 + 0.6, y + d - 1.3), P(x + w / 2 + 0.6, y + d - 1.3, 0.7), P(x + w / 2, y + d - 1.3, 1), P(x + w / 2 - 0.6, y + d - 1.3, 0.7));
+                Tower(x + 0.6, y + d - 2.3);
+                Tower(x + w - 2.1, y + d - 2.3);
+                return;
+            }
+            case "statue":
+                Flat(context, Hex("#CFCBC0"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                Shadow(context, x + 1, y + 1, w - 2, d - 2, 1.6);
+                Box(context, x + 0.9, y + 0.9, w - 1.8, d - 1.8, 0.7, Hex("#A8A29E"), Hex("#E7E5E4"));
+                // A small person of stone: body, shoulders, head
+                Box(context, x + w / 2 - 0.2, y + d / 2 - 0.1, 0.4, 0.3, 0.9, color, color, 0.7);
+                Box(context, x + w / 2 - 0.35, y + d / 2 - 0.1, 0.7, 0.3, 0.2, Shade(color, 0.95), color, 1.3);
+                context.DrawEllipse(Brush(color), new Pen(Brush(Hex("#A8A29E")), 1), P(x + w / 2, y + d / 2, 1.85), 0.2 * _zoom, 0.22 * _zoom);
+                return;
+            case "arch":
+            {
+                Flat(context, Hex("#CFCBC0"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                double front = y + d / 2 + 0.5;
+                Shadow(context, x + 0.9, y + d / 2 - 0.5, w - 1.8, 1, 2);
+                Box(context, x + 0.9, y + d / 2 - 0.5, w - 1.8, 1, 2, color, Shade(color, 1.3));
+                // One big way through and two small ones
+                foreach (var (middle, half, top) in new[] { (0.5, 0.6, 0.9), (0.24, 0.3, 0.7), (0.76, 0.3, 0.7) })
+                {
+                    var points = new List<Point> { P(x + w * middle - half, front), P(x + w * middle + half, front) };
+                    for (int i = 0; i <= 8; i++) points.Add(P(x + w * middle + Math.Cos(i * Math.PI / 8) * half, front, top + Math.Sin(i * Math.PI / 8) * half));
+                    Fill(context, Hex("#6B6254"), points.ToArray());
+                }
+                Fill(context, Shade(color, 0.8), P(x + 0.9, front, 1.65), P(x + w - 0.9, front, 1.65), P(x + w - 0.9, front, 1.75), P(x + 0.9, front, 1.75));
+                return;
+            }
             case "enclosure":
                 Flat(context, Hex("#A8D07A"), x + 0.2, y + 0.2, w - 0.4, d - 0.4);
                 context.DrawRectangle(null, new Pen(Brush(Hex("#8B5E34")), Math.Max(1, _zoom * 0.14)), new Rect(P(x + 0.2, y + 0.2), P(x + w - 0.2, y + d - 0.2)));
@@ -1046,6 +1216,16 @@ public class GroundsMap : Control
         string[] colors = ["#DC2626", "#F8FAFC", "#1E3A8A", "#1F2937"];
         for (int i = 0; i < 4; i++) FillAll(context, Hex(colors[i]), cars[i]);
         Sign(context, P(x + 0.8, y + 0.8, top), "P", Math.Clamp(_zoom * 0.9, 8, 26), Colors.White, Hex("#1D4ED8"));
+    }
+
+    /// <summary>Places for the trees of a small piece of land, five on every square.</summary>
+    private static IEnumerable<(double X, double Y)> GetSpots(double width, double depth)
+    {
+        int columns = Math.Max(1, (int)(width / 3)), rows = Math.Max(1, (int)(depth / 3));
+        for (int row = 0; row < rows; row++)
+            foreach (var (x, y) in new[] { (0.7, 0.2), (0.25, 0.25), (0.48, 0.5), (0.78, 0.72), (0.2, 0.75) })
+                for (int column = 0; column < columns; column++)
+                    yield return ((column + x) / columns, (row + y) / rows);
     }
 
     private void DrawPark(DrawingContext context, GroundsManager manager, double x, double y, double w, double d)

@@ -48,7 +48,7 @@
         </Style>
         <Style Selector="Button.Group">
             <Setter Property="FontSize" Value="12" />
-            <Setter Property="Padding" Value="8,3" />
+            <Setter Property="Padding" Value="7,3" />
             <Setter Property="Background" Value="{DynamicResource StyleField}" />
         </Style>
         <Style Selector="Button.Group.active">
@@ -150,6 +150,8 @@
                                         Classes.active="{Binding Group, Converter={StaticResource StringEqualsConverter}, ConverterParameter=leisure}" />
                                 <Button Content="{l:Tr 'Landscape'}" Command="{Binding ShowGroupCommand}" CommandParameter="landscape" Classes="Tab Group"
                                         Classes.active="{Binding Group, Converter={StaticResource StringEqualsConverter}, ConverterParameter=landscape}" />
+                                <Button Content="{l:Tr 'Sights'}" Command="{Binding ShowGroupCommand}" CommandParameter="sights" Classes="Tab Group"
+                                        Classes.active="{Binding Group, Converter={StaticResource StringEqualsConverter}, ConverterParameter=sights}" />
                             </StackPanel>
                             <ListBox ItemsSource="{Binding Types}" SelectedItem="{Binding SelectedType}" Background="{DynamicResource StylePanel}">
                                 <ListBox.Styles>

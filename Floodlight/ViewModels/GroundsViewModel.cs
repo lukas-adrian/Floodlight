@@ -87,7 +87,7 @@ public partial class GroundsViewModel : ViewModelBase
     public bool IsTypesTab => !IsOwnedTab && !IsWishesTab;
 
     // Part of the list of buildings. Kinds without a group are with the club
-    private static readonly string[] Groups = ["fans", "club", "leisure", "landscape"];
+    private static readonly string[] Groups = ["fans", "club", "leisure", "landscape", "sights"];
     [ObservableProperty] private string _group = Groups[0];
     private static string GetGroup(GroundsType type) => Groups.Contains(type.Group) ? type.Group : "club";
 
@@ -332,6 +332,12 @@ public partial class GroundsViewModel : ViewModelBase
         _demolition = _sale = null;
         _tile = SelectedType is { } row ? GroundsManager.GetPlace(row.Type, x, y) : (x, y);
         _area = SelectedType == null && !Manager.IsOwned(x, y) && GroundsManager.GetSquare(x, y) is var square ? (square, square) : null;
+        // Trees are planted with one click
+        if (SelectedType?.Type is { IsInstant: true, IsRoad: false } plant && _tile is { } spot && Manager.GetObstacle(plant, spot.X, spot.Y) == "")
+        {
+            Build();
+            return;
+        }
         Refresh();
     }
 
@@ -400,7 +406,8 @@ public partial class GroundsViewModel : ViewModelBase
                 continue;
             }
             Types.Add(new GroundsTypeRow(type, $"{type.Symbol} {type.Name}",
-                Tr.F($"{GetSquares(type.Width)} x {GetSquares(type.Height)}, {Money(Manager.Scale(type.Levels[0].Cost))}, {type.Levels[0].Weeks} wks")
+                (type.IsInstant ? Tr.F($"{GetSquares(type.Width)} x {GetSquares(type.Height)}, {Money(Manager.Scale(type.Levels[0].Cost))}, ready at once")
+                    : Tr.F($"{GetSquares(type.Width)} x {GetSquares(type.Height)}, {Money(Manager.Scale(type.Levels[0].Cost))}, {type.Levels[0].Weeks} wks"))
                 + (type.Levels.Count > 1 ? Tr.F($", {type.Levels.Count} levels") : ""),
                 GetEffect(type, type.Levels[0]), type.Max > 0 ? $"{count}/{type.Max}" : count > 0 ? count.ToString() : ""));
         }
@@ -565,7 +572,7 @@ public partial class GroundsViewModel : ViewModelBase
         string obstacle = Manager.Build(row.Type, tile.X, tile.Y, _gameWorld.CurrentDate);
         // The next one of the same kind can follow at once
         if (obstacle == "") _tile = null;
-        Finish(obstacle, Tr.F($"{row.Type.Name}: the work begins."));
+        Finish(obstacle, row.Type.IsInstant ? "" : Tr.F($"{row.Type.Name}: the work begins."));
     }
 
     [RelayCommand]

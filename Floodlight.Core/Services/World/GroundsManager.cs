@@ -693,7 +693,9 @@ public class GroundsManager
         if (GetObstacle(type, x, y) is { Length: > 0 } obstacle) return obstacle;
         _season.Finances.Book(_team, FinanceCategory.Construction, -GetBuildCost(type, x, y));
         Clear(x, y, type.Width, type.Height);
-        Data.Buildings.Add(new GroundsBuilding { Type = type.Id, X = x, Y = y, BuildUntil = today.Date.AddDays(type.Levels[0].Weeks * 7) });
+        Data.Buildings.Add(new GroundsBuilding { Type = type.Id, X = x, Y = y, Level = type.IsInstant ? 1 : 0,
+            BuildUntil = type.IsInstant ? null : today.Date.AddDays(type.Levels[0].Weeks * 7) });
+        if (type.IsInstant) UpdateTeam();
         return "";
     }
 
