@@ -46,6 +46,9 @@ public partial class RealDay : ViewModelBase
     [ObservableProperty] private bool _isProcessed;
 }
 
+/// <summary>Button to the page where the manager can answer what has stopped the week.</summary>
+public record PauseTarget(string Text, ICommand Command);
+
 public partial class SimulateWeekViewModel : ViewModelBase
 {
     private readonly Team _myTeam;
@@ -81,6 +84,8 @@ public partial class SimulateWeekViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(IsWeekVisible))]
     private bool _isPaused;
     [ObservableProperty] private string _pauseText = string.Empty;
+    // Set together with the reason by DayFinished
+    [ObservableProperty] private List<PauseTarget> _pauseTargets = new();
     // The manager wants to stop after this day
     [ObservableProperty] private bool _isStopRequested;
     public bool IsWeekVisible => IsSimulationVisible || IsPaused;
@@ -153,9 +158,6 @@ public partial class SimulateWeekViewModel : ViewModelBase
         while (!IsStopRequested && watch.Elapsed.TotalSeconds < GetSeconds(Speed)) await Task.Delay(30);
     }
 
-    [RelayCommand]
-    private void GoOn() => _ = StartSimulation();
-    
     public void OnActivated()
     {
         // If a match is already pending, re-trigger navigation to PreMatch

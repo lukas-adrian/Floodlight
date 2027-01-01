@@ -974,17 +974,34 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
 
         var settings = new SettingsService().Settings;
         var reasons = new List<string>();
+        var targets = new List<PauseTarget>();
+        // Only once, also if there are several reasons of the same kind
+        void AddReasons(IEnumerable<string> texts, string target, Action open)
+        {
+            int before = reasons.Count;
+            reasons.AddRange(texts);
+            if (reasons.Count > before) targets.Add(new PauseTarget(target, new RelayCommand(open)));
+        }
         // Injuries of a match are already known from the pitch
         if (settings.StopOnInjury && _calendarViewModel.GetMatchDay(date) == null)
-            reasons.AddRange(_team.Players.Where(p => p.InjuryDaysRemaining > 0 && !_knownInjured.Contains(p.Id))
-                .Select(p => Tr.F($"{p.ShortName} injured, {p.InjuryDaysRemaining} days")));
+            AddReasons(_team.Players.Where(p => p.InjuryDaysRemaining > 0 && !_knownInjured.Contains(p.Id))
+                .Select(p => Tr.F($"{p.ShortName} injured, {p.InjuryDaysRemaining} days")), Tr.T("To the lineup"), () => Navigate("LINEUP"));
         if (settings.StopOnOffer)
-            reasons.AddRange(_gameWorld.TransferState.Offers.Where(o => !_knownOffers.Contains(o))
+            AddReasons(_gameWorld.TransferState.Offers.Where(o => !_knownOffers.Contains(o))
                 .Select(o => Tr.F($"{_gameWorld.Teams[o.TeamId].Name} makes an offer for {_gameWorld.Players[o.PlayerId].ShortName}: {FinanceViewModel.FormatMoney(o.Fee)}")
-                    + $" {OfferRow.GetListedText(o, _gameWorld.Players[o.PlayerId])}".TrimEnd()));
+                    + $" {OfferRow.GetListedText(o, _gameWorld.Players[o.PlayerId])}".TrimEnd()), Tr.T("To the offer"), () =>
+                {
+                    Navigate("TRANSFERS");
+                    _transferViewModel.Tab = TransferViewModel.OffersTab;
+                });
         if (settings.StopOnStadiumRequest)
-            reasons.AddRange(_stadiumManager.Stadium.EventRequests.Where(r => !_knownRequests.Contains(r))
-                .Select(r => Tr.F($"{r.Name} would like to rent the stadium on {r.Date:dd.MM.yyyy}.")));
+            AddReasons(_stadiumManager.Stadium.EventRequests.Where(r => !_knownRequests.Contains(r))
+                .Select(r => Tr.F($"{r.Name} would like to rent the stadium on {r.Date:dd.MM.yyyy}.")), Tr.T("To the request"), () =>
+                {
+                    Navigate("STADIUM");
+                    _stadiumViewModel.ShowTabCommand.Execute("Events");
+                });
+        _simulateWeekViewModel.PauseTargets = targets;
         if (reasons.Count == 0 && settings.StopEveryDay) reasons.Add(Tr.T("The day is over."));
         return string.Join("\n", reasons);
     }

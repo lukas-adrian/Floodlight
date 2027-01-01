@@ -73,8 +73,18 @@
                             <TextBlock Text="{Binding PauseText}" Foreground="White" FontSize="16" FontWeight="Bold" TextWrapping="Wrap" />
                             <TextBlock Text="{l:Tr 'The week is stopped. The menu below can be used, the week goes on with the next day.'}" Foreground="#F3E3C8" FontSize="13" TextWrapping="Wrap" />
                         </StackPanel>
-                        <Button Grid.Column="1" Content="{l:Tr 'Continue week'}" Command="{Binding GoOnCommand}" Background="#1E8449" Foreground="White"
-                                Padding="24,10" FontWeight="Bold" />
+                        <!-- The week goes on with the button of the menu below -->
+                        <ItemsControl Grid.Column="1" ItemsSource="{Binding PauseTargets}" VerticalAlignment="Center" Margin="16,0,0,0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="10" /></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PauseTarget">
+                                    <Button Content="{Binding Text}" Command="{Binding Command}" Background="{DynamicResource StyleAccent}"
+                                            Foreground="{DynamicResource StyleAccentText}" Padding="24,10" FontWeight="Bold" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </Grid>
                 </Border>
             </Grid>
