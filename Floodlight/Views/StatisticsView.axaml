@@ -4,6 +4,7 @@
              xmlns:vm="using:Floodlight.ViewModels"
              xmlns:views="using:Floodlight.Views"
              xmlns:converters="using:Floodlight.Converters"
+             xmlns:controls="using:Floodlight.Controls"
              x:Class="Floodlight.Views.StatisticsView"
              x:DataType="vm:StatisticsViewModel">
 
@@ -52,12 +53,14 @@
                     <Border Background="{DynamicResource StyleTitle}" Padding="10,8">
                         <Grid ColumnDefinitions="*, Auto">
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <ComboBox ItemsSource="{Binding Seasons}" SelectedItem="{Binding SelectedSeason}" MinWidth="150" IsVisible="{Binding !IsTrophyView}" />
+                                <ComboBox ItemsSource="{Binding Seasons}" SelectedItem="{Binding SelectedSeason}" MinWidth="130" IsVisible="{Binding HasSeason}" />
                                 <Button Content="{l:Tr 'Leagues'}" Command="{Binding ShowLeaguesCommand}" Classes="Tab" Classes.active="{Binding IsLeagueTab}" />
                                 <Button Content="{l:Tr 'Cups'}" Command="{Binding ShowCupsCommand}" Classes="Tab" Classes.active="{Binding IsNationalTab}" />
                                 <Button Content="{l:Tr 'Europe'}" Command="{Binding ShowEuropeCommand}" Classes="Tab" Classes.active="{Binding IsEuropeTab}" />
+                                <Button Content="{l:Tr 'Series'}" Command="{Binding ShowCourseCommand}" Classes="Tab" Classes.active="{Binding IsCourseView}" />
+                                <Button Content="{l:Tr 'Club'}" Command="{Binding ShowClubCommand}" Classes="Tab" Classes.active="{Binding IsClubView}" />
                                 <Button Content="{l:Tr 'Trophies'}" Command="{Binding ShowTrophiesCommand}" Classes="Tab" Classes.active="{Binding IsTrophyView}" />
-                                <ComboBox ItemsSource="{Binding Leagues}" SelectedItem="{Binding SelectedLeague}" MinWidth="230" IsVisible="{Binding !IsTrophyView}" />
+                                <ComboBox ItemsSource="{Binding Leagues}" SelectedItem="{Binding SelectedLeague}" MinWidth="190" IsVisible="{Binding HasSeason}" />
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -105,6 +108,115 @@
                             </ItemsControl>
                         </StackPanel>
                     </StackPanel>
+                    <!-- Own club: everything since the start of the game -->
+                    <StackPanel DataContext="{Binding ClubRecords}" IsVisible="{Binding $parent[UserControl].((vm:StatisticsViewModel)DataContext).IsClubView}">
+                        <TextBlock Text="{Binding Title}" Classes="StatsTitle" Margin="10,10" />
+                        <Grid ColumnDefinitions="*, *">
+                            <StackPanel>
+                                <Border Background="{DynamicResource StyleTitle}" Padding="10,8"><TextBlock Text="{l:Tr 'Most goals for the club'}" Classes="StatsTitle" /></Border>
+                                <TextBlock Text="{l:Tr 'No entries yet'}" FontSize="13" Margin="10,8" IsVisible="{Binding HasNoScorers}" />
+                                <ItemsControl ItemsSource="{Binding Scorers}" Margin="0,4">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ClubPlayerRow">
+                                            <Grid ColumnDefinitions="28, *, 50" Margin="10,4" Background="Transparent" ToolTip.Tip="{Binding Hint}" views:PlayerMenu.Player="{Binding Player}">
+                                                <TextBlock Text="{Binding Position}" FontSize="13" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="13" Classes.own="{Binding IsHere}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Value}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Right" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <Border Background="{DynamicResource StyleTitle}" Padding="10,8"><TextBlock Text="{l:Tr 'Most matches for the club'}" Classes="StatsTitle" /></Border>
+                                <TextBlock Text="{l:Tr 'No entries yet'}" FontSize="13" Margin="10,8" IsVisible="{Binding HasNoAppearances}" />
+                                <ItemsControl ItemsSource="{Binding Appearances}" Margin="0,4">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ClubPlayerRow">
+                                            <Grid ColumnDefinitions="28, *, 50" Margin="10,4" Background="Transparent" ToolTip.Tip="{Binding Hint}" views:PlayerMenu.Player="{Binding Player}">
+                                                <TextBlock Text="{Binding Position}" FontSize="13" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="13" Classes.own="{Binding IsHere}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Value}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Right" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="{l:Tr 'Coloured: still at the club'}" FontSize="12" Margin="10,0,10,8" Foreground="{DynamicResource StyleSoftText}" IsVisible="{Binding !HasNoAppearances}" />
+                        <Grid ColumnDefinitions="*, *" Margin="0,0,0,6">
+                            <StackPanel>
+                                <Border Background="{DynamicResource StyleTitle}" Padding="10,8"><TextBlock Text="{l:Tr 'Feared opponents'}" Classes="StatsTitle" /></Border>
+                                <TextBlock Text="{l:Tr 'Nobody yet. It takes at least three matches against the same club.'}" FontSize="13" Margin="10,8" TextWrapping="Wrap" IsVisible="{Binding HasNoFeared}" />
+                                <ItemsControl ItemsSource="{Binding Feared}" Margin="0,4">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ClubOpponentRow">
+                                            <Grid ColumnDefinitions="*, 80, 60" Margin="10,4">
+                                                <TextBlock Text="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis" Background="Transparent" views:PlayerMenu.Club="{Binding Team}" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Balance}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" ToolTip.Tip="{l:Tr 'Won, drawn, lost'}" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Goals}" FontSize="13" HorizontalAlignment="Right" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <Border Background="{DynamicResource StyleTitle}" Padding="10,8"><TextBlock Text="{l:Tr 'Favourite opponents'}" Classes="StatsTitle" /></Border>
+                                <TextBlock Text="{l:Tr 'Nobody yet. It takes at least three matches against the same club.'}" FontSize="13" Margin="10,8" TextWrapping="Wrap" IsVisible="{Binding HasNoLiked}" />
+                                <ItemsControl ItemsSource="{Binding Liked}" Margin="0,4">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ClubOpponentRow">
+                                            <Grid ColumnDefinitions="*, 80, 60" Margin="10,4">
+                                                <TextBlock Text="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis" Background="Transparent" views:PlayerMenu.Club="{Binding Team}" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Balance}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" ToolTip.Tip="{l:Tr 'Won, drawn, lost'}" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Goals}" FontSize="13" HorizontalAlignment="Right" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                    <!-- Way through the table and minutes of the goals -->
+                    <StackPanel DataContext="{Binding Course}" IsVisible="{Binding $parent[UserControl].((vm:StatisticsViewModel)DataContext).IsCourseView}">
+                        <TextBlock Text="{Binding Hint}" FontSize="13" Margin="10,12" TextWrapping="Wrap" IsVisible="{Binding !HasMatches}" />
+                        <StackPanel IsVisible="{Binding HasMatches}">
+                            <Grid ColumnDefinitions="*, Auto" Margin="10,8">
+                                <TextBlock Text="{l:Tr 'Place after every matchday'}" Classes="StatsTitle" />
+                                <ComboBox Grid.Column="1" ItemsSource="{Binding Teams}" SelectedItem="{Binding SelectedTeam}" MinWidth="200" />
+                            </Grid>
+                            <controls:PlaceChart Height="300" Margin="6,0,6,4" Places="{Binding Places}" TeamCount="{Binding TeamCount}" MatchdayCount="{Binding MatchdayCount}" RelegationSpots="{Binding RelegationSpots}"
+                                                 LineBrush="{DynamicResource StyleAccent}" GridBrush="{DynamicResource StyleBorder}" TextBrush="{DynamicResource StyleSoftText}" />
+                            <Border Background="{DynamicResource StyleTitle}" Padding="10,8"><TextBlock Text="{l:Tr 'Goals by minute'}" Classes="StatsTitle" /></Border>
+                            <ItemsControl ItemsSource="{Binding GoalMinutes}" Margin="10,0">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:GoalMinutesRow">
+                                        <StackPanel Spacing="4">
+                                            <StackPanel Orientation="Horizontal" Spacing="4" Height="112" HorizontalAlignment="Center">
+                                                <StackPanel VerticalAlignment="Bottom" Width="30">
+                                                    <TextBlock Text="{Binding Scored}" FontSize="12" HorizontalAlignment="Center" />
+                                                    <Border Height="{Binding ScoredHeight}" Background="{DynamicResource StyleGood}" />
+                                                </StackPanel>
+                                                <StackPanel VerticalAlignment="Bottom" Width="30">
+                                                    <TextBlock Text="{Binding Conceded}" FontSize="12" HorizontalAlignment="Center" />
+                                                    <Border Height="{Binding ConcededHeight}" Background="{DynamicResource StyleBad}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding Name}" FontSize="12" HorizontalAlignment="Center" Foreground="{DynamicResource StyleSoftText}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <StackPanel Orientation="Horizontal" Spacing="6" Margin="10,8,10,10" HorizontalAlignment="Center">
+                                <Border Width="12" Height="12" Background="{DynamicResource StyleGood}" />
+                                <TextBlock Text="{l:Tr 'Scored'}" FontSize="12" Margin="0,0,12,0" />
+                                <Border Width="12" Height="12" Background="{DynamicResource StyleBad}" />
+                                <TextBlock Text="{l:Tr 'Conceded'}" FontSize="12" />
+                                <TextBlock Text="{Binding GoalMinutesHint}" FontSize="12" Margin="12,0,0,0" Foreground="{DynamicResource StyleSoftText}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
                     <!-- Cup: how far the own team has come -->
                     <StackPanel IsVisible="{Binding IsCupTab}" Margin="0,6">
                         <TextBlock Text="{Binding CupStatus}" Classes="StatsTitle" Margin="10,6" />
@@ -121,7 +233,7 @@
                                    IsVisible="{Binding SimulateToSeasonEndCommand.IsRunning}" />
                     </Grid>
                     <views:ResultMatrixView DataContext="{Binding Matrix}" IsVisible="{Binding Converter={x:Static ObjectConverters.IsNotNull}}" />
-                    <Panel IsVisible="{Binding !IsTrophyView}">
+                    <Panel IsVisible="{Binding HasTables}">
                         <Panel IsVisible="{Binding HasTable}">
                             <views:StandingsView DataContext="{Binding Table}" />
                         </Panel>
@@ -152,7 +264,57 @@
                 </StackPanel>
             </Border>
 
-            <StackPanel Grid.Column="1" IsVisible="{Binding !IsTrophyView}">
+            <Border Grid.Column="1" Classes="StatsBox" DataContext="{Binding ClubRecords}" IsVisible="{Binding $parent[UserControl].((vm:StatisticsViewModel)DataContext).IsClubView}">
+                <StackPanel>
+                    <Border Background="{DynamicResource StyleTitle}" Padding="10,8"><TextBlock Text="{l:Tr 'Records'}" Classes="StatsTitle" /></Border>
+                    <TextBlock Text="{l:Tr 'No entries yet'}" FontSize="13" Margin="10,8" IsVisible="{Binding HasNoRecords}" />
+                    <ItemsControl ItemsSource="{Binding Records}" Margin="0,4">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ClubRecordRow">
+                                <StackPanel Margin="10,6">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <TextBlock Text="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="14" FontWeight="Bold" />
+                                    </Grid>
+                                    <TextBlock Text="{Binding Hint}" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource StyleSoftText}" IsVisible="{Binding Hint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Classes="StatsBox" DataContext="{Binding Course}" IsVisible="{Binding $parent[UserControl].((vm:StatisticsViewModel)DataContext).IsCourseView}">
+                <StackPanel>
+                    <Border Background="{DynamicResource StyleTitle}" Padding="10,8">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <TextBlock Text="{l:Tr 'Series'}" Classes="StatsTitle" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding Kinds}" SelectedItem="{Binding SelectedKind}" MinWidth="200" />
+                        </Grid>
+                    </Border>
+                    <TextBlock Text="{l:Tr 'No entries yet'}" FontSize="13" Margin="10,8" IsVisible="{Binding !HasMatches}" />
+                    <Grid ColumnDefinitions="*, 70, 70" Margin="10,6" IsVisible="{Binding HasMatches}">
+                        <TextBlock Text="{l:Tr 'Team'}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource StyleSoftText}" />
+                        <TextBlock Grid.Column="1" Text="{l:Tr 'Now'}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Text="{l:Tr 'Longest'}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Series}" Margin="0,0,0,6">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SeriesRow">
+                                <Border Background="{Binding RowColor, Converter={StaticResource StringToColorConverter}}">
+                                    <Grid ColumnDefinitions="*, 70, 70" Margin="10,4">
+                                        <TextBlock Text="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis" Background="Transparent" views:PlayerMenu.Club="{Binding Team}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Current}" FontSize="13" HorizontalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Longest}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Column="1" IsVisible="{Binding HasTables}">
 
                 <!-- Matchday -->
                 <Border Classes="StatsBox" IsVisible="{Binding HasMatchdays}">

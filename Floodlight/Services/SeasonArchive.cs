@@ -25,13 +25,23 @@ public static class MatchReports
         .SqlQueryRaw<int>("SELECT COUNT(*) AS Value FROM pragma_table_info('MatchRecords') WHERE name = 'Report'").Single() > 0;
 
     /// <summary>Text of all reports by the id of the match.</summary>
-    public static Dictionary<int, string> Read(GameDbContext context, IEnumerable<int> seasonIds) => !HasColumn(context) ? new()
-        : context.Database.SqlQueryRaw<Row>($"SELECT Id, Report FROM MatchRecords WHERE Report IS NOT NULL AND SeasonId IN ({string.Join(",", seasonIds)})")
+    public static Dictionary<int, string> Read(GameDbContext context, IEnumerable<int> seasonIds, int? teamId = null) => !HasColumn(context) ? new()
+        : context.Database.SqlQueryRaw<Row>($"SELECT Id, Report FROM MatchRecords WHERE Report IS NOT NULL AND SeasonId IN ({string.Join(",", seasonIds)})"
+                + (teamId is { } id ? $" AND (HomeTeamId = {id} OR AwayTeamId = {id})" : ""))
             .ToList().ToDictionary(r => r.Id, r => r.Report);
 }
 
 /// <summary>Final place of a club.</summary>
-public record ClubSeason(int Year, string LeagueName, int Place);
+public record ClubSeason(int Year, string LeagueName, int Place, League? League = null, int Points = 0);
+
+/// <summary>League match of a club, also of older seasons.</summary>
+public record ClubMatch(int Year, TableMatch Match);
+
+/// <summary>League season of a player for a club. Player is null if he is not in the game any more.</summary>
+public record ClubPlayerSeason(int Year, int PlayerId, string Name, Player? Player, int Matches, int Goals);
+
+/// <summary>Transfer from or to a club.</summary>
+public record ClubTransfer(DateTime Date, string PlayerName, Team? From, Team? To, long Fee);
 
 /// <summary>One season of a player in one league.</summary>
 public record CareerSeason(int Year, string TeamName, string LeagueName, int Matches, int Goals, int Assists, int CleanSheets,
@@ -170,7 +180,8 @@ public class SeasonArchive
     public List<ClubSeason> GetSeasons(Team team)
     {
         var seasons = _gameWorld.FinishedSeasons.Where(s => s.Table.Any(e => e.Team.Id == team.Id))
-            .Select(s => new ClubSeason(s.Year, s.League.Name, s.Table.FindIndex(e => e.Team.Id == team.Id) + 1)).ToList();
+            .Select(s => new ClubSeason(s.Year, s.League.Name, s.Table.FindIndex(e => e.Team.Id == team.Id) + 1, s.League,
+                s.Table.First(e => e.Team.Id == team.Id).Points)).ToList();
         using var context = Open();
         if (context != null)
         {
@@ -179,11 +190,75 @@ public class SeasonArchive
                 join season in context.Seasons.AsNoTracking() on table.SeasonId equals season.Id
                 where table.TeamId == team.Id && season.IsFinished && season.Year < current
                 // Written in the order of the table
-                select new { season.Year, season.LeagueId, Place = context.LeagueTableRecords.Count(t => t.SeasonId == table.SeasonId && t.Id <= table.Id) }).ToList();
+                select new { season.Year, season.LeagueId, table.Points, Place = context.LeagueTableRecords.Count(t => t.SeasonId == table.SeasonId && t.Id <= table.Id) }).ToList();
             seasons.AddRange(saved.Where(s => seasons.All(o => o.Year != s.Year))
-                .Select(s => new ClubSeason(s.Year, _gameWorld.Leagues.GetValueOrDefault(s.LeagueId)?.Name ?? "", s.Place)).ToList());
+                .Select(s => new ClubSeason(s.Year, _gameWorld.Leagues.GetValueOrDefault(s.LeagueId)?.Name ?? "", s.Place, _gameWorld.Leagues.GetValueOrDefault(s.LeagueId), s.Points)).ToList());
         }
         return seasons.OrderByDescending(s => s.Year).ToList();
+    }
+
+    /// <summary>Finished seasons of a club that are not saved yet.</summary>
+    private List<FinishedLeagueSeason> GetUnsaved(Team team) => _gameWorld.FinishedSeasons
+        .Where(s => s.Year < _gameWorld.PreSeasonStartDate.Year && s.Table.Any(e => e.Team.Id == team.Id)).ToList();
+
+    /// <summary>Saved seasons of a club by their id, without those that are still in memory.</summary>
+    private Dictionary<int, int> GetSavedYears(GameDbContext context, Team team, List<FinishedLeagueSeason> unsaved)
+    {
+        int current = _gameWorld.PreSeasonStartDate.Year;
+        return context.LeagueTableRecords.AsNoTracking().Where(t => t.TeamId == team.Id && t.Season.IsFinished && t.Season.Year < current)
+            .Select(t => new { t.SeasonId, t.Season.Year }).ToList()
+            .Where(t => unsaved.All(s => s.Year != t.Year))
+            // The season simulation of the main menu can have made more than one for the same year
+            .GroupBy(t => t.Year).ToDictionary(g => g.Max(t => t.SeasonId), g => g.Key);
+    }
+
+    /// <summary>League matches of a club in all finished seasons.</summary>
+    public List<ClubMatch> GetClubMatches(Team team)
+    {
+        var unsaved = GetUnsaved(team);
+        var matches = unsaved.SelectMany(s => GetMatches(s.Year, s.League).Where(m => m.Home.Id == team.Id || m.Away.Id == team.Id)
+            .Select(m => new ClubMatch(s.Year, new TableMatch(m.Home, m.Away, m.Matchday, m.HomeGoals, m.AwayGoals, MatchReport.Read(m.Report))))).ToList();
+        using var context = Open();
+        if (context == null || GetSavedYears(context, team, unsaved) is not { Count: > 0 } years) return matches;
+        var ids = years.Keys.ToList();
+        var reports = MatchReports.Read(context, ids, team.Id);
+        matches.AddRange(context.MatchRecords.AsNoTracking().Where(m => ids.Contains(m.SeasonId) && m.IsPlayed && (m.HomeTeamId == team.Id || m.AwayTeamId == team.Id))
+            .Select(m => new { m.Id, m.SeasonId, m.Matchday, m.HomeTeamId, m.AwayTeamId, m.HomeGoals, m.AwayGoals }).ToList()
+            .Where(m => _gameWorld.Teams.ContainsKey(m.HomeTeamId) && _gameWorld.Teams.ContainsKey(m.AwayTeamId))
+            .Select(m => new ClubMatch(years[m.SeasonId], new TableMatch(_gameWorld.Teams[m.HomeTeamId], _gameWorld.Teams[m.AwayTeamId], m.Matchday, m.HomeGoals, m.AwayGoals,
+                MatchReport.Read(reports.GetValueOrDefault(m.Id))))));
+        return matches;
+    }
+
+    /// <summary>Everybody who played for a club in the finished seasons, one entry for every season.</summary>
+    public List<ClubPlayerSeason> GetClubPlayers(Team team)
+    {
+        var unsaved = GetUnsaved(team);
+        var players = unsaved.SelectMany(s => s.TopScorers.Where(p => p.Team.Id == team.Id && p.Matches > 0)
+            .Select(p => new ClubPlayerSeason(s.Year, p.Player.Id, p.Player.ShortName, _gameWorld.Players.GetValueOrDefault(p.Player.Id), p.Matches, p.Goals))).ToList();
+        using var context = Open();
+        if (context == null || GetSavedYears(context, team, unsaved) is not { Count: > 0 } years) return players;
+        var ids = years.Keys.ToList();
+        var stats = context.SeasonPlayerStats.AsNoTracking().Where(s => s.TeamId == team.Id && s.MatchesPlayed > 0 && ids.Contains(s.SeasonId))
+            .Select(s => new { s.SeasonId, s.PlayerId, s.MatchesPlayed, s.Goals }).ToList();
+        var names = GetNames(context, stats.Select(s => s.PlayerId));
+        players.AddRange(stats.Select(s => new ClubPlayerSeason(years[s.SeasonId], s.PlayerId, names.GetValueOrDefault(s.PlayerId, "?"),
+            _gameWorld.Players.GetValueOrDefault(s.PlayerId), s.MatchesPlayed, s.Goals)));
+        return players;
+    }
+
+    /// <summary>Sales from and to a club. Those since the last start of the program can be in the list twice.</summary>
+    public List<ClubTransfer> GetClubTransfers(Team team)
+    {
+        var transfers = _gameWorld.Transfers.Where(t => t.Kind == TransferKind.Sale && (t.To.Id == team.Id || t.From?.Id == team.Id))
+            .Select(t => new ClubTransfer(t.Date, t.Player.ShortName, t.From, t.To, t.Fee)).ToList();
+        using var context = Open();
+        if (context == null) return transfers;
+        var saved = context.TransferRecords.AsNoTracking().Where(t => t.Kind == TransferKind.Sale && t.Fee > 0 && (t.ToTeamId == team.Id || t.FromTeamId == team.Id)).ToList();
+        var names = GetNames(context, saved.Select(t => t.PlayerId));
+        transfers.AddRange(saved.Select(t => new ClubTransfer(t.Date, names.GetValueOrDefault(t.PlayerId, "?"),
+            t.FromTeamId is { } from ? _gameWorld.Teams.GetValueOrDefault(from) : null, _gameWorld.Teams.GetValueOrDefault(t.ToTeamId), t.Fee)));
+        return transfers;
     }
 
     /// <summary>Cups a club has won in the finished seasons, the last one first.</summary>

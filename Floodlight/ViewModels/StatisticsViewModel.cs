@@ -128,13 +128,28 @@ public partial class StatisticsViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(IsNationalTab), nameof(IsEuropeTab))]
     private LeagueChoice? _selectedLeague;
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsLeagueTab), nameof(IsCupTab), nameof(IsNationalTab), nameof(IsEuropeTab))]
+    [NotifyPropertyChangedFor(nameof(IsLeagueTab), nameof(IsCupTab), nameof(IsNationalTab), nameof(IsEuropeTab), nameof(HasSeason), nameof(HasTables))]
     private bool _isCupView;
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsLeagueTab), nameof(IsCupTab), nameof(IsNationalTab), nameof(IsEuropeTab))]
+    [NotifyPropertyChangedFor(nameof(IsLeagueTab), nameof(IsCupTab), nameof(IsNationalTab), nameof(IsEuropeTab), nameof(HasSeason), nameof(HasTables))]
     private bool _isTrophyView;
-    public bool IsLeagueTab => !IsCupView && !IsTrophyView;
-    public bool IsCupTab => IsCupView && !IsTrophyView;
+    // Records of the own club
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsLeagueTab), nameof(IsCupTab), nameof(IsNationalTab), nameof(IsEuropeTab), nameof(HasSeason), nameof(HasTables))]
+    private bool _isClubView;
+    // Series, places and minutes of a league
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsLeagueTab), nameof(IsCupTab), nameof(IsNationalTab), nameof(IsEuropeTab), nameof(HasSeason), nameof(HasTables))]
+    private bool _isCourseView;
+    public bool IsLeagueTab => HasTables && !IsCupView;
+    public bool IsCupTab => HasTables && IsCupView;
+    // The selection of the season and the league
+    public bool HasSeason => !IsTrophyView && !IsClubView;
+    // Table, matches and scorers
+    public bool HasTables => HasSeason && !IsCourseView;
+
+    [ObservableProperty] private ClubRecordsViewModel? _clubRecords;
+    public LeagueCourseViewModel Course { get; }
     public bool IsEuropeTab => IsCupTab && IsEuropean(SelectedLeague);
     public bool IsNationalTab => IsCupTab && !IsEuropeTab;
 
@@ -198,6 +213,7 @@ public partial class StatisticsViewModel : ViewModelBase
         _getVisitors = getVisitors;
         _selectedRanking = Rankings[0];
         _selectedTableKind = TableKinds[0];
+        Course = new LeagueCourseViewModel(team);
     }
 
     partial void OnSelectedSeasonChanged(SeasonChoice? value)
@@ -219,14 +235,41 @@ public partial class StatisticsViewModel : ViewModelBase
 
     partial void OnSelectedRankingChanged(RankingChoice value) => ShowRanking();
 
-    [RelayCommand] private void ShowLeagues() => (IsTrophyView, IsCupView) = (false, false);
+    private void CloseViews() => (IsTrophyView, IsClubView, IsCourseView) = (false, false, false);
+
+    [RelayCommand]
+    private void ShowLeagues()
+    {
+        CloseViews();
+        IsCupView = false;
+    }
+
+    [RelayCommand]
+    private void ShowClub()
+    {
+        CloseViews();
+        ClubRecords = new ClubRecordsViewModel(_team, _world, _archive);
+        IsClubView = true;
+    }
+
+    [RelayCommand]
+    private void ShowCourse()
+    {
+        CloseViews();
+        IsCourseView = true;
+        // Otherwise the change of the view has just done it
+        if (IsCupView) IsCupView = false;
+        else if (SelectedLeague is { Cup: null } league) ShowCompetition(league);
+    }
+
     [RelayCommand] private void ShowCups() => ShowCups(isEurope: false);
     [RelayCommand] private void ShowEurope() => ShowCups(isEurope: true);
 
     /// <summary>Opens the cup of the own team, or the first one if it plays in none.</summary>
     private void ShowCups(bool isEurope)
     {
-        (IsTrophyView, IsCupView) = (false, true);
+        CloseViews();
+        IsCupView = true;
         if (SelectedLeague != null && IsEuropean(SelectedLeague) == isEurope) return;
         var cups = Leagues.Where(c => IsEuropean(c) == isEurope).ToList();
         SelectedLeague = cups.FirstOrDefault(c => !c.Cup!.IsSupercup && c.Cup.Tiers.ContainsKey(_team.Id))
@@ -236,6 +279,7 @@ public partial class StatisticsViewModel : ViewModelBase
     [RelayCommand]
     private void ShowTrophies()
     {
+        CloseViews();
         FillTrophies();
         IsTrophyView = true;
     }
@@ -293,6 +337,7 @@ public partial class StatisticsViewModel : ViewModelBase
         SelectedSeason = Seasons.FirstOrDefault(s => s.Year == year) ?? Seasons[0];
         _isRefreshing = false;
         if (IsTrophyView) FillTrophies();
+        if (IsClubView) ClubRecords = new ClubRecordsViewModel(_team, _world, _archive);
         ShowCompetitions();
     }
 
@@ -352,10 +397,21 @@ public partial class StatisticsViewModel : ViewModelBase
         if (choice.Cup is { } cup) ShowCup(cup);
         else if (SelectedSeason!.IsCurrent) ShowLeague(_world.Get(choice.League));
         else ShowOldLeague(choice.League, SelectedSeason.Year);
+        if (choice.Cup == null && IsCourseView) FillCourse(choice.League);
         if (choice.Cup == null) ShowOtherTable(choice.League);
         HasTable = Table.Count > 0;
         ShowRanking();
         ShowMatchday();
+    }
+
+    /// <summary>Before the table is replaced by another one.</summary>
+    private void FillCourse(League league)
+    {
+        bool isCurrent = SelectedSeason!.IsCurrent;
+        int last = _tableMatches.Count > 0 ? _tableMatches.Max(m => m.Matchday) : 0;
+        Course.Show(league, Table.Select(r => r.Team!).ToList(), _tableMatches, isCurrent ? league.RegularMatchdays : Math.Min(league.RegularMatchdays, last),
+            isCurrent ? _matchdays.Count : last, isCurrent ? Tr.T("Nothing has been played yet.")
+                : Tr.T("The single results of this league are not kept after the season, only the final table."));
     }
 
     /// <summary>Replaces the normal table if another one is chosen.</summary>
@@ -431,12 +487,12 @@ public partial class StatisticsViewModel : ViewModelBase
                 return ToRow(m.Home, m.Away, result != null ? $"{result.HomeGoals} : {result.AwayGoals}" : "- : -", result?.Report, season.Dates[i]);
             }).ToList()), (CupRound?)null)).ToList();
         _matchdayIndex = Math.Max(0, season.Results.LastMatchday - 1);
-        if (SelectedTableKind.Kind is TableKind.Normal or TableKind.Forecast) return;
+        if (SelectedTableKind.Kind is TableKind.Normal or TableKind.Forecast && !IsCourseView) return;
         _tableMatches = season.Fixtures.SelectMany((round, i) => round.Select(m => season.Results.GetResult(m.Home, m.Away, i + 1) is { } r
             ? new TableMatch(m.Home, m.Away, i + 1, r.HomeGoals, r.AwayGoals, NeedsReport ? MatchReport.Read(r.Report) : null) : null)).OfType<TableMatch>().ToList();
     }
 
-    private bool NeedsReport => SelectedTableKind.Kind is TableKind.FirstHalf or TableKind.SecondHalf;
+    private bool NeedsReport => IsCourseView || SelectedTableKind.Kind is TableKind.FirstHalf or TableKind.SecondHalf;
 
     private void ShowOldLeague(League league, int year)
     {
