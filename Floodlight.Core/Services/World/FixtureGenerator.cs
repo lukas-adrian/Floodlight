@@ -39,12 +39,18 @@ public static class FixtureGenerator
             list.Insert(1, last);
         }
 
+        // The second half has the same order as the first. Started at the right matchday, nobody gets three home
+        // or away matches in a row. Only with four teams this is not possible
+        var plans = Enumerable.Range(0, firstRound.Count)
+            .Select(start => Repeat(firstRound.Skip(start).Concat(firstRound.Take(start)).ToList(), rounds))
+            .Where(f => GetLongestStreak(f) <= MaxStreak).ToList();
+        if (plans.Count > 0) return plans[random.Next(plans.Count)];
+
         var fixtures = firstRound.ToList();
         for (int round = 1; round < rounds; round++)
         {
             bool isSwapped = round % 2 != 0;
-            var matchdays = firstRound.Select(matches =>
-                matches.Select(m => isSwapped ? (m.Away, m.Home) : m).ToArray()).ToList();
+            var matchdays = isSwapped ? Swap(firstRound) : firstRound;
 
             // The round may start in the middle, so nobody gets three home or away matches in a row
             var starts = Enumerable.Range(0, matchdays.Count)
@@ -54,6 +60,16 @@ public static class FixtureGenerator
         }
         return fixtures;
     }
+
+    /// <summary>The same matchdays again and again, home and away change every time.</summary>
+    private static List<(Team Home, Team Away)[]> Repeat(List<(Team Home, Team Away)[]> matchdays, int rounds)
+    {
+        var swapped = Swap(matchdays);
+        return Enumerable.Range(0, rounds).SelectMany(round => round % 2 == 0 ? matchdays : swapped).ToList();
+    }
+
+    private static List<(Team Home, Team Away)[]> Swap(List<(Team Home, Team Away)[]> matchdays) =>
+        matchdays.Select(matches => matches.Select(m => (m.Away, m.Home)).ToArray()).ToList();
 
     /// <summary>
     /// Championship round and relegation round, both on the same matchdays. The matches of the upper group come first.
