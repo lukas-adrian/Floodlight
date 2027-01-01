@@ -38,6 +38,12 @@
           "author": "Josh Close",
           "license": "MS-PL / Apache-2.0",
           "link": "https://github.com/JoshClose/CsvHelper"
+        },
+        {
+          "name": "NLayer",
+          "author": "Mark Heath, Andrew Ward",
+          "license": "MIT",
+          "link": "https://github.com/naudio/NLayer"
         }
       ]
     },

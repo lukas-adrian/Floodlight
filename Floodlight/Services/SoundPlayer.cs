@@ -34,7 +34,7 @@ public class WindowsSoundDevice : ISoundDevice
     public void Close(int id) => Send($"close s{id}", null, 0, IntPtr.Zero);
 }
 
-/// <summary>All sounds of the game and the editor. Only on Windows, silent everywhere else.</summary>
+/// <summary>All sounds of the game and the editor. On Windows and Linux, silent everywhere else.</summary>
 public static class SoundPlayer
 {
     private const int TickMilliseconds = 15;
@@ -46,7 +46,8 @@ public static class SoundPlayer
     private static Thread? _thread;
 
     /// <summary>Another one for tests.</summary>
-    public static Func<ISoundDevice>? CreateDevice { get; set; } = OperatingSystem.IsWindows() ? () => new WindowsSoundDevice() : null;
+    public static Func<ISoundDevice>? CreateDevice { get; set; } = OperatingSystem.IsWindows() ? () => new WindowsSoundDevice()
+        : OperatingSystem.IsLinux() && PulseOutput.IsPossible ? () => new LinuxSoundDevice(new PulseOutput()) : null;
 
     /// <summary>Some files have to be converted first. Not in the thread of the sounds, it would stutter.</summary>
     private static void Prepare(List<string> files, Action<List<string>> then)

@@ -3,7 +3,7 @@ Builds the portable version of the game with both editors into the folder "Porta
 without any installation. The 3D view of the stadium becomes a package of its own, once it is exported from Godot to
 Floodlight.Godot/Export/win and /linux. It is unpacked into the folder of the game.
 
-  pwsh portable.ps1 -Linux     the same for Linux (x64), as tar.gz. No sound there
+  pwsh portable.ps1 -Linux     the same for Linux (x64), as tar.gz
   pwsh portable.ps1            for everybody: invented names only, no songs without a known license
   pwsh portable.ps1 -Private   for testers only: with the databases, pictures and songs of this computer. Never publish it!
   pwsh portable.ps1 -Update    the same without the imported databases and pictures, to copy over an own private version
@@ -30,9 +30,7 @@ function Copy-Data([string]$target) {
     $files = git -C $root -c core.quotepath=off ls-files Data | Where-Object { Test-Path -LiteralPath (Join-Path $root $_) }
     foreach ($file in $files) { Copy-DataFile $file $target }
 
-    # There is no sound on Linux yet, so the files would only make the package bigger
-    $sounds = $Linux ? @() : (Get-ChildItem (Join-Path $root 'Data/Sounds') -Recurse -File)
-    foreach ($file in $sounds) { Copy-DataFile ([IO.Path]::GetRelativePath($root, $file.FullName)) $target }
+    foreach ($file in Get-ChildItem (Join-Path $root 'Data/Sounds') -Recurse -File) { Copy-DataFile ([IO.Path]::GetRelativePath($root, $file.FullName)) $target }
 
     # The files in the repository are empty, the real clubs are only on this computer
     if ($Private) {
@@ -165,7 +163,8 @@ $warning
 Entpacken:  tar xzf $name.tar.gz
 Starten:    cd $name && ./Floodlight.Desktop
 
-Es muss nichts installiert werden. Ton gibt es unter Linux noch nicht.
+Es muss nichts installiert werden. Der Ton braucht PulseAudio oder PipeWire, das haben fast alle Systeme schon.
+Ohne Ton fehlt meist die Datei libpulse-simple.so.0 (Paket libpulse0).
 3D-Ansicht des Stadions (freiwillig): das Extra-Paket "3D-Stadion-linux" in diesen Ordner entpacken.
 Alles Eigene (Spielstände, Einstellungen, Datenbanken, Stile) liegt in Data/User.
 Neue Version: einfach über den alten Ordner entpacken und alles überschreiben. Data/User bleibt dabei erhalten.

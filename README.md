@@ -37,7 +37,6 @@ Floodlight ist ein Hobbyprojekt und steht in keiner Verbindung zu den genannten 
 - Einige Icons fehlen noch.
 - Soundeffekte und Musik werden noch überarbeitet.
 - Nationalmannschaften sind für später geplant.
-- Unter Linux gibt es noch keinen Ton.
 
 ## Voraussetzungen
 - Windows 10 oder 11, 64 Bit (nur unter Windows 11 getestet)
@@ -46,7 +45,7 @@ Floodlight ist ein Hobbyprojekt und steht in keiner Verbindung zu den genannten 
 ## Portable Fassung
 ZIP entpacken und `Floodlight.Desktop.exe` starten. Es muss nichts installiert werden, .NET ist enthalten.
 
-Für Linux (64 Bit) gibt es eine eigene Fassung als `tar.gz`, bisher ohne Ton. Unter Pop!_OS startet sie, mehr ist noch nicht getestet.
+Für Linux (64 Bit) gibt es eine eigene Fassung als `tar.gz`. Der Ton läuft über PulseAudio oder PipeWire und ist noch kaum getestet. Unter Pop!_OS startet sie, mehr ist noch nicht getestet.
 
 Die 3D-Ansicht des Stadions ist freiwillig und kommt als eigenes Paket. Es wird in den Ordner des Spiels entpackt, so dass dort der Ordner `Stadium3D` liegt.
 
