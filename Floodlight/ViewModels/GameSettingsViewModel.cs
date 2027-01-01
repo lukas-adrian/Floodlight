@@ -176,6 +176,28 @@ public partial class GameSettingsViewModel : ViewModelBase
         }
     }
 
+    /// <summary>The slider of the running week changes it, too.</summary>
+    public void OnActivated()
+    {
+        _settings.Load();
+        OnPropertyChanged(nameof(WeekSpeed));
+        OnPropertyChanged(nameof(WeekSpeedText));
+    }
+
+    public int MaxWeekSpeed => SimulateWeekViewModel.SpeedCount;
+    public int WeekSpeed
+    {
+        get => _settings.Settings.WeekSpeed;
+        set
+        {
+            if (value == WeekSpeed) return;
+            _settings.Change(s => s.WeekSpeed = value);
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(WeekSpeedText));
+        }
+    }
+    public string WeekSpeedText => SimulateWeekViewModel.GetSpeedText(WeekSpeed);
+
     public bool StopOnInjury
     {
         get => _settings.Settings.StopOnInjury;

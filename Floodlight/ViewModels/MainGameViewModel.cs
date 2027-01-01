@@ -1851,6 +1851,7 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
                 CurrentView = _saveLoadViewModel;
                 break;
             case "SETTINGS":
+                _gameSettingsViewModel.OnActivated();
                 CurrentView = _gameSettingsViewModel;
                 break;
             case "CALENDAR":

@@ -36,6 +36,8 @@ public class GlobalSettings
     public int MatchSpeed { get; set; } = 4;
     public Floodlight.Core.Models.TickerDetail TickerDetail { get; set; } = Floodlight.Core.Models.TickerDetail.Full;
 
+    // How fast the days of a week go by, 1 = slow, 6 = without waiting, see SimulateWeekViewModel
+    public int WeekSpeed { get; set; } = 6;
     // When the week stops
     public bool StopOnInjury { get; set; } = true;
     public bool StopOnOffer { get; set; } = true;

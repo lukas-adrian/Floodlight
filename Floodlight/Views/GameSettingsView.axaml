@@ -40,6 +40,13 @@
                 <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding MusicText}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" HorizontalAlignment="Right" />
             </Grid>
 
+            <Grid ColumnDefinitions="Auto, *, Auto" Height="24">
+                <TextBlock Text="{l:Tr 'Speed of the week:'}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                <Slider Grid.Column="1" VerticalAlignment="Center" Value="{Binding WeekSpeed}" Minimum="1" Maximum="{Binding MaxWeekSpeed}" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,-12"
+                        ToolTip.Tip="{l:Tr 'How long every day stays on the screen. Left slow, right fast.'}" />
+                <TextBlock Grid.Column="2" Text="{Binding WeekSpeedText}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" TextAlignment="Right" MinWidth="96" />
+            </Grid>
+
             <StackPanel Spacing="4">
                 <TextBlock Text="{l:Tr 'The week stops'}" Foreground="{DynamicResource StyleText}" FontWeight="Bold" />
                 <CheckBox Content="{l:Tr 'when a player gets injured'}" IsChecked="{Binding StopOnInjury}" Foreground="{DynamicResource StyleText}" />

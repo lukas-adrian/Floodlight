@@ -61,10 +61,19 @@
         <Grid IsVisible="{Binding IsWeekVisible}" RowDefinitions="*, Auto">
             <!-- Stop between two days -->
             <Panel Grid.Row="1" Margin="30,0,30,20" MinHeight="44">
-                <StackPanel IsVisible="{Binding !IsPaused}">
-                    <Button Content="{l:Tr 'Stop after this day'}" Command="{Binding StopCommand}" IsEnabled="{Binding !IsStopRequested}"
+                <Grid ColumnDefinitions="Auto, *, Auto" IsVisible="{Binding !IsPaused}">
+                    <Border Background="{DynamicResource StylePanel}" CornerRadius="8" Padding="16,0" Height="44" ToolTip.Tip="{l:Tr 'How long every day stays on the screen. Left slow, right fast.'}">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="{l:Tr 'Speed of the week:'}" Foreground="{DynamicResource StyleText}" FontWeight="Bold" VerticalAlignment="Center" />
+                            <TextBlock Text="{l:Tr 'slow'}" Foreground="{DynamicResource StyleSoftText}" VerticalAlignment="Center" />
+                            <Slider Width="180" VerticalAlignment="Center" Value="{Binding Speed}" Minimum="1" Maximum="{Binding MaxSpeed}" TickFrequency="1" IsSnapToTickEnabled="True" />
+                            <TextBlock Text="{l:Tr 'fast'}" Foreground="{DynamicResource StyleSoftText}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding SpeedText}" Foreground="{DynamicResource StyleText}" VerticalAlignment="Center" MinWidth="100" Margin="10,0,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Button Grid.Column="2" Content="{l:Tr 'Stop after this day'}" Command="{Binding StopCommand}" IsEnabled="{Binding !IsStopRequested}"
                             Background="#e67e22" Foreground="White" Padding="24,10" FontWeight="Bold" HorizontalAlignment="Right" />
-                </StackPanel>
+                </Grid>
                 <Border IsVisible="{Binding IsPaused}" Background="#7A4A00" CornerRadius="8" Padding="16,10">
                     <Grid ColumnDefinitions="*, Auto">
                         <StackPanel VerticalAlignment="Center">

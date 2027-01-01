@@ -106,6 +106,46 @@ public partial class SimulateWeekViewModel : ViewModelBase
     [RelayCommand]
     private void Stop() => IsStopRequested = true;
 
+    // --- Speed ---
+
+    private readonly SettingsService _settings = new();
+    // Seconds every day stays on the screen after its result
+    private static readonly double[] DaySeconds = [4, 3, 2, 1, 0.5, 0];
+    public static int SpeedCount => DaySeconds.Length;
+    private static double GetSeconds(int speed) => DaySeconds[Math.Clamp(speed, 1, SpeedCount) - 1];
+
+    /// <summary>Also for the settings.</summary>
+    public static string GetSpeedText(int speed) => GetSeconds(speed) is > 0 and var seconds ? Tr.F($"{seconds:0.#} s per day") : Tr.T("no waiting");
+
+    // Step of the slider, 1 = slow. Stays for the next weeks
+    public int Speed
+    {
+        get => _settings.Settings.WeekSpeed;
+        set
+        {
+            if (value == Speed) return;
+            _settings.Change(s => s.WeekSpeed = value);
+            ShowSpeed();
+        }
+    }
+    public int MaxSpeed => SpeedCount;
+    public string SpeedText => GetSpeedText(Speed);
+
+    private void ShowSpeed()
+    {
+        OnPropertyChanged(nameof(Speed));
+        OnPropertyChanged(nameof(SpeedText));
+    }
+
+    /// <summary>Time to read the day. A new speed counts at once, who wants to stop does not wait.</summary>
+    private async Task WaitForReader()
+    {
+        // The view has to show the day in any case
+        await Task.Delay(1);
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        while (!IsStopRequested && watch.Elapsed.TotalSeconds < GetSeconds(Speed)) await Task.Delay(30);
+    }
+
     [RelayCommand]
     private void GoOn() => _ = StartSimulation();
     
@@ -256,6 +296,9 @@ public partial class SimulateWeekViewModel : ViewModelBase
     /// <summary>Simulates the week from this day on. Stops at a match, there can be more than one per week.</summary>
     private async Task SimulateDays(int firstDay)
     {
+        // It may have been changed in the settings
+        _settings.Load();
+        ShowSpeed();
         for (int dayIdx = firstDay; dayIdx < Week.Count; dayIdx++)
         {
             var day = Week[dayIdx];
@@ -310,7 +353,7 @@ public partial class SimulateWeekViewModel : ViewModelBase
             double form = _myTeam.Players.Average(p => p.Form);
             day.TrainingSummary = Tr.F($"Condition {cond:0.0} ({cond - avgCondBefore:+0.0;-0.0;0.0})   Freshness {fresh:0.0} ({fresh - avgFreshBefore:+0.0;-0.0;0.0})   Form {form:0.0} ({form - avgFormBefore:+0.00;-0.00;0.00})");
             day.InjuryText = string.Join("\n", injuries);
-            await Task.Delay(1);
+            await WaitForReader();
             day.IsHighlighted = false;
             day.IsProcessed = true;
 
