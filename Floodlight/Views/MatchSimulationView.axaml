@@ -26,10 +26,43 @@
                 <TextBlock Grid.Column="2" Text="{Binding NoteText}" FontSize="12" FontWeight="Bold" TextAlignment="Right" />
             </Grid>
         </DataTemplate>
+        <DataTemplate x:Key="PenaltyTaker" x:DataType="vm:PenaltyMark">
+            <TextBlock Text="{Binding PlayerName}" Classes.good="{Binding IsScored}" Classes.bad="{Binding IsMissed}" FontSize="13" FontWeight="Bold" Margin="4,1" TextAlignment="Center" TextTrimming="CharacterEllipsis"
+                       IsVisible="{Binding PlayerName, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        </DataTemplate>
+        <!-- One circle for every shot -->
+        <DataTemplate x:Key="PenaltyMark" x:DataType="vm:PenaltyMark">
+            <Border Classes="Mark" Classes.scored="{Binding IsScored}" Classes.missed="{Binding IsMissed}" ToolTip.Tip="{Binding PlayerName}">
+                <TextBlock Text="{Binding Symbol}" Foreground="White" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+        </DataTemplate>
     </UserControl.Resources>
     <UserControl.Styles>
         <Style Selector="Border.Result.new">
             <Setter Property="Background" Value="#FDE68A" />
+        </Style>
+        <Style Selector="Border.Mark">
+            <Setter Property="Width" Value="26" />
+            <Setter Property="Height" Value="26" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="CornerRadius" Value="13" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleSoftText}" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.Mark.scored">
+            <Setter Property="Background" Value="{DynamicResource StyleGood}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleGood}" />
+        </Style>
+        <Style Selector="Border.Mark.missed">
+            <Setter Property="Background" Value="{DynamicResource StyleBad}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleBad}" />
+        </Style>
+        <Style Selector="TextBlock.good">
+            <Setter Property="Foreground" Value="{DynamicResource StyleGood}" />
+        </Style>
+        <Style Selector="TextBlock.bad">
+            <Setter Property="Foreground" Value="{DynamicResource StyleBad}" />
         </Style>
         <!-- Ticker: goals are bold and coloured, cards have a symbol -->
         <Style Selector="Border.Line">
@@ -344,6 +377,55 @@
                     </Grid>
                 </Border>
             </Grid>
+
+            <!-- Penalty shootout, above everything else -->
+            <ContentControl Grid.ColumnSpan="2" Content="{Binding Shootout}" IsVisible="{Binding Shootout, Converter={x:Static ObjectConverters.IsNotNull}}"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                <ContentControl.ContentTemplate>
+                    <DataTemplate x:DataType="vm:PenaltyShootoutViewModel">
+                        <Panel Background="#B0000000">
+                            <Border Width="1000" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24,18" Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}"
+                                    BorderBrush="{DynamicResource StyleBorder}" BorderThickness="2" TextElement.Foreground="{DynamicResource StyleText}">
+                                <StackPanel Spacing="12">
+                                    <Grid ColumnDefinitions="*, 440, *">
+                                <StackPanel Grid.Column="0" Spacing="10">
+                                    <c:ClubCrest Team="{Binding HomeTeam}" Width="64" Height="64" />
+                                    <TextBlock Text="{Binding HomeTeam.Name}" FontSize="20" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap" MaxLines="2" Height="52" />
+                                    <ItemsControl ItemsSource="{Binding HomeMarks}" ItemTemplate="{StaticResource PenaltyMark}" HorizontalAlignment="Center">
+                                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="5" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                    </ItemsControl>
+                                    <ItemsControl ItemsSource="{Binding HomeMarks}" ItemTemplate="{StaticResource PenaltyTaker}" ItemsPanel="{StaticResource TwoColumns}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Spacing="8">
+                                    <TextBlock Text="{l:Tr 'Penalty shootout'}" FontSize="16" Foreground="{DynamicResource StyleSoftText}" HorizontalAlignment="Center" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="16">
+                                        <TextBlock Text="{Binding HomeScore}" FontSize="56" FontWeight="Black" />
+                                        <TextBlock Text=":" FontSize="56" FontWeight="Black" Foreground="{DynamicResource StyleSoftText}" />
+                                        <TextBlock Text="{Binding AwayScore}" FontSize="56" FontWeight="Black" />
+                                    </StackPanel>
+                                    <c:PenaltyGoal Height="230" Scene="{Binding Scene}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Spacing="10">
+                                    <c:ClubCrest Team="{Binding AwayTeam}" Width="64" Height="64" />
+                                    <TextBlock Text="{Binding AwayTeam.Name}" FontSize="20" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap" MaxLines="2" Height="52" />
+                                    <ItemsControl ItemsSource="{Binding AwayMarks}" ItemTemplate="{StaticResource PenaltyMark}" HorizontalAlignment="Center">
+                                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="5" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                    </ItemsControl>
+                                    <ItemsControl ItemsSource="{Binding AwayMarks}" ItemTemplate="{StaticResource PenaltyTaker}" ItemsPanel="{StaticResource TwoColumns}" />
+                                </StackPanel>
+                                    </Grid>
+                                    <TextBlock Text="{Binding Headline}" Classes.good="{Binding IsGood}" Classes.bad="{Binding IsBad}" FontSize="34" FontWeight="Black" TextAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Detail}" FontSize="17" TextAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <Panel Height="36">
+                                        <Button Content="{l:Tr 'Skip'}" Command="{Binding SkipCommand}" IsVisible="{Binding IsRunning}" Background="#6B7280" Foreground="White" Padding="20,8" HorizontalAlignment="Center" />
+                                        <Button Content="{l:Tr 'Continue'}" Command="{Binding ContinueCommand}" IsVisible="{Binding IsFinished}" Background="#1E8449" Foreground="White" FontWeight="Bold" Padding="30,8" HorizontalAlignment="Center" />
+                                    </Panel>
+                                </StackPanel>
+                            </Border>
+                        </Panel>
+                    </DataTemplate>
+                </ContentControl.ContentTemplate>
+            </ContentControl>
 
             <!-- Goal, a click goes on -->
             <Button Grid.ColumnSpan="2" Classes="Goal" Background="Transparent" Padding="0" HorizontalAlignment="Center" VerticalAlignment="Center" Command="{Binding ContinueAfterGoalCommand}" IsVisible="{Binding IsGoalVisible}">

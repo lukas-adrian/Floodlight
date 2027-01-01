@@ -62,6 +62,13 @@ public class MatchSounds(Team home, Team away, Random random)
         return cues;
     }
 
+    /// <summary>Sounds for a shot in the penalty shootout.</summary>
+    public List<SoundCue> GetCues(PenaltyShot shot)
+    {
+        var kind = shot.IsGoal ? SoundKind.Goal : SoundKind.Anger;
+        return Pick(shot.IsHomeTeam ? home : away, kind) is { } path ? [new SoundCue(kind, path, shot.IsHomeTeam ? 1 : AwayLevel)] : [];
+    }
+
     private static string? GetFanFile(string name)
     {
         // The name comes from a file that anybody can change

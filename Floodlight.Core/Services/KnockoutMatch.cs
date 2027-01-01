@@ -19,10 +19,13 @@ public record KnockoutRules(bool IsDecider = false, bool HasExtraTime = true, bo
         IsDecider && homeGoals + FirstLegHomeGoals == awayGoals + FirstLegAwayGoals;
 }
 
+/// <summary>One shot of a penalty shootout.</summary>
+public record PenaltyShot(bool IsHomeTeam, Player Player, bool IsGoal);
+
 /// <summary>Extra time and penalties.</summary>
 public static class KnockoutMatch
 {
-    private const int Shots = 5;
+    public const int Shots = 5;
 
     /// <summary>Extra time takes a third of a normal match, so it has a third of the chances.</summary>
     public static int GetExtraTimeChances(GameConfig config) => (int)Math.Round(config.TotalChancesInMatch / 3.0);
@@ -65,25 +68,41 @@ public static class KnockoutMatch
     /// <summary>
     /// Five shots each, stops as soon as it is decided. Then one each until somebody misses.
     /// The best shooters start, the goalkeeper is the last one. Then it begins again.
+    /// The single shots are only written down if there is a list for them.
     /// </summary>
-    public static (int Home, int Away) ShootPenalties(SquadGroup homeSquad, SquadGroup awaySquad, Random random)
+    public static (int Home, int Away) ShootPenalties(SquadGroup homeSquad, SquadGroup awaySquad, Random random, List<PenaltyShot>? shots = null)
     {
         var homeShots = GetPenaltyChances(homeSquad, awaySquad.Keeper);
         var awayShots = GetPenaltyChances(awaySquad, homeSquad.Keeper);
         int home = 0, away = 0;
         for (int shot = 1; ; shot++)
         {
-            int left = Math.Max(0, Shots - shot);
-            if (random.NextDouble() < homeShots[(shot - 1) % homeShots.Count]) home++;
-            if (home > away + left + 1 || away > home + left) return (home, away);
-            if (random.NextDouble() < awayShots[(shot - 1) % awayShots.Count]) away++;
-            if (home > away + left || away > home + left) return (home, away);
+            if (Shoot(homeShots, true)) home++;
+            if (IsDecided(home, away, shot, shot - 1)) return (home, away);
+            if (Shoot(awayShots, false)) away++;
+            if (IsDecided(home, away, shot, shot)) return (home, away);
+
+            bool Shoot(List<(Player Player, double Chance)> takers, bool isHomeTeam)
+            {
+                var (player, chance) = takers[(shot - 1) % takers.Count];
+                bool isGoal = random.NextDouble() < chance;
+                shots?.Add(new PenaltyShot(isHomeTeam, player, isGoal));
+                return isGoal;
+            }
         }
     }
 
-    private static List<double> GetPenaltyChances(SquadGroup squad, SquadSlot? keeper) =>
+    /// <summary>True if the other team cannot catch up any more, with the shots both have taken so far.</summary>
+    public static bool IsDecided(int home, int away, int homeShots, int awayShots)
+    {
+        // After five shots both have one more each time
+        int shots = Math.Max(Shots, Math.Max(homeShots, awayShots));
+        return home > away + shots - awayShots || away > home + shots - homeShots;
+    }
+
+    private static List<(Player Player, double Chance)> GetPenaltyChances(SquadGroup squad, SquadSlot? keeper) =>
         squad.Attackers.Concat(squad.Midfielders).Concat(squad.Defenders)
             .OrderByDescending(s => RolePicker.GetPenaltySkill(s.Player))
             .Concat(squad.Keeper == null ? [] : [squad.Keeper])
-            .Select(s => MatchSimCore.GetPenaltyChance(s, keeper)).ToList();
+            .Select(s => (s.Player, MatchSimCore.GetPenaltyChance(s, keeper))).ToList();
 }

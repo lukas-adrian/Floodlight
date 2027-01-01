@@ -25,7 +25,7 @@ Wer es anders mag, nimmt einen der übrigen Stile oder baut sich im Stil-Editor 
 ## Was es kann
 - Mehrere Länder und Ligen mit Auf- und Abstieg, nationale Pokale, Supercups und Europapokale
 - Aufstellung per Ziehen, eigene Formationen, Taktik und Ansprachen vor dem Spiel und in der Pause
-- Live-Spiel mit Konferenz, Wechseln und Tabelle bis zur aktuellen Minute, oder sofort simulieren
+- Live-Spiel mit Konferenz, Wechseln, Elfmeterschießen Schuss für Schuss und Tabelle bis zur aktuellen Minute, oder sofort simulieren
 - Training mit Trainingslagern und Einzeltraining, neue Positionen lernen, Jugend und zweite Mannschaft
 - Transfers, Leihen, Verträge, Sponsoren, Kredite, Rechtsform und Vorstand
 - Stadion ausbauen, Eintrittspreise, Fanartikel

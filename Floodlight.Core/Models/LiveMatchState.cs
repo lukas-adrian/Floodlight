@@ -88,6 +88,8 @@ public class LiveMatchState
     // Penalty shootout of a cup match, null without one
     public int? HomePenalties { get; set; }
     public int? AwayPenalties { get; set; }
+    // In the order in which they were taken
+    public List<Services.PenaltyShot> PenaltyShots { get; } = new();
 
     // Score
     public int HomeGoals { get; set; } = 0;

@@ -92,7 +92,7 @@ public partial class MatchSimulationViewModel : ViewModelBase
     public void PauseMatch()
     {
         ContinueAfterGoal();
-        if (IsSimulating && !IsPaused) Pause();
+        if (IsSimulating && !IsPaused && Shootout == null) Pause();
     }
 
     [ObservableProperty] private bool _isPaused;
@@ -118,7 +118,7 @@ public partial class MatchSimulationViewModel : ViewModelBase
     [RelayCommand]
     private void ToggleStop()
     {
-        if (!IsSimulating || IsPaused) return;
+        if (!IsSimulating || IsPaused || Shootout != null) return;
         IsStopped = !IsStopped;
         if (IsStopped) _timer.Stop();
         else _timer.Start();
@@ -134,7 +134,7 @@ public partial class MatchSimulationViewModel : ViewModelBase
     [RelayCommand]
     private void SkipToEnd()
     {
-        if (!IsSimulating || IsPaused || _isSkipping) return;
+        if (!IsSimulating || IsPaused || _isSkipping || Shootout != null) return;
         _timer.Stop();
         _isSkipping = true;
         _orchestrator.IsAssistantInCharge = true;
@@ -375,7 +375,7 @@ public partial class MatchSimulationViewModel : ViewModelBase
 
     private void TogglePause()
     {
-        if (!IsSimulating) return;
+        if (!IsSimulating || Shootout != null) return;
 
         if (!IsPaused)
         {
@@ -633,6 +633,13 @@ public partial class MatchSimulationViewModel : ViewModelBase
     
     private void OnTimerTick(object? sender, EventArgs e)
     {
+        if (Shootout is { } shootout)
+        {
+            int wait = shootout.Step();
+            if (wait == 0) _timer.Stop();
+            else _timer.Interval = TimeSpan.FromMilliseconds(wait);
+            return;
+        }
         if (_heldEvents != null)
         {
             ContinueAfterGoal();
@@ -662,7 +669,8 @@ public partial class MatchSimulationViewModel : ViewModelBase
         // Log events for this minute
         foreach (var ev in events)
             AddLine($"{ev.Minute}': {ev.Description}", GetDetail(ev), GetKind(ev));
-        AddAtmosphere(state, events.ToList());
+        // After a shootout the fans only know then who has won
+        if (!IsShootoutNext(state)) AddAtmosphere(state, events.ToList());
         if (Assistant?.GetTip(state, _isManagedTeamHome ? state.Home : state.Away) is { } tip) AddLine($"{state.CurrentMinute}': {tip}");
 
         // Show side match scores, the engine has already counted this minute's goals
@@ -713,31 +721,57 @@ public partial class MatchSimulationViewModel : ViewModelBase
             Pause();
         }
 
-        if (_orchestrator.IsFinished)
+        if (!_orchestrator.IsFinished) return;
+        if (IsShootoutNext(state)) StartShootout(state);
+        else FinishMatch(state);
+    }
+
+    // --- Penalty shootout ---
+
+    // Null without one
+    [ObservableProperty] private PenaltyShootoutViewModel? _shootout;
+
+    /// <summary>Who plays the rest at once only sees the result.</summary>
+    private bool IsShootoutNext(LiveMatchState state) => state.IsFinished && state.PenaltyShots.Count > 0 && !_isSkipping;
+
+    private void StartShootout(LiveMatchState state)
+    {
+        AddLine(Tr.T("Penalty shootout"), kind: MatchLogKind.Break);
+        Shootout = new PenaltyShootoutViewModel(HomeTeam, AwayTeam, state.PenaltyShots, _isManagedTeamHome, shot => SoundPlayer.Play(_sounds.GetCues(shot)), () =>
         {
             _timer.Stop();
-            IsSimulating = false;
-            SoundPlayer.EndMatch();
-            AddLine(Tr.T("Full Time"), kind: MatchLogKind.Break);
-            if (state.HomePenalties.HasValue)
-                AddLine(Tr.F($"Penalties {state.HomePenalties} : {state.AwayPenalties}"));
+            Shootout = null;
+            AddAtmosphere(state, []);
+            FinishMatch(state);
+        });
+        _timer.Interval = TimeSpan.FromMilliseconds(2000);
+        _timer.Start();
+    }
 
-            if (_cupFixture != null && _world != null)
-            {
-                _world.RecordCupMatch(_cupFixture, state);
-                PlayerFitness.ApplyLiveMatch(state);
-                PlayerAvailability.ApplyLiveMatch(state, Competition.For(_cupFixture.Cup));
-            }
-            else
-            {
-                _seasonResults?.RecordMatchDay(state, _fixtureService.GetMatchday(_gameWorld.CurrentDate));
-                PlayerFitness.ApplyMatchDay(state);
-                PlayerAvailability.ApplyMatchDay(state);
-            }
-            
-            if (OnMatchFinished != null)
-                _ = OnMatchFinished();
+    private void FinishMatch(LiveMatchState state)
+    {
+        _timer.Stop();
+        IsSimulating = false;
+        SoundPlayer.EndMatch();
+        AddLine(Tr.T("Full Time"), kind: MatchLogKind.Break);
+        if (state.HomePenalties.HasValue)
+            AddLine(Tr.F($"Penalties {state.HomePenalties} : {state.AwayPenalties}"));
+
+        if (_cupFixture != null && _world != null)
+        {
+            _world.RecordCupMatch(_cupFixture, state);
+            PlayerFitness.ApplyLiveMatch(state);
+            PlayerAvailability.ApplyLiveMatch(state, Competition.For(_cupFixture.Cup));
         }
+        else
+        {
+            _seasonResults?.RecordMatchDay(state, _fixtureService.GetMatchday(_gameWorld.CurrentDate));
+            PlayerFitness.ApplyMatchDay(state);
+            PlayerAvailability.ApplyMatchDay(state);
+        }
+        
+        if (OnMatchFinished != null)
+            _ = OnMatchFinished();
     }
 
     // private void OnTimerTickOBSOLETE(object? sender, EventArgs e)
@@ -777,7 +811,7 @@ public partial class MatchSimulationViewModel : ViewModelBase
 
     partial void OnSimulationSpeedChanged(int value)
     {
-        if (_timer.IsEnabled && _heldEvents == null)
+        if (_timer.IsEnabled && _heldEvents == null && Shootout == null)
         {
             _timer.Interval = TimeSpan.FromMilliseconds(value);
         }

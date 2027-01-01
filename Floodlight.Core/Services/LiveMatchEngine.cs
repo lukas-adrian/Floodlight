@@ -278,7 +278,7 @@ public class LiveMatchEngine : IMatchEngine
                 RebuildRemainingSchedule();
                 return;
             }
-            (_state.HomePenalties, _state.AwayPenalties) = KnockoutMatch.ShootPenalties(ToSquadGroup(_state.Home), ToSquadGroup(_state.Away), Random.Shared);
+            (_state.HomePenalties, _state.AwayPenalties) = KnockoutMatch.ShootPenalties(ToSquadGroup(_state.Home), ToSquadGroup(_state.Away), Random.Shared, _state.PenaltyShots);
         }
         _state.IsFinished = true;
     }
