@@ -24,6 +24,10 @@ public class League
     [NotMapped]
     public LeagueSplit? Split { get; set; }
 
+    // Only for leagues with other numbers than the usual ones
+    [NotMapped]
+    public LeagueSubstitutions? Substitutions { get; set; }
+
     // Only for leagues in the background
     [NotMapped]
     public SideLeague? Side { get; set; }

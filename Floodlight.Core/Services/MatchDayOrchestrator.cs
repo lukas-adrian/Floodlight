@@ -96,6 +96,11 @@ public class MatchDayOrchestrator
             config,
             sideMatches,
             topScorers);
+        foreach (var squad in new[] { _liveEngine.GetState().Home, _liveEngine.GetState().Away })
+        {
+            squad.MaxSubstitutions = league.Substitutions?.MaxSubstitutions ?? LeagueSubstitutions.UsualSubstitutions;
+            squad.MaxWindows = league.Substitutions?.MaxWindows ?? LeagueSubstitutions.UsualWindows;
+        }
 
         // Set match record id so MatchResultWriter can find it
         _liveEngine.GetState().MatchRecordId = playerFixture.Id;
@@ -143,26 +148,25 @@ public class MatchDayOrchestrator
         if (!_liveEngine.IsFinished && _isOpponentHome.HasValue)
         {
             var state = _liveEngine.GetState();
-            // The handler adds the substitution as last event
-            if (_opponentSubstitutions.ReplaceMissing(state, _isOpponentHome.Value))
-                events.Add(state.Events.Last());
-            if (_opponentSubstitutions.Tick(state, _isOpponentHome.Value))
-                events.Add(state.Events.Last());
+            Substitute(state, _isOpponentHome.Value, events);
             if (_opponentTactics.Tick(state, _isOpponentHome.Value))
             {
                 events.Add(state.Events.Last());
                 _liveEngine.RebuildRemainingSchedule();
             }
-            if (IsAssistantInCharge)
-            {
-                if (_opponentSubstitutions.ReplaceMissing(state, !_isOpponentHome.Value))
-                    events.Add(state.Events.Last());
-                if (_opponentSubstitutions.Tick(state, !_isOpponentHome.Value))
-                    events.Add(state.Events.Last());
-            }
+            if (IsAssistantInCharge) Substitute(state, !_isOpponentHome.Value, events);
         }
 
         return events;
+    }
+
+    private void Substitute(LiveMatchState state, bool isHome, List<MatchEvent> events)
+    {
+        int known = state.Events.Count;
+        _opponentSubstitutions.ReplaceMissing(state, isHome);
+        _opponentSubstitutions.Tick(state, isHome);
+        // The handler adds one event for every player who comes on
+        events.AddRange(state.Events.Skip(known));
     }
 
     /// <summary>Exposes the live state for UI binding.</summary>
@@ -263,7 +267,7 @@ public class MatchDayOrchestrator
                 .ToList(),
             BenchPlayers = available
                 .OrderByDescending(p => p.MainSkill)
-                .Take(7)
+                .Take(team.League?.MaxBenchPlayers ?? 7)
                 .ToList()
         };
     }

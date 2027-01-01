@@ -134,6 +134,7 @@ public sealed partial class WorldEditor
     {
         foreach (var team in league.Teams.ToList()) RemoveTeam(team);
         if (_promotions.Remove(league.Id, out var promotion) && _context.Entry(promotion).State != EntityState.Detached) _context.LeaguePromotions.Remove(promotion);
+        if (_substitutions.Remove(league.Id, out var numbers) && _context.Entry(numbers).State != EntityState.Detached) _context.LeagueSubstitutions.Remove(numbers);
         if (league.Split != null) _context.LeagueSplits.Remove(league.Split);
         if (league.Side != null) _context.SideLeagues.Remove(league.Side);
         // Clubs of this region go to the nearest division now

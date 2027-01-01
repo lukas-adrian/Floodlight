@@ -23,6 +23,7 @@ public sealed partial class WorldEditor : IDisposable
     // Also the cups that are not played
     public CupSetup Cups { get; private set; } = new();
     private CupSetup _standardCups = new();
+    private Dictionary<int, LeagueSubstitutions> _substitutions = new();
 
     /// <summary>First day of a new game.</summary>
     public DateTime Start { get; }
@@ -44,6 +45,7 @@ public sealed partial class WorldEditor : IDisposable
         _leagueRegions = _context.HasTable("LeagueRegions") ? _context.LeagueRegions.ToList().ToDictionary(r => r.LeagueId) : new();
         _teamRegions = _context.HasTable("TeamRegions") ? _context.TeamRegions.ToList().ToDictionary(r => r.TeamId) : new();
         var splits = _context.HasTable("LeagueSplits") ? _context.LeagueSplits.ToList().ToDictionary(s => s.LeagueId) : new();
+        _substitutions = _context.HasTable(LeagueSubstitutions.TableName) ? _context.LeagueSubstitutions.ToList().ToDictionary(s => s.LeagueId) : new();
         foreach (var league in Leagues)
         {
             league.Rules = rules.GetValueOrDefault(league.RulesId ?? "");
@@ -183,6 +185,13 @@ public sealed partial class WorldEditor : IDisposable
         if (_promotions.TryGetValue(league.Id, out var promotion)) return promotion;
         // Looking at it is not a change, so it only gets into the database with a value, see Save
         return _promotions[league.Id] = new LeaguePromotion { LeagueId = league.Id };
+    }
+
+    public LeagueSubstitutions GetSubstitutions(League league)
+    {
+        if (_substitutions.TryGetValue(league.Id, out var numbers)) return numbers;
+        // The same as with the promotion: only other numbers get into the database
+        return _substitutions[league.Id] = new LeagueSubstitutions { LeagueId = league.Id };
     }
 
     public void SetSplit(League league, bool isDivided)
@@ -325,6 +334,8 @@ public sealed partial class WorldEditor : IDisposable
         {
             foreach (var promotion in _promotions.Values.Where(p => p.Id == 0 && (p.PromotionSpots > 0 || p.PlayoffSpots > 0)))
                 if (_context.Entry(promotion).State == EntityState.Detached) _context.LeaguePromotions.Add(promotion);
+            foreach (var numbers in _substitutions.Values.Where(s => s.MaxSubstitutions != LeagueSubstitutions.UsualSubstitutions || s.MaxWindows != LeagueSubstitutions.UsualWindows))
+                if (_context.Entry(numbers).State == EntityState.Detached) _context.LeagueSubstitutions.Add(numbers);
             StoreCups();
             return _context.ChangeTracker.HasChanges();
         }
@@ -336,6 +347,7 @@ public sealed partial class WorldEditor : IDisposable
         _context.Database.ExecuteSqlRaw(ClubSetup.TableSql);
         _context.Database.ExecuteSqlRaw(CupChange.TableSql);
         _context.Database.ExecuteSqlRaw(ClubTie.TableSql);
+        _context.Database.ExecuteSqlRaw(LeagueSubstitutions.TableSql);
         _context.Database.ExecuteSqlRaw("CREATE TABLE IF NOT EXISTS \"LeagueSplits\" (\"Id\" INTEGER NOT NULL CONSTRAINT \"PK_LeagueSplits\" PRIMARY KEY AUTOINCREMENT, " +
             "\"LeagueId\" INTEGER NOT NULL, \"GroupSize\" INTEGER NOT NULL, \"Rounds\" INTEGER NOT NULL, \"HalvePoints\" INTEGER NOT NULL)");
         _context.Database.ExecuteSqlRaw("CREATE TABLE IF NOT EXISTS \"LeagueRegions\" (\"LeagueId\" INTEGER NOT NULL CONSTRAINT \"PK_LeagueRegions\" PRIMARY KEY, " +

@@ -56,6 +56,10 @@ public class DbDataProvider : IDataProvider
         }
 
         LoadSplits(context, validLeagues);
+        // Older databases do not have the table
+        if (context.HasTable(LeagueSubstitutions.TableName))
+            foreach (var numbers in context.LeagueSubstitutions.ToList())
+                if (validLeagues.TryGetValue(numbers.LeagueId, out var league)) league.Substitutions = numbers;
         var sideLeagues = LoadSideLeagues(context, allLeagues, countries);
 
         // 3. Load Teams for valid leagues

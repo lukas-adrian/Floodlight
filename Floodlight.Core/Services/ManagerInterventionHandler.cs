@@ -29,6 +29,8 @@ public class ManagerInterventionHandler
 
         if (squad.SubstitutionsUsed >= squad.MaxSubstitutions)
             return (false, Tr.T("Maximum substitutions already used."));
+        if (squad.GetSubstitutionsLeft(state) == 0)
+            return (false, Tr.F($"All {squad.MaxWindows} substitution windows are used, only the breaks are free."));
 
         var slotOff = squad.PitchPlayers.FirstOrDefault(p =>
             p.Player.Id == playerOff.Id && p.IsOnPitch);
@@ -60,6 +62,11 @@ public class ManagerInterventionHandler
         squad.PitchPlayers.Add(slotOn);
 
         squad.SubstitutionsUsed++;
+        if (!state.IsBreak && squad.LastWindowMinute != state.CurrentMinute)
+        {
+            squad.WindowsUsed++;
+            squad.LastWindowMinute = state.CurrentMinute;
+        }
 
         // Log event
         state.Events.Add(new MatchEvent

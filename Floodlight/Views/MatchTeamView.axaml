@@ -47,6 +47,7 @@
         <StackPanel Spacing="4">
             <TextBlock Text="{l:TrFormat 'SUBSTITUTIONS LEFT: {0}', Value={Binding SubstitutionsLeft}}"
                        FontWeight="Bold" FontSize="13" />
+            <TextBlock Text="{Binding WindowText}" FontSize="12" TextWrapping="Wrap" IsVisible="{Binding WindowText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
             <TextBlock Text="{l:Tr 'Drag a player from the bench onto a player on the pitch. Moves count when you resume.'}"
                        FontSize="12" TextWrapping="Wrap" />
         </StackPanel>

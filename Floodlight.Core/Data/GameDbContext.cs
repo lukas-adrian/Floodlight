@@ -15,6 +15,7 @@ public class GameDbContext : DbContext
     public DbSet<LeaguePromotion> LeaguePromotions { get; set; }
     // Only for leagues with a championship round, older saves do not have this table
     public DbSet<LeagueSplit> LeagueSplits { get; set; }
+    public DbSet<LeagueSubstitutions> LeagueSubstitutions { get; set; }
     // Only for databases that know the regions of the clubs
     public DbSet<LeagueRegion> LeagueRegions { get; set; }
     public DbSet<TeamRegion> TeamRegions { get; set; }

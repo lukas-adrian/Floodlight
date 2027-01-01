@@ -100,6 +100,26 @@ public partial class LeagueEditViewModel : ViewModelBase
         set { if (value is { } v && v != _rules.RoundsPerSeason) Change(() => _rules.RoundsPerSeason = (int)v, nameof(Rounds)); }
     }
 
+    // --- Substitutions ---
+
+    private LeagueSubstitutions Numbers => _editor.GetSubstitutions(_league);
+
+    public decimal? BenchPlayers
+    {
+        get => _rules.MaxBenchPlayers;
+        set { if (value is { } v && v != _rules.MaxBenchPlayers) Change(() => _rules.MaxBenchPlayers = (int)v, nameof(BenchPlayers)); }
+    }
+    public decimal? Substitutions
+    {
+        get => Numbers.MaxSubstitutions;
+        set { if (value is { } v && v != Numbers.MaxSubstitutions) Change(() => Numbers.MaxSubstitutions = (int)v, nameof(Substitutions)); }
+    }
+    public decimal? Windows
+    {
+        get => Numbers.MaxWindows;
+        set { if (value is { } v && v != Numbers.MaxWindows) Change(() => Numbers.MaxWindows = (int)v, nameof(Windows)); }
+    }
+
     // --- Level ---
 
     public string? UpText => GetMoveText(true);

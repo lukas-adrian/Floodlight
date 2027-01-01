@@ -14,6 +14,11 @@ public class OpponentSubstitutions
     // Chance per minute that he thinks about a substitution, spreads them over the second half
     private const double DecisionChance = 0.15;
 
+    // From then on even the last window is used
+    private const int LastWindowMinutes = 15;
+    // Worth of a player who only comes on together with another one
+    private const double MinSecondGain = 0.3;
+
     private readonly Random _random = new();
     private readonly ManagerInterventionHandler _interventions;
 
@@ -26,7 +31,7 @@ public class OpponentSubstitutions
     public bool ReplaceMissing(LiveMatchState state, bool isHome)
     {
         var squad = isHome ? state.Home : state.Away;
-        if (squad.SubstitutionsUsed >= squad.MaxSubstitutions) return false;
+        if (squad.GetSubstitutionsLeft(state) == 0) return false;
 
         var onPitch = squad.PitchPlayers.Where(p => p.IsOnPitch).ToList();
         var off = onPitch.FirstOrDefault(p => p.IsInjured);
@@ -53,12 +58,25 @@ public class OpponentSubstitutions
         var squad = isHome ? state.Home : state.Away;
 
         if (state.CurrentMinute < FirstMinute || state.CurrentMinute > state.EndMinute - LastMinutes) return false;
-        if (squad.SubstitutionsUsed >= squad.MaxSubstitutions) return false;
+        if (squad.GetSubstitutionsLeft(state) == 0) return false;
+        // The last window is kept for an injury as long as possible
+        int windowsLeft = squad.MaxWindows == 0 ? int.MaxValue : squad.MaxWindows - squad.WindowsUsed;
+        if (windowsLeft <= 1 && state.CurrentMinute < state.EndMinute - LastWindowMinutes) return false;
         if (_random.NextDouble() > DecisionChance) return false;
 
+        if (!SubstituteBest(state, squad, isHome, 0)) return false;
+        // More players than windows are left: another one comes on at the same time
+        while (squad.MaxWindows > 0 && squad.GetSubstitutionsLeft(state) > squad.MaxWindows - squad.WindowsUsed
+               && SubstituteBest(state, squad, isHome, MinSecondGain)) { }
+        return true;
+    }
+
+    /// <summary>The change that helps most, if it is worth more than the minimum.</summary>
+    private bool SubstituteBest(LiveMatchState state, SquadMatchState squad, bool isHome, double minGain)
+    {
         PlayerMatchSlot? bestOff = null;
         PlayerMatchSlot? bestOn = null;
-        double bestGain = 0;
+        double bestGain = minGain;
 
         // Keepers stay on, and nobody who has just come on is taken off again
         foreach (var off in squad.PitchPlayers.Where(p => p.IsOnPitch && !p.RedCard

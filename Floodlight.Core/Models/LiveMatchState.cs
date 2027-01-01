@@ -10,7 +10,16 @@ public class SquadMatchState
     public TeamDrill? Drill { get; set; }
 
     public int SubstitutionsUsed { get; set; } = 0;
-    public int MaxSubstitutions { get; set; } = 3;
+    public int MaxSubstitutions { get; set; } = LeagueSubstitutions.UsualSubstitutions;
+
+    // Stops in which the team has substituted. Several players in the same minute count once, the breaks do not count. Max 0 = no limit
+    public int WindowsUsed { get; set; } = 0;
+    public int MaxWindows { get; set; } = LeagueSubstitutions.UsualWindows;
+    public int? LastWindowMinute { get; set; }
+
+    /// <summary>Substitutions that are possible in this minute.</summary>
+    public int GetSubstitutionsLeft(LiveMatchState state) =>
+        MaxWindows == 0 || state.IsBreak || LastWindowMinute == state.CurrentMinute || WindowsUsed < MaxWindows ? Math.Max(0, MaxSubstitutions - SubstitutionsUsed) : 0;
 
     public int YellowCards { get; set; } = 0;
     public int RedCards { get; set; } = 0;
@@ -81,6 +90,9 @@ public class LiveMatchState
     public int EndMinute { get; set; } = 90;
     public bool IsExtraTime => EndMinute > 90;
     public bool IsExtraTimeBreak => IsExtraTime && CurrentMinute == 90;
+
+    // Half time and the time before the extra time
+    public bool IsBreak => CurrentMinute == 45 || IsExtraTimeBreak;
 
     // The half-time break already counts as second half, the break before the extra time as third
     public int CurrentHalf => CurrentMinute < 45 ? 1 : IsExtraTime ? 3 : 2;

@@ -111,6 +111,7 @@
                     <Binding Path="!IsRemovingLeague" />
                 </MultiBinding>
             </Border.IsVisible>
+            <ScrollViewer>
             <StackPanel>
                 <Border Classes="BoxTitle"><TextBlock Text="{Binding LeagueName}" Classes="Title" /></Border>
                 <StackPanel Margin="12,4,12,12" DataContext="{Binding LeagueEdit}" x:DataType="vm:LeagueEditViewModel">
@@ -142,6 +143,20 @@
                     <Grid ColumnDefinitions="*, 130" Margin="0,1">
                         <TextBlock Text="{l:Tr 'Matches against every opponent'}" Classes="Cell" TextWrapping="Wrap" />
                         <NumericUpDown Grid.Column="1" Value="{Binding Rounds}" Minimum="1" Maximum="4" Increment="1" FormatString="0" />
+                    </Grid>
+                    <TextBlock Text="{l:Tr 'Substitutions'}" Classes="Head" Margin="0,8,0,2" />
+                    <Grid ColumnDefinitions="*, 130" Margin="0,1">
+                        <TextBlock Text="{l:Tr 'Players on the bench'}" Classes="Cell" TextWrapping="Wrap" />
+                        <NumericUpDown Grid.Column="1" Value="{Binding BenchPlayers}" Minimum="5" Maximum="12" Increment="1" FormatString="0" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*, 130" Margin="0,1">
+                        <TextBlock Text="{l:Tr 'Substitutions per match'}" Classes="Cell" TextWrapping="Wrap" />
+                        <NumericUpDown Grid.Column="1" Value="{Binding Substitutions}" Minimum="0" Maximum="11" Increment="1" FormatString="0" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*, 130" Margin="0,1"
+                          ToolTip.Tip="{l:Tr 'Stops of the match in which a team may substitute. Several players at once need one window, half time none. 0 = no limit.'}">
+                        <TextBlock Text="{l:Tr 'Substitution windows, 0 = no limit'}" Classes="Cell" TextWrapping="Wrap" />
+                        <NumericUpDown Grid.Column="1" Value="{Binding Windows}" Minimum="0" Maximum="11" Increment="1" FormatString="0" />
                     </Grid>
                     <TextBlock Text="{l:Tr 'Upwards'}" Classes="Head" Margin="0,8,0,2" IsVisible="{Binding HasLeagueAbove}" />
                     <Grid ColumnDefinitions="*, 130" Margin="0,1" IsVisible="{Binding HasLeagueAbove}">
@@ -187,6 +202,7 @@
                     </Border>
                 </StackPanel>
             </StackPanel>
+            </ScrollViewer>
         </Border>
     </Grid>
 </UserControl>

@@ -69,7 +69,7 @@ public class MatchFormationViewModel : FormationViewModel
             card.RefreshMatchInfo();
         }
 
-        _substitutionsLeft = squad.MaxSubstitutions - squad.SubstitutionsUsed;
+        _substitutionsLeft = squad.GetSubstitutionsLeft(_orchestrator.GetLiveState());
         RebuildReservePlayers();
         AnalyzeFormation();
         CalculateTeamStrength();
@@ -145,7 +145,10 @@ public class MatchFormationViewModel : FormationViewModel
             int planned = PitchSlots.Count(c => c.Player != null
                 && c.Player != outgoing && !_startIds.Contains(c.Player.Id));
             if (!_startIds.Contains(incoming.Id)) planned++;
-            return planned > _substitutionsLeft ? Tr.T("No substitutions left.") : null;
+            if (planned <= _substitutionsLeft) return null;
+            var squad = Squad;
+            return _substitutionsLeft == 0 && squad.SubstitutionsUsed < squad.MaxSubstitutions
+                ? Tr.F($"All {squad.MaxWindows} substitution windows are used, only the breaks are free.") : Tr.T("No substitutions left.");
         }
 
         // Exactly one goalkeeper: his place can only be swapped
@@ -186,7 +189,7 @@ public class MatchFormationViewModel : FormationViewModel
 
         // Runs after every move, so the counter always includes the planned substitutions
         int planned = PitchSlots.Count(c => c.Player != null && !_startIds.Contains(c.Player.Id));
-        MatchPanel!.SubstitutionsLeft = _substitutionsLeft - planned;
+        MatchPanel!.ShowSubstitutions(_substitutionsLeft - planned, planned > 0);
     }
 
     // Changes during a match must not overwrite the saved formation

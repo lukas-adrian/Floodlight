@@ -228,7 +228,7 @@ public class LiveMatchEngine : IMatchEngine
         {
             slot.IsInjured = true;
             // Nobody can come on for him
-            if (squad.SubstitutionsUsed >= squad.MaxSubstitutions || squad.BenchPlayers.Count == 0)
+            if (squad.GetSubstitutionsLeft(_state) == 0 || squad.BenchPlayers.Count == 0)
                 slot.IsOnPitch = false;
         }
         else
@@ -272,9 +272,12 @@ public class LiveMatchEngine : IMatchEngine
             if (_rules.HasExtraTime && !_state.IsExtraTime)
             {
                 _state.EndMinute = 120;
-                // One more substitution for the extra time
-                _state.Home.MaxSubstitutions++;
-                _state.Away.MaxSubstitutions++;
+                // One more substitution for the extra time, and a window for it
+                foreach (var squad in new[] { _state.Home, _state.Away })
+                {
+                    squad.MaxSubstitutions++;
+                    if (squad.MaxWindows > 0) squad.MaxWindows++;
+                }
                 RebuildRemainingSchedule();
                 return;
             }

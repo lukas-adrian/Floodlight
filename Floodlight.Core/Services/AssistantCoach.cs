@@ -29,7 +29,7 @@ public class AssistantCoach(string name, double quality, Random random)
     /// <summary>Null most of the time, at most one word about the form and one about tired legs in a match.</summary>
     public string? GetTip(LiveMatchState state, SquadMatchState squad)
     {
-        if (state.CurrentMinute < FirstMinute || state.CurrentMinute > LastMinute || squad.SubstitutionsUsed >= squad.MaxSubstitutions) return null;
+        if (state.CurrentMinute < FirstMinute || state.CurrentMinute > LastMinute || squad.GetSubstitutionsLeft(state) == 0) return null;
         var players = squad.PitchPlayers.Where(p => p is { IsOnPitch: true, IsInjured: false } && MatchNoteCalculator.HasNote(p)).ToList();
         if (!_hasSpokenAboutForm && players.Where(p => p.Goals == 0 && MatchNoteCalculator.Calculate(state, squad, p) < DecentNote)
                 .MinBy(GetImpression) is { } weak && GetImpression(weak) < BadDay)

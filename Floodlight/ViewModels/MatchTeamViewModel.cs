@@ -97,6 +97,7 @@ public partial class MatchTeamViewModel : ViewModelBase
     private bool _isTeamTalkAvailable;
 
     [ObservableProperty] private int _substitutionsLeft;
+    [ObservableProperty] private string _windowText = string.Empty;
     [ObservableProperty] private MatchTacticOption<PlayStyle>? _selectedPlayStyle;
     [ObservableProperty] private MatchTacticOption<SpecialTactic>? _selectedSpecialTactic;
     [ObservableProperty] private string _title = string.Empty;
@@ -175,6 +176,18 @@ public partial class MatchTeamViewModel : ViewModelBase
 
         Tips = SubstitutionsLeft > 0 ? GetTips(planned, squad, slots) : new();
         HasTips = Tips.Count > 0;
+    }
+
+    /// <summary>Planned substitutions already count, all of them together need one window.</summary>
+    public void ShowSubstitutions(int left, bool isPlanned)
+    {
+        SubstitutionsLeft = left;
+        var state = _orchestrator.GetLiveState();
+        var squad = _isHome ? state.Home : state.Away;
+        bool isFree = state.IsBreak || squad.LastWindowMinute == state.CurrentMinute;
+        WindowText = squad.MaxWindows == 0 ? ""
+            : state.IsBreak ? Tr.T("Substitutions in the break do not need a window.")
+            : Tr.F($"Windows left: {squad.MaxWindows - squad.WindowsUsed - (isPlanned && !isFree ? 1 : 0)} of {squad.MaxWindows}. All players you change now need one together.");
     }
 
     private static double GetRating(PlayerMatchSlot slot, TacticalZone zone) =>
