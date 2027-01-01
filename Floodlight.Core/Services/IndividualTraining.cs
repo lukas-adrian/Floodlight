@@ -169,22 +169,34 @@ public static class IndividualTraining
 
     // --- Matches ---
 
-    /// <summary>Call this after every match of the team.</summary>
-    public static void RememberMinutes(IndividualPlan plan, SquadMatchState squad, DateTime date)
+    /// <summary>Call this after every match of the team. Returns who knows a new position now.</summary>
+    public static List<(Player Player, Position Position)> RememberMinutes(IndividualPlan plan, SquadMatchState squad, DateTime date)
     {
         plan.LastMatch = date.Date;
         plan.LastMinutes = squad.PitchPlayers.Where(p => p.MinutesPlayed > 0)
             .GroupBy(p => p.Player.Id).ToDictionary(g => g.Key, g => g.Max(p => p.MinutesPlayed));
         foreach (int id in plan.LastMinutes.Keys)
             if (plan.Players.TryGetValue(id, out var training)) training.PlaysWithYouth = false;
-        // Who plays where he wants to play later learns it there too. The last step is always done in training
+        // Everybody slowly learns the position he plays on, with the focus on it in training a bit faster
+        var learned = new List<(Player, Position)>();
         foreach (var slot in squad.PitchPlayers.Where(p => p.MinutesPlayed > 0))
         {
             PositionChange.AddMatch(slot.Player, slot.AssignedPosition, slot.MinutesPlayed);
-            if (plan.Players.TryGetValue(slot.Player.Id, out var learner) && learner.NewPosition == slot.AssignedPosition)
-                LearnPosition(slot.Player, learner, Math.Min(PositionMatch * GetPositionEase(slot.Player, slot.AssignedPosition) * Math.Min(1, slot.MinutesPlayed / 90.0),
-                    Math.Max(0, 99.9 - slot.Player.PositionProgress.GetValueOrDefault(slot.AssignedPosition))));
+            var (player, position) = (slot.Player, slot.AssignedPosition);
+            if (!GetNewPositions(player).Contains(position)) continue;
+
+            var training = plan.Players.GetValueOrDefault(player.Id);
+            bool isFocus = training?.NewPosition == position;
+            double percent = 100.0 / PositionChange.GetNeeded(player, date);
+            if (isFocus) percent = Math.Max(percent, PositionMatch * GetPositionEase(player, position));
+            double progress = player.PositionProgress.GetValueOrDefault(position) + percent * Math.Min(1, slot.MinutesPlayed / 90.0);
+            // 30 times a thirtieth is a bit less than everything
+            player.PositionProgress[position] = progress > 99.99 ? 100 : progress;
+            if (progress <= 99.99) continue;
+            if (isFocus) training!.NewPosition = null;
+            learned.Add((player, position));
         }
+        return learned;
     }
 
     /// <summary>Sunday: match of the youth, then the extra shifts are over. Returns who has played.</summary>

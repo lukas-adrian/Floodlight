@@ -827,7 +827,9 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
             bool isHome = state.Home.Team.Id == _team.Id;
             _career.AddMatch(isHome ? state.HomeGoals : state.AwayGoals, isHome ? state.AwayGoals : state.HomeGoals);
             _stadiumManager.JudgeMatch(isHome ? state.Away.Team : state.Home.Team, isHome ? state.HomeGoals : state.AwayGoals, isHome ? state.AwayGoals : state.HomeGoals);
-            IndividualTraining.RememberMinutes(_gameWorld.TransferState.Training, state.Home.Team.Id == _team.Id ? state.Home : state.Away, _gameWorld.CurrentDate);
+            foreach (var (player, position) in IndividualTraining.RememberMinutes(_gameWorld.TransferState.Training, isHome ? state.Home : state.Away, _gameWorld.CurrentDate))
+                _gameWorld.TransferState.TeamNews.Insert(0, new PlayerNews(_gameWorld.CurrentDate.Date, player.Id,
+                    Tr.F($"{player.ShortName} has learned a new position: {Tr.Short(position)}."), true));
             _postMatchViewModel = cupFixture != null
                 ? new PostMatchViewModel(state, cupFixture, _world, _team.Id)
                 : new PostMatchViewModel(state, _team.League, _team.Id);
