@@ -55,18 +55,44 @@ Floodlight ist ein Hobbyprojekt und steht in keiner Verbindung zu den genannten 
 
 ## Voraussetzungen
 - Windows 10 oder 11, 64 Bit (nur unter Windows 11 getestet)
+- oder Linux, 64 Bit (x86), noch ein Versuch, siehe [Linux](#linux)
 - Bildschirm mit mindestens 1600 × 900 Punkten
 
-## Portable Fassung
-ZIP entpacken und `Floodlight.exe` starten. Es muss nichts installiert werden, .NET ist enthalten.
+## Installation
+### Windows
+ZIP ganz entpacken und `Floodlight.exe` starten. Es muss nichts installiert werden, .NET ist enthalten.
 
-Für Linux (64 Bit) gibt es eine eigene Fassung als `tar.gz`. Der Ton läuft über PulseAudio oder PipeWire und ist noch kaum getestet. Unter Pop!_OS startet sie, mehr ist noch nicht getestet.
+### Linux
+Die Linux-Fassung ist ein Versuch: Ein früherer Stand lief unter Pop!_OS, mehr ist noch nicht getestet. Rückmeldungen sind willkommen.
 
+1. Unter [Releases](https://github.com/lukas-adrian/Floodlight/releases) die Datei `Floodlight-0.9.3-linux.tar.gz` herunterladen.
+2. Im Terminal in den Ordner mit der Datei wechseln, entpacken und starten:
+
+```
+tar xzf Floodlight-0.9.3-linux.tar.gz
+cd Floodlight-0.9.3-linux
+./Floodlight
+```
+
+Es sind keine Root-Rechte nötig, und .NET ist enthalten. Der Ordner muss an einem Ort liegen, an dem du schreiben darfst, zum Beispiel in deinem persönlichen Ordner, nicht unter `/opt` oder `/usr`. Die Editoren startest du genauso mit `./Datenbank-Editor` und `./Stil-Editor`.
+
+**3D-Ansicht (freiwillig):** das Paket `Floodlight-0.9.3-3D-Stadion-linux.tar.gz` in den Ordner des Spiels entpacken. Liegt es neben diesem Ordner:
+
+```
+tar xzf Floodlight-0.9.3-3D-Stadion-linux.tar.gz -C Floodlight-0.9.3-linux
+```
+
+**Wenn etwas nicht geht** (Paketnamen für Ubuntu, Debian und verwandte Systeme):
+- „Permission denied“ oder „Keine Berechtigung“: `chmod +x Floodlight Datenbank-Editor Stil-Editor Programm/Floodlight.*`
+- Kein Ton: Er läuft über PulseAudio oder PipeWire. Meist fehlt `libpulse0`: `sudo apt install libpulse0`
+- Das Spiel startet nicht: im Terminal starten und die Meldung lesen. Auf sehr schlanken Systemen können Bibliotheken fehlen: `sudo apt install libx11-6 libice6 libsm6 libfontconfig1`
+
+### 3D-Ansicht, eigene Daten und neue Versionen
 Die 3D-Ansicht des Stadions ist freiwillig und kommt als eigenes Paket. Es wird in den Ordner des Spiels entpackt, so dass dort der Ordner `Stadium3D` liegt.
 
-Alles Eigene liegt im Unterordner `Data\User`: Spielstände, Einstellungen, Datenbanken, Wappen, Töne, Formationen und Stile. Der Ordner des Spiels darf deshalb nicht unter „Programme“ liegen.
+Alles Eigene liegt im Unterordner `Data/User`: Spielstände, Einstellungen, Datenbanken, Wappen, Töne, Formationen und Stile. Der Ordner des Spiels darf deshalb unter Windows nicht unter „Programme“ liegen.
 
-Bei einer neuen Version im alten Ordner alles löschen außer `Data` und `Stadium3D`, dann das neue Paket darüber entpacken und alles überschreiben. `Data\User` bleibt dabei erhalten. Dateien aus älteren Fassungen (zum Beispiel `Data\Saves`) zieht das Spiel beim ersten Start selbst dorthin um.
+Bei einer neuen Version im alten Ordner alles löschen außer `Data` und `Stadium3D`, dann das neue Paket darüber entpacken und alles überschreiben. Unter Linux geht das mit `tar xzf <Paket> --strip-components=1 -C <alter Ordner>`. `Data/User` bleibt dabei erhalten. Dateien aus älteren Fassungen (zum Beispiel `Data/Saves`) zieht das Spiel beim ersten Start selbst dorthin um.
 
 ## Selbst bauen
 Benötigt wird das .NET SDK 10 oder neuer.
