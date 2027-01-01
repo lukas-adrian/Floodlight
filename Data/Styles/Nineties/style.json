@@ -1,0 +1,17 @@
+{
+  "name": "Nineties",
+  "pitch": { "left": 0.1136, "top": 0.08, "right": 0.1076, "bottom": 0.072 },
+  "panel": "#C0C0C0",
+  "panelOpacity": 1,
+  "panelTitle": "#8FA8D8",
+  "panelBorder": "#404040",
+  "panelBorderThickness": 2,
+  "panelCorners": 0,
+  "glass": "#A8A8B0",
+  "glassOpacity": 0.95,
+  "accent": "#000080",
+  "menu": "#000060",
+  "text": "#000000",
+  "softText": "#303030",
+  "menuText": "#FFFF80"
+}

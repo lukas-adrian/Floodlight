@@ -57,6 +57,15 @@ public static class StyleLibrary
         return folder;
     }
 
+    /// <summary>Only the shown name. The folder stays, because the settings of the game remember it.</summary>
+    public static void Rename(string style, string name)
+    {
+        string folder = UserData.MakeStyleOwn(PathService.GetStyleFolderPath(style));
+        var values = StyleFile.Load(folder);
+        values.Name = name.Trim();
+        values.Save(folder);
+    }
+
     public static void Delete(string style)
     {
         if (style == DefaultStyle) return;

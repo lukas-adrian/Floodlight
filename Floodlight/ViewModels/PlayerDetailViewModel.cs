@@ -37,14 +37,14 @@ public record PlayerSeasonRow(string Season, string TeamName, string Competition
     string Cards, string Rating, Team? Team = null);
 
 /// <summary>Picture of a skill with its name as tooltip.</summary>
-public record SkillImage(string Path, string Name);
+public record SkillImage(string Path, string Name, string Color);
 
 /// <summary>Strength, contract, statistics and stations of a player.</summary>
 public partial class PlayerDetailViewModel : ViewModelBase
 {
     private static List<SkillImage> GetImages(IEnumerable<PlayerSkill> skills) => skills
-        .Select(s => new SkillImage(System.IO.Path.Combine(Core.Services.PathService.SkillImagesPath, $"{s.Type}.png"), Tr.Name(s.Type)))
-        .Where(i => System.IO.File.Exists(i.Path)).ToList();
+        .Select(s => new SkillImage(StyleService.FindImage(StyleService.CurrentStyleName, StyleService.CurrentTier, "Skills", $"{s.Type}.png") ?? "", Tr.Name(s.Type),
+            s.Level > 0 ? "#1E8449" : "#C0392B")).Where(i => i.Path != "").ToList();
 
     [ObservableProperty]
     private Player _player;

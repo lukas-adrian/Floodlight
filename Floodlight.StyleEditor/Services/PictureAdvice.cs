@@ -14,7 +14,7 @@ public record PictureAdvice(int Width, int Height, PictureUse Use)
     {
         ("Formation", "pitch.png") => new(1150, 1280, PictureUse.Pitch),
         ("Formation", _) => new(260, 124, PictureUse.Stretched),
-        ("Menu", _) => new(128, 128, PictureUse.Transparent),
+        ("Menu", _) or ("Skills", _) => new(128, 128, PictureUse.Transparent),
         _ => new(1920, 1080, PictureUse.Cropped)
     };
 

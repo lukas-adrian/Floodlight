@@ -37,12 +37,15 @@ public partial class StyleEditorViewModel : ViewModelBase
     private const int PicturesPerPage = 8;
     private const int HighestTier = 99;
 
+    private const string SkillFolder = "Skills";
+
     // Only what the game really shows
     private static readonly (string Type, string File, string Title)[] Catalog =
     [
         ("Formation", "pitch.png", "Picture of the pitch"), ("Formation", "playercard.png", "Player card"),
         ("Menu", "formation.png", "Menu: Lineup"), ("Menu", "tactics.png", "Menu: Tactics"), ("Menu", "training.png", "Menu: Training"),
-        ("Menu", "stadium.png", "Menu: Stadium"), ("Menu", "finance.png", "Menu: Finances"), ("Menu", "settings.png", "Menu: Settings")
+        ("Menu", "stadium.png", "Menu: Stadium"), ("Menu", "finance.png", "Menu: Finances"), ("Menu", "settings.png", "Menu: Settings"),
+        .. Enum.GetValues<SkillType>().Select(s => (SkillFolder, $"{s}.png", s.ToString()))
     ];
 
     private readonly DispatcherTimer _backgroundTimer = new();
@@ -235,6 +238,28 @@ public partial class StyleEditorViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    private void RenameStyle()
+    {
+        if (!CanDeleteStyle || HasChanges) return;
+        string name = NewName.Trim(), folder = SelectedStyle!.Folder;
+        if (name == "")
+        {
+            Show(Tr.T("Enter the new name of the style first."), true);
+            return;
+        }
+        // The game chooses the style by its name
+        if (Styles.Any(s => s.Folder != folder && s.Name.Equals(name, StringComparison.CurrentCultureIgnoreCase)))
+        {
+            Show(Tr.T("There already is a style with this name."), true);
+            return;
+        }
+        if (!Try(() => StyleLibrary.Rename(folder, name))) return;
+        NewName = "";
+        ShowStyles(folder);
+        Show(Tr.F($"The style is called \"{name}\" now."));
+    }
+
+    [RelayCommand]
     private void DeleteStyle()
     {
         if (!CanDeleteStyle || HasChanges || !Ask("style")) return;
@@ -302,7 +327,7 @@ public partial class StyleEditorViewModel : ViewModelBase
             string target = StyleLibrary.GetImagePath(Folder, type, file);
             pictures[file] = picture;
             // Default has to stay complete
-            rows.Add(new PictureRow(Tr.T(title), target, picture, GetOrigin(found), found == Folder, found == Folder && !isDefault, GetRemoveText(target), PictureAdvice.Get(type, file)));
+            rows.Add(new PictureRow(type == SkillFolder ? Tr.F($"Skill: {Tr.Name(Enum.Parse<SkillType>(title))}") : Tr.T(title), target, picture, GetOrigin(found), found == Folder, found == Folder && !isDefault, GetRemoveText(target), PictureAdvice.Get(type, file)));
         }
         Pictures.Set(rows);
 

@@ -63,6 +63,7 @@
         <converters:ZoneAbbreviationConverter x:Key="ZoneAbbreviationConverter" />
         <converters:DraggedPlayerHighlightConverter x:Key="DraggedPlayerHighlightConverter" />
         <converters:StringToColorConverter x:Key="StringToColorConverter" />
+        <converters:SkillIconConverter x:Key="SkillIconConverter" />
 
         <DataTemplate x:Key="PlayerCardTemplate" x:DataType="vm:PlayerCardViewModel">
 
@@ -168,18 +169,20 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Width="{x:Static coremodel:PitchConstants.SkillBadgeWidth}"
-                                                Height="{x:Static coremodel:PitchConstants.SkillBadgeHeight}"
-                                                CornerRadius="2"
+                                        <Border Width="16" Height="16" CornerRadius="2" Margin="0,0,1,0"
                                                 Background="{Binding Color, Converter={StaticResource StringToColorConverter}}"
                                                 ToolTip.Tip="{Binding Name}">
+                                            <Panel>
+                                            <Image Source="{Binding Type, Converter={StaticResource SkillIconConverter}}" RenderOptions.BitmapInterpolationMode="HighQuality" />
                                             <TextBlock x:Name="CardSkill"
+                                                       IsVisible="{Binding Type, Converter={StaticResource SkillIconConverter}, ConverterParameter=missing}"
                                                        Text="{Binding Abbreviation}"
                                                        FontSize="{x:Static coremodel:PitchConstants.FontSkillSize}"
                                                        Foreground="White"
                                                        FontWeight="Bold"
                                                        HorizontalAlignment="Center"
                                                        VerticalAlignment="Center" />
+                                            </Panel>
                                         </Border>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
@@ -189,6 +192,9 @@
 
                     <TextBlock Text="{Binding EmptyText}" IsVisible="{Binding IsEmpty}" Foreground="#C0392B" FontWeight="Bold" FontSize="13"
                                HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+
+                    <!-- Injured -->
+                    <Border Background="#33D32F2F" BorderBrush="#D32F2F" BorderThickness="3" CornerRadius="3" IsHitTestVisible="False" IsVisible="{Binding IsInjured}" />
 
                     <!-- The mouse is over the player in the list -->
                     <Border BorderBrush="#F59E0B" BorderThickness="4" CornerRadius="3" IsHitTestVisible="False" IsVisible="{Binding IsHighlighted}" />
@@ -200,6 +206,8 @@
         <!-- Row of a player, the same for eleven, bench and the rest -->
         <DataTemplate x:Key="PlayerRowTemplate" x:DataType="vm:PlayerCardViewModel">
             <Panel>
+                <!-- Injured: the whole row, also below the padding of the row -->
+                <Border Background="{DynamicResource StyleBad}" Opacity="0.22" Margin="-5,-1" IsVisible="{Binding IsInjured}" />
                 <Grid ColumnDefinitions="1.85*, 1.15*, 0.5*, 0.75*, 0.8*, 0.6*, 0.5*, 0.5*, 0.6*, 0.5*" IsVisible="{Binding !IsEmpty}">
                     <TextBlock Text="{Binding Player?.ShortName, FallbackValue='-'}" Classes="PlayerName" FontSize="13" TextTrimming="CharacterEllipsis" />
                     <TextBlock Grid.Column="1" Text="{Binding PositionText}" Classes="StatText" FontWeight="Bold" IsVisible="{Binding !IsOnPitch}" />
@@ -230,9 +238,12 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Width="10" Height="10" ToolTip.Tip="{Binding Name}" ToolTip.ShowDelay="200"
+                                <Border Width="14" Height="14" CornerRadius="2" ToolTip.Tip="{Binding Name}" ToolTip.ShowDelay="200"
                                         Background="{Binding Color, Converter={StaticResource StringToColorConverter}}">
-                                    <TextBlock Text="{Binding Abbreviation}" Classes="SkillBadgeText" Foreground="White" />
+                                    <Panel>
+                                        <Image Source="{Binding Type, Converter={StaticResource SkillIconConverter}}" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                                        <TextBlock Text="{Binding Abbreviation}" Classes="SkillBadgeText" Foreground="White" IsVisible="{Binding Type, Converter={StaticResource SkillIconConverter}, ConverterParameter=missing}" />
+                                    </Panel>
                                 </Border>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>

@@ -9,7 +9,7 @@ namespace Floodlight.Core.Services;
 public static class UserData
 {
     // Everything else in the folder of the styles was made by the player. New styles of the game have to be added here
-    private static readonly string[] GameStyles = ["Default", "Classic", "Styles1"];
+    private static readonly string[] GameStyles = ["Default", "Classic", "Styles1", "Nineties"];
 
     /// <summary>
     /// Older versions had these folders between the files of the game. Nothing is overwritten,

@@ -45,6 +45,7 @@ public partial class SquadRow(Player player, List<SquadCell> cells, bool canExte
     public bool CanExtend { get; } = canExtend;
     [ObservableProperty] private bool _isSelected;
     public string Name => Player.ShortName;
+    public bool IsInjured => Player.InjuryDaysRemaining > 0;
     public bool IsForSale => Player.Terms.IsForSale;
     public bool IsForLoan => Player.Terms.IsForLoan;
     public bool CanLeave => !Player.Terms.IsOnLoan && Player.Terms.NextTeamId == null;

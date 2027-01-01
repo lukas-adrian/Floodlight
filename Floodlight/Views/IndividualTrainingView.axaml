@@ -9,6 +9,7 @@
 
     <UserControl.Resources>
         <converters:StringToColorConverter x:Key="StringToColorConverter" />
+        <converters:SkillIconConverter x:Key="SkillIconConverter" />
     </UserControl.Resources>
 
     <UserControl.Styles>
@@ -97,9 +98,12 @@
                                             </ItemsControl.ItemsPanel>
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate x:DataType="models:SpecialSkill">
-                                                    <Border Background="{Binding Color, Converter={StaticResource StringToColorConverter}}" CornerRadius="2" Padding="3,1"
+                                                    <Border Background="{Binding Color, Converter={StaticResource StringToColorConverter}}" CornerRadius="2" Padding="1"
                                                             ToolTip.Tip="{Binding Name}">
-                                                        <TextBlock Text="{Binding Abbreviation}" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                        <Panel>
+                                                            <Image Source="{Binding Type, Converter={StaticResource SkillIconConverter}}" Width="16" Height="16" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                                                            <TextBlock Text="{Binding Abbreviation}" Foreground="White" FontSize="10" FontWeight="Bold" IsVisible="{Binding Type, Converter={StaticResource SkillIconConverter}, ConverterParameter=missing}" />
+                                                        </Panel>
                                                     </Border>
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>

@@ -22,11 +22,14 @@
                         </ListBox.ItemTemplate>
                     </ListBox>
                     <StackPanel Margin="12,8" Spacing="6" IsEnabled="{Binding CanSwitch}">
-                        <TextBox Text="{Binding NewName}" PlaceholderText="{l:Tr 'Name of the new style'}" MaxLength="40" />
+                        <TextBox Text="{Binding NewName}" PlaceholderText="{l:Tr 'New name'}" MaxLength="40" />
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <Button Classes="Action" Content="{l:Tr 'New'}" Command="{Binding CreateStyleCommand}" />
                             <Button Classes="Action" Content="{l:Tr 'Copy'}" Command="{Binding CopyStyleCommand}" />
-                            <Button Classes="Action" Background="#6B7280" Content="{Binding DeleteStyleText}" Command="{Binding DeleteStyleCommand}" IsVisible="{Binding CanDeleteStyle}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding CanDeleteStyle}">
+                            <Button Classes="Action" Content="{l:Tr 'Rename'}" Command="{Binding RenameStyleCommand}" />
+                            <Button Classes="Action" Background="#6B7280" Content="{Binding DeleteStyleText}" Command="{Binding DeleteStyleCommand}" />
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>

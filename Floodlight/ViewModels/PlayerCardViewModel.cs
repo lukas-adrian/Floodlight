@@ -52,6 +52,7 @@ public partial class PlayerCardViewModel : ViewModelBase
         }
     }
     public bool HasStatus => StatusText != "";
+    public bool IsInjured => Player != null && (MatchInfo is { } info ? info.Status == Tr.T("INJ") : Player.InjuryDaysRemaining > 0);
     // Yellow card yellow, everything that keeps a player away red
     public string StatusColor => MatchInfo?.Status == Tr.T("YEL") ? "#B7950B" : "#C0392B";
     public string? StatusTooltip => Player != null && PlayerAvailability.GetText(Player) is { Length: > 0 } text ? text : null;
@@ -140,6 +141,7 @@ public partial class PlayerCardViewModel : ViewModelBase
         OnPropertyChanged(nameof(MotivationText));
         OnPropertyChanged(nameof(StatusText));
         OnPropertyChanged(nameof(HasStatus));
+        OnPropertyChanged(nameof(IsInjured));
         OnPropertyChanged(nameof(StatusColor));
         OnPropertyChanged(nameof(StatusTooltip));
         RefreshFit();

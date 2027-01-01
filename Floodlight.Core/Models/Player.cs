@@ -51,6 +51,8 @@ public class SpecialSkill
     public int Id { get; set; }
     public string Name { get; set; }
     public string Abbreviation { get; set; }
+    [NotMapped]
+    public SkillType Type { get; set; }
     public string Color { get; set; }
 }
 
@@ -206,11 +208,13 @@ public class Player : INotifyPropertyChanged
                 if (skill.Level == 0) continue;
                 
                 string prefix = skill.Level > 0 ? "" : "-"; // Or use color to indicate negative
-                string color = skill.Level > 0 ? "#2ecc71" : "#e74c3c"; // Green for good, Red for bad
+                // Green for good, red for bad. Dark enough for white pictures
+                string color = skill.Level > 0 ? "#1E8449" : "#C0392B";
                 
                 // Map SkillType to display info (Simplified for now)
                 list.Add(new SpecialSkill 
                 { 
+                    Type = skill.Type,
                     Name = prefix + Floodlight.Core.Resources.Tr.Name(skill.Type), 
                     Abbreviation = skill.Type.ToString().Substring(0, Math.Min(2, skill.Type.ToString().Length)), 
                     Color = color 

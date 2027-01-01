@@ -87,6 +87,7 @@ public static class StyleTheme
         Set("StyleBorder", Parse(style.PanelBorder, Mix(panel, text, 0.2)));
         Set("StyleGlass", WithOpacity(glass, style.GlassOpacity ?? 0.7));
         Set("StyleText", text);
+        Set("StyleBadRow", Mix(panel, bad, 0.22));
         Set("StyleSoftText", soft);
         Set("StyleLine", Mix(panel, text, 0.11));
         Set("StyleField", Mix(panel, text, 0.05));
