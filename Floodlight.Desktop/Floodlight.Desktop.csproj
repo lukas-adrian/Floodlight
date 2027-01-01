@@ -11,6 +11,7 @@
 
     <PropertyGroup>
         <ApplicationManifest>app.manifest</ApplicationManifest>
+        <ApplicationIcon>..\Floodlight\Assets\floodlight.ico</ApplicationIcon>
     </PropertyGroup>
 
     <ItemGroup>

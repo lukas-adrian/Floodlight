@@ -8,7 +8,7 @@
         MinWidth="1600"
         MinHeight="900"
         x:Class="Floodlight.Views.MainWindow"
-        Icon="/Assets/avalonia-logo.ico"
+        Icon="/Assets/floodlight.ico"
         Title="Floodlight"
         x:DataType="vm:MainViewModel">
 
