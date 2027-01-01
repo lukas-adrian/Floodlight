@@ -30,6 +30,7 @@ public partial class NegotiationViewModel : ViewModelBase
 
     private readonly Negotiation _negotiation;
     private readonly DateTime _today;
+    private readonly Func<long, long> _getSeasonEnd;
     private readonly Action _onFinished;
 
     public string Title { get; }
@@ -40,14 +41,20 @@ public partial class NegotiationViewModel : ViewModelBase
     public ObservableCollection<DetailRow> Demand { get; } = new();
 
     // Transfer or loan
-    [ObservableProperty] private decimal _fee;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Money))]
+    private decimal _fee;
     public List<int> WageShares { get; } = [100, 75, 50, 25, 0];
-    [ObservableProperty] private int _wageShare = 100;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Money))]
+    private int _wageShare = 100;
     [ObservableProperty] private bool _hasOption;
     [ObservableProperty] private decimal _option;
 
     // Contract
-    [ObservableProperty] private decimal _wage;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Money))]
+    private decimal _wage;
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(UntilText))]
     private int _years = 2;
@@ -89,10 +96,11 @@ public partial class NegotiationViewModel : ViewModelBase
     public string DemandTitle => IsPlayerStage ? Tr.F($"{_negotiation.Player.ShortName} wants") : Tr.F($"{_negotiation.Club.Name} wants");
     public string UntilText => Tr.F($"until 30.06.{GetEnd(Years)}");
 
-    public NegotiationViewModel(Negotiation negotiation, DateTime today, Action onFinished)
+    public NegotiationViewModel(Negotiation negotiation, DateTime today, Func<long, long> getSeasonEnd, Action onFinished)
     {
         _negotiation = negotiation;
         _today = today;
+        _getSeasonEnd = getSeasonEnd;
         _onFinished = onFinished;
 
         var player = negotiation.Player;
@@ -111,12 +119,34 @@ public partial class NegotiationViewModel : ViewModelBase
             new(Tr.T("Value"), FinanceViewModel.FormatMoney(PlayerMarket.GetValue(player, today))),
             new(Tr.T("Wage now"), FinanceViewModel.FormatMoney(player.WageEur)),
             new(Tr.T("Contract until"), $"30.06.{player.ContractValidUntil}"),
-            new(Tr.T("Your balance"), FinanceViewModel.FormatMoney(negotiation.Team.TransferBudgetEur)),
             new(Tr.T("Your wages"), FinanceViewModel.FormatMoney((long)ClubFinances.GetWages(negotiation.Team)))
         ];
         ReleaseClause = PlayerMarket.Round(PlayerMarket.GetValue(player, today, contractYears: 3) * 2.0);
         Option = negotiation.UsualOption;
         StartStage();
+    }
+
+    /// <summary>What is there and what would be left with the numbers of the own offer.</summary>
+    public List<ReviewRow> Money
+    {
+        get
+        {
+            long balance = _negotiation.Team.TransferBudgetEur;
+            long fee = IsClubStage ? (long)Fee : _negotiation.AgreedFee;
+            bool comesNow = _negotiation.Appointment.Kind is AppointmentKind.Buy or AppointmentKind.Loan;
+            double restOfSeason = Math.Clamp((new DateTime(PlayerMarket.GetSeasonEnd(_today), 6, 30) - _today).TotalDays / 365, 0, 1);
+            // The wage of a transfer is not known before the player has talked
+            double wage = !comesNow ? 0 : IsLoanStage ? _negotiation.Player.WageEur * WageShare / 100.0 : IsPlayerStage ? (double)Wage : 0;
+            long end = _getSeasonEnd(fee) - (long)(wage * restOfSeason);
+
+            static ReviewRow Row(string name, long amount) =>
+                new(name, FinanceViewModel.FormatMoney(amount), amount < 0 ? ReviewRow.Bad : ReviewRow.Good);
+            var rows = new List<ReviewRow> { Row(Tr.T("In the account"), balance) };
+            if (comesNow) rows.Add(Row(IsClubStage ? Tr.T("Left after this offer") : Tr.T("Left after the fee"), balance - fee));
+            rows.Add(Row(!comesNow ? Tr.T("Expected at the end of the season") : wage > 0 ? Tr.T("Then at the end of the season, with his wage")
+                : Tr.T("Then at the end of the season, without his wage"), end));
+            return rows;
+        }
     }
 
     private int GetEnd(int years) => _negotiation.Appointment.Kind switch
@@ -186,7 +216,7 @@ public partial class NegotiationViewModel : ViewModelBase
         foreach (string name in new[]
                  {
                      nameof(IsClubStage), nameof(IsPlayerStage), nameof(IsLoanStage), nameof(IsRunning), nameof(IsOver),
-                     nameof(PatienceText), nameof(TemperText), nameof(DemandTitle)
+                     nameof(PatienceText), nameof(TemperText), nameof(DemandTitle), nameof(Money)
                  })
             OnPropertyChanged(name);
     }

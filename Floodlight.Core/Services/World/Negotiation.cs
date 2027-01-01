@@ -92,6 +92,9 @@ public class Negotiation
     /// <summary>Usual fee for keeping a player after a loan.</summary>
     public long UsualOption { get; }
 
+    /// <summary>Fee the club has agreed to, paid as soon as the player signs.</summary>
+    public long AgreedFee => _agreedFee;
+
     public bool IsLoan => Appointment.Kind == AppointmentKind.Loan;
 
     public Negotiation(TransferMarket market, GameWorld gameWorld, Team team, Appointment appointment, Random random)

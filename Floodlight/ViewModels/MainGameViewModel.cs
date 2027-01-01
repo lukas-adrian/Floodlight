@@ -1378,7 +1378,7 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
 
             var finished = new TaskCompletionSource();
             var negotiation = new Negotiation(_market, _gameWorld, _team, appointment, Random.Shared);
-            _negotiationViewModel = new NegotiationViewModel(negotiation, date, () => finished.TrySetResult());
+            _negotiationViewModel = new NegotiationViewModel(negotiation, date, _financeViewModel.GetBalanceAfterPurchase, () => finished.TrySetResult());
             OnPropertyChanged(nameof(Negotiation));
             CurrentView = _negotiationViewModel;
             await finished.Task;

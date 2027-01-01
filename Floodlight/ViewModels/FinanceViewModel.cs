@@ -275,6 +275,15 @@ public partial class FinanceViewModel : ViewModelBase
         return _team.TransferBudgetEur + GetPlanned().Values.Sum() + _stadium.Bank.GetAssociationValue(new DateTime(_world.Year + 1, 6, 30));
     }
 
+    /// <summary>Money at the end of the season as on the finance page, if a player is bought for this fee.</summary>
+    public long GetBalanceAfterPurchase(long fee)
+    {
+        if (PlannedPlace == null) LoadPlan();
+        // Money that is planned for players is already taken off
+        long open = Math.Max(0, PlannedPurchases - Math.Abs(_world.Finances.Get(_team, FinanceCategory.TransferCosts)));
+        return _team.TransferBudgetEur + GetPlanned().Values.Sum() - Math.Max(0, fee - open);
+    }
+
     /// <summary>Before the first match the place of the squad compared to the league.</summary>
     private int GetPresentPlace()
     {
