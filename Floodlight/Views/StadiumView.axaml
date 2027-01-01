@@ -163,7 +163,7 @@
                         <ItemsControl ItemsSource="{Binding Projects}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
+                                    <Border Classes="HoverRow" BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
                                         <TextBlock Text="{Binding}" FontSize="13" TextWrapping="Wrap" />
                                     </Border>
                                 </DataTemplate>
@@ -185,8 +185,8 @@
                         <ItemsControl ItemsSource="{Binding Features}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:FeatureRow">
-                                    <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
-                                        <Grid ColumnDefinitions="1.2*, 2.2*, 150, 60">
+                                    <Border Classes="HoverRow" BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
+                                        <Grid ColumnDefinitions="1.2*, 2.2*, 190, 60">
                                             <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
                                             <TextBlock Grid.Column="1" Text="{Binding Effect}" Classes="Cell" />
                                             <TextBlock Grid.Column="2" Text="{Binding StatusText}" Classes="Cell" HorizontalAlignment="Right" Margin="0,0,10,0" />
@@ -212,7 +212,7 @@
                         <ItemsControl ItemsSource="{Binding Matches}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:StadiumMatchRow">
-                                    <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
+                                    <Border Classes="HoverRow" BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
                                         <Grid ColumnDefinitions="85, *, 120, 85, 75">
                                             <TextBlock Text="{Binding Date}" Classes="Cell" />
                                             <TextBlock Grid.Column="1" Text="{Binding Opponent}" Background="Transparent" l:PlayerMenu.Club="{Binding Team}" Classes="Cell" />
@@ -236,7 +236,7 @@
                         <ItemsControl ItemsSource="{Binding News}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
+                                    <Border Classes="HoverRow" BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
                                         <TextBlock Text="{Binding}" FontSize="13" TextWrapping="Wrap" />
                                     </Border>
                                 </DataTemplate>
@@ -265,7 +265,7 @@
                         <ItemsControl ItemsSource="{Binding Events}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:EventRow">
-                                    <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
+                                    <Border Classes="HoverRow" BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
                                         <StackPanel Spacing="3">
                                             <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
                                             <TextBlock Text="{Binding Text}" FontSize="13" TextWrapping="Wrap" />
@@ -286,7 +286,7 @@
                         <ItemsControl ItemsSource="{Binding Requests}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:EventRow">
-                                    <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
+                                    <Border Classes="HoverRow" BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
                                         <StackPanel Spacing="3">
                                             <TextBlock Text="{Binding Name}" Classes="Cell" FontWeight="Bold" />
                                             <TextBlock Text="{Binding Text}" FontSize="13" TextWrapping="Wrap" />

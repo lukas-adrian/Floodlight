@@ -281,6 +281,7 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         _fitnessNews = new FitnessNews(_team, gameWorld.TransferState);
         _tacticViewModel = new TacticViewModel(_team, _saveFolderService);
         _tacticViewModel.GetLineup = () => new MatchSquad { Team = _team, Tactics = _tacticViewModel.GetCurrentTactics(), Formation = _formationViewModel.GetCurrentFormationWithPlayers(), Drill = _gameWorld.TransferState.Training.Drill };
+        UpdateAchievements();
         _calendarViewModel = new CalendarViewModel(team, gameWorld, _fixtureService, _calendarEventService, _seasonResults, _world);
         _formationViewModel.Dates = CreateDates();
         _statisticsViewModel = new StatisticsViewModel(_team, _world, _archive, SimulateToSeasonEnd,
@@ -1099,10 +1100,20 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         _trainingDetailViewModel.SelectWeek(today.DayOfWeek == DayOfWeek.Sunday ? today.AddDays(1) : today);
 
         // A cup final can be after the last matchday
+        UpdateAchievements();
         if (_world.IsFinishedFor(_team))
         {
-            FinishSeason();
-            return;
+            if ((today - GetLastMatchDate()).TotalDays >= 7)
+            {
+                FinishSeason();
+                return;
+            }
+            // One more week, otherwise there would be no time to celebrate
+            var won = _gameWorld.CurrentSeasonAchievements;
+            string title = won.WonLeague || won.WonCup ? Tr.T("We have won a title! The celebration is waiting in the calendar.")
+                : won.WonPromotion ? Tr.T("We are promoted! The celebration is waiting in the calendar.")
+                : Tr.T("The last match is played. There is one week left for a party, you find it in the calendar.");
+            _humorNews.Add(new HumorNews(today, title, Tr.T("A good party is still remembered in the next season.")));
         }
 
         var newYear = new DateTime(_world.Year + 1, 1, 1);
@@ -1119,6 +1130,27 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         // Not two at once. The new one is written while the player already looks at the lineup
         await SaveGameService.Running;
         _ = AutosaveIfDue();
+    }
+
+    private DateTime GetLastMatchDate() => _world.Get(_team.League).Dates.Concat(_world.GetCupFixtures(_team).Select(f => f.Date)).Max().Date;
+
+    /// <summary>What can be celebrated by now. It follows from the results, so it is not saved.</summary>
+    private void UpdateAchievements()
+    {
+        var season = _world.Get(_team.League);
+        bool isOver = season.IsFinished;
+        // A playoff for the promotion is played later, this is only for those who are through directly
+        var promotion = new PromotionService(_gameWorld, new Random(0));
+        var move = isOver ? promotion.GetMoves().Find(m => m.Team.Id == _team.Id) : null;
+        bool isPlayoff = promotion.Playoffs.Any(p => p.Winner.Id == _team.Id || p.Loser.Id == _team.Id);
+        _gameWorld.CurrentSeasonAchievements = new SeasonAchievements
+        {
+            WonLeague = isOver && _team.League.Table.GetSortedEntries().FirstOrDefault()?.Team.Id == _team.Id,
+            WonCup = _world.Cups.Any(c => c.WinnerId == _team.Id && !c.IsSupercup),
+            WonPromotion = move is { IsPromotion: true } && !isPlayoff,
+            IsRelegated = move is { IsPromotion: false } && !isPlayoff,
+            IsSeasonOver = _world.IsFinishedFor(_team)
+        };
     }
 
     /// <summary>Lineup, calendar and menu after a transfer or an appointment.</summary>
@@ -1351,9 +1383,11 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         // Before the tables start again from zero
         var table = _team.League.Table.GetSortedEntries();
         var league = _team.League;
+        double spirit = _calendarEventService.GetSpirit(GetLastMatchDate());
 
         var generator = new PlayerGenerator(NameList.Load(PathService.WorldNamesPath), Random.Shared);
         var report = new SeasonEndService(_gameWorld, generator, Random.Shared) { Boards = _boards }.Run(_world, _team);
+        foreach (var player in _team.Players) player.Motivation = Math.Min(100, player.Motivation + spirit);
         bool isLeaving = EndManagerSeason(league, table, report);
         if (!isLeaving)
         {

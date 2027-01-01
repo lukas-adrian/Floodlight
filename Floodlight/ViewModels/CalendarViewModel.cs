@@ -217,6 +217,9 @@ public partial class CalendarViewModel : ViewModelBase
             _ => throw new ArgumentException(item.GetType().Name)
         };
         var end = day.Date.AddDays(days - 1);
+        var kind = item is EventDefinitionViewModel chosen ? chosen.Definition : _calendarEventService.Definitions[((CalendarEventViewModel)item).Instance.DefinitionId];
+        if (!CalendarEventService.IsInMonth(kind, day.Date))
+            return Tr.F($"Only possible in: {string.Join(", ", kind.Months.Select(month => new DateTime(2000, month, 1).ToString("MMMM")))}");
         if (HasLeagueMatch(day.Date, end)) return Tr.T("There is a match at that time.");
         if (_calendarEventService.HasConflict(day.Date, end, except)) return Tr.T("There is already an event at that time.");
         if (item is CalendarEventViewModel friendly && _calendarEventService.GetOpponents(friendly.Instance).FirstOrDefault(t => !_calendarEventService.IsFree(t, day.Date, end)) is { } busyClub)
@@ -315,6 +318,7 @@ public partial class CalendarViewModel : ViewModelBase
     {
         ShowCupMatches();
         ShowAppointments();
+        LoadAvailableEventGroups();
         var today = _gameWorld.CurrentDate.Date;
         foreach (var day in Months.SelectMany(m => m.Days))
         {
@@ -368,12 +372,14 @@ public partial class CalendarViewModel : ViewModelBase
         EventPicker.OnEventScheduled = instance =>
         {
             ShowEvent(instance);
+            LoadAvailableEventGroups();
             IsPickerOpen = false;
             EventPicker = null;
         };
         EventPicker.OnEventDeleted = instance =>
         {
             RemoveEvent(instance);
+            LoadAvailableEventGroups();
             IsPickerOpen = false;
             EventPicker = null;
         };
@@ -386,10 +392,14 @@ public partial class CalendarViewModel : ViewModelBase
         IsPickerOpen = true;
     }
     
+    /// <summary>Some events only appear in some months or after a title.</summary>
     private void LoadAvailableEventGroups()
     {
         AvailableEventGroups.Clear();
-        var definitions = _calendarEventService.GetAvailableDefinitions(_gameWorld);
+        // Also one month before, otherwise nobody finds them in time
+        var today = _gameWorld.CurrentDate;
+        var definitions = _calendarEventService.GetAvailableDefinitions(_gameWorld)
+            .Where(d => CalendarEventService.IsInMonth(d, today) || CalendarEventService.IsInMonth(d, today.AddMonths(1)));
         foreach (var group in definitions.GroupBy(d => d.Category).OrderBy(g => g.Key))
         {
             var g = new EventCategoryGroup { Category = group.Key };

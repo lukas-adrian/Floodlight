@@ -178,7 +178,7 @@
                         <ItemsControl ItemsSource="{Binding Offers}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:OfferCard">
-                                    <Border Classes="Row" Background="Transparent" l:PlayerMenu.Club="{Binding Team}">
+                                    <Border Classes="Row" l:PlayerMenu.Club="{Binding Team}">
                                         <Grid ColumnDefinitions="*, Auto">
                                             <StackPanel>
                                                 <TextBlock Text="{Binding Title}" Classes="Cell" FontWeight="Bold" />
@@ -209,7 +209,7 @@
                         <ItemsControl ItemsSource="{Binding Jobs.Page}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:JobRow">
-                                    <Border Classes="Row" Padding="12,3" Background="Transparent" l:PlayerMenu.Club="{Binding Team}">
+                                    <Border Classes="Row" Padding="12,3" l:PlayerMenu.Club="{Binding Team}">
                                         <Grid ColumnDefinitions="*, *, 40, 50, 110">
                                             <TextBlock Text="{Binding Team.Name}" Classes="Cell" FontWeight="Bold" />
                                             <TextBlock Grid.Column="1" Text="{Binding League}" Classes="Cell" />

@@ -186,7 +186,7 @@ public partial class EventPickerViewModel : ViewModelBase
         AvailableEvents.Clear();
         GroupedEvents.Clear();
 
-        var definitions = _calendarEventService.GetAvailableDefinitions(_gameWorld);
+        var definitions = _calendarEventService.GetAvailableDefinitions(_gameWorld).Where(d => CalendarEventService.IsInMonth(d, _clickedDate));
 
         // Group by category
         var grouped = definitions

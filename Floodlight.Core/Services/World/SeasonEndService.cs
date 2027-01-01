@@ -232,12 +232,7 @@ public class SeasonEndService
         _gameWorld.TransferState.Blocked.Clear();
         _gameWorld.TransferState.CupBonuses.Clear();
         _gameWorld.EventLog.ResetForNewSeason();
-        _gameWorld.CurrentSeasonAchievements = new SeasonAchievements
-        {
-            WonLeague    = managedTeam != null && report.Leagues.Any(l => l.Champion.Id == managedTeam.Id),
-            WonCup       = managedTeam != null && report.Cups.Any(c => c.WinnerId == managedTeam.Id && !c.IsSupercup),
-            WonPromotion = managedTeam != null && report.Moves.Any(m => m.IsPromotion && m.Team.Id == managedTeam.Id),
-            IsRelegated  = managedTeam != null && report.Moves.Any(m => !m.IsPromotion && m.Team.Id == managedTeam.Id)
-        };
+        // The titles have been celebrated in the last week
+        _gameWorld.CurrentSeasonAchievements = new SeasonAchievements();
     }
 }

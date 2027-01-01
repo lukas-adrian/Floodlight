@@ -123,7 +123,7 @@
                     <ItemsControl ItemsSource="{Binding Players.Page}" views:PlayerMenu.List="{Binding Players.Players}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:TransferRow">
-                                <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="12,2" MinHeight="28" Background="Transparent" views:PlayerMenu.Player="{Binding Player}">
+                                <Border Classes="HoverRow" BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="12,2" MinHeight="28" views:PlayerMenu.Player="{Binding Player}">
                                 <Grid ColumnDefinitions="34,1.5*,0.5*,0.4*,0.5*,0.9*,0.9*,0.8*,1.6*,120">
                                     <Button Grid.Column="0" Content="{Binding StarText}" Classes="Star" IsVisible="{Binding CanDeal}" ToolTip.Tip="{l:Tr 'Put on the watchlist or take away'}"
                                             Command="{Binding #Root.((vm:ClubDetailViewModel)DataContext).ToggleWatchedCommand}" CommandParameter="{Binding .}" />

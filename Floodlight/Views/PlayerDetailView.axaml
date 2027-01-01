@@ -124,7 +124,7 @@
                             <ItemsControl ItemsSource="{Binding Seasons.Page}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="vm:PlayerSeasonRow">
-                                        <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,1,0,0" Padding="0,4">
+                                        <Border Classes="HoverRow" BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,1,0,0" Padding="0,4">
                                             <Grid ColumnDefinitions="70,1.4*,1.4*,60,50,60,60,60,60">
                                                 <TextBlock Grid.Column="0" Text="{Binding Season}" FontSize="13" TextTrimming="CharacterEllipsis" />
                                                 <TextBlock Grid.Column="1" Text="{Binding TeamName}" Background="Transparent" l:PlayerMenu.Club="{Binding Team}" FontSize="13" TextTrimming="CharacterEllipsis" />

@@ -139,6 +139,12 @@ public class CalendarEventDefinition
     /// </summary>
     public string? Prerequisite { get; set; }
 
+    /// <summary>Only in these months, 1 to 12. Empty = the whole year.</summary>
+    public List<int> Months { get; set; } = new();
+
+    /// <summary>A Christmas party or a title is only celebrated once per season.</summary>
+    public bool IsOncePerSeason { get; set; }
+
     /// <summary>
     /// For Category == Match events: how many opponent teams must the player pick?
     /// 1 = Freundschaftsspiel, 3 = Turnier.

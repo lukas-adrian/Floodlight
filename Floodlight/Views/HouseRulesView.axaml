@@ -79,7 +79,7 @@
                 <ItemsControl ItemsSource="{Binding Reports}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:BreachRow">
-                            <Border Classes="Row" Background="Transparent" l:PlayerMenu.Player="{Binding Player}">
+                            <Border Classes="Row" l:PlayerMenu.Player="{Binding Player}">
                                 <StackPanel Margin="12,6" Spacing="4">
                                     <TextBlock Text="{Binding Source}" Classes="Hint" />
                                     <TextBlock Text="{Binding Text}" Classes="Text" TextWrapping="Wrap" />

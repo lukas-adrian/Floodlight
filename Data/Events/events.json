@@ -17,8 +17,14 @@
     "hasLocationPicker": true,
     "color": "#e67e22",
     "dailyEffects": [
-      { "field": "Condition", "delta": 2.0 },
-      { "field": "Form", "delta": 0.5 }
+      {
+        "field": "Condition",
+        "delta": 2.0
+      },
+      {
+        "field": "Form",
+        "delta": 0.5
+      }
     ],
     "results": [
       {
@@ -36,7 +42,10 @@
           "de": "Schon das zweite Lager der Saison. Die Beine sind schwer."
         },
         "bonusEffects": [
-          { "field": "Freshness", "delta": -5.0 }
+          {
+            "field": "Freshness",
+            "delta": -5.0
+          }
         ]
       },
       {
@@ -46,8 +55,14 @@
           "de": "Zu viel des Guten. Der Fitnesstrainer empfiehlt Schlaf."
         },
         "bonusEffects": [
-          { "field": "Freshness", "delta": -10.0 },
-          { "field": "Condition", "delta": -5.0 }
+          {
+            "field": "Freshness",
+            "delta": -10.0
+          },
+          {
+            "field": "Condition",
+            "delta": -5.0
+          }
         ]
       }
     ]
@@ -70,8 +85,14 @@
     "opponentCount": 1,
     "color": "#3498db",
     "dailyEffects": [
-      { "field": "Form", "delta": 1.0 },
-      { "field": "Freshness", "delta": -3.0 }
+      {
+        "field": "Form",
+        "delta": 1.0
+      },
+      {
+        "field": "Freshness",
+        "delta": -3.0
+      }
     ],
     "results": [
       {
@@ -89,7 +110,10 @@
           "de": "Noch ein Test. Die Spieler sind nur noch getrabt."
         },
         "bonusEffects": [
-          { "field": "Freshness", "delta": -3.0 }
+          {
+            "field": "Freshness",
+            "delta": -3.0
+          }
         ]
       }
     ]
@@ -112,8 +136,14 @@
     "opponentCount": 3,
     "color": "#9b59b6",
     "dailyEffects": [
-      { "field": "Form", "delta": 1.5 },
-      { "field": "Freshness", "delta": -5.0 }
+      {
+        "field": "Form",
+        "delta": 1.5
+      },
+      {
+        "field": "Freshness",
+        "delta": -5.0
+      }
     ],
     "results": [
       {
@@ -131,8 +161,14 @@
           "de": "Mehrere Spiele in zwei Tagen, das kostet Kraft."
         },
         "bonusEffects": [
-          { "field": "Freshness", "delta": -5.0 },
-          { "field": "Condition", "delta": -3.0 }
+          {
+            "field": "Freshness",
+            "delta": -5.0
+          },
+          {
+            "field": "Condition",
+            "delta": -3.0
+          }
         ]
       }
     ]
@@ -154,9 +190,18 @@
     "resultGroupId": "saufabend_group",
     "color": "#c0392b",
     "dailyEffects": [
-      { "field": "Motivation", "delta": 5.0 },
-      { "field": "Freshness", "delta": -8.0 },
-      { "field": "Condition", "delta": -3.0 }
+      {
+        "field": "Motivation",
+        "delta": 5.0
+      },
+      {
+        "field": "Freshness",
+        "delta": -8.0
+      },
+      {
+        "field": "Condition",
+        "delta": -3.0
+      }
     ],
     "results": [
       {
@@ -169,7 +214,10 @@
           "chance": 0.15,
           "fanHappinessDelta": -2,
           "bonusEffects": [
-            { "field": "Motivation", "delta": -3.0 }
+            {
+              "field": "Motivation",
+              "delta": -3.0
+            }
           ],
           "texts": {
             "en": "Somebody took photos, and now they are in the newspaper. The headline: Full glasses, empty legs.",
@@ -188,7 +236,10 @@
           "chance": 0.35,
           "fanHappinessDelta": -3,
           "bonusEffects": [
-            { "field": "Motivation", "delta": -3.0 }
+            {
+              "field": "Motivation",
+              "delta": -3.0
+            }
           ],
           "texts": {
             "en": "Somebody took photos, and now they are in the newspaper. The headline: Full glasses, empty legs.",
@@ -196,7 +247,10 @@
           }
         },
         "bonusEffects": [
-          { "field": "Freshness", "delta": -5.0 }
+          {
+            "field": "Freshness",
+            "delta": -5.0
+          }
         ]
       },
       {
@@ -209,7 +263,10 @@
           "chance": 0.6,
           "fanHappinessDelta": -4,
           "bonusEffects": [
-            { "field": "Motivation", "delta": -3.0 }
+            {
+              "field": "Motivation",
+              "delta": -3.0
+            }
           ],
           "texts": {
             "en": "Somebody took photos, and now they are in the newspaper. The headline: Full glasses, empty legs.",
@@ -217,8 +274,14 @@
           }
         },
         "bonusEffects": [
-          { "field": "Freshness", "delta": -10.0 },
-          { "field": "Motivation", "delta": -5.0 }
+          {
+            "field": "Freshness",
+            "delta": -10.0
+          },
+          {
+            "field": "Motivation",
+            "delta": -5.0
+          }
         ]
       }
     ]
@@ -240,7 +303,10 @@
     "resultGroupId": "essen_group",
     "color": "#e74c3c",
     "dailyEffects": [
-      { "field": "Motivation", "delta": 4.0 }
+      {
+        "field": "Motivation",
+        "delta": 4.0
+      }
     ],
     "results": [
       {
@@ -258,7 +324,10 @@
           "de": "Wieder dasselbe Lokal. Drei Spieler haben den ganzen Abend aufs Handy geschaut."
         },
         "bonusEffects": [
-          { "field": "Motivation", "delta": -2.0 }
+          {
+            "field": "Motivation",
+            "delta": -2.0
+          }
         ]
       }
     ]
@@ -280,7 +349,10 @@
     "resultGroupId": "essen_group",
     "color": "#e74c3c",
     "dailyEffects": [
-      { "field": "Motivation", "delta": 5.0 }
+      {
+        "field": "Motivation",
+        "delta": 5.0
+      }
     ],
     "results": [
       {
@@ -298,7 +370,10 @@
           "de": "Es hat geregnet. Die Würstchen waren eher gekocht als gegrillt."
         },
         "bonusEffects": [
-          { "field": "Motivation", "delta": -1.0 }
+          {
+            "field": "Motivation",
+            "delta": -1.0
+          }
         ]
       }
     ]
@@ -320,7 +395,10 @@
     "resultGroupId": "essen_group",
     "color": "#e74c3c",
     "dailyEffects": [
-      { "field": "Motivation", "delta": 3.0 }
+      {
+        "field": "Motivation",
+        "delta": 3.0
+      }
     ],
     "results": [
       {
@@ -338,7 +416,10 @@
           "de": "Das Büfett ohne Ende hat seine Meister gefunden. Einige haben Bauchschmerzen."
         },
         "bonusEffects": [
-          { "field": "Condition", "delta": -3.0 }
+          {
+            "field": "Condition",
+            "delta": -3.0
+          }
         ]
       }
     ]
@@ -360,7 +441,10 @@
     "resultGroupId": "fanclubtreffen_group",
     "color": "#1abc9c",
     "dailyEffects": [
-      { "field": "Motivation", "delta": 3.0 }
+      {
+        "field": "Motivation",
+        "delta": 3.0
+      }
     ],
     "results": [
       {
@@ -380,7 +464,10 @@
         },
         "fanHappinessDelta": 1,
         "bonusEffects": [
-          { "field": "Motivation", "delta": -1.0 }
+          {
+            "field": "Motivation",
+            "delta": -1.0
+          }
         ]
       }
     ]
@@ -402,7 +489,10 @@
     "resultGroupId": "krisensitzung_group",
     "color": "#e67e22",
     "dailyEffects": [
-      { "field": "Motivation", "delta": 5.0 }
+      {
+        "field": "Motivation",
+        "delta": 5.0
+      }
     ],
     "results": [
       {
@@ -420,7 +510,10 @@
           "de": "Schon wieder eine Krisensitzung? Jetzt glaubt die Mannschaft wirklich an eine Krise."
         },
         "bonusEffects": [
-          { "field": "Motivation", "delta": -8.0 }
+          {
+            "field": "Motivation",
+            "delta": -8.0
+          }
         ]
       }
     ]
@@ -442,7 +535,10 @@
     "resultGroupId": "jugendtag_group",
     "color": "#2ecc71",
     "dailyEffects": [
-      { "field": "Motivation", "delta": 2.0 }
+      {
+        "field": "Motivation",
+        "delta": 2.0
+      }
     ],
     "results": [
       {
@@ -481,7 +577,10 @@
     "resultGroupId": "familientag_group",
     "color": "#f39c12",
     "dailyEffects": [
-      { "field": "Motivation", "delta": 6.0 }
+      {
+        "field": "Motivation",
+        "delta": 6.0
+      }
     ],
     "results": [
       {
@@ -500,7 +599,10 @@
           "de": "Zwei Schwiegermütter haben sich um die Plätze gestritten. Die Stimmung hat gelitten."
         },
         "bonusEffects": [
-          { "field": "Motivation", "delta": -3.0 }
+          {
+            "field": "Motivation",
+            "delta": -3.0
+          }
         ]
       }
     ]
@@ -522,7 +624,10 @@
     "resultGroupId": "verbandsfest_group",
     "color": "#7f8c8d",
     "dailyEffects": [
-      { "field": "Motivation", "delta": 1.0 }
+      {
+        "field": "Motivation",
+        "delta": 1.0
+      }
     ],
     "results": [
       {
@@ -552,7 +657,10 @@
     "resultGroupId": "tag_offene_tuer_group",
     "color": "#3498db",
     "dailyEffects": [
-      { "field": "Motivation", "delta": 2.0 }
+      {
+        "field": "Motivation",
+        "delta": 2.0
+      }
     ],
     "results": [
       {
@@ -572,7 +680,10 @@
         },
         "fanHappinessDelta": 1,
         "bonusEffects": [
-          { "field": "Motivation", "delta": -2.0 }
+          {
+            "field": "Motivation",
+            "delta": -2.0
+          }
         ]
       }
     ]
@@ -595,7 +706,10 @@
     "prerequisite": "WonLeague",
     "color": "#f1c40f",
     "dailyEffects": [
-      { "field": "Motivation", "delta": 15.0 }
+      {
+        "field": "Motivation",
+        "delta": 15.0
+      }
     ],
     "results": [
       {
@@ -607,7 +721,8 @@
         "fanHappinessDelta": 6,
         "bonusEffects": []
       }
-    ]
+    ],
+    "isOncePerSeason": true
   },
   {
     "id": "meisterfeier_pokal",
@@ -627,7 +742,10 @@
     "prerequisite": "WonCup",
     "color": "#f1c40f",
     "dailyEffects": [
-      { "field": "Motivation", "delta": 15.0 }
+      {
+        "field": "Motivation",
+        "delta": 15.0
+      }
     ],
     "results": [
       {
@@ -639,7 +757,8 @@
         "fanHappinessDelta": 6,
         "bonusEffects": []
       }
-    ]
+    ],
+    "isOncePerSeason": true
   },
   {
     "id": "bowling",
@@ -901,6 +1020,319 @@
             "delta": -1.0
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "season_opening",
+    "names": {
+      "en": "Season Opening",
+      "de": "Saisoneröffnung"
+    },
+    "descriptions": {
+      "en": "The new team introduces itself to the fans.",
+      "de": "Die neue Mannschaft stellt sich den Fans vor."
+    },
+    "category": "Fans",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 12000,
+    "resultGroupId": "season_opening_group",
+    "months": [
+      7,
+      8
+    ],
+    "isOncePerSeason": true,
+    "color": "#3498db",
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 3.0
+      }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_season_opening_1",
+        "texts": {
+          "en": "Bouncy castle, sausages and every new player on the stage. One of them greeted the wrong city.",
+          "de": "Hüpfburg, Bratwurst und alle Neuzugänge auf der Bühne. Einer hat die falsche Stadt gegrüßt."
+        },
+        "fanHappinessDelta": 4,
+        "bonusEffects": []
+      }
+    ]
+  },
+  {
+    "id": "christmas_party",
+    "names": {
+      "en": "Christmas Party",
+      "de": "Weihnachtsfeier"
+    },
+    "descriptions": {
+      "en": "The team celebrates with mulled wine and secret presents.",
+      "de": "Die Mannschaft feiert mit Glühwein und Wichteln."
+    },
+    "category": "Social",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 4000,
+    "resultGroupId": "christmas_group",
+    "months": [
+      12
+    ],
+    "isOncePerSeason": true,
+    "color": "#c0392b",
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 6.0
+      },
+      {
+        "field": "Freshness",
+        "delta": -2.0
+      }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_christmas_party_1",
+        "texts": {
+          "en": "Secret Santa: the goalkeeper got butterfly nets. He laughed the loudest.",
+          "de": "Beim Wichteln bekam der Torwart ein Schmetterlingsnetz. Er hat am lautesten gelacht."
+        },
+        "fanHappinessDelta": 1,
+        "bonusEffects": []
+      }
+    ]
+  },
+  {
+    "id": "console_tournament",
+    "names": {
+      "en": "Console Tournament",
+      "de": "Konsolenturnier"
+    },
+    "descriptions": {
+      "en": "The team plays football on the sofa.",
+      "de": "Die Mannschaft spielt Fußball auf dem Sofa."
+    },
+    "category": "Social",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 800,
+    "resultGroupId": "console_group",
+    "color": "#e74c3c",
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 3.0
+      }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_console_tournament_1",
+        "texts": {
+          "en": "The reserve goalkeeper won. He had time to practise.",
+          "de": "Der Ersatztorwart hat gewonnen. Er hatte ja Zeit zum Üben."
+        },
+        "fanHappinessDelta": 0,
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_console_tournament_2",
+        "texts": {
+          "en": "The loser threw the controller. It now lies in the trophy cabinet.",
+          "de": "Der Verlierer hat den Controller geworfen. Der liegt jetzt in der Vitrine."
+        },
+        "fanHappinessDelta": 0,
+        "bonusEffects": [
+          {
+            "field": "Motivation",
+            "delta": -1.0
+          }
+        ]
+      },
+      {
+        "textKey": "event_result_console_tournament_3",
+        "texts": {
+          "en": "Nobody wants to play against the reserve goalkeeper anymore.",
+          "de": "Gegen den Ersatztorwart will keiner mehr spielen."
+        },
+        "fanHappinessDelta": 0,
+        "bonusEffects": [
+          {
+            "field": "Motivation",
+            "delta": -2.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "filming_day",
+    "names": {
+      "en": "Filming Day",
+      "de": "Drehtag"
+    },
+    "descriptions": {
+      "en": "Short films from the dressing room for the internet.",
+      "de": "Kurze Filme aus der Kabine fürs Internet."
+    },
+    "category": "Fans",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 1500,
+    "resultGroupId": "filming_group",
+    "color": "#3498db",
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": -1.0
+      }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_filming_day_1",
+        "texts": {
+          "en": "The dance in the dressing room was watched a million times. The left-back cannot be stopped anymore.",
+          "de": "Der Kabinentanz wurde eine Million Mal angesehen. Der Linksverteidiger ist nicht mehr zu bremsen."
+        },
+        "fanHappinessDelta": 3,
+        "bonusEffects": []
+      },
+      {
+        "textKey": "event_result_filming_day_2",
+        "texts": {
+          "en": "Nice pictures, but the fans would rather see goals.",
+          "de": "Schöne Bilder, aber die Fans würden lieber Tore sehen."
+        },
+        "fanHappinessDelta": 1,
+        "bonusEffects": [
+          {
+            "field": "Motivation",
+            "delta": -1.0
+          }
+        ]
+      },
+      {
+        "textKey": "event_result_filming_day_3",
+        "texts": {
+          "en": "The comments below the film are longer than the film.",
+          "de": "Die Kommentare unter dem Film sind länger als der Film."
+        },
+        "fanHappinessDelta": -1,
+        "bonusEffects": [
+          {
+            "field": "Motivation",
+            "delta": -1.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "season_closing",
+    "names": {
+      "en": "End-of-Season Party",
+      "de": "Saisonabschlussfeier"
+    },
+    "descriptions": {
+      "en": "One last evening together before the holidays.",
+      "de": "Ein letzter gemeinsamer Abend vor dem Urlaub."
+    },
+    "category": "Social",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 6000,
+    "resultGroupId": "season_closing_group",
+    "prerequisite": "SeasonOver",
+    "isOncePerSeason": true,
+    "color": "#e67e22",
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 8.0
+      }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_season_closing_1",
+        "texts": {
+          "en": "Long speeches, short night. The kit man got the loudest applause.",
+          "de": "Lange Reden, kurze Nacht. Den lautesten Applaus bekam der Zeugwart."
+        },
+        "fanHappinessDelta": 1,
+        "bonusEffects": []
+      }
+    ]
+  },
+  {
+    "id": "season_trip",
+    "names": {
+      "en": "End-of-Season Trip",
+      "de": "Abschlussfahrt"
+    },
+    "descriptions": {
+      "en": "A few days in the sun with the whole team.",
+      "de": "Ein paar Tage Sonne mit der ganzen Mannschaft."
+    },
+    "category": "Social",
+    "minDays": 2,
+    "maxDays": 4,
+    "cost": 9000,
+    "resultGroupId": "season_trip_group",
+    "prerequisite": "SeasonOver",
+    "isOncePerSeason": true,
+    "color": "#e67e22",
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 4.0
+      }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_season_trip_1",
+        "texts": {
+          "en": "Everybody came back. Two of them without luggage, one with a donkey made of straw.",
+          "de": "Alle sind zurück. Zwei ohne Koffer, einer mit einem Esel aus Stroh."
+        },
+        "fanHappinessDelta": -1,
+        "bonusEffects": []
+      }
+    ]
+  },
+  {
+    "id": "promotion_party",
+    "names": {
+      "en": "Promotion Party",
+      "de": "Aufstiegsfeier"
+    },
+    "descriptions": {
+      "en": "The whole town celebrates the promotion.",
+      "de": "Die ganze Stadt feiert den Aufstieg."
+    },
+    "category": "Fans",
+    "minDays": 1,
+    "maxDays": 1,
+    "cost": 15000,
+    "resultGroupId": "promotion_group",
+    "prerequisite": "WonPromotion",
+    "isOncePerSeason": true,
+    "color": "#f1c40f",
+    "dailyEffects": [
+      {
+        "field": "Motivation",
+        "delta": 15.0
+      }
+    ],
+    "results": [
+      {
+        "textKey": "event_result_promotion_party_1",
+        "texts": {
+          "en": "The bus needed three hours for two kilometres. Nobody was in a hurry.",
+          "de": "Der Bus brauchte drei Stunden für zwei Kilometer. Es hatte keiner eilig."
+        },
+        "fanHappinessDelta": 6,
+        "bonusEffects": []
       }
     ]
   }

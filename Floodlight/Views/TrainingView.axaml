@@ -184,7 +184,7 @@
                             <ItemsControl ItemsSource="{Binding TeamValues}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="vm:TrainingValue">
-                                        <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
+                                        <Border Classes="HoverRow" BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,4">
                                             <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto">
                                                 <TextBlock Text="{Binding Name}" FontWeight="Bold" Foreground="{DynamicResource StyleText}" ToolTip.Tip="{Binding Details}" />
                                                 <TextBlock Grid.Column="1" Text="{Binding ValueText}" FontWeight="Bold" Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
@@ -202,7 +202,7 @@
                             <ItemsControl ItemsSource="{Binding SkillValues}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="vm:TrainingValue">
-                                        <Border BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,2">
+                                        <Border Classes="HoverRow" BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,0,1" Padding="0,2">
                                             <Grid ColumnDefinitions="115, 45, 55, *">
                                                 <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource StyleText}" TextTrimming="CharacterEllipsis" />
                                                 <TextBlock Grid.Column="1" Text="{Binding ValueText}" FontSize="13" FontWeight="Bold" Foreground="{Binding Color, Converter={StaticResource StringToColorConverter}}" />

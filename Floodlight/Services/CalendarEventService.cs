@@ -181,8 +181,21 @@ public class CalendarEventService
     public IEnumerable<CalendarEventDefinition> GetAvailableDefinitions(GameWorld gameWorld)
     {
         return Definitions.Values.Where(def =>
-            CalendarEventPrerequisiteResolver.IsMet(def.Prerequisite, gameWorld));
+            CalendarEventPrerequisiteResolver.IsMet(def.Prerequisite, gameWorld) && !IsUsedUp(def));
     }
+
+    private bool IsUsedUp(CalendarEventDefinition def) => def.IsOncePerSeason && _gameWorld.ScheduledEvents.Any(e => e.DefinitionId == def.Id);
+
+    public static bool IsInMonth(CalendarEventDefinition def, DateTime date) => def.Months.Count == 0 || def.Months.Contains(date.Month);
+
+    /// <summary>How much of the good mood of the last parties is still there after the holidays.</summary>
+    private const double SpiritShare = 0.4;
+    private const double MaxSpirit = 8;
+
+    /// <summary>Motivation for the next season from the celebrations after the last match.</summary>
+    public double GetSpirit(DateTime lastMatch) => Math.Min(MaxSpirit, SpiritShare * _gameWorld.ScheduledEvents
+        .Where(e => e.IsResolved && e.StartDate.Date > lastMatch.Date && Definitions.ContainsKey(e.DefinitionId))
+        .Sum(e => Definitions[e.DefinitionId].DailyEffects.Where(f => f.Field == "Motivation").Sum(f => f.Delta) * e.DurationDays));
 
     // -------------------------------------------------------------------------
     // 1. LOADING

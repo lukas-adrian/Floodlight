@@ -73,8 +73,8 @@ public class GameWorld
     {
         PreSeasonStartDate = new DateTime(year, 7, 1);
         SeasonStartDate = new DateTime(year, 8, 15);
-        // The last cup final is on the first Saturday in June
-        SeasonEndDate = new DateTime(year + 1, 6, 7);
+        // The last cup final is on the first Saturday in June, the week after it is for the celebrations
+        SeasonEndDate = new DateTime(year + 1, 6, 15);
     }
 
     // --- Event System ---

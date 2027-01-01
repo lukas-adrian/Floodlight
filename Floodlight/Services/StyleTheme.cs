@@ -88,6 +88,8 @@ public static class StyleTheme
         Set("StyleGlass", WithOpacity(glass, style.GlassOpacity ?? 0.7));
         Set("StyleText", text);
         Set("StyleBadRow", Mix(panel, bad, 0.22));
+        // Row under the mouse, fainter than a selected one
+        Set("StyleRowHover", WithOpacity(accent, 0.16));
         Set("StyleSoftText", soft);
         Set("StyleLine", Mix(panel, text, 0.11));
         Set("StyleField", Mix(panel, text, 0.05));
@@ -107,7 +109,10 @@ public static class StyleTheme
         // A click must be seen, even if nothing changes under the mouse
         target["StylePressedOpacity"] = hover * 0.75;
         target["StyleBorderThickness"] = new Thickness(Math.Clamp(style.PanelBorderThickness ?? 0, 0, 6));
-        target["StyleTitleFont"] = StyleFonts.Get(style.TitleFontPath) ?? FontFamily.Default;
+        var titleFont = StyleFonts.Get(style.TitleFontPath);
+        target["StyleTitleFont"] = titleFont ?? FontFamily.Default;
+        // Small text only shows the usual font, see the style file. The menu is worth a bit more space
+        target["StyleMenuFontSize"] = titleFont == null ? 12.0 : 14.0;
         target["StyleCorners"] = new CornerRadius(Math.Clamp(style.PanelCorners ?? 12, 0, 30));
     }
 

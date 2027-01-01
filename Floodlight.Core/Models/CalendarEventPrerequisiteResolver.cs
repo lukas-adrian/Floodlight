@@ -24,6 +24,7 @@ public static class CalendarEventPrerequisiteResolver
             "WonCup"       => gameWorld.CurrentSeasonAchievements.WonCup,
             "WonPromotion" => gameWorld.CurrentSeasonAchievements.WonPromotion,
             "IsRelegated"  => gameWorld.CurrentSeasonAchievements.IsRelegated,
+            "SeasonOver"   => gameWorld.CurrentSeasonAchievements.IsSeasonOver,
             // Add more as needed:
             // "LostLastFive" => gameWorld.RecentForm.LastFiveLosses >= 5,
             // "IsWinter"     => gameWorld.CurrentDate.Month is 12 or 1 or 2,

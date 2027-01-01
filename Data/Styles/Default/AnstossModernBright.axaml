@@ -5,6 +5,18 @@
     <Style Selector="Button, TextBlock.Title, TextBlock.StatsTitle, TextBlock.PageTitle, TextBlock.HeaderContainer">
         <Setter Property="TextElement.FontFamily" Value="{DynamicResource StyleTitleFont}" />
     </Style>
+    <!-- Such a font needs space, small text would be hard to read -->
+    <Style Selector="Button[FontSize=9], Button TextBlock[FontSize=9], TextBlock.Title[FontSize=9], Button[FontSize=10], Button TextBlock[FontSize=10], TextBlock.Title[FontSize=10], Button[FontSize=11], Button TextBlock[FontSize=11], TextBlock.Title[FontSize=11], Button[FontSize=12], Button TextBlock[FontSize=12], TextBlock.Title[FontSize=12], Button[FontSize=13], Button TextBlock[FontSize=13], TextBlock.Title[FontSize=13], TextBlock.Title[FontSize=14], TextBlock.Title[FontSize=15]">
+        <Setter Property="TextElement.FontFamily" Value="$Default" />
+    </Style>
+
+    <!-- The row under the mouse. Without a background the gaps between the texts do not count -->
+    <Style Selector="Border.Row, Border.HoverRow">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Border.Row:pointerover, Border.HoverRow:pointerover">
+        <Setter Property="Background" Value="{DynamicResource StyleRowHover}" />
+    </Style>
 
     <!-- Every button keeps its own colors under the mouse and only becomes a little lighter. Own rules below win -->
     <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">

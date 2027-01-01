@@ -26,7 +26,7 @@
             <Setter Property="HorizontalAlignment" Value="Center" />
         </Style>
         <Style Selector="Button.MenuBtn TextBlock">
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="{DynamicResource StyleMenuFontSize}" />
             <Setter Property="HorizontalAlignment" Value="Center" />
         </Style>
         <Style Selector="Border.Badge">
