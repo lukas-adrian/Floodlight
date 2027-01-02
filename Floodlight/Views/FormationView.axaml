@@ -447,8 +447,10 @@
                 <!-- Formation, helpers and set pieces. On a match day also back to the opponents or on to the talk -->
                 <Border Grid.Row="1" Classes="ManagementArea" Margin="10" Padding="8,4" IsVisible="{Binding !IsMatchMode}">
                     <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto" HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <Button Content="{l:Tr '◀ Opponent'}" Command="{Binding BackToMatchCommand}" ToolTip.Tip="{l:Tr 'Back to the match preview'}" Background="#6B7280" Foreground="White"
-                                Padding="8,9" CornerRadius="5" Margin="0,0,5,0" IsVisible="{Binding IsMatchDay}" />
+                        <Button Command="{Binding BackToMatchCommand}" ToolTip.Tip="{l:Tr 'Back to the match preview'}" Background="#6B7280" Foreground="White"
+                                Padding="16,9" CornerRadius="5" Margin="0,0,5,0" IsVisible="{Binding IsMatchDay}">
+                            <Path Data="M24,6 H12 V0 L0,10 L12,20 V14 H24 Z" Fill="White" />
+                        </Button>
                         <Button x:Name="FormationButton" Grid.Column="1" Classes="BenchBtn" Padding="8,9" MaxWidth="170" ToolTip.Tip="{Binding FormationText}">
                             <DockPanel>
                                 <TextBlock DockPanel.Dock="Right" Text=" ▾" />
@@ -473,8 +475,10 @@
                         </Button>
                         <Button Grid.Column="5" Content="{l:Tr 'Tactics'}" Classes="BenchBtn" Padding="8,9" Margin="5,0,0,0" Command="{Binding ShowTacticsCommand}" IsVisible="{Binding IsMatchDay}"
                                 ToolTip.Tip="{l:Tr 'Play style, pressing and passes only for this match'}" ToolTip.Placement="Top" />
-                        <Button x:Name="ContinueButton" Grid.Column="6" Content="▶▶" Command="{Binding ContinueToMatchCommand}" ToolTip.Tip="{l:Tr 'To the talk before the match'}" ToolTip.Placement="Top"
-                                Background="#1E8449" Foreground="White" Padding="14,8" FontSize="18" FontWeight="Bold" CornerRadius="5" Margin="5,0,0,0" IsVisible="{Binding IsMatchDay}" />
+                        <Button x:Name="ContinueButton" Grid.Column="6" Command="{Binding ContinueToMatchCommand}" ToolTip.Tip="{l:Tr 'To the talk before the match'}" ToolTip.Placement="Top"
+                                Background="#1E8449" Foreground="White" Padding="16,9" CornerRadius="5" Margin="5,0,0,0" IsVisible="{Binding IsMatchDay}">
+                            <Path Data="M0,6 H12 V0 L24,10 L12,20 V14 H0 Z" Fill="White" />
+                        </Button>
                     </Grid>
                 </Border>
             </Grid>
