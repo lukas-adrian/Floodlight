@@ -1,0 +1,113 @@
+// What the newspapers write about the own club. Made to be changed by hand, nothing of it has an effect on the game.
+// kind:  legend   = a player leaves who was here for a long time (page of the newspaper)
+//        star     = one of the best players leaves (page of the newspaper)
+//        farewell = a player leaves after two to five years
+//        released = the same, but he has no new club
+//        guest    = a player leaves who was hardly there
+//        years, matches, goals = anniversaries
+//        gossip   = this and that. heat: quiet, normal, shark (how wild the press is). after: won, lost, draw. Both may be missing
+//        filler   = small advertisement at the bottom of the page
+// title: headline, only for the pages of the newspaper
+// {name} = player, {club} = own club, {newclub} = new club, {years} = years at the club, {matches} = league matches, {goals} = league goals
+// A text with {newclub}, {years}, {matches} or {goals} is only used if there is something to say about it
+[
+  { "kind": "legend", "title": { "en": "The end of an era", "de": "Eine Ära geht zu Ende" },
+    "en": "After {years} years and {matches} league matches, {name} clears out his locker. The kit man is crying, the locker is jammed. \"I only wanted to get my boots\", says {name} and stays for another hour. In the end the whole staff stands at the gate and waves until the car has turned the corner.",
+    "de": "Nach {years} Jahren und {matches} Ligaspielen räumt {name} den Spind. Der Zeugwart weint, der Spind klemmt. „Ich wollte nur meine Schuhe holen“, sagt {name} und bleibt noch eine Stunde. Am Ende steht die ganze Belegschaft am Tor und winkt, bis das Auto um die Ecke ist." },
+  { "kind": "legend", "title": { "en": "Thank you, {name}!", "de": "Danke, {name}!" },
+    "en": "{years} years {club}, and now it is over. In the stand a banner hangs since this morning: \"You may go, but the chant stays here.\" {name} reads it twice, clears his throat and blames the pollen.",
+    "de": "{years} Jahre {club}, und jetzt ist Schluss. In der Kurve hängt seit heute Morgen ein Banner: „Du darfst gehen, aber das Lied bleibt hier.“ {name} liest es zweimal, räuspert sich und schiebt es auf die Pollen." },
+  { "kind": "legend", "title": { "en": "Parking space 7 is empty", "de": "Parkplatz 7 ist leer" },
+    "en": "For {years} years the same car stood there every morning. Now {name} plays for {newclub}, and nobody dares to use the space. The groundsman has put a flower pot on it. \"Only for the time being\", he says. Nobody believes him.",
+    "de": "{years} Jahre lang stand dort jeden Morgen dasselbe Auto. Jetzt spielt {name} für {newclub}, und niemand traut sich, den Platz zu benutzen. Der Platzwart hat einen Blumenkübel hingestellt. „Nur vorübergehend“, sagt er. Das glaubt ihm keiner." },
+  { "kind": "legend", "title": { "en": "He knew every blade of grass", "de": "Er kannte jeden Grashalm" },
+    "en": "{matches} league matches for {club}, and some say he knew every blade of grass by its first name. {name} says goodbye without big words: a handshake for everybody, a round of cake for the office. The cake was gone after four minutes. The gap will last longer.",
+    "de": "{matches} Ligaspiele für {club}, und manche sagen, er kannte jeden Grashalm beim Vornamen. {name} geht ohne große Worte: ein Händedruck für jeden, eine Runde Kuchen für die Geschäftsstelle. Der Kuchen war nach vier Minuten weg. Die Lücke bleibt länger." },
+  { "kind": "legend", "title": { "en": "{goals} goals and one goodbye", "de": "{goals} Tore und ein Abschied" },
+    "en": "{goals} times the stadium announcer shouted his first name, and the whole stand shouted back the rest. Now {name} leaves {club}. The announcer has asked for two days off.",
+    "de": "{goals} Mal rief der Stadionsprecher den Vornamen, und die ganze Kurve brüllte den Rest. Jetzt verlässt {name} {club}. Der Stadionsprecher hat sich zwei Tage freigenommen." },
+
+  { "kind": "star", "title": { "en": "{name} is gone!", "de": "{name} ist weg!" },
+    "en": "One of the best leaves {club} and goes to {newclub}. In the fan shop the shirts with his name cost half the price since noon. By one o'clock they were sold out. \"I am angry\", says a fan with three of them under his arm, \"but not stupid.\"",
+    "de": "Einer der Besten verlässt {club} und geht zu {newclub}. Im Fanshop kosten die Trikots mit seinem Namen seit Mittag die Hälfte. Um eins waren sie ausverkauft. „Ich bin sauer“, sagt ein Fan mit drei Stück unter dem Arm, „aber nicht blöd.“" },
+  { "kind": "star", "title": { "en": "Who is supposed to win now?", "de": "Wer soll jetzt gewinnen?" },
+    "en": "{name} turns his back on {club}. In the pub opposite the stadium silence has reigned since the news, apart from the landlord, who is already looking for a successor: \"My nephew is fast. And he would be cheap.\"",
+    "de": "{name} kehrt {club} den Rücken. In der Kneipe gegenüber vom Stadion herrscht seit der Nachricht Stille. Nur der Wirt sucht schon einen Nachfolger: „Mein Neffe ist schnell. Und günstig wäre er auch.“" },
+  { "kind": "star", "title": { "en": "The favourite says goodbye", "de": "Der Liebling sagt Tschüss" },
+    "en": "{newclub} has got him: {name} moves. Children are crying, grown men as well, they just call it hay fever. The player himself promises to come back one day. \"At the latest when I have lost my keys again.\"",
+    "de": "{newclub} hat ihn bekommen: {name} wechselt. Kinder weinen, erwachsene Männer auch, die nennen es nur Heuschnupfen. Er selbst verspricht, eines Tages wiederzukommen. „Spätestens, wenn ich wieder meinen Schlüssel vergessen habe.“" },
+  { "kind": "star", "title": { "en": "A hole in the team sheet", "de": "Ein Loch in der Aufstellung" },
+    "en": "Without {name} the team photo looks strangely empty. The photographer has suggested to stretch the others a little. {club} says goodbye to one of its best, and the fans are counting the days until somebody explains to them why.",
+    "de": "Ohne {name} sieht das Mannschaftsfoto seltsam leer aus. Der Fotograf hat vorgeschlagen, die anderen etwas in die Breite zu ziehen. {club} verabschiedet einen seiner Besten, und die Fans zählen die Tage, bis ihnen jemand erklärt, warum." },
+
+  { "kind": "farewell", "en": "{name} moves to {newclub}. {years} years were good enough for a farewell with cake.", "de": "{name} wechselt zu {newclub}. {years} Jahre haben für einen Abschied mit Kuchen gereicht." },
+  { "kind": "farewell", "en": "{name} leaves for {newclub}. He takes along his boots, {matches} league matches and a towel of the club.", "de": "{name} geht zu {newclub}. Im Gepäck: die Schuhe, {matches} Ligaspiele und ein Handtuch des Vereins." },
+  { "kind": "farewell", "en": "Handshake, team photo, bye: {name} plays for {newclub} from now on.", "de": "Händedruck, Mannschaftsfoto, tschüss: {name} spielt ab jetzt für {newclub}." },
+  { "kind": "farewell", "en": "{name} says goodbye in the team chat. {newclub} already has his number.", "de": "{name} verabschiedet sich im Mannschafts-Chat. {newclub} hat seine Nummer schon." },
+
+  { "kind": "released", "en": "The contract of {name} has ended. \"I am open for everything\", he says, \"only not for running laps.\"", "de": "Der Vertrag von {name} ist ausgelaufen. „Ich bin für alles offen“, sagt er, „nur nicht für Waldläufe.“" },
+  { "kind": "released", "en": "After {years} years {name} leaves the club. Where he goes, he does not know yet. First of all on holiday.", "de": "Nach {years} Jahren verlässt {name} den Verein. Wohin, weiß er noch nicht. Erst einmal in den Urlaub." },
+  { "kind": "released", "en": "{name} has handed in his key and is looking for a new club. The coffee machine will miss him.", "de": "{name} hat den Schlüssel abgegeben und sucht einen neuen Verein. Die Kaffeemaschine wird ihn vermissen." },
+
+  { "kind": "guest", "en": "{name} is gone again. Some had not even noticed that he was there.", "de": "{name} ist wieder weg. Manche hatten noch gar nicht gemerkt, dass er da war." },
+  { "kind": "guest", "en": "Short visit: {name} leaves the club. His locker still had the protective film on.", "de": "Kurzer Besuch: {name} verlässt den Verein. An seinem Spind klebte noch die Schutzfolie." },
+  { "kind": "guest", "en": "{name} moves to {newclub}. The porter had just learned his name.", "de": "{name} wechselt zu {newclub}. Der Pförtner hatte sich den Namen gerade gemerkt." },
+  { "kind": "guest", "en": "{name} has already packed. That was quick, he had never really unpacked.", "de": "{name} hat schon gepackt. Das ging schnell, er hatte nie richtig ausgepackt." },
+
+  { "kind": "years", "title": { "en": "{years} years, one club", "de": "{years} Jahre, ein Verein" },
+    "en": "{name} has been with {club} for {years} years. The president hands over a clock, the team a cushion for the bench. \"Both very thoughtful\", says {name} and only looks at the clock.",
+    "de": "{name} ist seit {years} Jahren bei {club}. Der Präsident überreicht eine Uhr, die Mannschaft ein Kissen für die Bank. „Beides sehr aufmerksam“, sagt {name} und schaut nur die Uhr an." },
+  { "kind": "years", "title": { "en": "Loyal for {years} years", "de": "Seit {years} Jahren treu" },
+    "en": "{years} years {club}: {name} has survived several kit designs, two coffee machines and countless speeches. There was applause in the canteen and the big piece of meat.",
+    "de": "{years} Jahre {club}: {name} hat mehrere Trikotmuster, zwei Kaffeemaschinen und unzählige Ansprachen überstanden. In der Kantine gab es Applaus und das große Schnitzel." },
+  { "kind": "matches", "title": { "en": "{matches} times {name}", "de": "{matches} Mal {name}" },
+    "en": "League match number {matches} for {club}: {name} gets flowers, a framed shirt and a hug from the groundsman. He asks him at the same time not to do any more sliding tackles in front of the goal.",
+    "de": "Ligaspiel Nummer {matches} für {club}: {name} bekommt Blumen, ein gerahmtes Trikot und eine Umarmung vom Platzwart. Der bittet bei der Gelegenheit darum, vor dem Tor nicht mehr zu grätschen." },
+  { "kind": "matches", "title": { "en": "A man like a season ticket", "de": "Ein Mann wie eine Dauerkarte" },
+    "en": "{name} has reached {matches} league matches for {club}. A fan has seen all of them and says: \"At least half of them were good.\" Higher praise does not exist here.",
+    "de": "{name} hat {matches} Ligaspiele für {club} voll. Ein Fan hat alle gesehen und sagt: „Mindestens die Hälfte war gut.“ Mehr Lob gibt es hier nicht." },
+  { "kind": "goals", "title": { "en": "Goal number {goals}!", "de": "Tor Nummer {goals}!" },
+    "en": "{name} has scored {goals} league goals for {club}. Asked for the most beautiful one, he thinks for a long time: \"The next one.\" The ball is in the cabinet now, the net wants compensation.",
+    "de": "{name} hat {goals} Ligatore für {club} geschossen. Nach dem schönsten gefragt, überlegt er lange: „Das nächste.“ Der Ball liegt jetzt in der Vitrine, das Netz verlangt Schmerzensgeld." },
+  { "kind": "goals", "title": { "en": "{goals} times cheering", "de": "{goals} Mal Jubel" },
+    "en": "{goals} league goals for {club}! The scoreboard man sends greetings to {name}: he had to change the bulb twice because of him.",
+    "de": "{goals} Ligatore für {club}! Der Mann an der Anzeigetafel lässt {name} grüßen: Seinetwegen musste er zweimal die Birne wechseln." },
+
+  { "kind": "gossip", "heat": "quiet", "en": "The local newspaper reports on page 14: The club house has new curtains. Opinions differ.", "de": "Die Lokalzeitung berichtet auf Seite 14: Das Vereinsheim hat neue Vorhänge. Die Meinungen gehen auseinander." },
+  { "kind": "gossip", "heat": "quiet", "en": "The reporter of the local newspaper was at training. He had mistaken the day for the flea market.", "de": "Der Reporter der Lokalzeitung war beim Training. Er hatte den Termin mit dem Flohmarkt verwechselt." },
+  { "kind": "gossip", "heat": "quiet", "en": "Interview of the week: the potato salad of the club house. Everything about the recipe, nothing about football.", "de": "Interview der Woche: der Kartoffelsalat im Vereinsheim. Alles zum Rezept, nichts zum Fußball." },
+  { "kind": "gossip", "heat": "quiet", "en": "In the local newspaper: {name} helped to carry a washing machine up to the third floor. Man of the week.", "de": "In der Lokalzeitung: {name} hat geholfen, eine Waschmaschine in den dritten Stock zu tragen. Mann der Woche." },
+  { "kind": "gossip", "heat": "quiet", "after": "won", "en": "The local newspaper celebrates the victory with four lines. Two more than for the rabbit breeders.", "de": "Die Lokalzeitung feiert den Sieg mit vier Zeilen. Zwei mehr als für die Kaninchenzüchter." },
+  { "kind": "gossip", "heat": "quiet", "after": "won", "en": "\"We won?\", asks the local newspaper on the phone. \"Then we will write something.\"", "de": "„Gewonnen?“, fragt die Lokalzeitung am Telefon. „Dann schreiben wir etwas.“" },
+  { "kind": "gossip", "heat": "quiet", "after": "lost", "en": "The defeat is not in the newspaper. There was no room because of the fire brigade festival.", "de": "Die Niederlage steht nicht in der Zeitung. Wegen des Feuerwehrfests war kein Platz." },
+  { "kind": "gossip", "heat": "quiet", "after": "lost", "en": "The local newspaper on the defeat: \"The weather was nice, though.\"", "de": "Die Lokalzeitung zur Niederlage: „Dafür war das Wetter schön.“" },
+  { "kind": "gossip", "heat": "quiet", "after": "draw", "en": "A draw. The local newspaper calls it \"a fair afternoon for everybody\".", "de": "Unentschieden. Die Lokalzeitung nennt es „einen fairen Nachmittag für alle“." },
+
+  { "kind": "gossip", "heat": "normal", "en": "Half a page in the sports section: {name} explains what a footballer has for breakfast. Two rolls. That was it.", "de": "Halbe Seite im Sportteil: {name} erklärt, was ein Fußballer frühstückt. Zwei Brötchen. Das war es." },
+  { "kind": "gossip", "heat": "normal", "en": "A newspaper asks its readers for their favourite player. {name} is second, behind the mascot.", "de": "Eine Zeitung lässt den Lieblingsspieler wählen. {name} wird Zweiter, hinter dem Maskottchen." },
+  { "kind": "gossip", "heat": "normal", "en": "The press puzzles about a mysterious note on the training ground. It was a shopping list.", "de": "Die Presse rätselt über einen geheimnisvollen Zettel am Trainingsplatz. Es war ein Einkaufszettel." },
+  { "kind": "gossip", "heat": "normal", "after": "won", "en": "The newspaper gives the team a good mark after the victory. And itself one too, for the tip.", "de": "Die Zeitung gibt der Mannschaft nach dem Sieg eine gute Note. Und sich selbst auch, für den Tipp." },
+  { "kind": "gossip", "heat": "normal", "after": "won", "en": "\"It was a good day\", writes the sports section. The reporter had got a seat with a backrest.", "de": "„Ein guter Tag“, schreibt der Sportteil. Der Reporter hatte einen Platz mit Lehne bekommen." },
+  { "kind": "gossip", "heat": "normal", "after": "lost", "en": "After the defeat the newspaper asks three experts. They have four opinions.", "de": "Nach der Niederlage fragt die Zeitung drei Experten. Sie haben vier Meinungen." },
+  { "kind": "gossip", "heat": "normal", "after": "lost", "en": "\"One has to talk about it\", writes the newspaper after the defeat. Then it talks about the referee.", "de": "„Darüber muss man reden“, schreibt die Zeitung nach der Niederlage. Dann redet sie über den Schiedsrichter." },
+  { "kind": "gossip", "heat": "normal", "after": "draw", "en": "Headline after the draw: \"One point, two faces\". The author is proud of it.", "de": "Überschrift nach dem Unentschieden: „Ein Punkt, zwei Gesichter“. Der Autor ist stolz darauf." },
+
+  { "kind": "gossip", "heat": "shark", "en": "FLASH: {name} was seen at the bakery WITHOUT a cap! What is he trying to tell us?", "de": "EILMELDUNG: {name} ohne Mütze beim Bäcker gesehen! Was will er uns damit sagen?" },
+  { "kind": "gossip", "heat": "shark", "en": "Six cameras film how the team bus parks. A seventh one films the cameras.", "de": "Sechs Kameras filmen, wie der Mannschaftsbus einparkt. Eine siebte filmt die Kameras." },
+  { "kind": "gossip", "heat": "shark", "en": "\"Trouble in the changing room!\" It was about the last yoghurt.", "de": "„Zoff in der Kabine!“ Es ging um den letzten Joghurt." },
+  { "kind": "gossip", "heat": "shark", "en": "A reporter has been sitting in the bush at the training ground for three days. {name} brought him a coffee.", "de": "Seit drei Tagen sitzt ein Reporter im Gebüsch am Trainingsplatz. {name} hat ihm einen Kaffee gebracht." },
+  { "kind": "gossip", "heat": "shark", "en": "The tabloid on page one: \"{name} has SNEEZED!\" The stock exchange remains calm.", "de": "Das Boulevardblatt auf Seite eins: „{name} hat GENIEST!“ Die Börse bleibt ruhig." },
+  { "kind": "gossip", "heat": "shark", "after": "won", "en": "Victory! The press already plans the route of the parade for the title. Without asking anybody.", "de": "Sieg! Die Presse plant schon die Strecke für den Meisterkorso. Gefragt hat sie niemanden." },
+  { "kind": "gossip", "heat": "shark", "after": "won", "en": "\"WORLD CLASS!\", shouts the same newspaper that wrote \"ONLY JUNK!\" last week.", "de": "„WELTKLASSE!“, ruft dieselbe Zeitung, die letzte Woche „ALLES SCHROTT!“ schrieb." },
+  { "kind": "gossip", "heat": "shark", "after": "lost", "en": "\"CRISIS!\" in letters as tall as a hand. The match was lost, the letters had been ready since Tuesday.", "de": "„KRISE!“ in Buchstaben, so groß wie eine Hand. Verloren wurde erst jetzt, die Buchstaben lagen seit Dienstag bereit." },
+  { "kind": "gossip", "heat": "shark", "after": "lost", "en": "After the defeat 14 former players know better. Two of them have even seen the match.", "de": "Nach der Niederlage wissen es 14 frühere Spieler besser. Zwei davon haben das Spiel sogar gesehen." },
+  { "kind": "gossip", "heat": "shark", "after": "lost", "en": "The press demands consequences. Which ones, it will decide after lunch.", "de": "Die Presse fordert Konsequenzen. Welche, entscheidet sie nach dem Mittagessen." },
+  { "kind": "gossip", "heat": "shark", "after": "draw", "en": "\"HALF A DEFEAT!\", writes one newspaper. \"ALMOST WON!\", writes the other. Both belong to the same publisher.", "de": "„HALB VERLOREN!“, schreibt die eine Zeitung. „FAST GEWONNEN!“, die andere. Beide gehören demselben Verlag." },
+
+  { "kind": "filler", "en": "Lost: left football boot, size 9. Please hand it in to the kit man. He is only wearing the right one.", "de": "Verloren: linker Fußballschuh, Größe 43. Bitte beim Zeugwart abgeben. Er trägt nur noch den rechten." },
+  { "kind": "filler", "en": "For sale: referee's whistle, hardly used, a bit too quiet.", "de": "Zu verkaufen: Schiedsrichterpfeife, kaum benutzt, etwas leise." },
+  { "kind": "filler", "en": "Weather for the weekend: grass from below, rain from above.", "de": "Wetter zum Wochenende: unten Rasen, oben Regen." },
+  { "kind": "filler", "en": "Wanted: neighbour with a ladder. The ball is on the roof again.", "de": "Gesucht: Nachbar mit Leiter. Der Ball liegt wieder auf dem Dach." },
+  { "kind": "filler", "en": "Correction: The sausage in the stadium does not cost five points, but five euros.", "de": "Richtigstellung: Die Stadionwurst kostet nicht fünf Punkte, sondern fünf Euro." },
+  { "kind": "filler", "en": "Swap: season ticket behind the pillar for a season ticket in front of the pillar.", "de": "Tausche Dauerkarte hinter dem Pfeiler gegen Dauerkarte vor dem Pfeiler." }
+]

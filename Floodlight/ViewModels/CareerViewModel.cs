@@ -189,6 +189,7 @@ public partial class CareerViewModel : ViewModelBase
         [
             new(Tr.T("President"), board.President),
             new(Tr.T("Board"), GetCalmText(board.Calm)),
+            new(Tr.T("Press"), GetPressText(PressService.GetHeat(team, board))),
             new(Tr.T("Goal of the season"), board.GoalPlace == 1 ? Tr.T("Champion") : Tr.F($"Place {board.GoalPlace} or better")),
             new(Tr.T("Present place"), board.JudgedMatches > 0 ? $"{place}." : "-")
         ];
@@ -217,6 +218,13 @@ public partial class CareerViewModel : ViewModelBase
     }
 
     // --- Texts ---
+
+    private static string GetPressText(PressHeat heat) => heat switch
+    {
+        PressHeat.Quiet => Tr.T("Quiet, only the local newspaper"),
+        PressHeat.Normal => Tr.T("Normal interest"),
+        _ => Tr.T("Shark pool")
+    };
 
     public static string GetCalmText(double calm) => (int)Math.Round(calm) switch
     {

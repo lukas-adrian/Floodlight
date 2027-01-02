@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:c="using:Floodlight.Controls"
+             xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:models="using:Floodlight.Core.Models"
+             x:Class="Floodlight.Views.NewspaperView"
+             x:DataType="vm:NewspaperViewModel">
+
+    <!-- Overlay, the dark area behind it blocks the screen below. Paper looks the same in every style -->
+    <Border Background="#B0000000">
+        <Border Background="#F4EDDC" Padding="34,22" Width="840" HorizontalAlignment="Center" VerticalAlignment="Center" BoxShadow="0 8 30 0 #80000000"
+                TextElement.Foreground="#221E18" TextElement.FontFamily="Georgia, Times New Roman, Liberation Serif, serif">
+            <StackPanel>
+                <!-- Head of the newspaper -->
+                <TextBlock Text="{l:Tr 'The Floodlight Courier'}" FontSize="40" FontWeight="Bold" HorizontalAlignment="Center" />
+                <Border BorderBrush="#221E18" BorderThickness="0,3,0,1" Padding="2,4" Margin="0,6,0,0">
+                    <Grid ColumnDefinitions="*, Auto, *">
+                        <TextBlock Text="{Binding DateText}" FontSize="13" />
+                        <TextBlock Grid.Column="1" Text="{Binding Team.Name}" FontSize="13" FontWeight="Bold" />
+                        <TextBlock Grid.Column="2" Text="{Binding PageText}" FontSize="13" HorizontalAlignment="Right" />
+                    </Grid>
+                </Border>
+
+                <TextBlock Text="{Binding Story.Headline}" FontSize="46" FontWeight="Black" TextWrapping="Wrap" TextAlignment="Center" Margin="0,18,0,18" />
+
+                <Grid ColumnDefinitions="Auto, *">
+                    <StackPanel Width="250" Margin="0,0,26,0" Spacing="6">
+                        <Border BorderBrush="#221E18" BorderThickness="1" Background="#E4DBC5" Height="250" ClipToBounds="True">
+                            <Panel>
+                                <c:PlayerFace Player="{Binding Story.Player}" Team="{Binding Team}" Age="{Binding Age}" Width="248" Height="248" IsVisible="{Binding HasPlayer}" />
+                                <c:ClubCrest Team="{Binding Team}" Width="150" Height="150" IsVisible="{Binding !HasPlayer}" />
+                            </Panel>
+                        </Border>
+                        <TextBlock Text="{Binding Story.Caption}" FontSize="13" FontStyle="Italic" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="18">
+                        <TextBlock Text="{Binding Story.Text}" FontSize="19" LineHeight="28" TextWrapping="Wrap" />
+                        <Border BorderBrush="#221E18" BorderThickness="0,1" Padding="0,8">
+                            <ItemsControl ItemsSource="{Binding Story.Facts}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:PressFact">
+                                        <Grid ColumnDefinitions="*, Auto" Margin="0,2">
+                                            <TextBlock Text="{Binding Name}" FontSize="15" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="15" FontWeight="Bold" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <Grid ColumnDefinitions="*, Auto" Margin="0,18,0,0">
+                    <Border BorderBrush="#8A7F6A" BorderThickness="1" Padding="12,8" Margin="0,0,24,0" VerticalAlignment="Center">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{l:Tr 'Small ads'}" FontSize="12" FontWeight="Bold" />
+                            <TextBlock Text="{Binding Story.Filler}" FontSize="13" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                    <Button Grid.Column="1" Content="{l:Tr 'Continue'}" Command="{Binding ContinueCommand}" Background="#221E18" Foreground="#F4EDDC" Padding="28,11"
+                            FontWeight="Bold" VerticalAlignment="Center" />
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Border>
+</UserControl>

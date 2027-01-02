@@ -104,6 +104,8 @@ public class TransferState
     // Team id and points in the running season
     public Dictionary<int, int> PointsDeductions { get; set; } = new();
 
+    public PressState Press { get; set; } = new();
+
     private const int MaxNews = 30;
 
     /// <summary>Everything that belongs to the club and not to the manager.</summary>
@@ -122,6 +124,7 @@ public class TransferState
         (Roles, Training, FinancePlan) = (new TeamRoles(), new IndividualPlan(), null);
         (LastSeason, Licence) = (null, new Licence());
         (TvContract, TvOffers, TvYear) = (null, new(), 0);
+        Press = new PressState();
     }
 
     public void AddNews(DateTime date, string text)

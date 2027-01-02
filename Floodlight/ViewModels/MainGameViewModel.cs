@@ -52,6 +52,8 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
     [NotifyPropertyChangedFor(nameof(IsSubstitutionTalkVisible))]
     [NotifyPropertyChangedFor(nameof(Farewell))]
     [NotifyPropertyChangedFor(nameof(IsFarewellVisible))]
+    [NotifyPropertyChangedFor(nameof(Newspaper))]
+    [NotifyPropertyChangedFor(nameof(IsNewspaperVisible))]
     [NotifyPropertyChangedFor(nameof(ContractTalk))]
     [NotifyPropertyChangedFor(nameof(IsContractTalkVisible))]
     [NotifyPropertyChangedFor(nameof(ShirtNumbersWindow))]
@@ -84,6 +86,8 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
     public bool IsSubstitutionTalkVisible => SubstitutionTalk != null;
     public FarewellViewModel? Farewell => OverlayContent as FarewellViewModel;
     public bool IsFarewellVisible => Farewell != null;
+    public NewspaperViewModel? Newspaper => OverlayContent as NewspaperViewModel;
+    public bool IsNewspaperVisible => Newspaper != null;
     public ContractTalkViewModel? ContractTalk => OverlayContent as ContractTalkViewModel;
     public bool IsContractTalkVisible => ContractTalk != null;
     
@@ -110,6 +114,7 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
     private readonly CupBonuses _cupBonuses;
     private readonly HumorService _humor;
     private readonly DecisionService _decisions;
+    private readonly PressService _press;
     private readonly YouthService _youth;
     private readonly RefereeService _referees;
     private readonly YouthViewModel _youthViewModel;
@@ -304,6 +309,8 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         var decisions = DecisionCatalog.Load(PathService.DecisionsPath);
         if (decisions.Error != "") _humorNews.Add(new HumorNews(gameWorld.CurrentDate, decisions.Error, ""));
         _decisions = new DecisionService(decisions, _humor, _stadiumManager, _boards, gameWorld, _world, _team, Random.Shared);
+        _press = new PressService(gameWorld, _world, _team, _stadiumManager.Staff, _boards, PathService.PressPath,
+            () => _archive.GetClubPlayers(_team).Select(p => (p.Year, p.PlayerId, p.Matches, p.Goals)).ToList(), Random.Shared);
         if (_stadiumManager.House.Rules.Error != "") _humorNews.Add(new HumorNews(gameWorld.CurrentDate, _stadiumManager.House.Rules.Error, ""));
         if (progress?.TrainingPlan != null)
             _trainingDetailViewModel.SetPlan(progress.TrainingPlan);
@@ -1362,6 +1369,39 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         }
     }
 
+    /// <summary>Farewells, anniversaries and gossip. The week only waits for a whole page.</summary>
+    private async Task ReadNewspaper(DateTime date, bool isMatchDay)
+    {
+        string result = _calendarViewModel.GetMatchDay(date.AddDays(-1)) == null || TeamComparison.GetForm(_team, _world).LastOrDefault() is not { } last ? ""
+            : last.IsWon ? "won" : last.IsLost ? "lost" : "draw";
+        var stories = _press.RunDay(date, result, isMatchDay);
+        foreach (var story in stories.Where(s => !s.IsBig)) AddStory(story);
+        if (stories.Where(s => s.IsBig).ToList() is not { Count: > 0 } pages) return;
+        foreach (var page in pages) AddStory(page);
+        UpdateNews();
+        var closed = new TaskCompletionSource();
+        OverlayContent = new NewspaperViewModel(pages, _team, () => closed.TrySetResult());
+        await closed.Task;
+    }
+
+    /// <summary>Beside the lineup. Of a whole page only the headline.</summary>
+    private void AddStory(PressStory story)
+    {
+        var state = _gameWorld.TransferState;
+        string text = story.IsBig ? Tr.F($"Newspaper: {story.Headline} ({story.Player?.ShortName})") : story.Text;
+        if (story.PlayerId == 0) _humorNews.Add(new HumorNews(story.Date, text, ""));
+        else if (story.IsDeparture) state.AddNews(story.Date, text);
+        else state.TeamNews.Insert(0, new PlayerNews(story.Date, story.PlayerId, text, true));
+    }
+
+    /// <summary>Farewells of the summer. Also after loading, if they have not been read yet.</summary>
+    public void ShowNewspaper()
+    {
+        var waiting = _gameWorld.TransferState.Press.Waiting;
+        foreach (var story in waiting) story.Player ??= _gameWorld.Players.GetValueOrDefault(story.PlayerId);
+        if (waiting.Count > 0) OpenOverlay(new NewspaperViewModel(waiting, _team));
+    }
+
     /// <summary>Negotiations of this day, the week goes on when they are over.</summary>
     private async Task HoldAppointments(DateTime date)
     {
@@ -1390,6 +1430,8 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
 
         if (_career.Career.IsBirthday(date))
             await ShowEventResult(new HumorNews(date, _careerViewModel.Private.GetBirthdayText(date), ""), Tr.T("Happy birthday!"));
+
+        await ReadNewspaper(date, isMatchDay);
 
         var appointments = _gameWorld.TransferState.Appointments;
         foreach (var appointment in appointments.Where(a => a.Date.Date == date.Date).ToList())
@@ -1466,6 +1508,7 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
         double spirit = _calendarEventService.GetSpirit(GetLastMatchDate());
 
         var generator = new PlayerGenerator(NameList.Load(PathService.WorldNamesPath), Random.Shared);
+        var counts = _press.Count();
         var report = new SeasonEndService(_gameWorld, generator, Random.Shared) { Boards = _boards }.Run(_world, _team);
         foreach (var player in _team.Players) player.Motivation = Math.Min(100, player.Motivation + spirit);
         bool isLeaving = EndManagerSeason(league, table, report);
@@ -1481,6 +1524,11 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
             _career.Career.Notes.AddRange(_licence.EndSeason(_team, _world));
             if (_stadiumManager.ChangeLeague(league, _team.League) is { } sponsorNews) _career.Career.Notes.Add(sponsorNews);
             _gameWorld.TransferState.LastSeason = GetSeasonResult(league, table);
+            foreach (var story in _press.EndSeason(report.ContractsEnded, counts, today))
+            {
+                AddStory(story);
+                if (story.IsBig) _gameWorld.TransferState.Press.Waiting.Add(story);
+            }
             var retired = report.Retired.Where(r => r.Team == _team).Select(r => r.Player).ToList();
             report.FormerPlayers.AddRange(_stadiumManager.Staff.SayGoodbye(retired, today, Random.Shared));
             foreach (var farewell in _stadiumManager.Staff.Data.Farewells)

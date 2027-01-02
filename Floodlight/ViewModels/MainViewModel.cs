@@ -414,6 +414,7 @@ public partial class MainViewModel : ViewModelBase
             game.ShowSeasonBudget();
             game.ShowFirstContract();
         }
+        game.ShowNewspaper();
         game.ShowFarewells();
         return game;
     }
@@ -427,6 +428,7 @@ public partial class MainViewModel : ViewModelBase
         // A season starts with the plan for the money
         game.ShowSeasonBudget();
         game.ShowNotes();
+        game.ShowNewspaper();
         game.ShowFarewells();
         await game.Autosave();
     }

@@ -60,6 +60,7 @@
         <views:LineupGapView Grid.RowSpan="2" DataContext="{Binding LineupGap}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsLineupGapVisible, ElementName=MainGameRoot}"/>
         <views:SubstitutionTalkView Grid.RowSpan="2" DataContext="{Binding SubstitutionTalk}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsSubstitutionTalkVisible, ElementName=MainGameRoot}"/>
         <views:FarewellView Grid.RowSpan="2" DataContext="{Binding Farewell}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsFarewellVisible, ElementName=MainGameRoot}"/>
+        <views:NewspaperView Grid.RowSpan="2" DataContext="{Binding Newspaper}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsNewspaperVisible, ElementName=MainGameRoot}"/>
         <views:ContractTalkView Grid.RowSpan="2" DataContext="{Binding ContractTalk}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsContractTalkVisible, ElementName=MainGameRoot}"/>
         <views:AppointmentView Grid.RowSpan="2" DataContext="{Binding Appointment}" IsVisible="{Binding ((vm:MainGameViewModel)DataContext).IsAppointmentVisible, ElementName=MainGameRoot}"/>
     </Grid>

@@ -144,6 +144,7 @@ public static class PathService
     public static string StadiumEventsFilePath => Path.Combine(DataRoot, "Events", "stadium_events.json");
     public static string KickoffTalksPath => Path.Combine(DataRoot, "Events", "kickoff_talks.json");
     public static string FarewellsPath => Path.Combine(DataRoot, "Events", "farewells.json");
+    public static string PressPath => Path.Combine(DataRoot, "Events", "press.json");
     public static string PrivateLifePath => Path.Combine(DataRoot, "World", "private_life.json");
     public static string DecisionsPath => Path.Combine(DataRoot, "Events", "decisions.json");
     public static string HumorEventsFilePath => Path.Combine(DataRoot, "Events", "humor_events.json");
