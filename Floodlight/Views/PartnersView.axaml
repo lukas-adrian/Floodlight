@@ -37,6 +37,7 @@
                                     <Button Content="{l:Tr 'Lend to the partner'}" Command="{Binding $parent[UserControl].((vm:PartnersViewModel)DataContext).LendCommand}" CommandParameter="{Binding}" Classes="Action" Padding="14,6" />
                                 </StackPanel>
                                 <TextBlock Text="{Binding LendingHint}" Classes="Hint" IsVisible="{Binding HasLoans}" />
+                                <TextBlock Text="{Binding WeakText}" Classes="Hint" TextWrapping="Wrap" IsVisible="{Binding HasWeak}" />
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <Button Content="{l:Tr 'Extend'}" Command="{Binding $parent[UserControl].((vm:PartnersViewModel)DataContext).ExtendCommand}" CommandParameter="{Binding}" IsVisible="{Binding CanExtend}" Classes="Action" Padding="14,6" />
                                     <Button Content="{Binding EndText}" Command="{Binding $parent[UserControl].((vm:PartnersViewModel)DataContext).EndCommand}" CommandParameter="{Binding}" Classes="Action" Background="#6B7280" Padding="14,6" />

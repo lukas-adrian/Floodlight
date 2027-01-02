@@ -124,8 +124,17 @@ public class PartnerManager
         if (player.Terms.NextTeamId != null || PlayerMarket.GetContractYears(player, today) < 2) return Tr.F($"The contract of {player.ShortName} ends too soon.");
         if (_team.Players.Count <= TransferMarket.MinManagedSquad) return Tr.T("You do not have enough players.");
         if (club.Players.Count >= TransferMarket.MaxSquadSize) return Tr.F($"The squad of {club.Name} is full.");
-        return player.MainSkill < PlayerMarket.GetStrength(club) - PlayGap ? Tr.F($"{player.ShortName} is not good enough for {club.Name} and would never play.") : "";
+        return player.MainSkill < GetMinStrength(club) ? GetWeakText(player, club) : "";
     }
+
+    /// <summary>Who is weaker would never play for the club.</summary>
+    public static double GetMinStrength(Team club) => PlayerMarket.GetStrength(club) - PlayGap;
+
+    /// <summary>Own players who could go to the partner if they were better.</summary>
+    public List<Player> GetTooWeak(Team club, DateTime today) =>
+        _team.Players.Where(p => GetLendingObstacle(p, club, today) == GetWeakText(p, club)).ToList();
+
+    private static string GetWeakText(Player player, Team club) => Tr.F($"{player.ShortName} is not good enough for {club.Name} and would never play.");
 
     public string Lend(TransferMarket market, Player player, Team club, DateTime today)
     {

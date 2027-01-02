@@ -33,12 +33,16 @@ public partial class PartnerRow(ClubPartner partner, Team team) : ObservableObje
     public List<LendingChoice> Players { get; init; } = [];
     public bool CanLend => HasLoans && Players.Count > 0;
     public string LendingHint { get; init; } = "";
+    public string WeakText { get; init; } = "";
+    public bool HasWeak => WeakText != "";
     [ObservableProperty] private LendingChoice? _selectedPlayer;
 }
 
 /// <summary>Cooperation with other clubs, a tab of the transfers.</summary>
 public partial class PartnersViewModel : ViewModelBase
 {
+    private const int MaxWeakNames = 6;
+
     private readonly Team _team;
     private readonly GameWorld _gameWorld;
     private readonly StadiumManager _stadium;
@@ -120,6 +124,7 @@ public partial class PartnersViewModel : ViewModelBase
             LendingHint = !hasLoans ? "" : !TransferMarket.IsOpen(today) ? Tr.T("The transfer window is closed.")
                 : players.Count == 0 ? Tr.T("Nobody fits. The contract has to run for two years, and the player has to be good enough to play there.")
                 : Tr.F($"No fee, but {club.Name} pays {Partners.Rules.WageShare} % of the wage. The player comes back in the summer."),
+            WeakText = GetWeakText(club, today),
             CanExtend = Partners.CanExtend(partner, today),
             EndText = Tr.F($"End now ({FinanceViewModel.FormatMoney(Partners.GetSeverance(partner, today))})"),
             Facts =
@@ -129,6 +134,18 @@ public partial class PartnersViewModel : ViewModelBase
                 new(Tr.T("Until"), Tr.F($"June 30th, {partner.Until}")), new(Tr.T("Our players there"), away.Count == 0 ? "-" : string.Join(", ", away))
             ]
         };
+    }
+
+    /// <summary>Who is missing in the choice because the partner is too strong, the youngest first.</summary>
+    private string GetWeakText(Team club, DateTime today)
+    {
+        var weak = Partners.GetTooWeak(club, today).OrderBy(p => p.GetAge(today)).ThenByDescending(p => p.MainSkill).ToList();
+        if (weak.Count == 0) return "";
+        // Rounded up, the shown strength is always enough
+        double min = Math.Ceiling(PartnerManager.GetMinStrength(club) * 10) / 10;
+        string names = string.Join(", ", weak.Take(MaxWeakNames).Select(p => $"{p.ShortName} {p.MainSkill:0.0}"));
+        if (weak.Count > MaxWeakNames) names = Tr.F($"{names} and {weak.Count - MaxWeakNames} more");
+        return Tr.F($"Too weak for {club.Name} (at least {min:0.0}): {names}");
     }
 
     private void ShowClubs()
