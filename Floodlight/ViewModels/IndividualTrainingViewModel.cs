@@ -26,8 +26,11 @@ public partial class IndividualRow(Player player, IndividualPlan plan, PlayerTra
     public string FreshnessColor => GetColor(Player.Freshness);
     public IEnumerable<SpecialSkill> Skills => Player.ActiveSkills;
 
-    public string FocusText => training.NewPosition is { } position ? Tr.F($"Position {Tr.Short(position)}: {FocusProgress:0} %")
+    public string FocusText => training.NewPosition is { } position ? $"{Tr.T("Position")} {Tr.Short(position)}"
         : training.Focus is { } focus ? Tr.Name(focus) : Tr.T("Nothing special");
+    public string FocusProgressText => $"{FocusProgress:0} %";
+    // For the icon, a position has none
+    public SkillType? FocusSkill => training.NewPosition == null ? training.Focus : null;
     public double FocusProgress => training.NewPosition is { } position ? Player.PositionProgress.GetValueOrDefault(position)
         : training.Focus is { } focus ? Player.Skills.FirstOrDefault(s => s.Type == focus)?.Progress ?? 0 : 0;
     public bool HasFocus => training.Focus != null || training.NewPosition != null;

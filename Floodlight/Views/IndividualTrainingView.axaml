@@ -37,6 +37,20 @@
             <Setter Property="Padding" Value="4,3" />
             <Setter Property="FontSize" Value="12" />
         </Style>
+        <!-- Green as soon as he learns something, pale without a focus -->
+        <Style Selector="Button.Focus">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="6,2" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource StyleSoftText}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource StyleLine}" />
+        </Style>
+        <Style Selector="Button.Focus.learns">
+            <Setter Property="Background" Value="#DDF3E5" />
+            <Setter Property="Foreground" Value="#14532D" />
+            <Setter Property="BorderBrush" Value="#1E8449" />
+        </Style>
     </UserControl.Styles>
 
     <Panel>
@@ -102,12 +116,20 @@
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>
                                         </ItemsControl>
-                                        <Button Grid.Column="10" Classes="Cell" Click="Focus_Click">
-                                            <StackPanel>
-                                                <TextBlock Text="{Binding FocusText}" FontSize="12" HorizontalAlignment="Center" />
-                                                <ProgressBar Value="{Binding FocusProgress}" Maximum="100" Height="4" MinHeight="4" Width="160" MinWidth="0"
-                                                             Foreground="{DynamicResource StyleGood}" IsVisible="{Binding HasFocus}" />
-                                            </StackPanel>
+                                        <Button Grid.Column="10" Classes="Cell Focus" Classes.learns="{Binding HasFocus}" Click="Focus_Click">
+                                            <Panel>
+                                                <TextBlock Text="{Binding FocusText}" FontSize="12" HorizontalAlignment="Center" IsVisible="{Binding !HasFocus}" />
+                                                <Grid ColumnDefinitions="Auto, *, Auto" RowDefinitions="Auto, Auto" IsVisible="{Binding HasFocus}">
+                                                    <Border Grid.RowSpan="2" Background="#1E8449" CornerRadius="2" Padding="1" Margin="0,0,6,0" VerticalAlignment="Center"
+                                                            IsVisible="{Binding FocusSkill, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                                        <Image Source="{Binding FocusSkill, Converter={StaticResource SkillIconConverter}}" Width="16" Height="16" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                                                    </Border>
+                                                    <TextBlock Grid.Column="1" Text="{Binding FocusText}" FontSize="12" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding FocusProgressText}" FontSize="12" Margin="6,0,0,0" />
+                                                    <ProgressBar Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Value="{Binding FocusProgress}" Maximum="100" Height="4" MinHeight="4" MinWidth="0"
+                                                                 Foreground="#1E8449" Background="#B7DFC6" />
+                                                </Grid>
+                                            </Panel>
                                         </Button>
                                         <Button Grid.Column="11" Classes="Cell" Content="{Binding IntensityText}" Command="{Binding NextIntensityCommand}" Foreground="White"
                                                 Background="{Binding IntensityColor, Converter={StaticResource StringToColorConverter}}" />

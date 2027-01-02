@@ -2936,7 +2936,6 @@
   "Planned for {0:ddd, dd.MM.yyyy}": "Geplant für {0:ddd, dd.MM.yyyy}",
   "Learns this skill in every unit, much faster if the team trains it too. More than three players with the same focus slow each other down. A new position is learned faster with the unit Secondary positions and in matches on that position.": "Lernt diese Fähigkeit in jeder Einheit, viel schneller, wenn die Mannschaft sie auch trainiert. Mehr als drei Spieler mit demselben Schwerpunkt bremsen sich gegenseitig. Eine neue Position lernt er schneller mit der Einheit Nebenpositionen und in Spielen auf dieser Position.",
   "{0} has learned a new position: {1}.": "{0} hat eine neue Position gelernt: {1}.",
-  "Position {0}: {1:0} %": "Position {0}: {1:0} %",
   "Learn a new position": "Neue Position lernen",
   "easy to learn": "leicht zu lernen",
   "takes a while": "dauert etwas",
