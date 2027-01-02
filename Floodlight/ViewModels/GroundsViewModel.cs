@@ -38,6 +38,10 @@ public partial class GroundsViewModel : ViewModelBase
     private readonly Action _showStadium;
 
     private (int X, int Y)? _tile;
+    // Planned object that was clicked
+    private PlannedItem? _planned;
+    // Where the player wanted to go when the question about the plan came
+    private Action? _leave;
     // Asked once before a building is gone
     private GroundsBuilding? _demolition;
     private bool _isRefreshing;
@@ -56,6 +60,13 @@ public partial class GroundsViewModel : ViewModelBase
     [ObservableProperty] private int _version;
     // Cars on the map. Some are always there
     [ObservableProperty] private double _carShare = 20;
+
+    // Everything that is placed but not built
+    [ObservableProperty] private string _planText = string.Empty;
+    [ObservableProperty] private string _planColor = Good;
+    [ObservableProperty] private bool _canBuildPlan;
+    [ObservableProperty] private bool _isPlannedSelected;
+    [ObservableProperty] private bool _isAskingPlan;
 
     // Signs on the map, empty if the player does not want to see them
     [ObservableProperty] private IReadOnlyList<GroundsHint> _hints = [];
@@ -110,7 +121,6 @@ public partial class GroundsViewModel : ViewModelBase
     // Details of the selected place
     [ObservableProperty] private string _title = string.Empty;
     [ObservableProperty] private string _details = string.Empty;
-    [ObservableProperty] private string _buildText = string.Empty;
     [ObservableProperty] private string _upgradeText = string.Empty;
     [ObservableProperty] private string _demolishText = string.Empty;
     [ObservableProperty] private string _sellText = string.Empty;
@@ -178,6 +188,8 @@ public partial class GroundsViewModel : ViewModelBase
         IsBuyingLand = false;
         SelectedType = null;
         _stadiumHint = null;
+        _planned = null;
+        StayHere();
         _tile = null;
         _area = null;
         Refresh();
@@ -206,6 +218,7 @@ public partial class GroundsViewModel : ViewModelBase
     {
         Message = string.Empty;
         _tile = null;
+        _planned = null;
         _area = area;
         Refresh();
     }
@@ -217,6 +230,7 @@ public partial class GroundsViewModel : ViewModelBase
     {
         if (_isRefreshing) return;
         if (value != null) IsBuyingLand = false;
+        _planned = null;
         _tile = null;
         _area = null;
         Refresh();
@@ -315,6 +329,7 @@ public partial class GroundsViewModel : ViewModelBase
         Message = string.Empty;
         _demolition = _sale = null;
         _area = null;
+        _planned = null;
         _tile = hint.Building is { } building ? (building.X, building.Y) : null;
         _stadiumHint = hint.Building == null ? hint : null;
         Refresh();
@@ -339,25 +354,107 @@ public partial class GroundsViewModel : ViewModelBase
             return;
         }
         _demolition = _sale = null;
-        _tile = SelectedType is { } row ? GroundsManager.GetPlace(row.Type, x, y) : (x, y);
-        _area = SelectedType == null && !Manager.IsOwned(x, y) && GroundsManager.GetSquare(x, y) is var square ? (square, square) : null;
-        // Trees are planted with one click
-        if (SelectedType?.Type is { IsInstant: true, IsRoad: false } plant && _tile is { } spot && Manager.GetObstacle(plant, spot.X, spot.Y) == "")
+        if (SelectedType is { } row)
         {
-            Build();
+            var place = GroundsManager.GetPlace(row.Type, x, y);
+            // The first click of a road is only its start
+            if (row.Type.IsRoad) _tile = place;
+            else Place(row.Type, place.X, place.Y);
+            Refresh();
             return;
         }
+        _planned = Manager.GetPlanned(x, y);
+        _tile = _planned == null ? (x, y) : null;
+        _area = _planned == null && !Manager.IsOwned(x, y) && GroundsManager.GetSquare(x, y) is var square ? (square, square) : null;
         Refresh();
     }
+
+    /// <summary>Only planned, the next one of the same kind can follow at once.</summary>
+    private void Place(GroundsType type, int x, int y)
+    {
+        string obstacle = Manager.GetObstacle(type, x, y);
+        string effects = type.IsInstant ? "" : GetPlaceText(Manager.GetRentFactor(type, x, y)) + GetClearingText(type, x, y);
+        if (obstacle == "") obstacle = Manager.AddToPlan(type, x, y);
+        Message = obstacle != "" ? obstacle : Tr.F($"{type.Name} planned.") + effects;
+    }
+
+    private string GetClearingText(GroundsType type, int x, int y) => Manager.GetClearingCost(type, x, y) is > 0 and var clearing
+        ? "\n" + Tr.F($"The trees have to go: {Money(clearing)}, included in the price") : "";
 
     /// <summary>The second click. The next piece can start where this one ends.</summary>
     private void DrawRoad(GroundsType road, (int X, int Y) from, (int X, int Y) to)
     {
         var plan = Manager.PlanRoad(road, from, to);
-        string obstacle = Manager.BuildRoad(road, plan);
+        // An own road is taken away at once, that costs nothing
+        string obstacle = plan.Removes ? Manager.BuildRoad(road, plan) : Manager.AddToPlan(road, plan);
         bool isWide = Math.Abs(to.X - from.X) >= Math.Abs(to.Y - from.Y);
         if (obstacle == "") _tile = plan.Removes ? null : isWide ? (to.X, from.Y) : (from.X, to.Y);
         Finish(obstacle, plan.Removes ? Tr.F($"{road.Name}: {plan.Tiles.Count} tiles removed.") : Tr.F($"{road.Name}: {plan.Tiles.Count} tiles for {Money(plan.Cost)}."));
+    }
+
+    // -----------------------------------------------------------------------
+    // Plan
+    // -----------------------------------------------------------------------
+
+    private void ShowPlan()
+    {
+        int count = Manager.Planned.Count;
+        long cost = Manager.PlannedCost, rest = _team.TransferBudgetEur - cost;
+        CanBuildPlan = count > 0 && rest >= 0;
+        PlanColor = rest >= 0 ? Good : Bad;
+        string objects = count == 1 ? Tr.T("1 object planned") : Tr.F($"{count} objects planned");
+        PlanText = count == 0 ? "" : rest >= 0 ? Tr.F($"{objects}: {Money(cost)}, {Money(rest)} left afterwards")
+            : Tr.F($"{objects}: {Money(cost)}, {Money(-rest)} too much");
+        IsPlannedSelected = _planned != null;
+    }
+
+    [RelayCommand]
+    private void BuildPlan()
+    {
+        int count = Manager.Planned.Count;
+        string obstacle = Manager.BuildPlan(_gameWorld.CurrentDate);
+        if (obstacle == "") (_tile, _planned) = (null, null);
+        Finish(obstacle, count == 1 ? Tr.T("1 object is being built.") : Tr.F($"{count} objects are being built."));
+        if (obstacle == "") Leave();
+    }
+
+    [RelayCommand]
+    private void DiscardPlan()
+    {
+        Manager.ClearPlan();
+        (_tile, _planned) = (null, null);
+        Finish("", "");
+        Leave();
+    }
+
+    [RelayCommand]
+    private void RemovePlanned(PlannedItem? item)
+    {
+        if ((item ?? _planned) is not { } planned) return;
+        Manager.RemoveFromPlan(planned);
+        _planned = null;
+        // A road must not go on from a piece that is gone
+        _tile = null;
+        Finish("", Tr.F($"{planned.Type.Name} removed from the plan."));
+    }
+
+    /// <summary>True if there is a plan: the page stays open until the player has decided, then leave is called.</summary>
+    public bool HoldBack(Action leave)
+    {
+        if (Manager.Planned.Count == 0) return false;
+        _leave = leave;
+        IsAskingPlan = true;
+        return true;
+    }
+
+    [RelayCommand]
+    private void StayHere() => (IsAskingPlan, _leave) = (false, null);
+
+    private void Leave()
+    {
+        var leave = _leave;
+        StayHere();
+        leave?.Invoke();
     }
 
     // -----------------------------------------------------------------------
@@ -424,17 +521,18 @@ public partial class GroundsViewModel : ViewModelBase
 
         _land = _area is { } area ? Manager.PlanLand(area.From, area.To) : null;
         OnPropertyChanged(nameof(CanMark));
+        ShowPlan();
         ShowParking();
         _allHints = Manager.GetHints();
         Hints = AreHintsVisible ? _allHints : [];
         HintsText = AreHintsVisible ? Tr.T("Hide hints") : Tr.F($"Show hints ({_allHints.Count})");
-        if (_tile != null || SelectedType != null) _stadiumHint = null;
+        if (_tile != null || _planned != null || SelectedType != null) _stadiumHint = null;
         ShowOwnedBuildings();
         ShowFanWishes();
         ShowWindows();
         ShowDetails();
         CarShare = Math.Max(20, ParkingShare);
-        Selection = new GroundsSelection(SelectedBuilding, _land, _tile, SelectedType?.Type, _isCentering);
+        Selection = new GroundsSelection(SelectedBuilding, _land, _tile, SelectedType?.Type, _isCentering, _planned);
         _isCentering = false;
         Version++;
         _isRefreshing = false;
@@ -457,7 +555,7 @@ public partial class GroundsViewModel : ViewModelBase
 
     private void ShowDetails()
     {
-        (Title, Details, BuildText, UpgradeText, DemolishText, LandText, SellText) = ("", "", "", "", "", "", "");
+        (Title, Details, UpgradeText, DemolishText, LandText, SellText) = ("", "", "", "", "", "");
         if (SelectedType is { } row)
         {
             var type = row.Type;
@@ -467,17 +565,14 @@ public partial class GroundsViewModel : ViewModelBase
                 Details = _tile == null ? type.Description : Tr.T("Now click on the end of this piece.");
                 return;
             }
-            if (_tile is not { } place)
-            {
-                Details = $"{type.Description}\n{Tr.T("Click on the map where it should stand.")}".Trim();
-                return;
-            }
-            string obstacle = Manager.GetObstacle(type, place.X, place.Y);
-            double factor = Manager.GetRentFactor(type, place.X, place.Y);
-            long clearing = Manager.GetClearingCost(type, place.X, place.Y);
-            Details = obstacle != "" ? obstacle : Describe(type, type.Levels[0]) + GetPlaceText(factor)
-                + (clearing > 0 ? "\n" + Tr.F($"The trees have to go: {Money(clearing)}, included in the price") : "");
-            if (obstacle == "") BuildText = Tr.F($"Build here ({Money(Manager.GetBuildCost(type, place.X, place.Y))})");
+            Details = $"{type.Description}\n{Tr.T("Click on the map where it should stand.")}".Trim();
+            return;
+        }
+        if (_planned is { } planned)
+        {
+            Title = $"{planned.Type.Symbol} {planned.Type.Name}";
+            Details = Tr.F($"Planned for {Money(planned.Cost)}, not built yet.") + (planned.Type.IsRoad ? "" : "\n" + Describe(planned.Type, planned.Type.Levels[0])
+                + GetPlaceText(Manager.GetRentFactor(planned.Type, planned.X, planned.Y)) + GetClearingText(planned.Type, planned.X, planned.Y));
             return;
         }
         if (_stadiumHint != null && _allHints.FirstOrDefault(h => h.Building == null) is { } stadiumHint)
@@ -577,16 +672,6 @@ public partial class GroundsViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void Build()
-    {
-        if (SelectedType is not { } row || _tile is not { } tile) return;
-        string obstacle = Manager.Build(row.Type, tile.X, tile.Y, _gameWorld.CurrentDate);
-        // The next one of the same kind can follow at once
-        if (obstacle == "") _tile = null;
-        Finish(obstacle, row.Type.IsInstant ? "" : Tr.F($"{row.Type.Name}: the work begins."));
-    }
-
-    [RelayCommand]
     private void Upgrade()
     {
         if (SelectedBuilding is { } building) Finish(Manager.Upgrade(building, _gameWorld.CurrentDate), Tr.T("The work begins."));
@@ -640,6 +725,7 @@ public partial class GroundsViewModel : ViewModelBase
     {
         _demolition = _sale = null;
         _stadiumHint = null;
+        _planned = null;
         _tile = null;
         _area = null;
         SelectedType = null;

@@ -1879,6 +1879,13 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
 
     private void Navigate(string? destination)
     {
+        // Something on the club grounds is placed but not built: asked first
+        if (CurrentView == _groundsViewModel && destination is not (null or "GROUNDS") && _groundsViewModel.HoldBack(() => Navigate(destination)))
+        {
+            _overlays.Clear();
+            OverlayContent = null;
+            return;
+        }
         _overlays.Clear();
         OverlayContent = null;
 

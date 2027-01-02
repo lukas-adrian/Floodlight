@@ -16,7 +16,7 @@ using Floodlight.ViewModels;
 namespace Floodlight.Controls;
 
 /// <summary>What is marked on the map. Plan = kind of building that is about to be built.</summary>
-public record GroundsSelection(GroundsBuilding? Building = null, LandPlan? Land = null, (int X, int Y)? Tile = null, GroundsType? Plan = null, bool Center = false);
+public record GroundsSelection(GroundsBuilding? Building = null, LandPlan? Land = null, (int X, int Y)? Tile = null, GroundsType? Plan = null, bool Center = false, PlannedItem? Planned = null);
 
 /// <summary>
 /// The club grounds from above. The ground is flat, buildings rise to the upper left, so the front and the right side can be seen.
@@ -49,6 +49,10 @@ public class GroundsMap : Control
     public static readonly StyledProperty<ICommand?> HintCommandProperty = AvaloniaProperty.Register<GroundsMap, ICommand?>(nameof(HintCommand));
     // Gets the tile as (int X, int Y)
     public static readonly StyledProperty<ICommand?> TileCommandProperty = AvaloniaProperty.Register<GroundsMap, ICommand?>(nameof(TileCommand));
+
+    // Right click on something that is only planned, gets it
+    public static readonly StyledProperty<ICommand?> PlannedCommandProperty = AvaloniaProperty.Register<GroundsMap, ICommand?>(nameof(PlannedCommand));
+    public ICommand? PlannedCommand { get => GetValue(PlannedCommandProperty); set => SetValue(PlannedCommandProperty, value); }
 
     // Dragging marks land instead of moving the map. AreaCommand gets the two corners as (int From, int To)
     public static readonly StyledProperty<bool> IsBuyingLandProperty = AvaloniaProperty.Register<GroundsMap, bool>(nameof(IsBuyingLand));
@@ -136,10 +140,23 @@ public class GroundsMap : Control
         InvalidateVisual();
     }
 
+    /// <summary>Something planned at this point, its walls and its roof count too.</summary>
+    public PlannedItem? GetPlanned(Point point)
+    {
+        double x = (point.X - _offset.X) / _zoom, y = (point.Y - _offset.Y) / _zoom;
+        return Manager?.Planned.OrderByDescending(p => p.Y + p.Type.Height).FirstOrDefault(p =>
+        {
+            for (double h = 0; h <= (p.Type.IsRoad ? 0 : GetHeight(p.Type, 1)); h += 0.4)
+                if (p.IsAt((int)Math.Floor(x + LeanX * h), (int)Math.Floor(y + LeanY * h))) return true;
+            return false;
+        });
+    }
+
     /// <summary>Tile under this point, null outside of the map. A click on a wall or a roof means the building.</summary>
     public (int X, int Y)? GetTile(Point point)
     {
         double x = (point.X - _offset.X) / _zoom, y = (point.Y - _offset.Y) / _zoom;
+        if (Selection?.Plan == null && GetPlanned(point) is { } planned) return (planned.X, planned.Y);
         if (Selection?.Plan == null && Manager is { } manager)
             foreach (var building in manager.Data.Buildings.OrderByDescending(b => b.Y + manager.GetSize(b).Height))
             {
@@ -260,6 +277,11 @@ public class GroundsMap : Control
         _pressed = null;
         e.Pointer.Capture(null);
         if (!isClick) return;
+        if (e.InitialPressMouseButton == MouseButton.Right)
+        {
+            if (GetPlanned(e.GetPosition(this)) is { } planned && PlannedCommand?.CanExecute(planned) == true) PlannedCommand.Execute(planned);
+            return;
+        }
         if (GetHint(e.GetPosition(this)) is { } hint)
         {
             if (HintCommand?.CanExecute(hint) == true) HintCommand.Execute(hint);
@@ -399,7 +421,7 @@ public class GroundsMap : Control
     {
         if (_treesFrom == (manager, Version)) return _trees;
         _treesFrom = (manager, Version);
-        return _trees = Enumerable.Range(0, GroundsManager.MapSize).Select(y => Enumerable.Range(0, GroundsManager.MapSize).Where(x => manager.HasTree(x, y)).Select(x =>
+        return _trees = Enumerable.Range(0, GroundsManager.MapSize).Select(y => Enumerable.Range(0, GroundsManager.MapSize).Where(x => manager.HasTree(x, y) && manager.GetPlanned(x, y) == null).Select(x =>
         {
             int kind = manager.GetNoise(x, y, 3);
             return new TreeSpot(x + 0.3 + kind % 10 * 0.04, y + 0.35 + kind / 10 * 0.05, 0.85 + kind % 7 * 0.07, kind);
@@ -477,6 +499,8 @@ public class GroundsMap : Control
             if (IsInView(building.X, building.Y, width, height))
                 things.Add((building.Y + height, building.X, () => DrawBuilding(context, manager, building)));
         }
+        foreach (var item in manager.Planned.Where(p => !p.Type.IsRoad && IsInView(p.X, p.Y, p.Type.Width, p.Type.Height)))
+            things.Add((item.Y + item.Type.Height, item.X, () => DrawPlanned(context, manager, item)));
         Point first = new(-_offset.X / _zoom, -_offset.Y / _zoom), last = new((Bounds.Width - _offset.X) / _zoom, (Bounds.Height - _offset.Y) / _zoom);
         var trees = GetTrees(manager);
         for (int y = Math.Max(0, (int)first.Y - 1); y < Math.Min(GroundsManager.MapSize, last.Y + 2); y++)
@@ -679,7 +703,11 @@ public class GroundsMap : Control
     /// <summary>Roads and footpaths of the player, every tile reaches to its neighbours and to the big roads.</summary>
     private void DrawOwnRoads(DrawingContext context, GroundsManager manager)
     {
-        foreach (var (tile, id) in manager.Data.Roads)
+        var planned = new Dictionary<int, string>();
+        foreach (var item in manager.Planned.Where(p => p.Type.IsRoad))
+            foreach (var (x, y) in item.Tiles) planned[y * GroundsManager.MapSize + x] = item.Type.Id;
+        bool IsRoad(int x, int y) => manager.GetRoad(x, y) != null || planned.ContainsKey(y * GroundsManager.MapSize + x);
+        foreach (var (tile, id) in manager.Data.Roads.Concat(planned))
         {
             int x = tile % GroundsManager.MapSize, y = tile / GroundsManager.MapSize;
             if (!IsInView(x, y, 1, 1, 0) || manager.Catalog.Buildings.Find(b => b.Id == id) is not { } type) continue;
@@ -689,9 +717,9 @@ public class GroundsMap : Control
             double Reach(int dx, int dy)
             {
                 int i = x + dx, j = y + dy;
-                if (manager.GetRoad(i, j) != null) return 0;
+                if (IsRoad(i, j)) return 0;
                 // Only an end meets the big road, not every tile next to it
-                bool isEnd = manager.GetRoad(x - dx, y - dy) != null || manager.GetRoad(x + dy, y + dx) == null && manager.GetRoad(x - dy, y - dx) == null;
+                bool isEnd = IsRoad(x - dx, y - dy) || !IsRoad(x + dy, y + dx) && !IsRoad(x - dy, y - dx);
                 return isEnd && manager.IsPublicRoad(i, j) ? 0.85 : -gap;
             }
             double left = Reach(-1, 0), right = Reach(1, 0), top = Reach(0, -1), bottom = Reach(0, 1);
@@ -699,6 +727,7 @@ public class GroundsMap : Control
             var color = Hex(type.Color);
             Flat(context, color, x - left, y + gap, 1 + left + right, 1 - 2 * gap);
             Flat(context, color, x + gap, y - top, 1 - 2 * gap, 1 + top + bottom);
+            if (planned.ContainsKey(tile)) Flat(context, Color.FromArgb(120, PlanColor.R, PlanColor.G, PlanColor.B), x, y, 1, 1);
         }
     }
 
@@ -826,6 +855,10 @@ public class GroundsMap : Control
             Mark(p.X, p.Y, plan.Width, plan.Height, color, 0.4);
             Sign(context, P(p.X + plan.Width / 2.0, p.Y + plan.Height / 2.0), plan.Symbol, Math.Clamp(_zoom * 1.4, 14, 40), Colors.White);
         }
+        else if (selection.Planned is { } planned)
+        {
+            foreach (var (x, y) in planned.Tiles) Mark(x, y, planned.Type.Width, planned.Type.Height, blue);
+        }
         else if (selection.Building is { } building)
         {
             var (width, height) = manager.GetSize(building);
@@ -860,6 +893,18 @@ public class GroundsMap : Control
         "house"                            => 0.9 + GetFloors(type, level) * FloorHeight,
         _                                  => GetFloors(type, level) * FloorHeight
     };
+
+    private static readonly Color PlanColor = Hex("#16A34A");
+
+    /// <summary>Half transparent with a green frame: not built yet.</summary>
+    private void DrawPlanned(DrawingContext context, GroundsManager manager, PlannedItem item)
+    {
+        double x = item.X, y = item.Y, w = item.Type.Width, d = item.Type.Height;
+        Flat(context, Color.FromArgb(90, PlanColor.R, PlanColor.G, PlanColor.B), x, y, w, d);
+        using (context.PushOpacity(0.6))
+            DrawFinished(context, manager, item.Type, new GroundsBuilding { Type = item.Type.Id, X = item.X, Y = item.Y, Level = 1 }, x, y, w, d);
+        context.DrawRectangle(null, new Pen(Brush(PlanColor), Math.Max(2, _zoom * 0.14), new DashStyle([3, 1.5], 0)), new Rect(P(x + 0.1, y + 0.1), P(x + w - 0.1, y + d - 0.1)));
+    }
 
     private void DrawBuilding(DrawingContext context, GroundsManager manager, GroundsBuilding building)
     {

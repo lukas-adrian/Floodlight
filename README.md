@@ -4,7 +4,7 @@ Ein Fußballmanager im Stil der Klassiker aus den 90ern und 2000ern, nur moderne
 
 *A football manager in the style of the classics. Free, single player, in German and English. The documentation is in German.*
 
-**Stand:** Version 0.9.4, in Entwicklung. Fehler sind möglich, und Spielstände können mit einer neuen Version unbrauchbar werden.
+**Stand:** Version 0.9.5, in Entwicklung. Fehler sind möglich, und Spielstände können mit einer neuen Version unbrauchbar werden.
 
 **Herunterladen:** [Releases](https://github.com/lukas-adrian/Floodlight/releases)
 
@@ -65,21 +65,21 @@ ZIP ganz entpacken und `Floodlight.exe` starten. Es muss nichts installiert werd
 ### Linux
 Die Linux-Fassung ist ein Versuch: Ein früherer Stand lief unter Pop!_OS, mehr ist noch nicht getestet. Rückmeldungen sind willkommen.
 
-1. Unter [Releases](https://github.com/lukas-adrian/Floodlight/releases) die Datei `Floodlight-0.9.4-linux.tar.gz` herunterladen.
+1. Unter [Releases](https://github.com/lukas-adrian/Floodlight/releases) die Datei `Floodlight-0.9.5-linux.tar.gz` herunterladen.
 2. Im Terminal in den Ordner mit der Datei wechseln, entpacken und starten:
 
 ```
-tar xzf Floodlight-0.9.4-linux.tar.gz
-cd Floodlight-0.9.4-linux
+tar xzf Floodlight-0.9.5-linux.tar.gz
+cd Floodlight-0.9.5-linux
 ./Floodlight
 ```
 
 Es sind keine Root-Rechte nötig, und .NET ist enthalten. Der Ordner muss an einem Ort liegen, an dem du schreiben darfst, zum Beispiel in deinem persönlichen Ordner, nicht unter `/opt` oder `/usr`. Die Editoren startest du genauso mit `./Datenbank-Editor` und `./Stil-Editor`.
 
-**3D-Ansicht (freiwillig):** das Paket `Floodlight-0.9.4-3D-Stadion-linux.tar.gz` in den Ordner des Spiels entpacken. Liegt es neben diesem Ordner:
+**3D-Ansicht (freiwillig):** das Paket `Floodlight-0.9.5-3D-Stadion-linux.tar.gz` in den Ordner des Spiels entpacken. Liegt es neben diesem Ordner:
 
 ```
-tar xzf Floodlight-0.9.4-3D-Stadion-linux.tar.gz -C Floodlight-0.9.4-linux
+tar xzf Floodlight-0.9.5-3D-Stadion-linux.tar.gz -C Floodlight-0.9.5-linux
 ```
 
 **Wenn etwas nicht geht** (Paketnamen für Ubuntu, Debian und verwandte Systeme):

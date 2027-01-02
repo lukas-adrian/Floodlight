@@ -28,6 +28,15 @@ public record GroundsWork(string Name, string Kind, DateTime End);
 /// <summary>A straight piece of road before it is built. Removes = it is already there and would be taken away.</summary>
 public record RoadPlan(List<(int X, int Y)> Tiles, long Cost, bool Removes, string Obstacle);
 
+/// <summary>Placed on the map, but not built and not paid yet. Roads have all their tiles, a building only its upper left corner.</summary>
+public record PlannedItem(GroundsType Type, List<(int X, int Y)> Tiles, long Cost)
+{
+    public int X => Tiles[0].X;
+    public int Y => Tiles[0].Y;
+
+    public bool IsAt(int x, int y) => Type.IsRoad ? Tiles.Contains((x, y)) : x >= X && y >= Y && x < X + Type.Width && y < Y + Type.Height;
+}
+
 /// <summary>Club grounds of the managed team: land, buildings, rents, matchday sales and parking.</summary>
 public class GroundsManager
 {
@@ -575,7 +584,7 @@ public class GroundsManager
             if (!_land.Contains(square) || GetDemolitionEnd(square) != null) return false;
             for (int i = x; i < x + SquareSize; i++)
                 for (int j = y; j < y + SquareSize; j++)
-                    if (GetBuilding(i, j) != null || GetRoad(i, j) != null) return false;
+                    if (GetBuilding(i, j) != null || GetRoad(i, j) != null || GetPlanned(i, j) != null) return false;
             return true;
         }
         var free = squares.Where(IsEmpty).ToHashSet();
@@ -654,11 +663,11 @@ public class GroundsManager
         return (Move(x, type.Width), Move(y, type.Height));
     }
 
+    /// <summary>Why it cannot stand here. The money is counted when everything is built.</summary>
     public string GetObstacle(GroundsType type, int x, int y)
     {
-        if (type.Max > 0 && Data.Buildings.Count(b => b.Type == type.Id) >= type.Max) return Tr.F($"{type.Name}: not more than {type.Max}.");
-        if (GetPlaceObstacle(x, y, type.Width, type.Height, type.IsRoad) is { Length: > 0 } obstacle) return obstacle;
-        return GetBuildCost(type, x, y) > _team.TransferBudgetEur ? Tr.T("You do not have that much money.") : "";
+        if (type.Max > 0 && Data.Buildings.Count(b => b.Type == type.Id) + _planned.Count(p => p.Type == type) >= type.Max) return Tr.F($"{type.Name}: not more than {type.Max}.");
+        return GetPlaceObstacle(x, y, type.Width, type.Height, type.IsRoad);
     }
 
     /// <summary>First step together with the trees that have to go.</summary>
@@ -678,11 +687,52 @@ public class GroundsManager
                 if (GetDemolitionEnd(GetSquare(i, j)) is { } end) return Tr.F($"The old houses are still being pulled down, until {end:dd.MM.yyyy}.");
                 if (GetBuilding(i, j) != null) return Tr.T("There is already a building here.");
                 if (!isRoad && GetRoad(i, j) != null) return Tr.T("The road is in the way.");
+                if (GetPlanned(i, j) != null) return Tr.T("Something is already planned here.");
             }
         return "";
     }
 
-    public string Build(GroundsType type, int x, int y, DateTime today)
+    // --- Plan: placed first, then built and paid together. It is not saved ---
+
+    private readonly List<PlannedItem> _planned = new();
+    public IReadOnlyList<PlannedItem> Planned => _planned;
+    public long PlannedCost => _planned.Sum(p => p.Cost);
+
+    public PlannedItem? GetPlanned(int x, int y) => _planned.Find(p => p.IsAt(x, y));
+
+    public string AddToPlan(GroundsType type, int x, int y)
+    {
+        string obstacle = GetObstacle(type, x, y);
+        if (obstacle == "") _planned.Add(new PlannedItem(type, [(x, y)], GetBuildCost(type, x, y)));
+        return obstacle;
+    }
+
+    public string AddToPlan(GroundsType type, RoadPlan road)
+    {
+        if (road.Obstacle == "") _planned.Add(new PlannedItem(type, road.Tiles, road.Cost));
+        return road.Obstacle;
+    }
+
+    public void RemoveFromPlan(PlannedItem item) => _planned.Remove(item);
+
+    public void ClearPlan() => _planned.Clear();
+
+    /// <summary>All or nothing: without enough money the plan stays as it is.</summary>
+    public string BuildPlan(DateTime today)
+    {
+        if (PlannedCost > _team.TransferBudgetEur) return Tr.T("You do not have that much money.");
+        var items = _planned.ToList();
+        _planned.Clear();
+        string obstacle = "";
+        foreach (var item in items)
+        {
+            string reason = item.Type.IsRoad ? BuildRoad(item.Type, new RoadPlan(item.Tiles, item.Cost, false, "")) : Build(item.Type, item.X, item.Y, today);
+            if (reason != "") obstacle = reason;
+        }
+        return obstacle;
+    }
+
+    private string Build(GroundsType type, int x, int y, DateTime today)
     {
         if (GetObstacle(type, x, y) is { Length: > 0 } obstacle) return obstacle;
         _season.Finances.Book(_team, FinanceCategory.Construction, -GetBuildCost(type, x, y));
@@ -705,12 +755,12 @@ public class GroundsManager
         bool isWide = Math.Abs(dx) >= Math.Abs(dy);
         var line = Enumerable.Range(0, length + 1).Select(i => isWide ? (X: from.X + i * Math.Sign(dx), from.Y) : (from.X, Y: from.Y + i * Math.Sign(dy)))
             .Where(t => !IsPublicRoad(t.X, t.Y)).ToList();
-        var missing = line.Where(t => GetRoad(t.X, t.Y) != type.Id).ToList();
+        var missing = line.Where(t => GetRoad(t.X, t.Y) != type.Id && GetPlanned(t.X, t.Y)?.Type != type).ToList();
+        if (missing.Count == 0 && line.Any(t => GetPlanned(t.X, t.Y) != null)) return new RoadPlan(missing, 0, false, Tr.T("Something is already planned here."));
         if (missing.Count == 0) return new RoadPlan(line, 0, true, "");
         string obstacle = missing.Select(t => GetPlaceObstacle(t.X, t.Y, 1, 1, true)).FirstOrDefault(o => o != "") ?? "";
         // Rounded once, otherwise small clubs would pay nothing for a tile
         long cost = Scale(missing.Count * type.Levels[0].Cost + missing.Count(t => HasTree(t.X, t.Y)) * Catalog.Clearing);
-        if (obstacle == "" && cost > _team.TransferBudgetEur) obstacle = Tr.T("You do not have that much money.");
         return new RoadPlan(missing, cost, false, obstacle);
     }
 
