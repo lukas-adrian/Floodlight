@@ -78,7 +78,8 @@ public class SettingsService
         }
         else
         {
-            _settings = new GlobalSettings();
+            // The very first start: German for a German system, English for everybody else
+            _settings = new GlobalSettings { LanguageCode = LanguageService.GetSystemLanguage() };
         }
     }
 

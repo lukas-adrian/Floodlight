@@ -51,6 +51,8 @@
             <Button Content="{l:Tr 'Help (F1)'}" Command="{Binding OpenHelpCommand}" HorizontalAlignment="Stretch" />
             <Button Grid.Column="2" Content="{l:Tr 'Credits'}" Command="{Binding ToggleCreditsCommand}" HorizontalAlignment="Stretch" />
         </Grid>
+        <!-- The same in both languages, so everybody finds it -->
+        <Button Content="Deutsch / English" Command="{Binding ChangeLanguageCommand}" HorizontalAlignment="Stretch" />
         <Button Content="{l:Tr 'Quit game'}" Command="{Binding QuitCommand}" HorizontalAlignment="Stretch"/>
         <TextBlock Text="{Binding Version}" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
     </StackPanel>

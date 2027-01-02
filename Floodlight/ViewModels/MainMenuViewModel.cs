@@ -61,6 +61,18 @@ public partial class MainMenuViewModel : ViewModelBase
     [RelayCommand]
     private void ToggleFullScreen() => WindowService.ToggleFullScreen();
 
+    /// <summary>German or English. The menu opens again, so everything is in the new language.</summary>
+    [RelayCommand]
+    private void ChangeLanguage()
+    {
+        var settings = new SettingsService();
+        string language = settings.Settings.LanguageCode == "de" ? "en" : "de";
+        LanguageService.Set(language);
+        settings.SetLanguage(language);
+        WeakReferenceMessenger.Default.Send(new LanguageChangedMessage());
+        Navigate?.Invoke("BackToMainMenu");
+    }
+
     public string Version => GameVersion.Text;
 
     public bool HasCrashReport { get; } = CrashReport.FindNew() != null;
