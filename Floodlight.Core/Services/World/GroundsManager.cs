@@ -313,7 +313,9 @@ public class GroundsManager
 
     // --- Values of the buildings ---
 
-    public GroundsType? GetType(GroundsBuilding building) => Catalog.Buildings.FirstOrDefault(b => b.Id == building.Type);
+    /// <summary>Turned if the building stands that way.</summary>
+    public GroundsType? GetType(GroundsBuilding building) => Catalog.Buildings.FirstOrDefault(b => b.Id == building.Type) is not { } type ? null
+        : type.CanTurn && (building.Width, building.Height) == (type.Height, type.Width) ? type.Turned : type;
 
     private IEnumerable<(GroundsBuilding Building, GroundsType Type, GroundsLevel Level)> GetFinished() =>
         from building in Data.Buildings
@@ -383,7 +385,7 @@ public class GroundsManager
     public double GetMatchIncome(MatchVisitors match)
     {
         double sales = 0;
-        foreach (var kind in GetFinished().Where(b => b.Type.Sales != null).GroupBy(b => b.Type))
+        foreach (var kind in GetFinished().Where(b => b.Type.Sales != null).GroupBy(b => b.Type.Original))
             sales += Math.Min(match.Visitors, (double)kind.Key.Sales!.Guests * kind.Count()) * kind.Key.Sales.PerVisitor;
         return sales * _stadium.GetUsualPrice() + match.Cars * Data.ParkingFee;
     }
@@ -464,7 +466,7 @@ public class GroundsManager
 
         // The stands that were built last are too many
         if (_stadium.Stadium.History.FirstOrDefault() is { Visitors: > 0 } match)
-            foreach (var kind in finished.Where(b => b.Type.Sales is { Guests: > 0 }).GroupBy(b => b.Type))
+            foreach (var kind in finished.Where(b => b.Type.Sales is { Guests: > 0 }).GroupBy(b => b.Type.Original))
             {
                 int guests = kind.Key.Sales!.Guests, useful = (match.Visitors + guests - 1) / guests;
                 foreach (var (building, _, _) in kind.Skip(useful))
@@ -666,7 +668,7 @@ public class GroundsManager
     /// <summary>Why it cannot stand here. The money is counted when everything is built.</summary>
     public string GetObstacle(GroundsType type, int x, int y)
     {
-        if (type.Max > 0 && Data.Buildings.Count(b => b.Type == type.Id) + _planned.Count(p => p.Type == type) >= type.Max) return Tr.F($"{type.Name}: not more than {type.Max}.");
+        if (type.Max > 0 && Data.Buildings.Count(b => b.Type == type.Id) + _planned.Count(p => p.Type.Id == type.Id) >= type.Max) return Tr.F($"{type.Name}: not more than {type.Max}.");
         return GetPlaceObstacle(x, y, type.Width, type.Height, type.IsRoad);
     }
 
@@ -738,6 +740,7 @@ public class GroundsManager
         _season.Finances.Book(_team, FinanceCategory.Construction, -GetBuildCost(type, x, y));
         Clear(x, y, type.Width, type.Height);
         Data.Buildings.Add(new GroundsBuilding { Type = type.Id, X = x, Y = y, Level = type.IsInstant ? 1 : 0,
+            Width = type.IsTurned ? type.Width : 0, Height = type.IsTurned ? type.Height : 0,
             BuildUntil = type.IsInstant ? null : today.Date.AddDays(type.Levels[0].Weeks * 7) });
         if (type.IsInstant) UpdateTeam();
         return "";

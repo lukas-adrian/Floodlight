@@ -921,11 +921,127 @@ public class GroundsMap : Control
             Sign(context, P(x + w / 2.0, y + d - 0.5), Tr.F($"Lv. {building.Level}"), Math.Clamp(_zoom * 0.7, 9, 14), Colors.White, Color.FromArgb(170, 31, 41, 55));
     }
 
+    /// <summary>Turned by 90 degrees. False = the usual picture also fits to the other shape.</summary>
+    private bool DrawUpright(DrawingContext context, GroundsType type, double x, double y, double w, double d, int floors, double sign)
+    {
+        var color = Hex(type.Color);
+        switch (type.Look)
+        {
+            case "pitch":
+            {
+                Flat(context, Shade(color, 0.85), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                for (int i = 0; i < 6; i += 2) Flat(context, color, x + 0.3, y + 0.3 + (d - 0.6) * i / 6, w - 0.6, (d - 0.6) / 6);
+                var line = new Pen(Brush(Color.FromArgb(220, 255, 255, 255)), Math.Max(1, _zoom * 0.08));
+                context.DrawRectangle(null, line, new Rect(P(x + 0.5, y + 0.5), P(x + w - 0.5, y + d - 0.5)));
+                context.DrawLine(line, P(x + 0.5, y + d / 2), P(x + w - 0.5, y + d / 2));
+                context.DrawEllipse(null, line, P(x + w / 2, y + d / 2), w * 0.14 * _zoom, w * 0.14 * _zoom);
+                foreach (double top in new[] { y + 0.5, y + d - 0.5 - d * 0.13 })
+                    context.DrawRectangle(null, line, new Rect(P(x + w * 0.28, top), P(x + w * 0.72, top + d * 0.13)));
+                return true;
+            }
+            case "pool":
+                Flat(context, Hex("#9FD08A"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                Flat(context, Hex("#E7E2D5"), x + 0.5, y + 1.6, w - 1, d - 2.1);
+                Flat(context, color, x + 0.9, y + 2, w - 1.8, d * 0.5);
+                for (int i = 1; i < 5; i++)
+                    context.DrawLine(new Pen(Brush(Colors.White), Math.Max(1, _zoom * 0.06)), P(x + 0.9 + (w - 1.8) * i / 5, y + 2), P(x + 0.9 + (w - 1.8) * i / 5, y + 2 + d * 0.5));
+                Flat(context, Shade(color, 1.2), x + 1.3, y + d * 0.78, w - 2.6, d * 0.12);
+                Shadow(context, x + 0.5, y + 0.4, w * 0.5, 0.9, 0.6);
+                Box(context, x + 0.5, y + 0.4, w * 0.5, 0.9, 0.6, Hex("#F8FAFC"), Hex("#F87171"));
+                Tree(context, x + w - 0.9, y + 0.9, 1.1, 20);
+                Tree(context, x + w - 2, y + 0.8, 1, 60);
+                return true;
+            case "runway":
+                Flat(context, Hex("#9CCB7E"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                Flat(context, color, x + w * 0.58, y + 0.4, w * 0.32, d - 0.8);
+                context.DrawLine(new Pen(Brush(Colors.White), Math.Max(1, _zoom * 0.12), new DashStyle([5, 4], 0)), P(x + w * 0.74, y + 1.2), P(x + w * 0.74, y + d - 1.2));
+                Flat(context, Shade(color, 1.2), x + 0.5, y + d * 0.35, w * 0.58 - 0.5, d * 0.55);
+                Shadow(context, x + 0.5, y + 0.9, 2.3, d * 0.24, 1.1);
+                Box(context, x + 0.5, y + 0.9, 2.3, d * 0.24, 1.1, Hex("#CBD5E1"), Hex("#64748B"));
+                Sign(context, P(x + w * 0.32, y + d * 0.5), type.Symbol, sign, Colors.White);
+                Sign(context, P(x + w * 0.32, y + d * 0.74), type.Symbol, sign, Colors.White);
+                return true;
+            case "tent":
+            {
+                Shadow(context, x + 0.3, y + 0.3, w - 0.6, d - 0.6, 1.2);
+                double x1 = x + 0.3, x2 = x + w - 0.3, y1 = y + 0.3, y2 = y + d - 0.3, middle = (x1 + x2) / 2;
+                Fill(context, Hex("#C9B897"), P(x2, y1), P(x2, y2), P(x2, y2, 0.7), P(x2, y1, 0.7));
+                const int stripes = 8;
+                for (int i = 0; i < stripes; i++)
+                {
+                    double a = y1 + (y2 - y1) * i / stripes, b = y1 + (y2 - y1) * (i + 1) / stripes;
+                    var stripe = i % 2 == 0 ? color : Colors.White;
+                    Fill(context, stripe, P(x1, a, 0.7), P(x1, b, 0.7), P(middle, b, 1.8), P(middle, a, 1.8));
+                    Fill(context, Shade(stripe, 0.85), P(x2, a, 0.7), P(x2, b, 0.7), P(middle, b, 1.8), P(middle, a, 1.8));
+                }
+                // The entrance in the gable
+                Fill(context, Hex("#EADBC0"), P(x1, y2), P(x2, y2), P(x2, y2, 0.7), P(middle, y2, 1.8), P(x1, y2, 0.7));
+                Fill(context, Hex("#7C5A3A"), P(middle - 0.35, y2), P(middle + 0.35, y2), P(middle + 0.25, y2, 0.9), P(middle - 0.25, y2, 0.9));
+                return true;
+            }
+            case "canopy":
+                Flat(context, Hex("#8A8F98"), x + 0.2, y + 0.2, w - 0.4, d - 0.4);
+                Shadow(context, x + 0.4, y + 0.4, w - 0.9, 1.5, 0.8);
+                Box(context, x + 0.4, y + 0.4, w - 0.9, 1.5, 0.8, Hex("#E5E7EB"), Hex("#9CA3AF"));
+                Shadow(context, x + 0.5, y + 2.9, w - 1.1, d - 3.5, 0.9);
+                Box(context, x + 0.5, y + 2.9, w - 1.1, d - 3.5, 0.2, color, Shade(color, 1.4), 0.9);
+                Sign(context, P(x + w / 2, y + 1.1, 0.8), type.Symbol, sign * 0.7, Colors.Black);
+                return true;
+            case "house":
+            {
+                double body = floors * FloorHeight + 0.25;
+                Flat(context, Hex("#9FD08A"), x + 0.15, y + 0.15, w - 0.3, d - 0.3);
+                GableHouse(context, x + 0.4, y + 0.9, w - 0.9, d - 1.6, body, Math.Min(1.4, w * 0.3), Hex("#FAF3E3"), Shade(color, 0.8));
+                if (type.Levels.Count > 1) Sign(context, P(x + w / 2, y + d / 2, body + 0.6), type.Symbol, sign * 0.8, Colors.Black);
+                return true;
+            }
+            case "screen":
+                Flat(context, Hex("#CFCBC0"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                Shadow(context, x + 0.9, y + 0.6, 0.4, d - 1.2, 1.8);
+                Box(context, x + 0.9, y + 0.6, 0.4, d - 1.2, 1.8, color, Shade(color, 1.4));
+                Fill(context, Hex("#3F9B4B"), P(x + 1.3, y + 0.9, 1.65), P(x + 1.3, y + d - 0.9, 1.65), P(x + 1.3, y + d - 0.9, 0.3), P(x + 1.3, y + 0.9, 0.3));
+                for (int i = 0; i < 14; i++)
+                    context.DrawEllipse(Brush(Hex(new[] { "#DC2626", "#F8FAFC", "#2563EB", "#FBBF24" }[i % 4])), null, P(x + 1.9 + i / 7 * 0.5, y + 0.9 + i % 7 * (d - 1.8) / 6), 0.14 * _zoom, 0.14 * _zoom);
+                return true;
+            case "arch":
+            {
+                Flat(context, Hex("#CFCBC0"), x + 0.1, y + 0.1, w - 0.2, d - 0.2);
+                double left = x + w / 2 - 0.5, right = left + 1;
+                Shadow(context, left, y + 0.9, 1, d - 1.8, 2);
+                Box(context, left, y + 0.9, 1, d - 1.8, 2, color, Shade(color, 1.3));
+                foreach (var (middle, half, top) in new[] { (0.5, 0.6, 0.9), (0.24, 0.3, 0.7), (0.76, 0.3, 0.7) })
+                {
+                    var points = new List<Point> { P(right, y + d * middle - half), P(right, y + d * middle + half) };
+                    for (int i = 0; i <= 8; i++) points.Add(P(right, y + d * middle + Math.Cos(i * Math.PI / 8) * half, top + Math.Sin(i * Math.PI / 8) * half));
+                    Fill(context, Hex("#6B6254"), points.ToArray());
+                }
+                return true;
+            }
+            default:
+                return false;
+        }
+    }
+
+    /// <summary>House with the gable in front.</summary>
+    private void GableHouse(DrawingContext context, double x, double y, double width, double depth, double height, double roof, Color wall, Color tiles)
+    {
+        double x2 = x + width, y2 = y + depth, middle = x + width / 2;
+        Shadow(context, x, y, width, depth, height + roof / 2);
+        Fill(context, Shade(wall, 0.72), P(x2, y), P(x2, y2), P(x2, y2, height), P(x2, y, height));
+        Fill(context, tiles, P(x, y, height), P(x, y2, height), P(middle, y2, height + roof), P(middle, y, height + roof));
+        Fill(context, Shade(tiles, 0.8), P(x2, y, height), P(x2, y2, height), P(middle, y2, height + roof), P(middle, y, height + roof));
+        Fill(context, wall, P(x, y2), P(x2, y2), P(x2, y2, height), P(middle, y2, height + roof), P(x, y2, height));
+        if (_zoom < DetailZoom) return;
+        FillAll(context, Hex("#BFE3F5"), [[P(x + width * 0.12, y2, height * 0.4), P(x + width * 0.38, y2, height * 0.4), P(x + width * 0.38, y2, height * 0.8), P(x + width * 0.12, y2, height * 0.8)]]);
+        FillAll(context, Hex("#7C4A2D"), [[P(x + width * 0.56, y2), P(x + width * 0.8, y2), P(x + width * 0.8, y2, height * 0.65), P(x + width * 0.56, y2, height * 0.65)]]);
+    }
+
     private void DrawFinished(DrawingContext context, GroundsManager manager, GroundsType type, GroundsBuilding building, double x, double y, double w, double d)
     {
         var color = Hex(type.Color);
         int floors = GetFloors(type, building.Level);
         double height = GetHeight(type, building.Level), sign = Math.Clamp(_zoom * 1.5, 8, 44);
+        if (d > w && DrawUpright(context, type, x, y, w, d, floors, sign)) return;
         switch (type.Look)
         {
             case "parking":
@@ -1264,7 +1380,7 @@ public class GroundsMap : Control
                 // Shop windows below, a band above
                 Windows(context, x + 0.5, y + 0.4, w - 1, depth, 1, Hex("#E0F2FE"), Math.Min(0.7, height));
                 Fill(context, Shade(color, 0.7), P(x + 0.5, y + 0.4 + depth, height * 0.8), P(x + w - 0.5, y + 0.4 + depth, height * 0.8), P(x + w - 0.5, y + 0.4 + depth, height), P(x + 0.5, y + 0.4 + depth, height));
-                Sign(context, P(x + w / 2, y + 0.4 + depth / 2, height), type.Symbol, sign * (w > 8 ? 1.6 : 1), Colors.Black);
+                Sign(context, P(x + w / 2, y + 0.4 + depth / 2, height), type.Symbol, sign * (Math.Max(w, d) > 8 ? 1.6 : 1), Colors.Black);
                 return;
             }
         }

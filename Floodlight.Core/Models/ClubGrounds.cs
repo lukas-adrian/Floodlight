@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Floodlight.Core.Resources;
 
 namespace Floodlight.Core.Models;
@@ -68,6 +69,27 @@ public class GroundsType
     /// <summary>Drawn tile by tile, see ClubGrounds.Roads.</summary>
     public bool IsRoad => Look is "road" or "path";
     public bool IsParking => Levels.Any(l => l.Spaces > 0);
+
+    private GroundsType? _turned, _original;
+    public bool CanTurn => Width != Height;
+    public bool IsTurned => _original != null;
+    /// <summary>The same kind turned by 90 degrees, and back again.</summary>
+    [JsonIgnore]
+    public GroundsType Turned
+    {
+        get
+        {
+            if (_original != null) return _original;
+            if (!CanTurn) return this;
+            if (_turned != null) return _turned;
+            var turned = (GroundsType)MemberwiseClone();
+            (turned.Width, turned.Height, turned._original) = (Height, Width, this);
+            return _turned = turned;
+        }
+    }
+    /// <summary>As it is in the file, to compare kinds.</summary>
+    [JsonIgnore]
+    public GroundsType Original => _original ?? this;
 }
 
 /// <summary>Something the fans ask for, more buildings of these kinds make them happy.</summary>
@@ -140,7 +162,7 @@ public class GroundsBuilding
     // Tile of the upper left corner
     public int X { get; set; }
     public int Y { get; set; }
-    // Only if it was built in another size than today, 0 = the size of its kind
+    // Only if it was turned or built in another size than today, 0 = the size of its kind
     public int Width { get; set; }
     public int Height { get; set; }
     // 0 = the first level is still being built

@@ -110,6 +110,8 @@
                         <Button Content="{l:Tr 'Whole map'}" Click="OnShowAll" Classes="Action" Padding="12,6" />
                         <Button Content="{l:Tr 'Stadium'}" Click="OnShowStadium" Classes="Action" Padding="12,6" />
                         <Button Content="{Binding HintsText}" Command="{Binding ToggleHintsCommand}" Classes="Action" Padding="12,6" />
+                        <Button Content="{l:Tr 'Turn (R)'}" Command="{Binding TurnCommand}" IsVisible="{Binding CanTurn}" Classes="Action" Background="#1E8449" Padding="16,6" FontWeight="Bold"
+                                ToolTip.Tip="{l:Tr 'Turn the building before you place it, also with the key R'}" />
                     </StackPanel>
                     <Border Background="#CC1F2937" CornerRadius="6" Padding="8,3" Margin="10" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsHitTestVisible="False">
                         <TextBlock Text="{l:Tr 'Drag to move, wheel to zoom'}" FontSize="12" Foreground="White" />

@@ -80,6 +80,20 @@ public partial class GroundsViewModel : ViewModelBase
 
     [ObservableProperty] private GroundsTypeRow? _selectedType;
 
+    // Long buildings can also stand upright. It stays like this for the next one
+    private bool _isTurned;
+    private GroundsType? PlacedType => SelectedType?.Type is { } type ? _isTurned ? type.Turned : type : null;
+    [ObservableProperty] private bool _canTurn;
+
+    [RelayCommand]
+    private void Turn()
+    {
+        if (!CanTurn) return;
+        _isTurned = !_isTurned;
+        Message = string.Empty;
+        Refresh();
+    }
+
     // Second tab: what is already there
     public ObservableCollection<OwnedBuildingRow> Owned { get; } = new();
     [ObservableProperty] private OwnedBuildingRow? _selectedOwned;
@@ -356,10 +370,11 @@ public partial class GroundsViewModel : ViewModelBase
         _demolition = _sale = null;
         if (SelectedType is { } row)
         {
-            var place = GroundsManager.GetPlace(row.Type, x, y);
+            var placed = PlacedType ?? row.Type;
+            var place = GroundsManager.GetPlace(placed, x, y);
             // The first click of a road is only its start
             if (row.Type.IsRoad) _tile = place;
-            else Place(row.Type, place.X, place.Y);
+            else Place(placed, place.X, place.Y);
             Refresh();
             return;
         }
@@ -518,6 +533,7 @@ public partial class GroundsViewModel : ViewModelBase
                 GetEffect(type, type.Levels[0]), type.Max > 0 ? $"{count}/{type.Max}" : count > 0 ? count.ToString() : ""));
         }
         SelectedType = Types.FirstOrDefault(t => t.Type.Id == selected);
+        CanTurn = SelectedType?.Type is { IsRoad: false, CanTurn: true };
 
         _land = _area is { } area ? Manager.PlanLand(area.From, area.To) : null;
         OnPropertyChanged(nameof(CanMark));
@@ -532,7 +548,7 @@ public partial class GroundsViewModel : ViewModelBase
         ShowWindows();
         ShowDetails();
         CarShare = Math.Max(20, ParkingShare);
-        Selection = new GroundsSelection(SelectedBuilding, _land, _tile, SelectedType?.Type, _isCentering, _planned);
+        Selection = new GroundsSelection(SelectedBuilding, _land, _tile, PlacedType, _isCentering, _planned);
         _isCentering = false;
         Version++;
         _isRefreshing = false;
