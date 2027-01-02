@@ -70,12 +70,13 @@ public partial class FansViewModel : ViewModelBase
         OnPropertyChanged(nameof(HasNoArticles));
         Shirts = shop.Data.Shirts.OrderByDescending(s => s.Value).Where(s => _gameWorld.Players.ContainsKey(s.Key)).Take(5)
             .Select(s => new DetailRow(_gameWorld.Players[s.Key].ShortName, s.Value.ToString("N0"))).ToList();
-        ShopFacts =
+        List<DetailRow> facts =
         [
             new(Tr.T("Sold in"), _stadium.Stadium.Has(StadiumFeature.FanShop) ? Tr.T("Fan shop") : Tr.T("a stand on match days, a fan shop would bring four times as much")),
             new(Tr.T("Profit this season"), FinanceViewModel.FormatFull((long)shop.Data.Profit))
         ];
-        if (shop.Data.LastProfit is { } last) ShopFacts.Add(new DetailRow(Tr.T("Profit last season"), FinanceViewModel.FormatFull((long)last)));
+        if (shop.Data.LastProfit is { } last) facts.Add(new DetailRow(Tr.T("Profit last season"), FinanceViewModel.FormatFull((long)last)));
+        ShopFacts = facts;
     }
 
     [RelayCommand]
@@ -115,7 +116,8 @@ public partial class FansViewModel : ViewModelBase
             > -5  => Tr.T("The fans grumble."),
             _     => Tr.T("The fans are angry. Some have turned their scarves inside out.")
         };
-        Facts =
+        // Complete before it is shown: the page would crash at the next change if a line came later
+        List<DetailRow> facts =
         [
             new(Tr.T("Fan base"), _stadium.GetFanBase().ToString("N0")), new(Tr.T("Usual visitors in this division"), _stadium.GetUsualVisitors().ToString("N0")),
             new(Tr.T("Mood of the fans"), Percent(mood)), new(Tr.T("Additional fans"), Percent(Fans.Data.Following)),
@@ -124,7 +126,8 @@ public partial class FansViewModel : ViewModelBase
 
         foreach (int years in new[] { 1, 5, 10 })
             if (_stadium.Stadium.FanHistory.Find(h => h.Year == PlayerMarket.GetSeasonEnd(_gameWorld.CurrentDate) - 1 - years) is { } past)
-                Facts.Insert(1 + Facts.Count(f => f.Name.StartsWith("  ")), new DetailRow("  " + (years == 1 ? Tr.T("one year ago") : Tr.F($"{years} years ago")), past.Fans.ToString("N0")));
+                facts.Insert(1 + facts.Count(f => f.Name.StartsWith("  ")), new DetailRow("  " + (years == 1 ? Tr.T("one year ago") : Tr.F($"{years} years ago")), past.Fans.ToString("N0")));
+        Facts = facts;
 
         _next = _stadium.GetNextHomeMatches(_gameWorld.CurrentDate).FirstOrDefault();
         HasMatch = _next != null;
