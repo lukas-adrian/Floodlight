@@ -788,6 +788,8 @@ public class StadiumManager
     /// <summary>Old contracts end and new sponsors make their offers. Does nothing if that has already happened.</summary>
     public void StartSeason(Random random)
     {
+        // Also for offers of older saves that want more boards than there are
+        FitBoardOffers();
         if (_stadium.SeasonYear == _season.Year) return;
         _stadium.SeasonYear = _season.Year;
         (_stadium.PaidWins, _stadium.PaidRounds, _stadium.PaidCups, _stadium.IsTitlePaid) = (0, 0, 0, false);
@@ -828,9 +830,9 @@ public class StadiumManager
             foreach (var kind in SponsorKinds.Take(names.Count)) _stadium.SponsorOffers.Add(CreateOffer(slot, names.Dequeue(), value, kind, goal, matches, random));
             return;
         }
-        // More of them than places, so there is something to choose
+        // More of them than places, so there is something to choose. At least enough for all places
         int free = FreeBoards, asked = 0;
-        for (int i = 0; i < MaxBoardOffers && asked < free * 1.7 && names.Count > 0; i++)
+        for (int i = 0; (i < MaxBoardOffers || asked < free) && asked < free * 1.7 && names.Count > 0; i++)
         {
             int boards = Math.Min(free, random.Next(1, MaxBoardsPerSponsor + 1));
             var offer = CreateOffer(slot, names.Dequeue(), value * boards / BoardPlaces, SponsorKinds[random.Next(SponsorKinds.Length)], goal, matches, random);
@@ -869,13 +871,33 @@ public class StadiumManager
         return (goal, Math.Max(1, visitors.Count(v => v >= goal)));
     }
 
+    /// <summary>Who wanted more boards than are left takes the last ones, for the same money per board. Nobody stays if all are sold.</summary>
+    private void FitBoardOffers()
+    {
+        int free = FreeBoards;
+        if (free == 0) _stadium.SponsorOffers.RemoveAll(o => o.Slot == SponsorSlot.Boards);
+        foreach (var offer in _stadium.SponsorOffers.Where(o => o.Slot == SponsorSlot.Boards && o.Boards > free))
+        {
+            double share = free / (double)offer.Boards;
+            SponsorTerms Scale(SponsorTerms terms) => new()
+            {
+                PerSeason = PlayerMarket.Round(terms.PerSeason * share), WinBonus = PlayerMarket.Round(terms.WinBonus * share),
+                CrowdBonus = PlayerMarket.Round(terms.CrowdBonus * share), RoundBonus = PlayerMarket.Round(terms.RoundBonus * share),
+                CupBonus = PlayerMarket.Round(terms.CupBonus * share), TitleBonus = PlayerMarket.Round(terms.TitleBonus * share)
+            };
+            offer.SetTerms(Scale(offer));
+            if (offer.Demanded != null) offer.Demanded = Scale(offer.Demanded);
+            (offer.Limit, offer.Boards) = ((long)(offer.Limit * share), free);
+        }
+    }
+
     public void Sign(SponsorContract offer)
     {
         if (!CanSign(offer)) return;
         if (offer.Slot == SponsorSlot.Boards) _stadium.SponsorOffers.Remove(offer);
         else _stadium.SponsorOffers.RemoveAll(o => o.Slot == offer.Slot);
         _stadium.Sponsors.Add(offer);
-        if (offer.Slot == SponsorSlot.Boards && FreeBoards == 0) _stadium.SponsorOffers.RemoveAll(o => o.Slot == SponsorSlot.Boards);
+        if (offer.Slot == SponsorSlot.Boards) FitBoardOffers();
         if (offer.Slot == SponsorSlot.StadiumName) _stadium.Name = Tr.F($"{offer.Name} Arena");
         // Whoever signs in the summer pays for the whole season, wins count from now on
         var start = new DateTime(_season.Year, 7, 1);
