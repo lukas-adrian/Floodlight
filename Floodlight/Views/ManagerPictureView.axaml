@@ -38,5 +38,11 @@
             </ItemsControl.ItemTemplate>
         </ItemsControl>
         <l:PagerView DataContext="{Binding Pictures}" />
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="3,2">
+            <Button Content="{l:Tr 'Own picture...'}" Click="OnAddOwn" ToolTip.Tip="{l:Tr 'Any photo from your computer. The game cuts a square out of it.'}" />
+            <Button Content="{l:Tr 'Remove picture'}" Command="{Binding RemoveOwnCommand}" IsVisible="{Binding IsOwn}"
+                    ToolTip.Tip="{l:Tr 'Only removes it from the game, your file stays.'}" />
+            <TextBlock Text="{Binding Message}" Foreground="#DC2626" FontWeight="Bold" VerticalAlignment="Center" />
+        </StackPanel>
     </StackPanel>
 </UserControl>

@@ -96,6 +96,8 @@ public static class PathService
     public static string HouseRulesPath => Path.Combine(DataRoot, "World", "house_rules.json");
     // 01.png, 01_angry.png and 01_winter.png, only the first one is needed
     public static string ManagerImagesPath => Path.Combine(DataRoot, "Images", "Manager");
+    // Pictures that the player has added in the game
+    public static string OwnManagerImagesPath => Path.Combine(UserRoot, "Manager");
     public static string MascotPath => Path.Combine(DataRoot, "World", "mascot.json");
     public static string ClubGroundsPath => Path.Combine(DataRoot, "World", "club_grounds.json");
     public static string ReserveTeamsPath => Path.Combine(DataRoot, "World", "reserve_teams.json");

@@ -3,6 +3,7 @@ using System.Linq;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Floodlight.Core.Resources;
 using Floodlight.Services;
 
 namespace Floodlight.ViewModels;
@@ -23,21 +24,46 @@ public partial class ManagerPictureViewModel : ViewModelBase
     public bool HasPictures => Pictures.All.Count > 0;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Picture))]
+    [NotifyPropertyChangedFor(nameof(Picture), nameof(IsOwn))]
     private string? _selected;
     public Bitmap? Picture => ManagerPictures.Get(Selected);
+    public bool IsOwn => ManagerPictures.IsOwn(Selected);
+    // Why the last picture could not be used
+    [ObservableProperty] private string _message = "";
 
     public ManagerPictureViewModel(string? selected, Action<string>? onChosen = null)
     {
         _onChosen = onChosen;
-        Pictures.Set(ManagerPictures.GetNames().Select(n => new ManagerPictureRow(n) { IsSelected = n == selected }));
+        LoadPictures(selected);
         Selected = selected;
+    }
+
+    private void LoadPictures(string? selected, bool isFirstPage = false) =>
+        Pictures.Set(ManagerPictures.GetNames().Select(n => new ManagerPictureRow(n) { IsSelected = n == selected }), isFirstPage);
+
+    /// <summary>A file of the player. It is copied, so it can be moved or deleted later.</summary>
+    public void AddOwn(string file)
+    {
+        string? name = ManagerPictures.Add(file);
+        Message = name == null ? Tr.T("This picture cannot be read. JPG and PNG always work.") : "";
+        if (name == null) return;
+        LoadPictures(name, true);
+        Choose(Pictures.All.FirstOrDefault(r => r.Name == name));
+    }
+
+    [RelayCommand]
+    private void RemoveOwn()
+    {
+        if (Selected is not { } name || !ManagerPictures.Remove(name)) return;
+        LoadPictures(null);
+        Choose(Pictures.All.FirstOrDefault(r => !ManagerPictures.IsOwn(r.Name)));
     }
 
     [RelayCommand]
     private void Choose(ManagerPictureRow? row)
     {
         if (row == null) return;
+        Message = "";
         foreach (var other in Pictures.All) other.IsSelected = other == row;
         Selected = row.Name;
         _onChosen?.Invoke(row.Name);
