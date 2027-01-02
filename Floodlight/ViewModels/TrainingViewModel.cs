@@ -1023,9 +1023,34 @@ public partial class TrainingViewModel : ViewModelBase, IRecipient<LanguageChang
     private int CountMatches(SeasonWeek week) =>
         Enumerable.Range(0, 7).Count(i => GetMatchForDate(week.StartDate.AddDays(i)).HasMatch);
 
+    // One after the other in weeks with one match. Together they bring enough condition, so none of the easy ones follows another
+    private static readonly string[] MatchWeeks =
+        ["Mixed Week", "Technique (General)", "Agility / Sharpness", "Set Pieces", "Counter-attacking"];
+    private int _mix;
+
+    /// <summary>All weeks after the present one get a suggestion, also those that were changed. Again = another order.</summary>
+    [RelayCommand]
+    private void FillSeason()
+    {
+        if (_gameWorld == null) return;
+        _mix++;
+        foreach (var week in SeasonWeeks.Where(w => w.StartDate.Date > _gameWorld.CurrentDate.Date)) week.IsAutomatic = true;
+        SuggestComingWeeks();
+        var selected = SelectedSeasonWeek;
+        // Null first, so the change is noticed even though the week stays the same
+        SelectedSeasonWeek = null;
+        SelectedSeasonWeek = selected;
+    }
+
+    private void SuggestComingWeeks()
+    {
+        for (int i = 0; i < SeasonWeeks.Count; i++)
+            if (SeasonWeeks[i].IsAutomatic && SeasonWeeks[i].StartDate.Date > _gameWorld?.CurrentDate.Date) SeasonWeeks[i].AssignedPreset = GetSuggestedPreset(i);
+    }
+
     /// <summary>
     /// Suggestion for a week: build up condition before the season and in the winter break,
-    /// train normally with one match and easily with more.
+    /// something else every week with one match and easily with more.
     /// </summary>
     private TrainingPreset? GetSuggestedPreset(int index)
     {
@@ -1033,7 +1058,7 @@ public partial class TrainingViewModel : ViewModelBase, IRecipient<LanguageChang
 
         int matches = CountMatches(SeasonWeeks[index]);
         if (matches > 1) return Find("Light Fitness Training");
-        if (matches == 1) return Find("Mixed Week");
+        if (matches == 1) return Find(MatchWeeks[(index + _mix) % MatchWeeks.Length]);
 
         int last = index;
         while (last >= 0 && CountMatches(SeasonWeeks[last]) == 0) last--;
@@ -1153,6 +1178,7 @@ public partial class TrainingViewModel : ViewModelBase, IRecipient<LanguageChang
     public TrainingPlan GetPlan() => new()
     {
         Version = 1,
+        Mix = _mix,
         SelectedWeek = SelectedSeasonWeek != null ? SeasonWeeks.IndexOf(SelectedSeasonWeek) : 0,
         WeekPresets = SeasonWeeks.Select(w =>
             w.AssignedPreset == null ? NoPreset
@@ -1172,6 +1198,7 @@ public partial class TrainingViewModel : ViewModelBase, IRecipient<LanguageChang
     {
         // The suggestions are better than the plan of an old save
         if (plan.Version == 0) return;
+        _mix = plan.Mix;
 
         for (int i = 0; i < Math.Min(plan.WeekPresets.Count, SeasonWeeks.Count); i++)
         {
@@ -1182,6 +1209,8 @@ public partial class TrainingViewModel : ViewModelBase, IRecipient<LanguageChang
             else if (preset >= 0 && preset < Presets.Count)
                 SeasonWeeks[i].AssignedPreset = Presets[preset];
         }
+        // The suggestions may be better than when the game was saved
+        SuggestComingWeeks();
 
         // Null first, so the change is noticed even if the same week is selected
         SelectedSeasonWeek = null;

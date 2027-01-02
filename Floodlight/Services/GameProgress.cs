@@ -35,4 +35,6 @@ public class TrainingPlan
     public Dictionary<int, List<List<string?>>> CustomWeeks { get; set; } = new();
     // Weeks that still have the suggested preset
     public List<int> AutomaticWeeks { get; set; } = new();
+    // Goes up every time the season is filled again, so the weeks come in another order
+    public int Mix { get; set; }
 }

@@ -40,7 +40,7 @@
 
             <!-- Left Column: Presets List -->
             <Border Grid.Column="0" Background="{DynamicResource StylePanel}" BorderBrush="{DynamicResource StyleLine}" BorderThickness="0,0,2,0">
-                <Grid RowDefinitions="Auto, *">
+                <Grid RowDefinitions="Auto, *, Auto">
                     <StackPanel Grid.Row="0" Margin="10">
                         <TextBlock Text="{Binding SeasonText}" Foreground="{DynamicResource StyleText}" FontWeight="Bold" FontSize="18" />
                         <TextBlock Text="{Binding TeamName}" Foreground="{DynamicResource StyleAccent}" FontSize="12" />
@@ -81,6 +81,20 @@
 
                         </ListBox.ItemTemplate>
                     </ListBox>
+
+                    <Button Grid.Row="2" Content="{l:Tr 'Fill the season'}" Padding="10,6" Margin="10,6" Background="#27ae60" Foreground="White"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+                        <Button.Flyout>
+                            <Flyout Placement="Top">
+                                <StackPanel Spacing="8" Width="260">
+                                    <TextBlock Text="{l:Tr 'All coming weeks get a varied training that fits the matches. Your own changes to them are replaced.'}" TextWrapping="Wrap" />
+                                    <Button Content="{l:Tr 'Fill'}" Command="{Binding FillSeasonCommand}" Background="#27ae60" Foreground="White"
+                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                                    <TextBlock Text="{l:Tr 'Press it again for another order.'}" FontSize="12" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Flyout>
+                        </Button.Flyout>
+                    </Button>
                 </Grid>
             </Border>
 
