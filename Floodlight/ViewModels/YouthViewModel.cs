@@ -30,6 +30,9 @@ public partial class YouthViewModel : ViewModelBase
     public ObservableCollection<JuniorRow> Juniors { get; } = new();
     public ObservableCollection<SecondTeamRow> SecondTeam { get; } = new();
     public ObservableCollection<SecondTeamRow> FirstTeam { get; } = new();
+    public SortHeads<YouthPlayer> JuniorSorting { get; }
+    public SortHeads<Player> SecondSorting { get; }
+    public SortHeads<Player> FirstSorting { get; }
     public List<EnumChoice<YouthFocus>> Focuses { get; } = Enum.GetValues<YouthFocus>().Select(f => new EnumChoice<YouthFocus>(f)).ToList();
 
     [ObservableProperty] private EnumChoice<YouthFocus>? _selectedFocus;
@@ -52,7 +55,18 @@ public partial class YouthViewModel : ViewModelBase
         _world = world;
         _youth = youth;
         _changed = changed;
+        JuniorSorting = new SortHeads<YouthPlayer>(Refresh, p => p.Skill, 3, false,
+            (Tr.T("Name"), p => p.FullName, true), (Tr.T("Pos"), p => p.Position, true), (Tr.T("Age"), p => p.GetAge(_gameWorld.CurrentDate), false),
+            (Tr.T("St"), p => p.Skill, false), (Tr.T("Talent"), p => p.Talent, false));
+        SecondSorting = CreateSorting(1);
+        // The weakest are at the top
+        FirstSorting = CreateSorting(3);
     }
+
+    private SortHeads<Player> CreateSorting(int start) => new(Refresh, p => p.MainSkill, start, true,
+        (Tr.T("Name"), p => p.ShortName, true), (Tr.T("Pos"), p => p.Position, true), (Tr.T("Age"), p => p.GetAge(_gameWorld.CurrentDate), false),
+        (Tr.T("St"), p => p.MainSkill, false), (Tr.T("Talent"), p => p.Talent, false),
+        (Tr.T("Season"), p => (_world.GetTotals(p).Matches, _world.GetTotals(p).Goals), false));
 
     public void OnActivated()
     {
@@ -75,7 +89,7 @@ public partial class YouthViewModel : ViewModelBase
         var leaving = _youth.GetLeaving(new DateTime(PlayerMarket.GetSeasonEnd(today), 7, 1)).ToHashSet();
 
         Juniors.Clear();
-        foreach (var junior in state.Players.OrderByDescending(p => p.Skill))
+        foreach (var junior in JuniorSorting.Sort(state.Players))
             Juniors.Add(new JuniorRow(junior, junior.FullName, Tr.Short(junior.Position), junior.GetAge(today), junior.Skill.ToString("0.0"),
                 GetTalent(junior.Talent), leaving.Contains(junior), junior.GetAge(today) >= 16));
 
@@ -84,8 +98,8 @@ public partial class YouthViewModel : ViewModelBase
         FirstTeam.Clear();
         if (second != null)
         {
-            foreach (var player in second.Players.OrderBy(p => p.Position).ThenByDescending(p => p.MainSkill)) SecondTeam.Add(CreateRow(player));
-            foreach (var player in _team.Players.OrderBy(p => p.MainSkill).Take(15)) FirstTeam.Add(CreateRow(player));
+            foreach (var player in SecondSorting.Sort(second.Players)) SecondTeam.Add(CreateRow(player));
+            foreach (var player in FirstSorting.Sort(_team.Players.OrderBy(p => p.MainSkill).Take(15))) FirstTeam.Add(CreateRow(player));
             var table = second.League.Table.GetSortedEntries();
             var entry = table.First(e => e.Team.Id == second.Id);
             SecondTeamTitle = second.Name;
