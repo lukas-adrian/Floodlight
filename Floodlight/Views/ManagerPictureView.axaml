@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:l="using:Floodlight.Views"
              xmlns:vm="using:Floodlight.ViewModels"
+             xmlns:s="using:Floodlight.Services"
              x:Class="Floodlight.Views.ManagerPictureView"
              x:DataType="vm:ManagerPictureViewModel"
              x:Name="Root">
@@ -43,6 +44,25 @@
             <Button Content="{l:Tr 'Remove picture'}" Command="{Binding RemoveOwnCommand}" IsVisible="{Binding IsOwn}"
                     ToolTip.Tip="{l:Tr 'Only removes it from the game, your file stays.'}" />
             <TextBlock Text="{Binding Message}" Foreground="#DC2626" FontWeight="Bold" VerticalAlignment="Center" />
+        </StackPanel>
+        <!-- Other moods of an own picture -->
+        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsOwn}">
+            <Button Classes="Face" Click="OnAddMood" Tag="{x:Static s:ManagerMood.Happy}" ToolTip.Tip="{l:Tr 'Optional. Without it the usual picture is shown.'}">
+                <Panel Width="48" Height="48">
+                    <TextBlock Text="+" FontSize="24" Foreground="#1F2937" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               IsVisible="{Binding HappyPicture, Converter={x:Static ObjectConverters.IsNull}}" />
+                    <Image Source="{Binding HappyPicture}" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                </Panel>
+            </Button>
+            <TextBlock Text="{l:Tr 'After a win'}" VerticalAlignment="Center" Margin="0,0,12,0" />
+            <Button Classes="Face" Click="OnAddMood" Tag="{x:Static s:ManagerMood.Angry}" ToolTip.Tip="{l:Tr 'Optional. Also shown when the board is not happy with you.'}">
+                <Panel Width="48" Height="48">
+                    <TextBlock Text="+" FontSize="24" Foreground="#1F2937" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               IsVisible="{Binding AngryPicture, Converter={x:Static ObjectConverters.IsNull}}" />
+                    <Image Source="{Binding AngryPicture}" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                </Panel>
+            </Button>
+            <TextBlock Text="{l:Tr 'After a defeat'}" VerticalAlignment="Center" Margin="0,0,12,0" />
         </StackPanel>
     </StackPanel>
 </UserControl>

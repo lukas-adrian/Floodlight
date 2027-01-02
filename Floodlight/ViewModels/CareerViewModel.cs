@@ -52,7 +52,7 @@ public partial class CareerViewModel : ViewModelBase
     public bool IsMainPage => !Private.IsOpen && !Income.IsOpen && !Skills.IsOpen && !Image.IsOpen && !Money.IsOpen;
     // Angry when the place is in danger
     private const double AngryTrust = 55;
-    public Avalonia.Media.Imaging.Bitmap? Picture => ManagerPictures.Get(Career.Picture, _team != null && Trust < AngryTrust);
+    public Avalonia.Media.Imaging.Bitmap? Picture => ManagerPictures.Get(Career.Picture, _team != null && Trust < AngryTrust ? ManagerMood.Angry : ManagerMood.Usual);
     public bool HasNoPicture => Picture == null;
     // Changes the face
     public ManagerPictureViewModel Face { get; }

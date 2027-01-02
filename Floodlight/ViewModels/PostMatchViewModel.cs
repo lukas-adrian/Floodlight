@@ -114,9 +114,9 @@ public partial class PostMatchViewModel : ViewModelBase
     public string ResultNote { get; }
     // Happy or sad with the own team
     public MascotViewModel Mascot { get; } = new();
-    // Face of the manager, angry after a defeat. Null = none chosen
+    // Face of the manager, happy after a win and angry after a defeat. Null = none chosen
     public Avalonia.Media.Imaging.Bitmap? ManagerPicture { get; private set; }
-    private bool _isLost;
+    private Floodlight.Services.ManagerMood _mood;
     // The manager stands next to the own club, the mascot on the other side
     public int ManagerColumn { get; private set; }
     public HorizontalAlignment ManagerSide => ManagerColumn == 0 ? HorizontalAlignment.Left : HorizontalAlignment.Right;
@@ -125,7 +125,7 @@ public partial class PostMatchViewModel : ViewModelBase
 
     public void ShowManager(string? picture)
     {
-        ManagerPicture = Floodlight.Services.ManagerPictures.Get(picture, _isLost);
+        ManagerPicture = Floodlight.Services.ManagerPictures.Get(picture, _mood);
         OnPropertyChanged(nameof(ManagerPicture));
         OnPropertyChanged(nameof(MascotColumn));
         OnPropertyChanged(nameof(MascotSide));
@@ -198,7 +198,7 @@ public partial class PostMatchViewModel : ViewModelBase
         {
             int lead = state.HomePenalties is { } penalties ? penalties - (state.AwayPenalties ?? 0) : HomeGoals - AwayGoals;
             if (HomeTeam.Id != myTeamId) lead = -lead;
-            _isLost = lead < 0;
+            _mood = lead > 0 ? Floodlight.Services.ManagerMood.Happy : lead < 0 ? Floodlight.Services.ManagerMood.Angry : Floodlight.Services.ManagerMood.Usual;
             ManagerColumn = HomeTeam.Id == myTeamId ? 0 : 2;
             Mascot.Show(lead > 0 ? "WIN" : lead < 0 ? "LOSS" : "DRAW");
         }

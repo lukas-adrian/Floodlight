@@ -9,12 +9,15 @@ using Floodlight.Core.Services;
 
 namespace Floodlight.Services;
 
+public enum ManagerMood { Usual, Happy, Angry }
+
 /// <summary>
-/// Faces of the manager. Every picture in the folder can be chosen, also own ones. Two more may exist for each:
-/// 01_angry.png after a defeat and 01_winter.png for December, for example with a cap.
+/// Faces of the manager. Every picture in the folder can be chosen, also own ones. More may exist for each:
+/// 01_happy.png after a win, 01_angry.png after a defeat and 01_winter.png for December, for example with a cap.
 /// </summary>
 public static class ManagerPictures
 {
+    private const string HappyEnding = "_happy";
     private const string AngryEnding = "_angry";
     private const string WinterEnding = "_winter";
 
@@ -31,21 +34,28 @@ public static class ManagerPictures
     public static List<string> GetNames() => GetOwnNames().Concat(GetGameNames()).ToList();
 
     private static IEnumerable<string> GetOwnNames() => !Directory.Exists(PathService.OwnManagerImagesPath) ? []
-        : Directory.GetFiles(PathService.OwnManagerImagesPath, OwnStart + "*.png").Select(f => Path.GetFileNameWithoutExtension(f)).OrderDescending(StringComparer.Ordinal);
+        : Directory.GetFiles(PathService.OwnManagerImagesPath, OwnStart + "*.png").Select(f => Path.GetFileNameWithoutExtension(f)).Where(IsUsual).OrderDescending(StringComparer.Ordinal);
 
     private static List<string> GetGameNames() => !Directory.Exists(PathService.ManagerImagesPath) ? []
         : Directory.GetFiles(PathService.ManagerImagesPath, "*.png").Select(f => Path.GetFileNameWithoutExtension(f))
-            .Where(n => !n.EndsWith(AngryEnding, StringComparison.OrdinalIgnoreCase) && !n.EndsWith(WinterEnding, StringComparison.OrdinalIgnoreCase))
-            .Order(StringComparer.OrdinalIgnoreCase).ToList();
+            .Where(IsUsual).Order(StringComparer.OrdinalIgnoreCase).ToList();
+
+    private static bool IsUsual(string name) => !new[] { HappyEnding, AngryEnding, WinterEnding }.Any(e => name.EndsWith(e, StringComparison.OrdinalIgnoreCase));
+
+    private static string GetEnding(ManagerMood mood) => mood switch { ManagerMood.Happy => HappyEnding, ManagerMood.Angry => AngryEnding, _ => "" };
 
     /// <summary>The best picture there is, null without one.</summary>
-    public static Bitmap? Get(string? name, bool isAngry = false)
+    public static Bitmap? Get(string? name, ManagerMood mood = ManagerMood.Usual)
     {
         if (string.IsNullOrEmpty(name)) return null;
         // The mood is more important than the cap
-        string[] endings = isAngry ? [AngryEnding + WinterEnding, AngryEnding, WinterEnding, ""] : [WinterEnding, ""];
+        string ending = GetEnding(mood);
+        string[] endings = mood == ManagerMood.Usual ? [WinterEnding, ""] : [ending + WinterEnding, ending, WinterEnding, ""];
         return endings.Where(e => IsDecember || !e.EndsWith(WinterEnding)).Select(e => Load(name + e)).FirstOrDefault(b => b != null);
     }
+
+    /// <summary>Only the picture for this mood, null if there is none.</summary>
+    public static Bitmap? GetExact(string? name, ManagerMood mood) => string.IsNullOrEmpty(name) ? null : Load(name + GetEnding(mood));
 
     private static Bitmap? Load(string name) => StyleService.GetBitmap(GetPath(name));
 
@@ -53,6 +63,15 @@ public static class ManagerPictures
 
     /// <summary>Copies any picture as a small square to the files of the player. Returns its name, null if it cannot be read.</summary>
     public static string? Add(string file)
+    {
+        string name = OwnStart + DateTime.Now.ToString("yyyyMMdd_HHmmss_fff", System.Globalization.CultureInfo.InvariantCulture);
+        return Save(file, name) ? name : null;
+    }
+
+    /// <summary>Another picture for an own one. A new one replaces the last.</summary>
+    public static bool AddMood(string name, ManagerMood mood, string file) => IsOwn(name) && Save(file, name + GetEnding(mood));
+
+    private static bool Save(string file, string name)
     {
         try
         {
@@ -74,24 +93,24 @@ public static class ManagerPictures
                 context.DrawImage(source, new Rect(source.Size));
 
             Directory.CreateDirectory(PathService.OwnManagerImagesPath);
-            string name = OwnStart + DateTime.Now.ToString("yyyyMMdd_HHmmss_fff", System.Globalization.CultureInfo.InvariantCulture);
             target.Save(GetPath(name));
-            return name;
+            StyleService.Forget(GetPath(name));
+            return true;
         }
         catch (Exception ex)
         {
             Console.WriteLine($"{file}: {ex.Message}");
-            return null;
+            return false;
         }
     }
 
-    /// <summary>Only the copy in the game, never the file the player has chosen.</summary>
+    /// <summary>Only the copies in the game with all moods, never the file the player has chosen.</summary>
     public static bool Remove(string name)
     {
         if (!IsOwn(name)) return false;
         try
         {
-            File.Delete(GetPath(name));
+            foreach (var mood in Enum.GetValues<ManagerMood>()) File.Delete(GetPath(name + GetEnding(mood)));
             return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

@@ -2080,6 +2080,8 @@
   "Remove picture": "Bild entfernen",
   "Only removes it from the game, your file stays.": "Entfernt es nur aus dem Spiel, deine Datei bleibt.",
   "This picture cannot be read. JPG and PNG always work.": "Dieses Bild lässt sich nicht lesen. JPG und PNG gehen immer.",
+  "Optional. Without it the usual picture is shown.": "Freiwillig. Ohne dieses Bild erscheint das normale.",
+  "Optional. Also shown when the board is not happy with you.": "Freiwillig. Erscheint auch, wenn der Vorstand unzufrieden mit dir ist.",
   "Mark an area": "Bereich markieren",
   "{0} buildings, {1} squares of land. Rents minus upkeep: {2} per season, plus matchday sales": "{0} Gebäude, {1} Quadrate Land. Mieten minus Unterhalt: {2} pro Saison, dazu Verkäufe am Spieltag",
   "New building": "Neubau",

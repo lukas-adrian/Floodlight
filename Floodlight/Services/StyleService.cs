@@ -176,6 +176,9 @@ public class StyleService
         }
     }
 
+    /// <summary>The file has changed, it is read again the next time.</summary>
+    public static void Forget(string path) => _bitmaps.Remove(path);
+
     /// <summary>Reads everything again, also after changes in the style editor.</summary>
     public static void Refresh()
     {
