@@ -41,6 +41,10 @@
             <Button Grid.Column="2" Content="{l:Tr 'Style editor'}" Command="{Binding OpenEditorCommand}" CommandParameter="{x:Static s:EditorPrograms.Style}"
                     IsVisible="{Binding HasStyleEditor}" HorizontalAlignment="Stretch" />
         </Grid>
+        <StackPanel Spacing="6" IsVisible="{Binding HasCrashReport}">
+            <TextBlock Text="{l:Tr 'The game crashed. Sorry! There is a report that helps to find the mistake.'}" Foreground="#C0392B" TextWrapping="Wrap" MaxWidth="320" />
+            <Button Content="{l:Tr 'Show the report'}" Command="{Binding OpenReportsCommand}" HorizontalAlignment="Stretch" />
+        </StackPanel>
         <TextBlock Text="{Binding EditorError}" Foreground="#C0392B" IsVisible="{Binding EditorError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
         <Button Content="{Binding ScreenText}" Command="{Binding ToggleFullScreenCommand}" HorizontalAlignment="Stretch"/>
         <Grid ColumnDefinitions="*, 8, *">

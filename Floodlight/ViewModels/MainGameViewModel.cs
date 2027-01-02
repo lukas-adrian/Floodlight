@@ -1927,6 +1927,7 @@ public partial class MainGameViewModel : ViewModelBase, IRecipient<LanguageChang
 
     private void Navigate(string? destination)
     {
+        if (destination != null) CrashReport.Page = destination;
         // Something on the club grounds is placed but not built: asked first
         if (CurrentView == _groundsViewModel && destination is not (null or "GROUNDS") && _groundsViewModel.HoldBack(() => Navigate(destination)))
         {

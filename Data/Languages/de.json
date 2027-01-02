@@ -2090,6 +2090,8 @@
   "{0} and {1} more": "{0} und {1} weitere",
   "Turn (R)": "Drehen (R)",
   "Turn the building before you place it, also with the key R": "Gebäude vor dem Setzen drehen, auch mit der Taste R",
+  "The game crashed. Sorry! There is a report that helps to find the mistake.": "Das Spiel ist abgestürzt, tut uns leid! Es gibt einen Bericht, der bei der Fehlersuche hilft.",
+  "Show the report": "Bericht zeigen",
   "Mark an area": "Bereich markieren",
   "{0} buildings, {1} squares of land. Rents minus upkeep: {2} per season, plus matchday sales": "{0} Gebäude, {1} Quadrate Land. Mieten minus Unterhalt: {2} pro Saison, dazu Verkäufe am Spieltag",
   "New building": "Neubau",

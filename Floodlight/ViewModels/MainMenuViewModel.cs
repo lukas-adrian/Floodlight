@@ -63,6 +63,11 @@ public partial class MainMenuViewModel : ViewModelBase
 
     public string Version => GameVersion.Text;
 
+    public bool HasCrashReport { get; } = CrashReport.FindNew() != null;
+
+    [RelayCommand]
+    private void OpenReports() => EditorError = CrashReport.OpenFolder() ? string.Empty : CrashReport.Folder;
+
     // Only the ones that are there
     public bool HasDatabaseEditor { get; } = EditorPrograms.Find(EditorPrograms.Database) != null;
     public bool HasStyleEditor { get; } = EditorPrograms.Find(EditorPrograms.Style) != null;
