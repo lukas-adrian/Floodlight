@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Floodlight.Views"
+             xmlns:vm="using:Floodlight.ViewModels"
+             x:Class="Floodlight.Views.ManagerCardView"
+             x:DataType="vm:ManagerCardViewModel">
+
+    <UserControl.Styles>
+        <StyleInclude Source="/Views/PanelStyles.axaml" />
+        <Style Selector="Button.Action">
+            <Setter Property="Padding" Value="14,7" />
+        </Style>
+    </UserControl.Styles>
+    <UserControl.DataTemplates>
+        <DataTemplate x:DataType="vm:DetailRow">
+            <Border Classes="Row">
+                <Grid ColumnDefinitions="Auto, *">
+                    <TextBlock Text="{Binding Name}" Classes="Cell" Foreground="{DynamicResource StyleSoftText}" />
+                    <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="Cell" FontWeight="Bold" HorizontalAlignment="Right" Margin="12,0,0,0"
+                               TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Value}" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </UserControl.DataTemplates>
+
+    <Grid Background="#88000000" TextElement.Foreground="{DynamicResource StyleText}">
+        <Border Background="{DynamicResource StylePanel}" CornerRadius="{DynamicResource StyleCorners}" BorderBrush="{DynamicResource StyleBorder}" BorderThickness="1" ClipToBounds="True"
+                Width="760" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel>
+                <Grid Background="{DynamicResource StyleTitle}" ColumnDefinitions="Auto, *">
+                    <Border Width="150" Height="150" Margin="18" CornerRadius="10" Background="#DCE6F0" BorderBrush="White" BorderThickness="4" ClipToBounds="True">
+                        <Panel>
+                            <TextBlock Text="?" FontSize="64" Foreground="#1F2937" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding Picture, Converter={x:Static ObjectConverters.IsNull}}" />
+                            <Image Source="{Binding Picture}" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                        </Panel>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4" Margin="0,0,18,0">
+                        <TextBlock Text="{Binding Name}" FontSize="28" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding Info}" FontSize="16" />
+                        <TextBlock Text="{Binding Nickname}" FontSize="16" FontWeight="Bold" TextWrapping="Wrap" ToolTip.Tip="{l:Tr 'That is what they call you'}"
+                                   IsVisible="{Binding Nickname, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        <TextBlock Text="{Binding Quote}" FontSize="15" FontStyle="Italic" TextWrapping="Wrap" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid ColumnDefinitions="2*, 3*" Margin="10,10" IsVisible="{Binding !IsEditing}">
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="{l:Tr 'All your clubs'}" Classes="Title" Margin="12,4" />
+                        <ItemsControl ItemsSource="{Binding Record}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="{l:Tr 'Success'}" Classes="Title" Margin="12,4" />
+                        <ItemsControl ItemsSource="{Binding Success}" />
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Margin="18,12" Spacing="8" IsVisible="{Binding IsEditing}">
+                    <l:ManagerPictureView DataContext="{Binding Face}" IsVisible="{Binding HasPictures}" HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                        <TextBlock Text="{l:Tr 'Your birthday'}" VerticalAlignment="Center" />
+                        <DatePicker SelectedDate="{Binding BirthDate}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <DockPanel Margin="18,4,18,14">
+                    <Button DockPanel.Dock="Right" Classes="Action" Content="{l:Tr 'Close'}" Command="{Binding CloseCommand}" />
+                    <Panel HorizontalAlignment="Left">
+                        <Button Classes="Action" Background="#6B7280" Content="{l:Tr 'Change face and birthday'}" Command="{Binding EditCommand}" IsVisible="{Binding !IsEditing}" />
+                        <Button Classes="Action" Background="#6B7280" Content="{l:Tr 'Back'}" Command="{Binding StopEditingCommand}" IsVisible="{Binding IsEditing}" />
+                    </Panel>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

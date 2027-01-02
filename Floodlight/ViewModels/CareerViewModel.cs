@@ -56,11 +56,8 @@ public partial class CareerViewModel : ViewModelBase
     public bool HasNoPicture => Picture == null;
     // Changes the face
     public ManagerPictureViewModel Face { get; }
-    public DateTimeOffset? BirthDate
-    {
-        get => Career.BirthDate is { } born ? new DateTimeOffset(DateTime.SpecifyKind(born, DateTimeKind.Unspecified), TimeSpan.Zero) : null;
-        set => Career.BirthDate = value?.Date;
-    }
+    // Opened with a click on the face
+    public ManagerCardViewModel Card { get; }
     public string Title => _team?.Name ?? Tr.T("Without a club");
 
     [ObservableProperty] private List<DetailRow> _boardFacts = [];
@@ -107,8 +104,10 @@ public partial class CareerViewModel : ViewModelBase
         {
             Career.Picture = name;
             ShowPicture();
+            Card?.Refresh();
         });
         Private = new PrivateLifeViewModel(career.Career, gameWorld);
+        Card = new ManagerCardViewModel(career.Career, gameWorld, Face, () => Private.ManagerName);
         Income = new IncomeViewModel(career.Career);
         Skills = new ManagerSkillsViewModel(career.Career, gameWorld);
         Image = new ImageViewModel(career.Career);
@@ -126,7 +125,7 @@ public partial class CareerViewModel : ViewModelBase
         Message = "";
         DoubtingClub = null;
         IsResigning = false;
-        Private.IsOpen = Income.IsOpen = Skills.IsOpen = Image.IsOpen = Money.IsOpen = false;
+        Card.IsOpen = Private.IsOpen = Income.IsOpen = Skills.IsOpen = Image.IsOpen = Money.IsOpen = false;
         ContractTalk = null;
         Refresh();
     }

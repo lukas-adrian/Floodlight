@@ -13,10 +13,6 @@
     </UserControl.Resources>
     <UserControl.Styles>
         <StyleInclude Source="/Views/PanelStyles.axaml" />
-        <!-- Wide enough for six faces -->
-        <Style Selector="FlyoutPresenter.Faces">
-            <Setter Property="MaxWidth" Value="560" />
-        </Style>
         <Style Selector="Button.Action">
             <Setter Property="Padding" Value="12,6" />
         </Style>
@@ -27,24 +23,13 @@
             <Border Classes="Box">
                 <Grid ColumnDefinitions="Auto, *, Auto" Margin="16,6">
                     <StackPanel Orientation="Horizontal" Spacing="14">
-                        <!-- Face of the manager, a click changes it -->
-                        <Button Padding="0" Width="64" Height="64" CornerRadius="8" Background="#DCE6F0" ClipToBounds="True" Cursor="Hand" IsVisible="{Binding Face.HasPictures}"
-                                ToolTip.Tip="{l:Tr 'Choose another face or your birthday'}">
+                        <!-- Face of the manager, a click shows the whole career -->
+                        <Button Padding="0" Width="64" Height="64" CornerRadius="8" Background="#DCE6F0" ClipToBounds="True" Cursor="Hand" Command="{Binding Card.OpenCommand}"
+                                ToolTip.Tip="{l:Tr 'You at a glance'}">
                             <Panel>
                                 <TextBlock Text="?" FontSize="28" Foreground="#1F2937" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding HasNoPicture}" />
                                 <Image Source="{Binding Picture}" RenderOptions.BitmapInterpolationMode="HighQuality" />
                             </Panel>
-                            <Button.Flyout>
-                                <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="Faces">
-                                    <StackPanel Spacing="8">
-                                        <l:ManagerPictureView DataContext="{Binding Face}" />
-                                        <StackPanel Orientation="Horizontal" Spacing="12">
-                                            <TextBlock Text="{l:Tr 'Your birthday'}" VerticalAlignment="Center" />
-                                            <DatePicker SelectedDate="{Binding BirthDate}" />
-                                        </StackPanel>
-                                    </StackPanel>
-                                </Flyout>
-                            </Button.Flyout>
                         </Button>
                         <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
                     </StackPanel>
@@ -250,6 +235,7 @@
                 </StackPanel>
             </Grid>
         </Grid>
+        <l:ManagerCardView DataContext="{Binding Card}" IsVisible="{Binding IsOpen}" />
         <l:PrivateLifeView DataContext="{Binding Private}" IsVisible="{Binding IsOpen}" />
         <l:IncomeView DataContext="{Binding Income}" IsVisible="{Binding IsOpen}" />
         <l:ManagerSkillsView DataContext="{Binding Skills}" IsVisible="{Binding IsOpen}" />
